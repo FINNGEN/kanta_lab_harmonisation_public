@@ -1,5 +1,6 @@
 TEST_NAME	MEASUREMENT_UNIT	harmonisation_values_status	KS	log10_D5	reference	ignore
 -amyl	u/l	WARNING	0.7	0.921	40652604	FALSE
+-baso	%	WARNING	0.6	-0.523	concept_id	FALSE
 -lymph	%	DISAGREE	0.9	-1.973	concept_id	FALSE
 ab-ca-i7.4	mmol/l	WARNING	0.5	-0.037	40652741	FALSE
 ab-ca-ion	mmol/l	WARNING	0.5	-0.037	40652743	FALSE

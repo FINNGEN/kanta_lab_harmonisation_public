@@ -81,6 +81,7 @@ Number Concentration	e9/l	10*12/L	0.001
 Number Concentration	e9/l	10*6/L	1000	
 Number Concentration	e9/l	10*9/L	1	
 Number Fraction	%	%	1	
+Number Fraction	ratio	%	100	
 Number Ratio	ratio	%	100	
 Osmolality	mosm/kgh2o	mmol/kg	1	
 Partial pressure	kpa	mm[Hg]	7.500637554	

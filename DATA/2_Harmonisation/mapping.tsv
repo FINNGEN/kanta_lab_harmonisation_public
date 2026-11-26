@@ -949,13 +949,13 @@ p-k.	mmol/l	3023103		TRUE
 s-myosab		43055089		TRUE
 b-baktvi.		3023368		TRUE
 fp-ca-ion.	%	3021347		TRUE
--baso	%	3006315		TRUE
--mono	%	3001604		TRUE
+-baso	ratio	3022096		TRUE
+-mono	ratio	3019069		TRUE
 p-tyroksiini,vapaa	pmol/l	3008486		TRUE
 s-mg	mmol/l	3012095		TRUE
 ap-laktaat	%	3018405		TRUE
 cb-bil-mi	umol/l	40757494		TRUE
--eos	%	3013115		TRUE
+-eos	ratio	3006504		TRUE
 p-lh	u/l	3009214		TRUE
 s-hbsab	miu/ml	3023421		TRUE
 s-metnef	nmol/l	3032155		TRUE
@@ -969,7 +969,7 @@ s-toxoaba		3018921		TRUE
 l-nlt	%	3017354		TRUE
 p-fv	%	3005757		TRUE
 f-ehisnho		37020300		TRUE
--neut	%	3017732		TRUE
+-neut	ratio	3018010		TRUE
 s-bil-kj	umol/l	3005772		TRUE
 p-glu/2h	mmol/l	3016701		TRUE
 e-abo/xko		3043410		TRUE
@@ -1413,7 +1413,7 @@ s-dgpaba	u/ml	40766183		TRUE
 b-rdw	%	3019897		TRUE
 li-vzvab		3023365		TRUE
 s-golimab		36306063		TRUE
-b-neutrofiilit	%	3017732		TRUE
+b-neutrofiilit	%	3018010	Mixed scales, fractions and percent in one pair	FALSE
 s-jo1ab-o		3036086		TRUE
 s-ssa52-o		3041067		TRUE
 pf-eos	%	3001893		TRUE
@@ -1511,7 +1511,7 @@ tyroksiini,vapaa	pmol/l	3008486		TRUE
 s-17hprog	nmol/l	3023530		TRUE
 p-glukhoi	mmol/l	3013826		TRUE
 pt-gluk-0h	mmol/l	3020491		TRUE
-sy-leukmuu	%	3000475		TRUE
+sy-leukmuu	%	3013794		TRUE
 s-adalimu	mg/l	44786774		TRUE
 li-hsv1abg		3031072		TRUE
 p-fidd-vt	mg/l	3016628		TRUE
@@ -2319,7 +2319,7 @@ p-kreatiniinipikahoitoyksiköt	umol/l	3020564		TRUE
 s-triglyseriditosatutkimus	mmol/l	3025839		TRUE
 albumiininjakreatiniininsuhde	mg/mmol	3020682		TRUE
 sy-liuskat	%	3006571		TRUE
-li-neut+eo	%	3030862		TRUE
+li-neut+eo	%	3042847		TRUE
 s-ami	mg/l	21494227		TRUE
 du-virtsam	l	3036603		TRUE
 u-cl	mmol/l	3007733		TRUE

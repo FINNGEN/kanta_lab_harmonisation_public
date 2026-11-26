@@ -1,14 +1,10 @@
 TEST_NAME	UNIT	message	ignore
--baso	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 -calpro	mg/l	has_property 'Mass Content' and UNIT 'mg/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 -ebvnh	iu/ml	has_property 'Number Concentration' and UNIT 'iu/ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
--eos	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 -h-ind	index	has_property 'Arbitrary Concentration' and UNIT 'index' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 -i-ind	index	has_property 'Arbitrary Concentration' and UNIT 'index' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 -l-ind	index	has_property 'Arbitrary Concentration' and UNIT 'index' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 -liik.pr	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
--mono	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
--neut	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 -tpoab	%	has_property 'Arbitrary Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 ab-hb-co	g/l	has_property 'Mass fraction' and UNIT 'g/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 ab-hb-co	kpa	has_property 'Mass fraction' and UNIT 'kpa' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -61,7 +57,6 @@ b-la	mm	has_property 'Velocity (distance/time)' and UNIT 'mm' are not in unitHar
 b-la	mmol	has_property 'Velocity (distance/time)' and UNIT 'mmol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-leuk	g/l	has_property 'Number Concentration' and UNIT 'g/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-leuk-vt	ng/l	has_property 'Number Concentration' and UNIT 'ng/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-b-neutrofiilit	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-pvk	%	has_property '-' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-pvk	e12/l	has_property '-' and UNIT 'e12/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-pvk	e9/l	has_property '-' and UNIT 'e9/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -159,7 +154,6 @@ li-infbabg	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in 
 li-leukmuu	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 li-lymfosy	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 li-mypnabg	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-li-neut+eo	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 li-neutrof	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 li-tbeabg	eiu	has_property 'Presence or Threshold' and UNIT 'eiu' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 li-vzvabg	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -268,7 +262,6 @@ se-amyl	ug/l	has_property 'Catalytic Concentration' and UNIT 'ug/l' are not in u
 sy-diffi	%	has_property '-' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 sy-eryt	e6	has_property 'Number Concentration' and UNIT 'e6' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 sy-leuk	e6	has_property 'Number Concentration' and UNIT 'e6' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-sy-leukmuu	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 sy-solut	e6/l	has_property '-' and UNIT 'e6/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 t4v	mu/l	has_property 'Substance Concentration' and UNIT 'mu/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 u-ctgcnho	umol/l	has_property 'Presence or Threshold' and UNIT 'umol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
