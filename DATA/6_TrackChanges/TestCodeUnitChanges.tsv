@@ -1,12 +1,16 @@
 TEST_NAME	MEASUREMENT_UNIT	changes
+-baso	%	17a327c
 -ca12-5	u/ml	2a13d1d
 -ca15-3	u/ml	2a13d1d
 -ca19-9		2a13d1d
 -ca19-9	u/ml	2a13d1d
 -cenp-b-ab(ib)		544af15
+-eos	%	17a327c
 -h-ind		2bac813
 -i-ind		2bac813
 -l-ind		2bac813
+-mono	%	17a327c
+-neut	%	17a327c
 -niskaturvotus	mm	129216a
 -nt		129216a
 -nt	mm	129216a
@@ -27,6 +31,7 @@ ap-ph		746ec0e
 b-inr		746ec0e
 b-inr-pik		746ec0e
 b-inr-pt		746ec0e
+b-neutrofiilit	%	17a327c
 b-ph		746ec0e
 ca12-5antigeeni		2a13d1d
 ca12-5antigeeni	u/ml	2a13d1d
@@ -122,6 +127,7 @@ inrvieri		746ec0e
 inrvieritesti		746ec0e
 kudostransglutaminaasi,igg-vasta-aineet		544af15
 kudostransglutaminaasi,iggvasta-aineet		544af15
+li-neut+eo	%	17a327c
 multistix-,ph		b8dbfc6,746ec0e
 multistix-vieri,ph		b8dbfc6,746ec0e
 ntkmom		129216a
@@ -275,6 +281,7 @@ s-ttgabg	eliau/ml	544af15
 s-ttgabg	u/ml	544af15
 sentromeeri(cnpb),vasta-aineet		544af15
 snabb-inr		746ec0e
+sy-leukmuu	%	17a327c
 tffesat		8d4ce0c
 tffesat	%	8d4ce0c
 transf-sat		8d4ce0c
