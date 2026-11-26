@@ -104,7 +104,8 @@ The URL sets the starting view of the dashboard, e.g.
 - one parameter per column of the Mapping Table, to filter it. The name is the column label or key without
   spaces and symbols, in any case (`status`, `groupconceptid`, `groupname`, `omopconcept`, `omopname`, `quantity`, `unitchange`,
   `testcodeunit`, `nrecords`, `ks`, ...), and the value is what would be typed in the filter box of the column
-  (text matches anywhere; numeric columns take `>0.5`, `<=2`, `=0.3` or `0.2..0.5`; `status` is not case
+  (text matches anywhere, `|` separates alternatives, e.g. `testcodeunit=-neut|-mono`, and a value written `/.../` is a case
+  insensitive regular expression, e.g. `testcodeunit=/^(-neut|-mono)\[/` for exactly those tests; numeric columns take `>0.5`, `<=2`, `=0.3` or `0.2..0.5`; `status` is not case
   sensitive). Several parameters combine.
 
 The URL is only read when the page opens; changing a tab or a filter in the page does not update it. The
