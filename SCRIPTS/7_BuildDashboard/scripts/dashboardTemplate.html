@@ -136,7 +136,7 @@ table.data .sub { color: var(--muted); }
       <button id="clear">Clear filters</button>
     </div>
     <div class="tablewrap"><table class="data" id="grid"><thead></thead><tbody></tbody></table></div>
-    <p class="note">Click a header to sort. Filters: text matches anywhere (case insensitive); numeric columns take <code>&gt;0.5</code>, <code>&lt;=2</code>, <code>=0.3</code> or a range <code>0.2..0.5</code>. The bars are the share of records by source: blue Source, orange Extracted (value) or PrimaryInjection (unit), red QCOut or SecondaryCorrection, grey missing; hover a bar for the percentages and the (approximate) number of records. The reference range is one line per demographic bin, e.g. AF[117,155]. Under the harmonised deciles are the deciles of the reference, followed by the number of pairs they come from, e.g. (36). The reference of a pair is one of the LOINC Groups of its concept (the first with enough approved pairs); In reference = yes marks the pairs that make up the references. The harmonised unit is shown only when it is not the unit of the test.</p>
+    <p class="note">Click a header to sort. Filters: text matches anywhere (case insensitive), <code>|</code> separates alternatives (<code>-neut|-mono</code>), <code>/.../</code> is a regular expression (<code>/^(-neut|-mono)\[/</code>); numeric columns take <code>&gt;0.5</code>, <code>&lt;=2</code>, <code>=0.3</code> or a range <code>0.2..0.5</code>. The bars are the share of records by source: blue Source, orange Extracted (value) or PrimaryInjection (unit), red QCOut or SecondaryCorrection, grey missing; hover a bar for the percentages and the (approximate) number of records. The reference range is one line per demographic bin, e.g. AF[117,155]. Under the harmonised deciles are the deciles of the reference, followed by the number of pairs they come from, e.g. (36). The reference of a pair is one of the LOINC Groups of its concept (the first with enough approved pairs); In reference = yes marks the pairs that make up the references. The harmonised unit is shown only when it is not the unit of the test.</p>
   </section>
 </main>
 
@@ -255,8 +255,17 @@ table.data .sub { color: var(--muted); }
       } else if (c.type === "status") {
         matchers[c.key] = function (i) { return D.status[i] === text; };
       } else if (c.type === "text" || c.type === "stack" || c.type === "conv" || c.type === "idpos") {
-        var needle = text.trim().toLowerCase(), arr = lower[c.key];
-        matchers[c.key] = function (i) { return arr[i].indexOf(needle) !== -1; };
+        var t = text.trim(), arr = lower[c.key];
+        if (t.length > 2 && t.charAt(0) === "/" && t.charAt(t.length - 1) === "/") {
+          // "/.../" is a regular expression (case insensitive), e.g. /^(-neut|-mono)\[/.
+          var re;
+          try { re = new RegExp(t.slice(1, -1), "i"); } catch (e) { bad[c.key] = true; return; }
+          matchers[c.key] = function (i) { return re.test(arr[i]); };
+        } else {
+          // "|" separates alternatives: the row matches when it contains any of them.
+          var needles = t.toLowerCase().split("|").map(function (s) { return s.trim(); }).filter(Boolean);
+          matchers[c.key] = function (i) { return needles.some(function (n) { return arr[i].indexOf(n) !== -1; }); };
+        }
       }
     });
     if (filters.value_status) {
