@@ -686,7 +686,7 @@ cb-to2c	ml/dl	40767503		TRUE
 p-bil-lap	umol/l	3006140		TRUE
 ua-pco2	kpa	3003932		TRUE
 b-hco3	mmol/l	3006576		TRUE
-pt-gfre-cg	ml/min/173m2	44806420		TRUE
+pt-gfre-cg	ml/min/173m2	3033962		TRUE
 p-antifxa	u/ml	3020427		TRUE
 s-ld	u/l	3016436		TRUE
 s-igf1	nmol/l	3014326		TRUE
@@ -919,7 +919,7 @@ p-krea.	umol/l	3020564		TRUE
 s-antitry	g/l	3026285		TRUE
 u-erytla	e6/l	3002582		TRUE
 pt-ekg-15		3004451		TRUE
-pt-gfre-cg		44806420		TRUE
+pt-gfre-cg		3033962		TRUE
 fp-cga	nmol/l	3014702		TRUE
 ex-kolonvi		4015189		TRUE
 s-t4v	pmol/l	3008486		TRUE

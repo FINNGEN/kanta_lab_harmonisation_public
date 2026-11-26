@@ -156,7 +156,6 @@ p-tsh	pmol/l	no rule in unitHarmonisation.tsv from UNIT 'pmol/l' to the target u
 p-uraatti	umol/l	no rule in unitHarmonisation.tsv from UNIT 'umol/l' to the target unit 'mg/L' for has_property 'Mass Concentration' or concept_id 3037556	FALSE
 p-viskos	mpas	no rule in unitHarmonisation.tsv from UNIT 'mpas' to the target unit 'cP' for has_property 'Viscosity' or concept_id 3024316	FALSE
 pt-gfre	ml	no rule in unitHarmonisation.tsv from UNIT 'ml' to the target unit 'mL/min' for has_property 'Volume Rate/Area' or concept_id 40764999	FALSE
-pt-gfre-cg	ml/min/173m2	concept_id 44806420 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ml/min/173m2' cannot be converted	FALSE
 pt-paino	kg	concept_id 3025315 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'kg' cannot be converted	FALSE
 pt-pituus	cm	concept_id 3035463 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'cm' cannot be converted	FALSE
 retikulosyytit	e9/l	no rule in unitHarmonisation.tsv from UNIT 'e9/l' to the target unit '10*3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3021584	FALSE
