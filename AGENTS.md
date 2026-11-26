@@ -54,16 +54,19 @@ Map Kanta codes and fix the errors the pipeline reports, by editing only these t
 
 How to work:
 
-1. Find the problem in `DATA/7_BuildDashboard/dashboard.html`, in a `*.validation.md`, or in
-   `mapping_status` / `harmonisation_values_status` of the step 4 and 5 tables.
-2. Look up the error in `README.md` ("Errors along the process") and pick the Solution that fits. Do not
-   set `ignore` to `TRUE` or `APPROVED` to `TRUE` without the user's confirmation: both are a decision that
-   the mapping is right.
-3. Edit the table, rerun from `4_BuildHarmonisationTable` (see "Rerunning after an edit"), and check that
-   the validation report has no ERROR and that the pair now has the expected status.
-4. Report what was changed, row by row, and its effect on the counts of the dashboard. This report becomes
-   the body of the commit, and the commit is logged against each changed pair in
-   `DATA/6_TrackChanges/TestCodeUnitChanges.tsv` (the Change Log of the dashboard).
+1. Start with everything under `DATA/` committed: every case is evaluated against `HEAD` and becomes one
+   commit. If `DATA/` has uncommitted changes, ask the user to commit them and wait.
+2. Find the problem in `DATA/7_BuildDashboard/dashboard.html`, in a `*.validation.md`, or in
+   `mapping_status` / `harmonisation_values_status` of the step 4 and 5 tables, and look it up in
+   `README.md` ("Errors along the process") to pick the Solution that fits.
+3. Apply each option in its own git worktree (`.worktrees/<option>`), rerun from
+   `4_BuildHarmonisationTable` there (see "Rerunning after an edit"), and evaluate the real effects against
+   `HEAD`, side effects included; the chosen option is then copied to the main tree.
+4. Present the case in the layout of the skill: evidence, the change applied and its effects, and the
+   decisions left to the user. Setting `ignore` or `APPROVED` to `TRUE` declares the mapping right: it may be
+   applied, but it is listed for the user and is final only when the user accepts the case (asks to
+   commit). The report becomes the body of the commit, and the commit is logged against each changed pair
+   in `DATA/6_TrackChanges/TestCodeUnitChanges.tsv` (the Change Log of the dashboard).
 
 The `fix-errors` skill (`.claude/skills/fix-errors/SKILL.md`) holds the full procedure.
 
