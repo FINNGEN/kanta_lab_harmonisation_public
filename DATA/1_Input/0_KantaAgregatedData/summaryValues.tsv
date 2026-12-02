@@ -440,6 +440,15 @@ TEST_NAME	MEASUREMENT_UNIT	n_subjects	n_records	decile	decile_MEASUREMENT_VALUE
 -i-ind		254	984	0.7	1.0
 -i-ind		254	984	0.8	1.0
 -i-ind		254	984	0.9	2.0
+-igg		9	11	0.1	1.0
+-igg		9	11	0.2	1.0
+-igg		9	11	0.3	1.0
+-igg		9	11	0.4	1.0
+-igg		9	11	0.5	1.0
+-igg		9	11	0.6	1.0
+-igg		9	11	0.7	2.0
+-igg		9	11	0.8	3.0
+-igg		9	11	0.9	3.0
 -immunoglobuliini,alaluokkag1	g/l	6	11	0.1	3.96
 -immunoglobuliini,alaluokkag1	g/l	6	11	0.2	4.52
 -immunoglobuliini,alaluokkag1	g/l	6	11	0.3	5.09
@@ -683,15 +692,15 @@ TEST_NAME	MEASUREMENT_UNIT	n_subjects	n_records	decile	decile_MEASUREMENT_VALUE
 -nudt15		7	7	0.7	16.0
 -nudt15		7	7	0.8	16.0
 -nudt15		7	7	0.9	16.0
--pes.jäl	e6/ml	27	49	0.1	1.1
--pes.jäl	e6/ml	27	49	0.2	2.0
--pes.jäl	e6/ml	27	49	0.3	3.0
--pes.jäl	e6/ml	27	49	0.4	4.0
--pes.jäl	e6/ml	27	49	0.5	4.5
--pes.jäl	e6/ml	27	49	0.6	5.6
--pes.jäl	e6/ml	27	49	0.7	8.0
--pes.jäl	e6/ml	27	49	0.8	14.0
--pes.jäl	e6/ml	27	49	0.9	31.0
+-pes.jäl	e6/ml	71	148	0.1	0.9
+-pes.jäl	e6/ml	71	148	0.2	1.8
+-pes.jäl	e6/ml	71	148	0.3	2.5
+-pes.jäl	e6/ml	71	148	0.4	3.1
+-pes.jäl	e6/ml	71	148	0.5	3.9
+-pes.jäl	e6/ml	71	148	0.6	4.6
+-pes.jäl	e6/ml	71	148	0.7	6.5
+-pes.jäl	e6/ml	71	148	0.8	14.0
+-pes.jäl	e6/ml	71	148	0.9	26.0
 -pes.til	ml	68	141	0.1	1.0
 -pes.til	ml	68	141	0.2	1.5
 -pes.til	ml	68	141	0.3	2.0
@@ -737,15 +746,15 @@ TEST_NAME	MEASUREMENT_UNIT	n_subjects	n_records	decile	decile_MEASUREMENT_VALUE
 -psa-v/t	%	10	21	0.7	25.0
 -psa-v/t	%	10	21	0.8	28.0
 -psa-v/t	%	10	21	0.9	34.0
--pyör.s.	e6/ml	50	66	0.1	0.2
--pyör.s.	e6/ml	50	66	0.2	0.3
--pyör.s.	e6/ml	50	66	0.3	0.4
--pyör.s.	e6/ml	50	66	0.4	0.6
--pyör.s.	e6/ml	50	66	0.5	0.8
--pyör.s.	e6/ml	50	66	0.6	1.1
--pyör.s.	e6/ml	50	66	0.7	1.5
--pyör.s.	e6/ml	50	66	0.8	2.0
--pyör.s.	e6/ml	50	66	0.9	3.2
+-pyör.s.	e6/ml	120	165	0.1	0.1
+-pyör.s.	e6/ml	120	165	0.2	0.2
+-pyör.s.	e6/ml	120	165	0.3	0.3
+-pyör.s.	e6/ml	120	165	0.4	0.5
+-pyör.s.	e6/ml	120	165	0.5	0.7
+-pyör.s.	e6/ml	120	165	0.6	1.0
+-pyör.s.	e6/ml	120	165	0.7	1.3
+-pyör.s.	e6/ml	120	165	0.8	1.9
+-pyör.s.	e6/ml	120	165	0.9	3.3
 -s.yht.	e6	118	158	0.1	1.75
 -s.yht.	e6	118	158	0.2	9.8
 -s.yht.	e6	118	158	0.3	23.2
@@ -755,15 +764,15 @@ TEST_NAME	MEASUREMENT_UNIT	n_subjects	n_records	decile	decile_MEASUREMENT_VALUE
 -s.yht.	e6	118	158	0.7	132.0
 -s.yht.	e6	118	158	0.8	173.8
 -s.yht.	e6	118	158	0.9	260.0
--siitt.	e6/ml	65	119	0.1	1.7
--siitt.	e6/ml	65	119	0.2	7.3
--siitt.	e6/ml	65	119	0.3	18.0
--siitt.	e6/ml	65	119	0.4	26.0
--siitt.	e6/ml	65	119	0.5	35.0
--siitt.	e6/ml	65	119	0.6	43.0
--siitt.	e6/ml	65	119	0.7	56.0
--siitt.	e6/ml	65	119	0.8	73.0
--siitt.	e6/ml	65	119	0.9	101.5
+-siitt.	e6/ml	145	316	0.1	1.8
+-siitt.	e6/ml	145	316	0.2	6.2
+-siitt.	e6/ml	145	316	0.3	15.0
+-siitt.	e6/ml	145	316	0.4	23.0
+-siitt.	e6/ml	145	316	0.5	31.0
+-siitt.	e6/ml	145	316	0.6	40.0
+-siitt.	e6/ml	145	316	0.7	51.0
+-siitt.	e6/ml	145	316	0.8	68.0
+-siitt.	e6/ml	145	316	0.9	96.0
 -slco1b1		88	92	0.1	11.0
 -slco1b1		88	92	0.2	11.0
 -slco1b1		88	92	0.3	11.0
@@ -1637,24 +1646,24 @@ NA	mmol/l	203	863	0.6	4.9
 NA	mmol/l	203	863	0.7	6.0
 NA	mmol/l	203	863	0.8	12.6
 NA	mmol/l	203	863	0.9	139.0
-NA	mmol/m	65	66	0.1	35.0
-NA	mmol/m	65	66	0.2	37.0
-NA	mmol/m	65	66	0.3	39.0
-NA	mmol/m	65	66	0.4	40.0
-NA	mmol/m	65	66	0.5	41.0
-NA	mmol/m	65	66	0.6	43.0
-NA	mmol/m	65	66	0.7	46.0
-NA	mmol/m	65	66	0.8	50.0
-NA	mmol/m	65	66	0.9	62.0
-NA	mosm/k	6	7	0.1	426.0
-NA	mosm/k	6	7	0.2	463.0
-NA	mosm/k	6	7	0.3	522.0
-NA	mosm/k	6	7	0.4	566.0
-NA	mosm/k	6	7	0.5	614.0
-NA	mosm/k	6	7	0.6	693.0
-NA	mosm/k	6	7	0.7	728.0
-NA	mosm/k	6	7	0.8	820.0
-NA	mosm/k	6	7	0.9	893.0
+NA	mmol/mol	65	66	0.1	35.0
+NA	mmol/mol	65	66	0.2	37.0
+NA	mmol/mol	65	66	0.3	39.0
+NA	mmol/mol	65	66	0.4	40.0
+NA	mmol/mol	65	66	0.5	41.0
+NA	mmol/mol	65	66	0.6	43.0
+NA	mmol/mol	65	66	0.7	46.0
+NA	mmol/mol	65	66	0.8	50.0
+NA	mmol/mol	65	66	0.9	62.0
+NA	mosm/kgh2o	6	7	0.1	426.0
+NA	mosm/kgh2o	6	7	0.2	463.0
+NA	mosm/kgh2o	6	7	0.3	522.0
+NA	mosm/kgh2o	6	7	0.4	566.0
+NA	mosm/kgh2o	6	7	0.5	614.0
+NA	mosm/kgh2o	6	7	0.6	693.0
+NA	mosm/kgh2o	6	7	0.7	728.0
+NA	mosm/kgh2o	6	7	0.8	820.0
+NA	mosm/kgh2o	6	7	0.9	893.0
 NA	mu/l	106	113	0.1	0.691
 NA	mu/l	106	113	0.2	1.02
 NA	mu/l	106	113	0.3	1.34
@@ -2816,6 +2825,15 @@ albumiini(kval)	estimate	115	181	0.6	0.0
 albumiini(kval)	estimate	115	181	0.7	0.0
 albumiini(kval)	estimate	115	181	0.8	0.0
 albumiini(kval)	estimate	115	181	0.9	0.0
+albumiini(kval)		13	19	0.1	1.0
+albumiini(kval)		13	19	0.2	1.0
+albumiini(kval)		13	19	0.3	1.0
+albumiini(kval)		13	19	0.4	1.0
+albumiini(kval)		13	19	0.5	1.0
+albumiini(kval)		13	19	0.6	1.0
+albumiini(kval)		13	19	0.7	2.0
+albumiini(kval)		13	19	0.8	2.0
+albumiini(kval)		13	19	0.9	2.0
 albumiini,osoitus,virtsa	estimate	270	528	0.1	0.0
 albumiini,osoitus,virtsa	estimate	270	528	0.2	0.0
 albumiini,osoitus,virtsa	estimate	270	528	0.3	0.0
@@ -2825,6 +2843,15 @@ albumiini,osoitus,virtsa	estimate	270	528	0.6	0.0
 albumiini,osoitus,virtsa	estimate	270	528	0.7	0.0
 albumiini,osoitus,virtsa	estimate	270	528	0.8	0.0
 albumiini,osoitus,virtsa	estimate	270	528	0.9	0.0
+albumiini,osoitus,virtsa		38	64	0.1	1.0
+albumiini,osoitus,virtsa		38	64	0.2	1.0
+albumiini,osoitus,virtsa		38	64	0.3	1.0
+albumiini,osoitus,virtsa		38	64	0.4	1.0
+albumiini,osoitus,virtsa		38	64	0.5	1.0
+albumiini,osoitus,virtsa		38	64	0.6	1.0
+albumiini,osoitus,virtsa		38	64	0.7	2.0
+albumiini,osoitus,virtsa		38	64	0.8	2.0
+albumiini,osoitus,virtsa		38	64	0.9	2.0
 albumiini,proteiinifraktio	g/l	63	128	0.1	32.0
 albumiini,proteiinifraktio	g/l	63	128	0.2	34.9
 albumiini,proteiinifraktio	g/l	63	128	0.3	36.9
@@ -3590,6 +3617,15 @@ b-6-tgn		48	73	0.6	211.0
 b-6-tgn		48	73	0.7	242.0
 b-6-tgn		48	73	0.8	289.0
 b-6-tgn		48	73	0.9	386.0
+b-adp	auc	10	39	0.1	9.0
+b-adp	auc	10	39	0.2	14.0
+b-adp	auc	10	39	0.3	18.0
+b-adp	auc	10	39	0.4	24.0
+b-adp	auc	10	39	0.5	30.0
+b-adp	auc	10	39	0.6	36.0
+b-adp	auc	10	39	0.7	47.0
+b-adp	auc	10	39	0.8	61.0
+b-adp	auc	10	39	0.9	83.0
 b-aivoinr	inr	18	20	0.1	0.9
 b-aivoinr	inr	18	20	0.2	1.0
 b-aivoinr	inr	18	20	0.3	1.0
@@ -3626,6 +3662,15 @@ b-anionivaje	mmol/l	277	1167	0.6	13.0
 b-anionivaje	mmol/l	277	1167	0.7	14.0
 b-anionivaje	mmol/l	277	1167	0.8	16.0
 b-anionivaje	mmol/l	277	1167	0.9	18.0
+b-aspi	auc	10	39	0.1	7.0
+b-aspi	auc	10	39	0.2	11.0
+b-aspi	auc	10	39	0.3	17.0
+b-aspi	auc	10	39	0.4	24.0
+b-aspi	auc	10	39	0.5	35.0
+b-aspi	auc	10	39	0.6	50.0
+b-aspi	auc	10	39	0.7	62.0
+b-aspi	auc	10	39	0.8	80.0
+b-aspi	auc	10	39	0.9	105.0
 b-b-cd19	e6/l	58	93	0.1	11.0
 b-b-cd19	e6/l	58	93	0.2	31.0
 b-b-cd19	e6/l	58	93	0.3	55.0
@@ -4499,15 +4544,15 @@ b-eryt	%	40	86	0.6	13.0
 b-eryt	%	40	86	0.7	14.0
 b-eryt	%	40	86	0.8	14.0
 b-eryt	%	40	86	0.9	14.0
-b-eryt	e12/l	47672	1153439	0.1	3.3
-b-eryt	e12/l	47672	1153439	0.2	3.7
-b-eryt	e12/l	47672	1153439	0.3	3.96
-b-eryt	e12/l	47672	1153439	0.4	4.17
-b-eryt	e12/l	47672	1153439	0.5	4.33
-b-eryt	e12/l	47672	1153439	0.6	4.5
-b-eryt	e12/l	47672	1153439	0.7	4.65
-b-eryt	e12/l	47672	1153439	0.8	4.82
-b-eryt	e12/l	47672	1153439	0.9	5.08
+b-eryt	e12/l	47672	1153441	0.1	3.3
+b-eryt	e12/l	47672	1153441	0.2	3.7
+b-eryt	e12/l	47672	1153441	0.3	3.96
+b-eryt	e12/l	47672	1153441	0.4	4.17
+b-eryt	e12/l	47672	1153441	0.5	4.33
+b-eryt	e12/l	47672	1153441	0.6	4.5
+b-eryt	e12/l	47672	1153441	0.7	4.65
+b-eryt	e12/l	47672	1153441	0.8	4.82
+b-eryt	e12/l	47672	1153441	0.9	5.08
 b-eryt	e9/l	63	77	0.1	3.9
 b-eryt	e9/l	63	77	0.2	4.18
 b-eryt	e9/l	63	77	0.3	4.34
@@ -4760,15 +4805,15 @@ b-fidd-o		23	26	0.6	0.56
 b-fidd-o		23	26	0.7	0.7
 b-fidd-o		23	26	0.8	0.9
 b-fidd-o		23	26	0.9	1.77
-b-fidd-pt	mg/l	12	14	0.1	0.12
-b-fidd-pt	mg/l	12	14	0.2	0.2
-b-fidd-pt	mg/l	12	14	0.3	0.3
-b-fidd-pt	mg/l	12	14	0.4	0.3
-b-fidd-pt	mg/l	12	14	0.5	0.4
-b-fidd-pt	mg/l	12	14	0.6	0.56
-b-fidd-pt	mg/l	12	14	0.7	0.69
-b-fidd-pt	mg/l	12	14	0.8	1.1
-b-fidd-pt	mg/l	12	14	0.9	1.8
+b-fidd-pt	mg/l	16	18	0.1	0.19
+b-fidd-pt	mg/l	16	18	0.2	0.2
+b-fidd-pt	mg/l	16	18	0.3	0.3
+b-fidd-pt	mg/l	16	18	0.4	0.39
+b-fidd-pt	mg/l	16	18	0.5	0.5
+b-fidd-pt	mg/l	16	18	0.6	0.6
+b-fidd-pt	mg/l	16	18	0.7	0.82
+b-fidd-pt	mg/l	16	18	0.8	1.15
+b-fidd-pt	mg/l	16	18	0.9	2.16
 b-fidd-vt	mg/l	223	243	0.1	0.13
 b-fidd-vt	mg/l	223	243	0.2	0.16
 b-fidd-vt	mg/l	223	243	0.3	0.2
@@ -5318,15 +5363,6 @@ b-hba1c	mmol/l	13	19	0.6	38.0
 b-hba1c	mmol/l	13	19	0.7	39.0
 b-hba1c	mmol/l	13	19	0.8	41.0
 b-hba1c	mmol/l	13	19	0.9	43.0
-b-hba1c	mmol/m	757	1002	0.1	32.0
-b-hba1c	mmol/m	757	1002	0.2	34.0
-b-hba1c	mmol/m	757	1002	0.3	36.0
-b-hba1c	mmol/m	757	1002	0.4	37.0
-b-hba1c	mmol/m	757	1002	0.5	39.0
-b-hba1c	mmol/m	757	1002	0.6	40.0
-b-hba1c	mmol/m	757	1002	0.7	43.0
-b-hba1c	mmol/m	757	1002	0.8	48.0
-b-hba1c	mmol/m	757	1002	0.9	58.0
 b-hba1c	mmol/ml	15	23	0.1	32.0
 b-hba1c	mmol/ml	15	23	0.2	34.0
 b-hba1c	mmol/ml	15	23	0.3	35.0
@@ -5336,15 +5372,15 @@ b-hba1c	mmol/ml	15	23	0.6	38.0
 b-hba1c	mmol/ml	15	23	0.7	40.0
 b-hba1c	mmol/ml	15	23	0.8	41.0
 b-hba1c	mmol/ml	15	23	0.9	45.0
-b-hba1c	mmol/mol	40488	215045	0.1	33.0
-b-hba1c	mmol/mol	40488	215045	0.2	35.0
-b-hba1c	mmol/mol	40488	215045	0.3	37.0
-b-hba1c	mmol/mol	40488	215045	0.4	38.0
-b-hba1c	mmol/mol	40488	215045	0.5	40.0
-b-hba1c	mmol/mol	40488	215045	0.6	42.0
-b-hba1c	mmol/mol	40488	215045	0.7	45.0
-b-hba1c	mmol/mol	40488	215045	0.8	50.0
-b-hba1c	mmol/mol	40488	215045	0.9	60.0
+b-hba1c	mmol/mol	40547	216047	0.1	33.0
+b-hba1c	mmol/mol	40547	216047	0.2	35.0
+b-hba1c	mmol/mol	40547	216047	0.3	37.0
+b-hba1c	mmol/mol	40547	216047	0.4	38.0
+b-hba1c	mmol/mol	40547	216047	0.5	40.0
+b-hba1c	mmol/mol	40547	216047	0.6	42.0
+b-hba1c	mmol/mol	40547	216047	0.7	45.0
+b-hba1c	mmol/mol	40547	216047	0.8	50.0
+b-hba1c	mmol/mol	40547	216047	0.9	60.0
 b-hba1c,t		204	524	0.1	33.0
 b-hba1c,t		204	524	0.2	40.0
 b-hba1c,t		204	524	0.3	43.0
@@ -5606,24 +5642,15 @@ b-hemoglobiini,vieritutkimus		35	50	0.6	134.0
 b-hemoglobiini,vieritutkimus		35	50	0.7	141.0
 b-hemoglobiini,vieritutkimus		35	50	0.8	147.0
 b-hemoglobiini,vieritutkimus		35	50	0.9	155.0
-b-hemoglobiini-a1c	mmol/m	1166	1562	0.1	33.0
-b-hemoglobiini-a1c	mmol/m	1166	1562	0.2	35.0
-b-hemoglobiini-a1c	mmol/m	1166	1562	0.3	36.0
-b-hemoglobiini-a1c	mmol/m	1166	1562	0.4	38.0
-b-hemoglobiini-a1c	mmol/m	1166	1562	0.5	39.0
-b-hemoglobiini-a1c	mmol/m	1166	1562	0.6	41.0
-b-hemoglobiini-a1c	mmol/m	1166	1562	0.7	43.0
-b-hemoglobiini-a1c	mmol/m	1166	1562	0.8	47.0
-b-hemoglobiini-a1c	mmol/m	1166	1562	0.9	56.0
-b-hemoglobiini-a1c	mmol/mol	5804	9709	0.1	33.0
-b-hemoglobiini-a1c	mmol/mol	5804	9709	0.2	35.0
-b-hemoglobiini-a1c	mmol/mol	5804	9709	0.3	37.0
-b-hemoglobiini-a1c	mmol/mol	5804	9709	0.4	38.0
-b-hemoglobiini-a1c	mmol/mol	5804	9709	0.5	39.0
-b-hemoglobiini-a1c	mmol/mol	5804	9709	0.6	41.0
-b-hemoglobiini-a1c	mmol/mol	5804	9709	0.7	44.0
-b-hemoglobiini-a1c	mmol/mol	5804	9709	0.8	48.0
-b-hemoglobiini-a1c	mmol/mol	5804	9709	0.9	57.0
+b-hemoglobiini-a1c	mmol/mol	6927	11272	0.1	33.0
+b-hemoglobiini-a1c	mmol/mol	6927	11272	0.2	35.0
+b-hemoglobiini-a1c	mmol/mol	6927	11272	0.3	37.0
+b-hemoglobiini-a1c	mmol/mol	6927	11272	0.4	38.0
+b-hemoglobiini-a1c	mmol/mol	6927	11272	0.5	39.0
+b-hemoglobiini-a1c	mmol/mol	6927	11272	0.6	41.0
+b-hemoglobiini-a1c	mmol/mol	6927	11272	0.7	44.0
+b-hemoglobiini-a1c	mmol/mol	6927	11272	0.8	48.0
+b-hemoglobiini-a1c	mmol/mol	6927	11272	0.9	57.0
 b-hemoglobiini-a1c,(mmol/mol)pika,hoitoyksiköt	mmol/mol	16	32	0.1	46.0
 b-hemoglobiini-a1c,(mmol/mol)pika,hoitoyksiköt	mmol/mol	16	32	0.2	51.0
 b-hemoglobiini-a1c,(mmol/mol)pika,hoitoyksiköt	mmol/mol	16	32	0.3	53.0
@@ -5651,24 +5678,15 @@ b-hemoglobiini-a1c,glykoitunut	mmol/mol	19	27	0.6	39.0
 b-hemoglobiini-a1c,glykoitunut	mmol/mol	19	27	0.7	41.0
 b-hemoglobiini-a1c,glykoitunut	mmol/mol	19	27	0.8	43.0
 b-hemoglobiini-a1c,glykoitunut	mmol/mol	19	27	0.9	49.0
-b-hemoglobiini-a1c,verestä	mmol/m	9	11	0.1	33.0
-b-hemoglobiini-a1c,verestä	mmol/m	9	11	0.2	35.0
-b-hemoglobiini-a1c,verestä	mmol/m	9	11	0.3	36.0
-b-hemoglobiini-a1c,verestä	mmol/m	9	11	0.4	38.0
-b-hemoglobiini-a1c,verestä	mmol/m	9	11	0.5	40.0
-b-hemoglobiini-a1c,verestä	mmol/m	9	11	0.6	43.0
-b-hemoglobiini-a1c,verestä	mmol/m	9	11	0.7	47.0
-b-hemoglobiini-a1c,verestä	mmol/m	9	11	0.8	49.0
-b-hemoglobiini-a1c,verestä	mmol/m	9	11	0.9	57.0
-b-hemoglobiini-a1c,verestä	mmol/mol	6	8	0.1	35.0
-b-hemoglobiini-a1c,verestä	mmol/mol	6	8	0.2	38.0
-b-hemoglobiini-a1c,verestä	mmol/mol	6	8	0.3	41.0
-b-hemoglobiini-a1c,verestä	mmol/mol	6	8	0.4	42.0
-b-hemoglobiini-a1c,verestä	mmol/mol	6	8	0.5	45.0
-b-hemoglobiini-a1c,verestä	mmol/mol	6	8	0.6	49.0
-b-hemoglobiini-a1c,verestä	mmol/mol	6	8	0.7	50.0
-b-hemoglobiini-a1c,verestä	mmol/mol	6	8	0.8	58.0
-b-hemoglobiini-a1c,verestä	mmol/mol	6	8	0.9	62.0
+b-hemoglobiini-a1c,verestä	mmol/mol	11	20	0.1	34.0
+b-hemoglobiini-a1c,verestä	mmol/mol	11	20	0.2	36.0
+b-hemoglobiini-a1c,verestä	mmol/mol	11	20	0.3	38.0
+b-hemoglobiini-a1c,verestä	mmol/mol	11	20	0.4	40.0
+b-hemoglobiini-a1c,verestä	mmol/mol	11	20	0.5	42.0
+b-hemoglobiini-a1c,verestä	mmol/mol	11	20	0.6	46.0
+b-hemoglobiini-a1c,verestä	mmol/mol	11	20	0.7	48.0
+b-hemoglobiini-a1c,verestä	mmol/mol	11	20	0.8	52.0
+b-hemoglobiini-a1c,verestä	mmol/mol	11	20	0.9	60.0
 b-hemoglobiini-a1c,vieritesti	mmol/mol	11	17	0.1	41.0
 b-hemoglobiini-a1c,vieritesti	mmol/mol	11	17	0.2	43.0
 b-hemoglobiini-a1c,vieritesti	mmol/mol	11	17	0.3	45.0
@@ -8036,15 +8054,15 @@ b-pvk+tkd,rdw	%	56	430	0.6	14.1
 b-pvk+tkd,rdw	%	56	430	0.7	14.6
 b-pvk+tkd,rdw	%	56	430	0.8	15.1
 b-pvk+tkd,rdw	%	56	430	0.9	16.5
-b-pvk+tkd,trom	eg/l	57	441	0.1	164.0
-b-pvk+tkd,trom	eg/l	57	441	0.2	191.0
-b-pvk+tkd,trom	eg/l	57	441	0.3	210.0
-b-pvk+tkd,trom	eg/l	57	441	0.4	228.0
-b-pvk+tkd,trom	eg/l	57	441	0.5	247.0
-b-pvk+tkd,trom	eg/l	57	441	0.6	268.0
-b-pvk+tkd,trom	eg/l	57	441	0.7	293.0
-b-pvk+tkd,trom	eg/l	57	441	0.8	327.0
-b-pvk+tkd,trom	eg/l	57	441	0.9	371.0
+b-pvk+tkd,trom	e9/l	57	441	0.1	164.0
+b-pvk+tkd,trom	e9/l	57	441	0.2	191.0
+b-pvk+tkd,trom	e9/l	57	441	0.3	210.0
+b-pvk+tkd,trom	e9/l	57	441	0.4	228.0
+b-pvk+tkd,trom	e9/l	57	441	0.5	247.0
+b-pvk+tkd,trom	e9/l	57	441	0.6	268.0
+b-pvk+tkd,trom	e9/l	57	441	0.7	293.0
+b-pvk+tkd,trom	e9/l	57	441	0.8	327.0
+b-pvk+tkd,trom	e9/l	57	441	0.9	371.0
 b-pyruv	umol/l	30	40	0.1	44.0
 b-pyruv	umol/l	30	40	0.2	58.0
 b-pyruv	umol/l	30	40	0.3	69.0
@@ -8162,15 +8180,15 @@ b-retlnd	osuus	9	11	0.6	0.9
 b-retlnd	osuus	9	11	0.7	1.0
 b-retlnd	osuus	9	11	0.8	1.1
 b-retlnd	osuus	9	11	0.9	1.4
-b-siklosporiinia,massaspektrometrinen	ug/l	8	104	0.1	49.3
-b-siklosporiinia,massaspektrometrinen	ug/l	8	104	0.2	59.0
-b-siklosporiinia,massaspektrometrinen	ug/l	8	104	0.3	66.5
-b-siklosporiinia,massaspektrometrinen	ug/l	8	104	0.4	75.0
-b-siklosporiinia,massaspektrometrinen	ug/l	8	104	0.5	83.0
-b-siklosporiinia,massaspektrometrinen	ug/l	8	104	0.6	93.0
-b-siklosporiinia,massaspektrometrinen	ug/l	8	104	0.7	104.3
-b-siklosporiinia,massaspektrometrinen	ug/l	8	104	0.8	123.4
-b-siklosporiinia,massaspektrometrinen	ug/l	8	104	0.9	159.0
+b-siklosporiinia,massaspektrometrinen	ug/l	8	108	0.1	49.4
+b-siklosporiinia,massaspektrometrinen	ug/l	8	108	0.2	59.0
+b-siklosporiinia,massaspektrometrinen	ug/l	8	108	0.3	67.0
+b-siklosporiinia,massaspektrometrinen	ug/l	8	108	0.4	75.9
+b-siklosporiinia,massaspektrometrinen	ug/l	8	108	0.5	83.0
+b-siklosporiinia,massaspektrometrinen	ug/l	8	108	0.6	93.3
+b-siklosporiinia,massaspektrometrinen	ug/l	8	108	0.7	104.9
+b-siklosporiinia,massaspektrometrinen	ug/l	8	108	0.8	124.2
+b-siklosporiinia,massaspektrometrinen	ug/l	8	108	0.9	163.4
 b-siroms	ug/l	7	146	0.1	3.4
 b-siroms	ug/l	7	146	0.2	4.1
 b-siroms	ug/l	7	146	0.3	5.0
@@ -8315,24 +8333,15 @@ b-tacroms	ug/l	176	5415	0.6	8.2
 b-tacroms	ug/l	176	5415	0.7	9.0
 b-tacroms	ug/l	176	5415	0.8	10.2
 b-tacroms	ug/l	176	5415	0.9	12.0
-b-takrolimuusi,massaspektrometrinen	ug/l	19	333	0.1	4.5
-b-takrolimuusi,massaspektrometrinen	ug/l	19	333	0.2	5.2
-b-takrolimuusi,massaspektrometrinen	ug/l	19	333	0.3	5.7
-b-takrolimuusi,massaspektrometrinen	ug/l	19	333	0.4	6.2
-b-takrolimuusi,massaspektrometrinen	ug/l	19	333	0.5	6.6
-b-takrolimuusi,massaspektrometrinen	ug/l	19	333	0.6	7.2
-b-takrolimuusi,massaspektrometrinen	ug/l	19	333	0.7	7.9
-b-takrolimuusi,massaspektrometrinen	ug/l	19	333	0.8	8.9
-b-takrolimuusi,massaspektrometrinen	ug/l	19	333	0.9	10.4
-b-takrolimuusi,massaspektrometrinen	âug/l	6	12	0.1	4.1
-b-takrolimuusi,massaspektrometrinen	âug/l	6	12	0.2	5.2
-b-takrolimuusi,massaspektrometrinen	âug/l	6	12	0.3	5.8
-b-takrolimuusi,massaspektrometrinen	âug/l	6	12	0.4	6.2
-b-takrolimuusi,massaspektrometrinen	âug/l	6	12	0.5	6.7
-b-takrolimuusi,massaspektrometrinen	âug/l	6	12	0.6	7.6
-b-takrolimuusi,massaspektrometrinen	âug/l	6	12	0.7	8.5
-b-takrolimuusi,massaspektrometrinen	âug/l	6	12	0.8	9.8
-b-takrolimuusi,massaspektrometrinen	âug/l	6	12	0.9	11.2
+b-takrolimuusi,massaspektrometrinen	ug/l	19	345	0.1	4.5
+b-takrolimuusi,massaspektrometrinen	ug/l	19	345	0.2	5.2
+b-takrolimuusi,massaspektrometrinen	ug/l	19	345	0.3	5.7
+b-takrolimuusi,massaspektrometrinen	ug/l	19	345	0.4	6.2
+b-takrolimuusi,massaspektrometrinen	ug/l	19	345	0.5	6.6
+b-takrolimuusi,massaspektrometrinen	ug/l	19	345	0.6	7.2
+b-takrolimuusi,massaspektrometrinen	ug/l	19	345	0.7	8.0
+b-takrolimuusi,massaspektrometrinen	ug/l	19	345	0.8	8.9
+b-takrolimuusi,massaspektrometrinen	ug/l	19	345	0.9	10.4
 b-tbifng	iu/l	10	11	0.1	0.0
 b-tbifng	iu/l	10	11	0.2	0.0
 b-tbifng	iu/l	10	11	0.3	0.0
@@ -8450,6 +8459,15 @@ b-tnt-vt		10	13	0.6	71.0
 b-tnt-vt		10	13	0.7	86.0
 b-tnt-vt		10	13	0.8	116.0
 b-tnt-vt		10	13	0.9	172.0
+b-trap	auc	10	39	0.1	29.0
+b-trap	auc	10	39	0.2	40.0
+b-trap	auc	10	39	0.3	50.0
+b-trap	auc	10	39	0.4	59.0
+b-trap	auc	10	39	0.5	68.0
+b-trap	auc	10	39	0.6	79.0
+b-trap	auc	10	39	0.7	95.0
+b-trap	auc	10	39	0.8	107.0
+b-trap	auc	10	39	0.9	126.0
 b-trom	e9/l	47412	1111186	0.1	153.0
 b-trom	e9/l	47412	1111186	0.2	186.0
 b-trom	e9/l	47412	1111186	0.3	209.0
@@ -8504,15 +8522,15 @@ b-trombos	e9/l	64	282	0.6	262.0
 b-trombos	e9/l	64	282	0.7	283.0
 b-trombos	e9/l	64	282	0.8	305.0
 b-trombos	e9/l	64	282	0.9	345.0
-b-trombosyytit	e9/l	10434	52110	0.1	156.0
-b-trombosyytit	e9/l	10434	52110	0.2	186.0
-b-trombosyytit	e9/l	10434	52110	0.3	208.0
-b-trombosyytit	e9/l	10434	52110	0.4	227.0
-b-trombosyytit	e9/l	10434	52110	0.5	246.0
-b-trombosyytit	e9/l	10434	52110	0.6	265.0
-b-trombosyytit	e9/l	10434	52110	0.7	288.0
-b-trombosyytit	e9/l	10434	52110	0.8	318.0
-b-trombosyytit	e9/l	10434	52110	0.9	367.0
+b-trombosyytit	e9/l	10435	52120	0.1	156.0
+b-trombosyytit	e9/l	10435	52120	0.2	186.0
+b-trombosyytit	e9/l	10435	52120	0.3	208.0
+b-trombosyytit	e9/l	10435	52120	0.4	227.0
+b-trombosyytit	e9/l	10435	52120	0.5	246.0
+b-trombosyytit	e9/l	10435	52120	0.6	265.0
+b-trombosyytit	e9/l	10435	52120	0.7	288.0
+b-trombosyytit	e9/l	10435	52120	0.8	318.0
+b-trombosyytit	e9/l	10435	52120	0.9	367.0
 b-trombosyytit,adp-vasteverifynow-laitteella	pru	7	8	0.1	29.0
 b-trombosyytit,adp-vasteverifynow-laitteella	pru	7	8	0.2	53.0
 b-trombosyytit,adp-vasteverifynow-laitteella	pru	7	8	0.3	74.0
@@ -8558,24 +8576,24 @@ b-tromp	e9/l	19	129	0.6	267.0
 b-tromp	e9/l	19	129	0.7	284.0
 b-tromp	e9/l	19	129	0.8	306.0
 b-tromp	e9/l	19	129	0.9	341.0
-b-trveadp	pru	28	43	0.1	33.0
-b-trveadp	pru	28	43	0.2	58.0
-b-trveadp	pru	28	43	0.3	81.0
-b-trveadp	pru	28	43	0.4	101.0
-b-trveadp	pru	28	43	0.5	128.0
-b-trveadp	pru	28	43	0.6	149.0
-b-trveadp	pru	28	43	0.7	174.0
-b-trveadp	pru	28	43	0.8	199.0
-b-trveadp	pru	28	43	0.9	230.0
-b-trveasa	au	16	19	0.1	379.0
-b-trveasa	au	16	19	0.2	387.0
-b-trveasa	au	16	19	0.3	407.0
-b-trveasa	au	16	19	0.4	451.0
-b-trveasa	au	16	19	0.5	476.0
-b-trveasa	au	16	19	0.6	489.0
-b-trveasa	au	16	19	0.7	515.0
-b-trveasa	au	16	19	0.8	538.0
-b-trveasa	au	16	19	0.9	571.0
+b-trveadp	pru	57	76	0.1	20.0
+b-trveadp	pru	57	76	0.2	50.0
+b-trveadp	pru	57	76	0.3	75.0
+b-trveadp	pru	57	76	0.4	98.0
+b-trveadp	pru	57	76	0.5	121.0
+b-trveadp	pru	57	76	0.6	142.0
+b-trveadp	pru	57	76	0.7	166.0
+b-trveadp	pru	57	76	0.8	188.0
+b-trveadp	pru	57	76	0.9	216.0
+b-trveasa	au	27	34	0.1	374.0
+b-trveasa	au	27	34	0.2	383.0
+b-trveasa	au	27	34	0.3	394.0
+b-trveasa	au	27	34	0.4	419.0
+b-trveasa	au	27	34	0.5	452.0
+b-trveasa	au	27	34	0.6	477.0
+b-trveasa	au	27	34	0.7	500.0
+b-trveasa	au	27	34	0.8	526.0
+b-trveasa	au	27	34	0.9	567.0
 b-tt-inrv		16	345	0.1	1.9
 b-tt-inrv		16	345	0.2	2.1
 b-tt-inrv		16	345	0.3	2.2
@@ -9467,6 +9485,15 @@ ca19-9antigeeni	u/ml	29	50	0.6	39.0
 ca19-9antigeeni	u/ml	29	50	0.7	84.0
 ca19-9antigeeni	u/ml	29	50	0.8	216.0
 ca19-9antigeeni	u/ml	29	50	0.9	1140.0
+cand-odl.		6	11	0.1	0.0
+cand-odl.		6	11	0.2	0.0
+cand-odl.		6	11	0.3	0.0
+cand-odl.		6	11	0.4	0.0
+cand-odl.		6	11	0.5	1.0
+cand-odl.		6	11	0.6	1.0
+cand-odl.		6	11	0.7	2.0
+cand-odl.		6	11	0.8	2.0
+cand-odl.		6	11	0.9	3.0
 cb-ahco3	mmol/l	607	1765	0.1	19.1
 cb-ahco3	mmol/l	607	1765	0.2	21.1
 cb-ahco3	mmol/l	607	1765	0.3	22.7
@@ -10070,15 +10097,15 @@ cd4	%	47	103	0.6	44.0
 cd4	%	47	103	0.7	49.0
 cd4	%	47	103	0.8	54.0
 cd4	%	47	103	0.9	61.0
-cd4	%/lumf	76	192	0.1	14.0
-cd4	%/lumf	76	192	0.2	19.0
-cd4	%/lumf	76	192	0.3	25.0
-cd4	%/lumf	76	192	0.4	30.0
-cd4	%/lumf	76	192	0.5	35.0
-cd4	%/lumf	76	192	0.6	41.0
-cd4	%/lumf	76	192	0.7	46.0
-cd4	%/lumf	76	192	0.8	51.0
-cd4	%/lumf	76	192	0.9	58.0
+cd4	%/lymf	76	192	0.1	14.0
+cd4	%/lymf	76	192	0.2	19.0
+cd4	%/lymf	76	192	0.3	25.0
+cd4	%/lymf	76	192	0.4	30.0
+cd4	%/lymf	76	192	0.5	35.0
+cd4	%/lymf	76	192	0.6	41.0
+cd4	%/lymf	76	192	0.7	46.0
+cd4	%/lymf	76	192	0.8	51.0
+cd4	%/lymf	76	192	0.9	58.0
 cd4/cd8		128	394	0.1	0.3
 cd4/cd8		128	394	0.2	0.49
 cd4/cd8		128	394	0.3	0.72
@@ -10196,15 +10223,15 @@ cp-glucos	mmol/l	65	356	0.6	9.3
 cp-glucos	mmol/l	65	356	0.7	10.4
 cp-glucos	mmol/l	65	356	0.8	11.6
 cp-glucos	mmol/l	65	356	0.9	13.4
-cp-gluk	mmol/l	53	505	0.1	5.6
-cp-gluk	mmol/l	53	505	0.2	6.6
-cp-gluk	mmol/l	53	505	0.3	7.8
-cp-gluk	mmol/l	53	505	0.4	9.0
-cp-gluk	mmol/l	53	505	0.5	10.4
-cp-gluk	mmol/l	53	505	0.6	12.2
-cp-gluk	mmol/l	53	505	0.7	14.1
-cp-gluk	mmol/l	53	505	0.8	16.2
-cp-gluk	mmol/l	53	505	0.9	19.2
+cp-gluk	mmol/l	53	506	0.1	5.6
+cp-gluk	mmol/l	53	506	0.2	6.6
+cp-gluk	mmol/l	53	506	0.3	7.8
+cp-gluk	mmol/l	53	506	0.4	9.0
+cp-gluk	mmol/l	53	506	0.5	10.4
+cp-gluk	mmol/l	53	506	0.6	12.2
+cp-gluk	mmol/l	53	506	0.7	14.1
+cp-gluk	mmol/l	53	506	0.8	16.2
+cp-gluk	mmol/l	53	506	0.9	19.2
 cp-gluk-hy	mmol/l	101	1601	0.1	5.3
 cp-gluk-hy	mmol/l	101	1601	0.2	6.5
 cp-gluk-hy	mmol/l	101	1601	0.3	7.5
@@ -11402,6 +11429,15 @@ e-cdw	%	20	25	0.6	14.0
 e-cdw	%	20	25	0.7	14.0
 e-cdw	%	20	25	0.8	14.0
 e-cdw	%	20	25	0.9	15.0
+e-coombp		9	10	0.1	1.0
+e-coombp		9	10	0.2	1.0
+e-coombp		9	10	0.3	1.0
+e-coombp		9	10	0.4	1.0
+e-coombp		9	10	0.5	1.0
+e-coombp		9	10	0.6	1.0
+e-coombp		9	10	0.7	1.0
+e-coombp		9	10	0.8	2.0
+e-coombp		9	10	0.9	3.0
 e-erybla	e9/l	14	38	0.1	0.0
 e-erybla	e9/l	14	38	0.2	0.0
 e-erybla	e9/l	14	38	0.3	0.0
@@ -11966,7 +12002,7 @@ ekg-12		7	8	0.3	1.0
 ekg-12		7	8	0.4	1.0
 ekg-12		7	8	0.5	1.0
 ekg-12		7	8	0.6	10223.0
-ekg-12		7	8	0.7	30524.0
+ekg-12		7	8	0.7	21024.0
 ekg-12		7	8	0.8	60624.0
 ekg-12		7	8	0.9	71022.0
 ekg-atk		8	8	0.1	10818.0
@@ -12392,6 +12428,15 @@ erytrosyytit(kval)	estimate	163	244	0.6	0.0
 erytrosyytit(kval)	estimate	163	244	0.7	0.0
 erytrosyytit(kval)	estimate	163	244	0.8	0.0
 erytrosyytit(kval)	estimate	163	244	0.9	0.0
+erytrosyytit(kval)		28	42	0.1	1.0
+erytrosyytit(kval)		28	42	0.2	1.0
+erytrosyytit(kval)		28	42	0.3	1.0
+erytrosyytit(kval)		28	42	0.4	1.0
+erytrosyytit(kval)		28	42	0.5	2.0
+erytrosyytit(kval)		28	42	0.6	2.0
+erytrosyytit(kval)		28	42	0.7	3.0
+erytrosyytit(kval)		28	42	0.8	3.0
+erytrosyytit(kval)		28	42	0.9	3.0
 erytrosyytit,keskitilavuus	fl	105	136	0.1	87.0
 erytrosyytit,keskitilavuus	fl	105	136	0.2	88.0
 erytrosyytit,keskitilavuus	fl	105	136	0.3	90.0
@@ -12518,15 +12563,15 @@ f-calprotectin	ug/g	8	9	0.6	99.0
 f-calprotectin	ug/g	8	9	0.7	136.0
 f-calprotectin	ug/g	8	9	0.8	218.0
 f-calprotectin	ug/g	8	9	0.9	469.0
-f-elast1	ug/g	965	1372	0.1	48.5
-f-elast1	ug/g	965	1372	0.2	97.0
-f-elast1	ug/g	965	1372	0.3	146.0
-f-elast1	ug/g	965	1372	0.4	197.8
-f-elast1	ug/g	965	1372	0.5	249.0
-f-elast1	ug/g	965	1372	0.6	304.0
-f-elast1	ug/g	965	1372	0.7	359.0
-f-elast1	ug/g	965	1372	0.8	415.0
-f-elast1	ug/g	965	1372	0.9	474.0
+f-elast1	ug/g	968	1376	0.1	48.0
+f-elast1	ug/g	968	1376	0.2	96.0
+f-elast1	ug/g	968	1376	0.3	145.0
+f-elast1	ug/g	968	1376	0.4	197.0
+f-elast1	ug/g	968	1376	0.5	248.0
+f-elast1	ug/g	968	1376	0.6	304.0
+f-elast1	ug/g	968	1376	0.7	359.0
+f-elast1	ug/g	968	1376	0.8	415.0
+f-elast1	ug/g	968	1376	0.9	474.0
 f-elastaasi-1	ug/g	12	15	0.1	29.0
 f-elastaasi-1	ug/g	12	15	0.2	64.0
 f-elastaasi-1	ug/g	12	15	0.3	125.0
@@ -12545,15 +12590,15 @@ f-elastaasi1	ug/g	25	33	0.6	216.0
 f-elastaasi1	ug/g	25	33	0.7	259.0
 f-elastaasi1	ug/g	25	33	0.8	309.0
 f-elastaasi1	ug/g	25	33	0.9	402.0
-f-hhb	ug/g	31	39	0.1	16.0
-f-hhb	ug/g	31	39	0.2	17.0
-f-hhb	ug/g	31	39	0.3	20.0
-f-hhb	ug/g	31	39	0.4	23.0
-f-hhb	ug/g	31	39	0.5	29.0
-f-hhb	ug/g	31	39	0.6	39.0
-f-hhb	ug/g	31	39	0.7	56.0
-f-hhb	ug/g	31	39	0.8	84.0
-f-hhb	ug/g	31	39	0.9	127.0
+f-hhb	ug/g	32	40	0.1	16.0
+f-hhb	ug/g	32	40	0.2	17.0
+f-hhb	ug/g	32	40	0.3	20.0
+f-hhb	ug/g	32	40	0.4	23.0
+f-hhb	ug/g	32	40	0.5	29.0
+f-hhb	ug/g	32	40	0.6	40.0
+f-hhb	ug/g	32	40	0.7	56.6
+f-hhb	ug/g	32	40	0.8	87.0
+f-hhb	ug/g	32	40	0.9	129.0
 f-kalprotektiini	ug/g	124	170	0.1	18.0
 f-kalprotektiini	ug/g	124	170	0.2	27.0
 f-kalprotektiini	ug/g	124	170	0.3	39.0
@@ -13283,15 +13328,15 @@ fp-fosfaatti,epäorgaaninen	mmol/l	56	228	0.6	1.3
 fp-fosfaatti,epäorgaaninen	mmol/l	56	228	0.7	1.42
 fp-fosfaatti,epäorgaaninen	mmol/l	56	228	0.8	1.61
 fp-fosfaatti,epäorgaaninen	mmol/l	56	228	0.9	1.95
-fp-gluk	mmol/l	40994	203644	0.1	5.0
-fp-gluk	mmol/l	40994	203644	0.2	5.3
-fp-gluk	mmol/l	40994	203644	0.3	5.5
-fp-gluk	mmol/l	40994	203644	0.4	5.7
-fp-gluk	mmol/l	40994	203644	0.5	5.9
-fp-gluk	mmol/l	40994	203644	0.6	6.1
-fp-gluk	mmol/l	40994	203644	0.7	6.4
-fp-gluk	mmol/l	40994	203644	0.8	6.9
-fp-gluk	mmol/l	40994	203644	0.9	7.9
+fp-gluk	mmol/l	40994	203645	0.1	5.0
+fp-gluk	mmol/l	40994	203645	0.2	5.3
+fp-gluk	mmol/l	40994	203645	0.3	5.5
+fp-gluk	mmol/l	40994	203645	0.4	5.7
+fp-gluk	mmol/l	40994	203645	0.5	5.9
+fp-gluk	mmol/l	40994	203645	0.6	6.1
+fp-gluk	mmol/l	40994	203645	0.7	6.4
+fp-gluk	mmol/l	40994	203645	0.8	6.9
+fp-gluk	mmol/l	40994	203645	0.9	7.9
 fp-gluk	nmol/l	34	55	0.1	5.1
 fp-gluk	nmol/l	34	55	0.2	5.4
 fp-gluk	nmol/l	34	55	0.3	5.6
@@ -13643,15 +13688,15 @@ fp-kol-ind		309	506	0.6	3.6
 fp-kol-ind		309	506	0.7	4.0
 fp-kol-ind		309	506	0.8	4.4
 fp-kol-ind		309	506	0.9	5.2
-fp-kol-ldl	mmol/l	36549	161994	0.1	1.5
-fp-kol-ldl	mmol/l	36549	161994	0.2	1.8
-fp-kol-ldl	mmol/l	36549	161994	0.3	2.1
-fp-kol-ldl	mmol/l	36549	161994	0.4	2.4
-fp-kol-ldl	mmol/l	36549	161994	0.5	2.6
-fp-kol-ldl	mmol/l	36549	161994	0.6	2.9
-fp-kol-ldl	mmol/l	36549	161994	0.7	3.2
-fp-kol-ldl	mmol/l	36549	161994	0.8	3.6
-fp-kol-ldl	mmol/l	36549	161994	0.9	4.1
+fp-kol-ldl	mmol/l	36549	161996	0.1	1.5
+fp-kol-ldl	mmol/l	36549	161996	0.2	1.8
+fp-kol-ldl	mmol/l	36549	161996	0.3	2.1
+fp-kol-ldl	mmol/l	36549	161996	0.4	2.4
+fp-kol-ldl	mmol/l	36549	161996	0.5	2.6
+fp-kol-ldl	mmol/l	36549	161996	0.6	2.9
+fp-kol-ldl	mmol/l	36549	161996	0.7	3.2
+fp-kol-ldl	mmol/l	36549	161996	0.8	3.6
+fp-kol-ldl	mmol/l	36549	161996	0.9	4.1
 fp-kolesteroli	mmol/l	1462	2240	0.1	2.9
 fp-kolesteroli	mmol/l	1462	2240	0.2	3.3
 fp-kolesteroli	mmol/l	1462	2240	0.3	3.6
@@ -14633,15 +14678,15 @@ fs-kalsium-ioni.aktuaali	mmol/l	18	21	0.6	1.23
 fs-kalsium-ioni.aktuaali	mmol/l	18	21	0.7	1.24
 fs-kalsium-ioni.aktuaali	mmol/l	18	21	0.8	1.26
 fs-kalsium-ioni.aktuaali	mmol/l	18	21	0.9	1.3
-fs-kol	mmol/l	11605	27846	0.1	3.7
-fs-kol	mmol/l	11605	27846	0.2	4.1
-fs-kol	mmol/l	11605	27846	0.3	4.4
-fs-kol	mmol/l	11605	27846	0.4	4.7
-fs-kol	mmol/l	11605	27846	0.5	5.0
-fs-kol	mmol/l	11605	27846	0.6	5.3
-fs-kol	mmol/l	11605	27846	0.7	5.6
-fs-kol	mmol/l	11605	27846	0.8	5.9
-fs-kol	mmol/l	11605	27846	0.9	6.4
+fs-kol	mmol/l	11605	27847	0.1	3.7
+fs-kol	mmol/l	11605	27847	0.2	4.1
+fs-kol	mmol/l	11605	27847	0.3	4.4
+fs-kol	mmol/l	11605	27847	0.4	4.7
+fs-kol	mmol/l	11605	27847	0.5	5.0
+fs-kol	mmol/l	11605	27847	0.6	5.3
+fs-kol	mmol/l	11605	27847	0.7	5.6
+fs-kol	mmol/l	11605	27847	0.8	5.9
+fs-kol	mmol/l	11605	27847	0.9	6.4
 fs-kol-hdl	mmol/l	11583	27781	0.1	1.0
 fs-kol-hdl	mmol/l	11583	27781	0.2	1.1
 fs-kol-hdl	mmol/l	11583	27781	0.3	1.2
@@ -15119,15 +15164,15 @@ fs-trfesat	osuus	519	1150	0.6	0.25
 fs-trfesat	osuus	519	1150	0.7	0.29
 fs-trfesat	osuus	519	1150	0.8	0.34
 fs-trfesat	osuus	519	1150	0.9	0.42
-fs-trigly	mmol/l	11710	28370	0.1	0.69
-fs-trigly	mmol/l	11710	28370	0.2	0.83
-fs-trigly	mmol/l	11710	28370	0.3	0.97
-fs-trigly	mmol/l	11710	28370	0.4	1.1
-fs-trigly	mmol/l	11710	28370	0.5	1.26
-fs-trigly	mmol/l	11710	28370	0.6	1.43
-fs-trigly	mmol/l	11710	28370	0.7	1.66
-fs-trigly	mmol/l	11710	28370	0.8	1.99
-fs-trigly	mmol/l	11710	28370	0.9	2.55
+fs-trigly	mmol/l	11711	28372	0.1	0.69
+fs-trigly	mmol/l	11711	28372	0.2	0.83
+fs-trigly	mmol/l	11711	28372	0.3	0.97
+fs-trigly	mmol/l	11711	28372	0.4	1.1
+fs-trigly	mmol/l	11711	28372	0.5	1.26
+fs-trigly	mmol/l	11711	28372	0.6	1.43
+fs-trigly	mmol/l	11711	28372	0.7	1.66
+fs-trigly	mmol/l	11711	28372	0.8	1.99
+fs-trigly	mmol/l	11711	28372	0.9	2.55
 fs-triglyseridit	mmol/l	249	344	0.1	0.66
 fs-triglyseridit	mmol/l	249	344	0.2	0.79
 fs-triglyseridit	mmol/l	249	344	0.3	0.9
@@ -15542,6 +15587,24 @@ glukoosi(kval)	estimate	169	263	0.6	0.0
 glukoosi(kval)	estimate	169	263	0.7	0.0
 glukoosi(kval)	estimate	169	263	0.8	0.0
 glukoosi(kval)	estimate	169	263	0.9	0.0
+glukoosi(kval)		17	25	0.1	1.0
+glukoosi(kval)		17	25	0.2	1.0
+glukoosi(kval)		17	25	0.3	3.0
+glukoosi(kval)		17	25	0.4	3.0
+glukoosi(kval)		17	25	0.5	3.0
+glukoosi(kval)		17	25	0.6	3.0
+glukoosi(kval)		17	25	0.7	3.0
+glukoosi(kval)		17	25	0.8	3.0
+glukoosi(kval)		17	25	0.9	3.0
+glukoosi(kval),virtsasta,osatutk.		10	20	0.1	2.0
+glukoosi(kval),virtsasta,osatutk.		10	20	0.2	2.0
+glukoosi(kval),virtsasta,osatutk.		10	20	0.3	2.0
+glukoosi(kval),virtsasta,osatutk.		10	20	0.4	3.0
+glukoosi(kval),virtsasta,osatutk.		10	20	0.5	3.0
+glukoosi(kval),virtsasta,osatutk.		10	20	0.6	3.0
+glukoosi(kval),virtsasta,osatutk.		10	20	0.7	3.0
+glukoosi(kval),virtsasta,osatutk.		10	20	0.8	3.0
+glukoosi(kval),virtsasta,osatutk.		10	20	0.9	3.0
 glukoosi(päiv.hoitaja)		38	62	0.1	4.8
 glukoosi(päiv.hoitaja)		38	62	0.2	5.3
 glukoosi(päiv.hoitaja)		38	62	0.3	5.6
@@ -16271,15 +16334,15 @@ hba1cpika	mmol	8	9	0.6	57.0
 hba1cpika	mmol	8	9	0.7	61.0
 hba1cpika	mmol	8	9	0.8	64.0
 hba1cpika	mmol	8	9	0.9	73.0
-hba1cpika	mmol/mol	18	25	0.1	40.0
-hba1cpika	mmol/mol	18	25	0.2	43.0
-hba1cpika	mmol/mol	18	25	0.3	46.0
-hba1cpika	mmol/mol	18	25	0.4	49.0
-hba1cpika	mmol/mol	18	25	0.5	53.0
-hba1cpika	mmol/mol	18	25	0.6	56.0
-hba1cpika	mmol/mol	18	25	0.7	61.0
-hba1cpika	mmol/mol	18	25	0.8	65.0
-hba1cpika	mmol/mol	18	25	0.9	70.0
+hba1cpika	mmol/mol	18	26	0.1	41.0
+hba1cpika	mmol/mol	18	26	0.2	43.0
+hba1cpika	mmol/mol	18	26	0.3	46.0
+hba1cpika	mmol/mol	18	26	0.4	49.0
+hba1cpika	mmol/mol	18	26	0.5	53.0
+hba1cpika	mmol/mol	18	26	0.6	56.0
+hba1cpika	mmol/mol	18	26	0.7	61.0
+hba1cpika	mmol/mol	18	26	0.8	65.0
+hba1cpika	mmol/mol	18	26	0.9	70.0
 hba1cpika		40	67	0.1	33.0
 hba1cpika		40	67	0.2	42.0
 hba1cpika		40	67	0.3	45.0
@@ -16640,15 +16703,15 @@ hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	79	145	0.6	39.0
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	79	145	0.7	41.0
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	79	145	0.8	44.0
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	79	145	0.9	50.0
-hemoglobiini-a1c,verestä	mmol/m	127	176	0.1	33.0
-hemoglobiini-a1c,verestä	mmol/m	127	176	0.2	35.0
-hemoglobiini-a1c,verestä	mmol/m	127	176	0.3	36.0
-hemoglobiini-a1c,verestä	mmol/m	127	176	0.4	38.0
-hemoglobiini-a1c,verestä	mmol/m	127	176	0.5	39.0
-hemoglobiini-a1c,verestä	mmol/m	127	176	0.6	42.0
-hemoglobiini-a1c,verestä	mmol/m	127	176	0.7	45.0
-hemoglobiini-a1c,verestä	mmol/m	127	176	0.8	50.0
-hemoglobiini-a1c,verestä	mmol/m	127	176	0.9	58.0
+hemoglobiini-a1c,verestä	mmol/mol	127	176	0.1	33.0
+hemoglobiini-a1c,verestä	mmol/mol	127	176	0.2	35.0
+hemoglobiini-a1c,verestä	mmol/mol	127	176	0.3	36.0
+hemoglobiini-a1c,verestä	mmol/mol	127	176	0.4	38.0
+hemoglobiini-a1c,verestä	mmol/mol	127	176	0.5	39.0
+hemoglobiini-a1c,verestä	mmol/mol	127	176	0.6	42.0
+hemoglobiini-a1c,verestä	mmol/mol	127	176	0.7	45.0
+hemoglobiini-a1c,verestä	mmol/mol	127	176	0.8	50.0
+hemoglobiini-a1c,verestä	mmol/mol	127	176	0.9	58.0
 hemoglobiininpikamittaus	g/l	12	15	0.1	82.0
 hemoglobiininpikamittaus	g/l	12	15	0.2	95.0
 hemoglobiininpikamittaus	g/l	12	15	0.3	106.0
@@ -18566,15 +18629,15 @@ l-baso	%	14940	100411	0.6	1.0
 l-baso	%	14940	100411	0.7	1.0
 l-baso	%	14940	100411	0.8	1.0
 l-baso	%	14940	100411	0.9	1.0
-l-baso	e9/l	134	404	0.1	0.01
-l-baso	e9/l	134	404	0.2	0.01
-l-baso	e9/l	134	404	0.3	0.02
-l-baso	e9/l	134	404	0.4	0.02
-l-baso	e9/l	134	404	0.5	0.03
-l-baso	e9/l	134	404	0.6	0.03
-l-baso	e9/l	134	404	0.7	0.04
-l-baso	e9/l	134	404	0.8	0.05
-l-baso	e9/l	134	404	0.9	0.07
+l-baso	e9/l	135	407	0.1	0.01
+l-baso	e9/l	135	407	0.2	0.01
+l-baso	e9/l	135	407	0.3	0.02
+l-baso	e9/l	135	407	0.4	0.02
+l-baso	e9/l	135	407	0.5	0.03
+l-baso	e9/l	135	407	0.6	0.03
+l-baso	e9/l	135	407	0.7	0.04
+l-baso	e9/l	135	407	0.8	0.05
+l-baso	e9/l	135	407	0.9	0.07
 l-baso(a)	%	3836	14247	0.1	0.0
 l-baso(a)	%	3836	14247	0.2	0.0
 l-baso(a)	%	3836	14247	0.3	0.0
@@ -20286,9 +20349,9 @@ leukosyytit	e9/l	954	3110	0.7	8.0
 leukosyytit	e9/l	954	3110	0.8	8.9
 leukosyytit	e9/l	954	3110	0.9	10.4
 leukosyytit		28	33	0.1	2.0
-leukosyytit		28	33	0.2	4.4
+leukosyytit		28	33	0.2	4.3
 leukosyytit		28	33	0.3	5.2
-leukosyytit		28	33	0.4	6.0
+leukosyytit		28	33	0.4	5.9
 leukosyytit		28	33	0.5	6.5
 leukosyytit		28	33	0.6	7.0
 leukosyytit		28	33	0.7	7.9
@@ -20303,6 +20366,15 @@ leukosyytit(kval)	estimate	160	227	0.6	0.0
 leukosyytit(kval)	estimate	160	227	0.7	0.0
 leukosyytit(kval)	estimate	160	227	0.8	0.0
 leukosyytit(kval)	estimate	160	227	0.9	0.0
+leukosyytit(kval)		37	65	0.1	1.0
+leukosyytit(kval)		37	65	0.2	1.0
+leukosyytit(kval)		37	65	0.3	2.0
+leukosyytit(kval)		37	65	0.4	2.0
+leukosyytit(kval)		37	65	0.5	2.0
+leukosyytit(kval)		37	65	0.6	3.0
+leukosyytit(kval)		37	65	0.7	3.0
+leukosyytit(kval)		37	65	0.8	3.0
+leukosyytit(kval)		37	65	0.9	3.0
 leukosyytit,pikatesti,verestä	e9/l	28	63	0.1	4.9
 leukosyytit,pikatesti,verestä	e9/l	28	63	0.2	5.6
 leukosyytit,pikatesti,verestä	e9/l	28	63	0.3	6.1
@@ -20366,6 +20438,15 @@ leukosyytit,virtsasta	e6/l	130	292	0.6	10.7
 leukosyytit,virtsasta	e6/l	130	292	0.7	26.9
 leukosyytit,virtsasta	e6/l	130	292	0.8	87.4
 leukosyytit,virtsasta	e6/l	130	292	0.9	437.5
+leukosyytit,virtsasta,osoitus,osatutk.		25	44	0.1	1.0
+leukosyytit,virtsasta,osoitus,osatutk.		25	44	0.2	1.0
+leukosyytit,virtsasta,osoitus,osatutk.		25	44	0.3	2.0
+leukosyytit,virtsasta,osoitus,osatutk.		25	44	0.4	2.0
+leukosyytit,virtsasta,osoitus,osatutk.		25	44	0.5	2.0
+leukosyytit,virtsasta,osoitus,osatutk.		25	44	0.6	2.0
+leukosyytit,virtsasta,osoitus,osatutk.		25	44	0.7	3.0
+leukosyytit,virtsasta,osoitus,osatutk.		25	44	0.8	3.0
+leukosyytit,virtsasta,osoitus,osatutk.		25	44	0.9	3.0
 leukosyytitpikatesti		8	11	0.1	4.84
 leukosyytitpikatesti		8	11	0.2	5.4
 leukosyytitpikatesti		8	11	0.3	6.1
@@ -20546,15 +20627,15 @@ li-borrabg	u	18	18	0.6	90.0
 li-borrabg	u	18	18	0.7	166.0
 li-borrabg	u	18	18	0.8	432.0
 li-borrabg	u	18	18	0.9	2240.0
-li-borrabg	wme	15	16	0.1	4.0
-li-borrabg	wme	15	16	0.2	4.0
-li-borrabg	wme	15	16	0.3	5.0
-li-borrabg	wme	15	16	0.4	7.0
-li-borrabg	wme	15	16	0.5	14.0
-li-borrabg	wme	15	16	0.6	27.0
-li-borrabg	wme	15	16	0.7	73.0
-li-borrabg	wme	15	16	0.8	173.0
-li-borrabg	wme	15	16	0.9	1290.0
+li-borrabg	wme	23	25	0.1	4.0
+li-borrabg	wme	23	25	0.2	4.0
+li-borrabg	wme	23	25	0.3	5.0
+li-borrabg	wme	23	25	0.4	7.0
+li-borrabg	wme	23	25	0.5	11.0
+li-borrabg	wme	23	25	0.6	23.0
+li-borrabg	wme	23	25	0.7	62.0
+li-borrabg	wme	23	25	0.8	130.0
+li-borrabg	wme	23	25	0.9	984.0
 li-borrabm	u	6	7	0.1	6.0
 li-borrabm	u	6	7	0.2	8.0
 li-borrabm	u	6	7	0.3	10.0
@@ -20564,15 +20645,15 @@ li-borrabm	u	6	7	0.6	44.0
 li-borrabm	u	6	7	0.7	114.0
 li-borrabm	u	6	7	0.8	228.0
 li-borrabm	u	6	7	0.9	775.0
-li-borrabm	wme	8	8	0.1	4.0
-li-borrabm	wme	8	8	0.2	6.0
-li-borrabm	wme	8	8	0.3	7.0
-li-borrabm	wme	8	8	0.4	9.0
-li-borrabm	wme	8	8	0.5	11.0
-li-borrabm	wme	8	8	0.6	14.0
-li-borrabm	wme	8	8	0.7	25.0
-li-borrabm	wme	8	8	0.8	124.0
-li-borrabm	wme	8	8	0.9	358.0
+li-borrabm	wme	11	12	0.1	4.0
+li-borrabm	wme	11	12	0.2	5.0
+li-borrabm	wme	11	12	0.3	6.0
+li-borrabm	wme	11	12	0.4	8.0
+li-borrabm	wme	11	12	0.5	10.0
+li-borrabm	wme	11	12	0.6	13.0
+li-borrabm	wme	11	12	0.7	18.0
+li-borrabm	wme	11	12	0.8	114.0
+li-borrabm	wme	11	12	0.9	358.0
 li-cxcl13	ng/l	57	61	0.1	0.0
 li-cxcl13	ng/l	57	61	0.2	0.0
 li-cxcl13	ng/l	57	61	0.3	8.0
@@ -21383,60 +21464,60 @@ ly-t-cd8	%	145	309	0.6	34.0
 ly-t-cd8	%	145	309	0.7	38.0
 ly-t-cd8	%	145	309	0.8	44.0
 ly-t-cd8	%	145	309	0.9	53.0
-ly-tbspota	sp/e6lum	7	7	0.1	0.0
-ly-tbspota	sp/e6lum	7	7	0.2	0.0
-ly-tbspota	sp/e6lum	7	7	0.3	0.0
-ly-tbspota	sp/e6lum	7	7	0.4	0.0
-ly-tbspota	sp/e6lum	7	7	0.5	0.0
-ly-tbspota	sp/e6lum	7	7	0.6	0.0
-ly-tbspota	sp/e6lum	7	7	0.7	0.0
-ly-tbspota	sp/e6lum	7	7	0.8	2.0
-ly-tbspota	sp/e6lum	7	7	0.9	6.0
-ly-tbspota	spot/e6lumfos	40	42	0.1	0.0
-ly-tbspota	spot/e6lumfos	40	42	0.2	0.0
-ly-tbspota	spot/e6lumfos	40	42	0.3	0.0
-ly-tbspota	spot/e6lumfos	40	42	0.4	0.0
-ly-tbspota	spot/e6lumfos	40	42	0.5	0.0
-ly-tbspota	spot/e6lumfos	40	42	0.6	0.0
-ly-tbspota	spot/e6lumfos	40	42	0.7	0.0
-ly-tbspota	spot/e6lumfos	40	42	0.8	3.0
-ly-tbspota	spot/e6lumfos	40	42	0.9	10.0
-ly-tbspotb	sp/e6lum	7	7	0.1	0.0
-ly-tbspotb	sp/e6lum	7	7	0.2	0.0
-ly-tbspotb	sp/e6lum	7	7	0.3	0.0
-ly-tbspotb	sp/e6lum	7	7	0.4	0.0
-ly-tbspotb	sp/e6lum	7	7	0.5	0.0
-ly-tbspotb	sp/e6lum	7	7	0.6	0.0
-ly-tbspotb	sp/e6lum	7	7	0.7	0.0
-ly-tbspotb	sp/e6lum	7	7	0.8	3.0
-ly-tbspotb	sp/e6lum	7	7	0.9	9.0
-ly-tbspotb	spot/e6lumfos	40	42	0.1	0.0
-ly-tbspotb	spot/e6lumfos	40	42	0.2	0.0
-ly-tbspotb	spot/e6lumfos	40	42	0.3	0.0
-ly-tbspotb	spot/e6lumfos	40	42	0.4	0.0
-ly-tbspotb	spot/e6lumfos	40	42	0.5	0.0
-ly-tbspotb	spot/e6lumfos	40	42	0.6	0.0
-ly-tbspotb	spot/e6lumfos	40	42	0.7	2.0
-ly-tbspotb	spot/e6lumfos	40	42	0.8	3.0
-ly-tbspotb	spot/e6lumfos	40	42	0.9	14.0
-ly-tbspppd	sp/e6lum	7	7	0.1	6.0
-ly-tbspppd	sp/e6lum	7	7	0.2	16.0
-ly-tbspppd	sp/e6lum	7	7	0.3	25.0
-ly-tbspppd	sp/e6lum	7	7	0.4	35.0
-ly-tbspppd	sp/e6lum	7	7	0.5	65.0
-ly-tbspppd	sp/e6lum	7	7	0.6	86.0
-ly-tbspppd	sp/e6lum	7	7	0.7	155.0
-ly-tbspppd	sp/e6lum	7	7	0.8	241.0
-ly-tbspppd	sp/e6lum	7	7	0.9	553.0
-ly-tbspppd	spot/e6lumfos	17	18	0.1	0.0
-ly-tbspppd	spot/e6lumfos	17	18	0.2	7.0
-ly-tbspppd	spot/e6lumfos	17	18	0.3	23.0
-ly-tbspppd	spot/e6lumfos	17	18	0.4	38.0
-ly-tbspppd	spot/e6lumfos	17	18	0.5	62.0
-ly-tbspppd	spot/e6lumfos	17	18	0.6	94.0
-ly-tbspppd	spot/e6lumfos	17	18	0.7	128.0
-ly-tbspppd	spot/e6lumfos	17	18	0.8	205.0
-ly-tbspppd	spot/e6lumfos	17	18	0.9	421.0
+ly-tbspota	sp/e6lym	7	7	0.1	0.0
+ly-tbspota	sp/e6lym	7	7	0.2	0.0
+ly-tbspota	sp/e6lym	7	7	0.3	0.0
+ly-tbspota	sp/e6lym	7	7	0.4	0.0
+ly-tbspota	sp/e6lym	7	7	0.5	0.0
+ly-tbspota	sp/e6lym	7	7	0.6	0.0
+ly-tbspota	sp/e6lym	7	7	0.7	0.0
+ly-tbspota	sp/e6lym	7	7	0.8	2.0
+ly-tbspota	sp/e6lym	7	7	0.9	6.0
+ly-tbspota	spot/e6lymfos	66	70	0.1	0.0
+ly-tbspota	spot/e6lymfos	66	70	0.2	0.0
+ly-tbspota	spot/e6lymfos	66	70	0.3	0.0
+ly-tbspota	spot/e6lymfos	66	70	0.4	0.0
+ly-tbspota	spot/e6lymfos	66	70	0.5	0.0
+ly-tbspota	spot/e6lymfos	66	70	0.6	0.0
+ly-tbspota	spot/e6lymfos	66	70	0.7	0.0
+ly-tbspota	spot/e6lymfos	66	70	0.8	3.0
+ly-tbspota	spot/e6lymfos	66	70	0.9	10.0
+ly-tbspotb	sp/e6lym	7	7	0.1	0.0
+ly-tbspotb	sp/e6lym	7	7	0.2	0.0
+ly-tbspotb	sp/e6lym	7	7	0.3	0.0
+ly-tbspotb	sp/e6lym	7	7	0.4	0.0
+ly-tbspotb	sp/e6lym	7	7	0.5	0.0
+ly-tbspotb	sp/e6lym	7	7	0.6	0.0
+ly-tbspotb	sp/e6lym	7	7	0.7	0.0
+ly-tbspotb	sp/e6lym	7	7	0.8	3.0
+ly-tbspotb	sp/e6lym	7	7	0.9	9.0
+ly-tbspotb	spot/e6lymfos	66	70	0.1	0.0
+ly-tbspotb	spot/e6lymfos	66	70	0.2	0.0
+ly-tbspotb	spot/e6lymfos	66	70	0.3	0.0
+ly-tbspotb	spot/e6lymfos	66	70	0.4	0.0
+ly-tbspotb	spot/e6lymfos	66	70	0.5	0.0
+ly-tbspotb	spot/e6lymfos	66	70	0.6	0.0
+ly-tbspotb	spot/e6lymfos	66	70	0.7	2.0
+ly-tbspotb	spot/e6lymfos	66	70	0.8	3.0
+ly-tbspotb	spot/e6lymfos	66	70	0.9	16.0
+ly-tbspppd	sp/e6lym	7	7	0.1	6.0
+ly-tbspppd	sp/e6lym	7	7	0.2	16.0
+ly-tbspppd	sp/e6lym	7	7	0.3	25.0
+ly-tbspppd	sp/e6lym	7	7	0.4	35.0
+ly-tbspppd	sp/e6lym	7	7	0.5	65.0
+ly-tbspppd	sp/e6lym	7	7	0.6	86.0
+ly-tbspppd	sp/e6lym	7	7	0.7	155.0
+ly-tbspppd	sp/e6lym	7	7	0.8	241.0
+ly-tbspppd	sp/e6lym	7	7	0.9	553.0
+ly-tbspppd	spot/e6lymfos	42	45	0.1	0.0
+ly-tbspppd	spot/e6lymfos	42	45	0.2	9.0
+ly-tbspppd	spot/e6lymfos	42	45	0.3	23.0
+ly-tbspppd	spot/e6lymfos	42	45	0.4	36.0
+ly-tbspppd	spot/e6lymfos	42	45	0.5	66.0
+ly-tbspppd	spot/e6lymfos	42	45	0.6	107.0
+ly-tbspppd	spot/e6lymfos	42	45	0.7	161.0
+ly-tbspppd	spot/e6lymfos	42	45	0.8	270.0
+ly-tbspppd	spot/e6lymfos	42	45	0.9	531.0
 ly-tbspppd		25	26	0.1	0.0
 ly-tbspppd		25	26	0.2	9.0
 ly-tbspppd		25	26	0.3	19.0
@@ -22823,15 +22904,15 @@ nlt	%	221	588	0.6	60.7
 nlt	%	221	588	0.7	66.0
 nlt	%	221	588	0.8	72.0
 nlt	%	221	588	0.9	80.0
-no-ex	ppb	18	28	0.1	8.0
-no-ex	ppb	18	28	0.2	11.0
-no-ex	ppb	18	28	0.3	12.0
-no-ex	ppb	18	28	0.4	15.0
-no-ex	ppb	18	28	0.5	18.0
-no-ex	ppb	18	28	0.6	21.0
-no-ex	ppb	18	28	0.7	27.0
-no-ex	ppb	18	28	0.8	33.0
-no-ex	ppb	18	28	0.9	51.0
+no-ex	ppb	23	34	0.1	8.0
+no-ex	ppb	23	34	0.2	11.0
+no-ex	ppb	23	34	0.3	13.0
+no-ex	ppb	23	34	0.4	15.0
+no-ex	ppb	23	34	0.5	18.0
+no-ex	ppb	23	34	0.6	22.0
+no-ex	ppb	23	34	0.7	28.0
+no-ex	ppb	23	34	0.8	36.0
+no-ex	ppb	23	34	0.9	58.0
 non-hdl		4664	8083	0.1	2.2
 non-hdl		4664	8083	0.2	2.6
 non-hdl		4664	8083	0.3	2.9
@@ -23336,15 +23417,15 @@ oma-gluepoc		12	15	0.6	6.5
 oma-gluepoc		12	15	0.7	6.9
 oma-gluepoc		12	15	0.8	7.7
 oma-gluepoc		12	15	0.9	8.9
-oma-gluk	mmol/l	303	1889	0.1	5.4
-oma-gluk	mmol/l	303	1889	0.2	6.1
-oma-gluk	mmol/l	303	1889	0.3	6.8
-oma-gluk	mmol/l	303	1889	0.4	7.5
-oma-gluk	mmol/l	303	1889	0.5	8.3
-oma-gluk	mmol/l	303	1889	0.6	9.3
-oma-gluk	mmol/l	303	1889	0.7	10.5
-oma-gluk	mmol/l	303	1889	0.8	12.0
-oma-gluk	mmol/l	303	1889	0.9	14.6
+oma-gluk	mmol/l	303	1890	0.1	5.4
+oma-gluk	mmol/l	303	1890	0.2	6.1
+oma-gluk	mmol/l	303	1890	0.3	6.8
+oma-gluk	mmol/l	303	1890	0.4	7.5
+oma-gluk	mmol/l	303	1890	0.5	8.3
+oma-gluk	mmol/l	303	1890	0.6	9.3
+oma-gluk	mmol/l	303	1890	0.7	10.5
+oma-gluk	mmol/l	303	1890	0.8	12.0
+oma-gluk	mmol/l	303	1890	0.9	14.6
 oma-hb		261	630	0.1	104.0
 oma-hb		261	630	0.2	115.0
 oma-hb		261	630	0.3	122.0
@@ -23696,105 +23777,105 @@ oma-trop-2		9	13	0.6	58.0
 oma-trop-2		9	13	0.7	66.0
 oma-trop-2		9	13	0.8	113.0
 oma-trop-2		9	13	0.9	209.0
-oma-u-tutk,u-alb		15	17	0.1	0.0
-oma-u-tutk,u-alb		15	17	0.2	0.0
-oma-u-tutk,u-alb		15	17	0.3	0.0
-oma-u-tutk,u-alb		15	17	0.4	0.0
-oma-u-tutk,u-alb		15	17	0.5	0.0
-oma-u-tutk,u-alb		15	17	0.6	1.0
-oma-u-tutk,u-alb		15	17	0.7	1.0
-oma-u-tutk,u-alb		15	17	0.8	1.0
-oma-u-tutk,u-alb		15	17	0.9	2.0
-oma-u-tutk,u-alb-o		40	53	0.1	0.0
-oma-u-tutk,u-alb-o		40	53	0.2	0.0
-oma-u-tutk,u-alb-o		40	53	0.3	0.0
-oma-u-tutk,u-alb-o		40	53	0.4	0.0
-oma-u-tutk,u-alb-o		40	53	0.5	0.0
-oma-u-tutk,u-alb-o		40	53	0.6	0.0
-oma-u-tutk,u-alb-o		40	53	0.7	0.0
-oma-u-tutk,u-alb-o		40	53	0.8	0.5
-oma-u-tutk,u-alb-o		40	53	0.9	1.0
-oma-u-tutk,u-eryt		16	18	0.1	0.0
-oma-u-tutk,u-eryt		16	18	0.2	0.0
-oma-u-tutk,u-eryt		16	18	0.3	0.0
-oma-u-tutk,u-eryt		16	18	0.4	1.0
-oma-u-tutk,u-eryt		16	18	0.5	1.0
-oma-u-tutk,u-eryt		16	18	0.6	2.0
-oma-u-tutk,u-eryt		16	18	0.7	2.0
-oma-u-tutk,u-eryt		16	18	0.8	3.0
-oma-u-tutk,u-eryt		16	18	0.9	4.0
-oma-u-tutk,u-eryt-o		39	51	0.1	0.0
-oma-u-tutk,u-eryt-o		39	51	0.2	0.0
-oma-u-tutk,u-eryt-o		39	51	0.3	0.0
-oma-u-tutk,u-eryt-o		39	51	0.4	0.0
-oma-u-tutk,u-eryt-o		39	51	0.5	0.0
-oma-u-tutk,u-eryt-o		39	51	0.6	0.0
-oma-u-tutk,u-eryt-o		39	51	0.7	1.0
-oma-u-tutk,u-eryt-o		39	51	0.8	2.0
-oma-u-tutk,u-eryt-o		39	51	0.9	3.0
-oma-u-tutk,u-gluk		15	17	0.1	0.0
-oma-u-tutk,u-gluk		15	17	0.2	0.0
-oma-u-tutk,u-gluk		15	17	0.3	0.0
-oma-u-tutk,u-gluk		15	17	0.4	0.0
-oma-u-tutk,u-gluk		15	17	0.5	0.0
-oma-u-tutk,u-gluk		15	17	0.6	0.0
-oma-u-tutk,u-gluk		15	17	0.7	0.0
-oma-u-tutk,u-gluk		15	17	0.8	0.0
-oma-u-tutk,u-gluk		15	17	0.9	3.0
-oma-u-tutk,u-gluk-o		51	71	0.1	0.0
-oma-u-tutk,u-gluk-o		51	71	0.2	0.0
-oma-u-tutk,u-gluk-o		51	71	0.3	0.0
-oma-u-tutk,u-gluk-o		51	71	0.4	0.0
-oma-u-tutk,u-gluk-o		51	71	0.5	0.0
-oma-u-tutk,u-gluk-o		51	71	0.6	0.0
-oma-u-tutk,u-gluk-o		51	71	0.7	0.0
-oma-u-tutk,u-gluk-o		51	71	0.8	0.0
-oma-u-tutk,u-gluk-o		51	71	0.9	0.0
-oma-u-tutk,u-keto-o		48	67	0.1	0.0
-oma-u-tutk,u-keto-o		48	67	0.2	0.0
-oma-u-tutk,u-keto-o		48	67	0.3	0.0
-oma-u-tutk,u-keto-o		48	67	0.4	0.0
-oma-u-tutk,u-keto-o		48	67	0.5	0.0
-oma-u-tutk,u-keto-o		48	67	0.6	0.0
-oma-u-tutk,u-keto-o		48	67	0.7	0.0
-oma-u-tutk,u-keto-o		48	67	0.8	0.0
-oma-u-tutk,u-keto-o		48	67	0.9	0.0
-oma-u-tutk,u-leuk		16	18	0.1	0.0
-oma-u-tutk,u-leuk		16	18	0.2	0.0
-oma-u-tutk,u-leuk		16	18	0.3	0.0
-oma-u-tutk,u-leuk		16	18	0.4	0.0
-oma-u-tutk,u-leuk		16	18	0.5	1.0
-oma-u-tutk,u-leuk		16	18	0.6	2.0
-oma-u-tutk,u-leuk		16	18	0.7	2.0
-oma-u-tutk,u-leuk		16	18	0.8	3.0
-oma-u-tutk,u-leuk		16	18	0.9	3.0
-oma-u-tutk,u-leuk-o		42	54	0.1	0.0
-oma-u-tutk,u-leuk-o		42	54	0.2	0.0
-oma-u-tutk,u-leuk-o		42	54	0.3	0.0
-oma-u-tutk,u-leuk-o		42	54	0.4	0.0
-oma-u-tutk,u-leuk-o		42	54	0.5	0.0
-oma-u-tutk,u-leuk-o		42	54	0.6	0.0
-oma-u-tutk,u-leuk-o		42	54	0.7	1.0
-oma-u-tutk,u-leuk-o		42	54	0.8	1.0
-oma-u-tutk,u-leuk-o		42	54	0.9	3.0
-oma-u-tutk,u-nitr		15	16	0.1	0.0
-oma-u-tutk,u-nitr		15	16	0.2	0.0
-oma-u-tutk,u-nitr		15	16	0.3	0.0
-oma-u-tutk,u-nitr		15	16	0.4	0.0
-oma-u-tutk,u-nitr		15	16	0.5	0.0
-oma-u-tutk,u-nitr		15	16	0.6	0.0
-oma-u-tutk,u-nitr		15	16	0.7	0.0
-oma-u-tutk,u-nitr		15	16	0.8	0.0
-oma-u-tutk,u-nitr		15	16	0.9	1.0
-oma-u-tutk,u-nitr-o		49	66	0.1	0.0
-oma-u-tutk,u-nitr-o		49	66	0.2	0.0
-oma-u-tutk,u-nitr-o		49	66	0.3	0.0
-oma-u-tutk,u-nitr-o		49	66	0.4	0.0
-oma-u-tutk,u-nitr-o		49	66	0.5	0.0
-oma-u-tutk,u-nitr-o		49	66	0.6	0.0
-oma-u-tutk,u-nitr-o		49	66	0.7	0.0
-oma-u-tutk,u-nitr-o		49	66	0.8	0.0
-oma-u-tutk,u-nitr-o		49	66	0.9	0.0
+oma-u-tutk,u-alb		29	34	0.1	0.0
+oma-u-tutk,u-alb		29	34	0.2	0.0
+oma-u-tutk,u-alb		29	34	0.3	1.0
+oma-u-tutk,u-alb		29	34	0.4	1.0
+oma-u-tutk,u-alb		29	34	0.5	1.0
+oma-u-tutk,u-alb		29	34	0.6	1.0
+oma-u-tutk,u-alb		29	34	0.7	2.0
+oma-u-tutk,u-alb		29	34	0.8	2.0
+oma-u-tutk,u-alb		29	34	0.9	3.0
+oma-u-tutk,u-alb-o		48	64	0.1	0.0
+oma-u-tutk,u-alb-o		48	64	0.2	0.0
+oma-u-tutk,u-alb-o		48	64	0.3	0.0
+oma-u-tutk,u-alb-o		48	64	0.4	0.0
+oma-u-tutk,u-alb-o		48	64	0.5	0.0
+oma-u-tutk,u-alb-o		48	64	0.6	0.0
+oma-u-tutk,u-alb-o		48	64	0.7	1.0
+oma-u-tutk,u-alb-o		48	64	0.8	1.0
+oma-u-tutk,u-alb-o		48	64	0.9	2.0
+oma-u-tutk,u-eryt		40	51	0.1	0.0
+oma-u-tutk,u-eryt		40	51	0.2	1.0
+oma-u-tutk,u-eryt		40	51	0.3	1.0
+oma-u-tutk,u-eryt		40	51	0.4	2.0
+oma-u-tutk,u-eryt		40	51	0.5	2.0
+oma-u-tutk,u-eryt		40	51	0.6	3.0
+oma-u-tutk,u-eryt		40	51	0.7	3.0
+oma-u-tutk,u-eryt		40	51	0.8	3.0
+oma-u-tutk,u-eryt		40	51	0.9	4.0
+oma-u-tutk,u-eryt-o		49	66	0.1	0.0
+oma-u-tutk,u-eryt-o		49	66	0.2	0.0
+oma-u-tutk,u-eryt-o		49	66	0.3	0.0
+oma-u-tutk,u-eryt-o		49	66	0.4	0.0
+oma-u-tutk,u-eryt-o		49	66	0.5	0.0
+oma-u-tutk,u-eryt-o		49	66	0.6	1.0
+oma-u-tutk,u-eryt-o		49	66	0.7	2.0
+oma-u-tutk,u-eryt-o		49	66	0.8	3.0
+oma-u-tutk,u-eryt-o		49	66	0.9	3.0
+oma-u-tutk,u-gluk		19	21	0.1	0.0
+oma-u-tutk,u-gluk		19	21	0.2	0.0
+oma-u-tutk,u-gluk		19	21	0.3	0.0
+oma-u-tutk,u-gluk		19	21	0.4	0.0
+oma-u-tutk,u-gluk		19	21	0.5	0.0
+oma-u-tutk,u-gluk		19	21	0.6	0.0
+oma-u-tutk,u-gluk		19	21	0.7	1.0
+oma-u-tutk,u-gluk		19	21	0.8	2.0
+oma-u-tutk,u-gluk		19	21	0.9	4.0
+oma-u-tutk,u-gluk-o		52	72	0.1	0.0
+oma-u-tutk,u-gluk-o		52	72	0.2	0.0
+oma-u-tutk,u-gluk-o		52	72	0.3	0.0
+oma-u-tutk,u-gluk-o		52	72	0.4	0.0
+oma-u-tutk,u-gluk-o		52	72	0.5	0.0
+oma-u-tutk,u-gluk-o		52	72	0.6	0.0
+oma-u-tutk,u-gluk-o		52	72	0.7	0.0
+oma-u-tutk,u-gluk-o		52	72	0.8	0.0
+oma-u-tutk,u-gluk-o		52	72	0.9	0.0
+oma-u-tutk,u-keto-o		51	71	0.1	0.0
+oma-u-tutk,u-keto-o		51	71	0.2	0.0
+oma-u-tutk,u-keto-o		51	71	0.3	0.0
+oma-u-tutk,u-keto-o		51	71	0.4	0.0
+oma-u-tutk,u-keto-o		51	71	0.5	0.0
+oma-u-tutk,u-keto-o		51	71	0.6	0.0
+oma-u-tutk,u-keto-o		51	71	0.7	0.0
+oma-u-tutk,u-keto-o		51	71	0.8	0.0
+oma-u-tutk,u-keto-o		51	71	0.9	1.0
+oma-u-tutk,u-leuk		37	50	0.1	0.0
+oma-u-tutk,u-leuk		37	50	0.2	1.0
+oma-u-tutk,u-leuk		37	50	0.3	1.0
+oma-u-tutk,u-leuk		37	50	0.4	2.0
+oma-u-tutk,u-leuk		37	50	0.5	2.0
+oma-u-tutk,u-leuk		37	50	0.6	3.0
+oma-u-tutk,u-leuk		37	50	0.7	3.0
+oma-u-tutk,u-leuk		37	50	0.8	3.0
+oma-u-tutk,u-leuk		37	50	0.9	3.0
+oma-u-tutk,u-leuk-o		51	69	0.1	0.0
+oma-u-tutk,u-leuk-o		51	69	0.2	0.0
+oma-u-tutk,u-leuk-o		51	69	0.3	0.0
+oma-u-tutk,u-leuk-o		51	69	0.4	0.0
+oma-u-tutk,u-leuk-o		51	69	0.5	0.0
+oma-u-tutk,u-leuk-o		51	69	0.6	1.0
+oma-u-tutk,u-leuk-o		51	69	0.7	2.0
+oma-u-tutk,u-leuk-o		51	69	0.8	3.0
+oma-u-tutk,u-leuk-o		51	69	0.9	3.0
+oma-u-tutk,u-nitr		16	17	0.1	0.0
+oma-u-tutk,u-nitr		16	17	0.2	0.0
+oma-u-tutk,u-nitr		16	17	0.3	0.0
+oma-u-tutk,u-nitr		16	17	0.4	0.0
+oma-u-tutk,u-nitr		16	17	0.5	0.0
+oma-u-tutk,u-nitr		16	17	0.6	0.0
+oma-u-tutk,u-nitr		16	17	0.7	0.0
+oma-u-tutk,u-nitr		16	17	0.8	0.0
+oma-u-tutk,u-nitr		16	17	0.9	1.0
+oma-u-tutk,u-nitr-o		49	67	0.1	0.0
+oma-u-tutk,u-nitr-o		49	67	0.2	0.0
+oma-u-tutk,u-nitr-o		49	67	0.3	0.0
+oma-u-tutk,u-nitr-o		49	67	0.4	0.0
+oma-u-tutk,u-nitr-o		49	67	0.5	0.0
+oma-u-tutk,u-nitr-o		49	67	0.6	0.0
+oma-u-tutk,u-nitr-o		49	67	0.7	0.0
+oma-u-tutk,u-nitr-o		49	67	0.8	0.0
+oma-u-tutk,u-nitr-o		49	67	0.9	0.0
 oma-u-tutk,u-ph		145	247	0.1	5.0
 oma-u-tutk,u-ph		145	247	0.2	5.0
 oma-u-tutk,u-ph		145	247	0.3	5.0
@@ -25344,12 +25425,12 @@ p-digoks		6	12	0.7	1.1
 p-digoks		6	12	0.8	1.3
 p-digoks		6	12	0.9	1.9
 p-ebvnh	gekv/ml	10	46	0.1	600.0
-p-ebvnh	gekv/ml	10	46	0.2	840.0
-p-ebvnh	gekv/ml	10	46	0.3	1200.0
+p-ebvnh	gekv/ml	10	46	0.2	860.0
+p-ebvnh	gekv/ml	10	46	0.3	1230.0
 p-ebvnh	gekv/ml	10	46	0.4	1800.0
 p-ebvnh	gekv/ml	10	46	0.5	2500.0
-p-ebvnh	gekv/ml	10	46	0.6	4300.0
-p-ebvnh	gekv/ml	10	46	0.7	9100.0
+p-ebvnh	gekv/ml	10	46	0.6	4400.0
+p-ebvnh	gekv/ml	10	46	0.7	9300.0
 p-ebvnh	gekv/ml	10	46	0.8	20300.0
 p-ebvnh	gekv/ml	10	46	0.9	109000.0
 p-ebvnh	iu/ml	45	153	0.1	43.0
@@ -26261,24 +26342,15 @@ p-gluk1h	mmol/l	12	18	0.6	8.4
 p-gluk1h	mmol/l	12	18	0.7	9.4
 p-gluk1h	mmol/l	12	18	0.8	10.7
 p-gluk1h	mmol/l	12	18	0.9	12.6
-p-gluk2h	mmol/l	7	9	0.1	4.6
-p-gluk2h	mmol/l	7	9	0.2	5.1
-p-gluk2h	mmol/l	7	9	0.3	6.0
-p-gluk2h	mmol/l	7	9	0.4	6.3
-p-gluk2h	mmol/l	7	9	0.5	6.7
-p-gluk2h	mmol/l	7	9	0.6	7.3
-p-gluk2h	mmol/l	7	9	0.7	8.0
-p-gluk2h	mmol/l	7	9	0.8	9.0
-p-gluk2h	mmol/l	7	9	0.9	10.5
-p-gluk2h	mmoll/l	11	16	0.1	4.5
-p-gluk2h	mmoll/l	11	16	0.2	4.9
-p-gluk2h	mmoll/l	11	16	0.3	5.5
-p-gluk2h	mmoll/l	11	16	0.4	5.9
-p-gluk2h	mmoll/l	11	16	0.5	6.3
-p-gluk2h	mmoll/l	11	16	0.6	6.7
-p-gluk2h	mmoll/l	11	16	0.7	7.5
-p-gluk2h	mmoll/l	11	16	0.8	8.1
-p-gluk2h	mmoll/l	11	16	0.9	9.8
+p-gluk2h	mmol/l	19	26	0.1	4.6
+p-gluk2h	mmol/l	19	26	0.2	5.0
+p-gluk2h	mmol/l	19	26	0.3	5.7
+p-gluk2h	mmol/l	19	26	0.4	6.0
+p-gluk2h	mmol/l	19	26	0.5	6.5
+p-gluk2h	mmol/l	19	26	0.6	7.0
+p-gluk2h	mmol/l	19	26	0.7	7.6
+p-gluk2h	mmol/l	19	26	0.8	8.4
+p-gluk2h	mmol/l	19	26	0.9	10.0
 p-gluk2h		11	13	0.1	5.4
 p-gluk2h		11	13	0.2	6.0
 p-gluk2h		11	13	0.3	6.8
@@ -26333,14 +26405,14 @@ p-glukoosi	mmol/l	871	1541	0.6	7.0
 p-glukoosi	mmol/l	871	1541	0.7	7.6
 p-glukoosi	mmol/l	871	1541	0.8	8.7
 p-glukoosi	mmol/l	871	1541	0.9	10.9
-p-glukoosi		7	10	0.1	5.3
-p-glukoosi		7	10	0.2	5.8
-p-glukoosi		7	10	0.3	6.4
+p-glukoosi		7	10	0.1	5.1
+p-glukoosi		7	10	0.2	5.7
+p-glukoosi		7	10	0.3	6.3
 p-glukoosi		7	10	0.4	7.3
 p-glukoosi		7	10	0.5	8.4
-p-glukoosi		7	10	0.6	9.5
+p-glukoosi		7	10	0.6	9.4
 p-glukoosi		7	10	0.7	10.4
-p-glukoosi		7	10	0.8	11.5
+p-glukoosi		7	10	0.8	11.4
 p-glukoosi		7	10	0.9	13.6
 p-glukoosi,2tuntiaaterianjälkeen	mmol/l	21	22	0.1	5.9
 p-glukoosi,2tuntiaaterianjälkeen	mmol/l	21	22	0.2	7.2
@@ -26927,15 +26999,15 @@ p-inr-pika	%	18	382	0.6	2.7
 p-inr-pika	%	18	382	0.7	2.9
 p-inr-pika	%	18	382	0.8	3.2
 p-inr-pika	%	18	382	0.9	3.5
-p-inr-pt	inruikk	6	33	0.1	1.3
-p-inr-pt	inruikk	6	33	0.2	1.8
-p-inr-pt	inruikk	6	33	0.3	2.0
-p-inr-pt	inruikk	6	33	0.4	2.2
-p-inr-pt	inruikk	6	33	0.5	2.4
-p-inr-pt	inruikk	6	33	0.6	2.5
-p-inr-pt	inruikk	6	33	0.7	2.7
-p-inr-pt	inruikk	6	33	0.8	2.9
-p-inr-pt	inruikk	6	33	0.9	3.4
+p-inr-pt	inr	6	33	0.1	1.3
+p-inr-pt	inr	6	33	0.2	1.8
+p-inr-pt	inr	6	33	0.3	2.0
+p-inr-pt	inr	6	33	0.4	2.2
+p-inr-pt	inr	6	33	0.5	2.4
+p-inr-pt	inr	6	33	0.6	2.5
+p-inr-pt	inr	6	33	0.7	2.7
+p-inr-pt	inr	6	33	0.8	2.9
+p-inr-pt	inr	6	33	0.9	3.4
 p-inr-vt	inr	97	143	0.1	1.0
 p-inr-vt	inr	97	143	0.2	1.0
 p-inr-vt	inr	97	143	0.3	1.0
@@ -27611,15 +27683,6 @@ p-krea	ml/min/173m2	12	18	0.6	74.1
 p-krea	ml/min/173m2	12	18	0.7	76.4
 p-krea	ml/min/173m2	12	18	0.8	79.7
 p-krea	ml/min/173m2	12	18	0.9	83.7
-p-krea	uml/l	10	12	0.1	58.0
-p-krea	uml/l	10	12	0.2	63.0
-p-krea	uml/l	10	12	0.3	67.0
-p-krea	uml/l	10	12	0.4	70.0
-p-krea	uml/l	10	12	0.5	74.0
-p-krea	uml/l	10	12	0.6	79.0
-p-krea	uml/l	10	12	0.7	81.0
-p-krea	uml/l	10	12	0.8	85.0
-p-krea	uml/l	10	12	0.9	92.0
 p-krea	umol	37	129	0.1	57.0
 p-krea	umol	37	129	0.2	63.0
 p-krea	umol	37	129	0.3	67.0
@@ -27629,15 +27692,15 @@ p-krea	umol	37	129	0.6	82.0
 p-krea	umol	37	129	0.7	88.0
 p-krea	umol	37	129	0.8	98.0
 p-krea	umol	37	129	0.9	120.0
-p-krea	umol/l	42661	835115	0.1	54.0
-p-krea	umol/l	42661	835115	0.2	60.0
-p-krea	umol/l	42661	835115	0.3	66.0
-p-krea	umol/l	42661	835115	0.4	71.0
-p-krea	umol/l	42661	835115	0.5	76.0
-p-krea	umol/l	42661	835115	0.6	83.0
-p-krea	umol/l	42661	835115	0.7	91.0
-p-krea	umol/l	42661	835115	0.8	104.0
-p-krea	umol/l	42661	835115	0.9	135.0
+p-krea	umol/l	42664	835127	0.1	54.0
+p-krea	umol/l	42664	835127	0.2	60.0
+p-krea	umol/l	42664	835127	0.3	66.0
+p-krea	umol/l	42664	835127	0.4	71.0
+p-krea	umol/l	42664	835127	0.5	76.0
+p-krea	umol/l	42664	835127	0.6	83.0
+p-krea	umol/l	42664	835127	0.7	91.0
+p-krea	umol/l	42664	835127	0.8	104.0
+p-krea	umol/l	42664	835127	0.9	135.0
 p-krea(gfre)	umol/l	6	9	0.1	61.0
 p-krea(gfre)	umol/l	6	9	0.2	66.0
 p-krea(gfre)	umol/l	6	9	0.3	71.0
@@ -28250,15 +28313,15 @@ p-mypa	mg/l	38	174	0.6	2.67
 p-mypa	mg/l	38	174	0.7	3.41
 p-mypa	mg/l	38	174	0.8	4.42
 p-mypa	mg/l	38	174	0.9	6.29
-p-na	mmol/l	42803	787462	0.1	134.0
-p-na	mmol/l	42803	787462	0.2	136.0
-p-na	mmol/l	42803	787462	0.3	138.0
-p-na	mmol/l	42803	787462	0.4	139.0
-p-na	mmol/l	42803	787462	0.5	140.0
-p-na	mmol/l	42803	787462	0.6	140.0
-p-na	mmol/l	42803	787462	0.7	141.0
-p-na	mmol/l	42803	787462	0.8	142.0
-p-na	mmol/l	42803	787462	0.9	143.0
+p-na	mmol/l	42803	787463	0.1	134.0
+p-na	mmol/l	42803	787463	0.2	136.0
+p-na	mmol/l	42803	787463	0.3	138.0
+p-na	mmol/l	42803	787463	0.4	139.0
+p-na	mmol/l	42803	787463	0.5	140.0
+p-na	mmol/l	42803	787463	0.6	140.0
+p-na	mmol/l	42803	787463	0.7	141.0
+p-na	mmol/l	42803	787463	0.8	142.0
+p-na	mmol/l	42803	787463	0.9	143.0
 p-na-pa	mmol/l	16	20	0.1	136.0
 p-na-pa	mmol/l	16	20	0.2	138.0
 p-na-pa	mmol/l	16	20	0.3	140.0
@@ -29861,24 +29924,24 @@ p-tromboplastiiniaika,inr-tulostus	inr	783	5258	0.6	2.5
 p-tromboplastiiniaika,inr-tulostus	inr	783	5258	0.7	2.7
 p-tromboplastiiniaika,inr-tulostus	inr	783	5258	0.8	2.9
 p-tromboplastiiniaika,inr-tulostus	inr	783	5258	0.9	3.3
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikkã¶	9	19	0.1	1.1
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikkã¶	9	19	0.2	1.2
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikkã¶	9	19	0.3	1.7
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikkã¶	9	19	0.4	2.1
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikkã¶	9	19	0.5	2.4
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikkã¶	9	19	0.6	2.6
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikkã¶	9	19	0.7	2.9
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikkã¶	9	19	0.8	3.2
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikkã¶	9	19	0.9	3.6
-p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	10	11	0.1	1.0
-p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	10	11	0.2	1.0
-p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	10	11	0.3	1.0
-p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	10	11	0.4	1.0
-p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	10	11	0.5	1.1
-p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	10	11	0.6	1.1
-p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	10	11	0.7	1.2
-p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	10	11	0.8	1.2
-p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	10	11	0.9	2.0
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	12	24	0.1	1.0
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	12	24	0.2	1.1
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	12	24	0.3	1.4
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	12	24	0.4	1.9
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	12	24	0.5	2.2
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	12	24	0.6	2.5
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	12	24	0.7	2.7
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	12	24	0.8	3.1
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	12	24	0.9	3.5
+p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	11	12	0.1	1.0
+p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	11	12	0.2	1.0
+p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	11	12	0.3	1.0
+p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	11	12	0.4	1.0
+p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	11	12	0.5	1.1
+p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	11	12	0.6	1.1
+p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	11	12	0.7	1.2
+p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	11	12	0.8	1.3
+p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	11	12	0.9	2.1
 p-tromboplastiiniaika,normotest	%	11	13	0.1	46.0
 p-tromboplastiiniaika,normotest	%	11	13	0.2	66.0
 p-tromboplastiiniaika,normotest	%	11	13	0.3	74.0
@@ -32129,6 +32192,15 @@ proteiini	g	6	8	0.6	0.38
 proteiini	g	6	8	0.7	0.77
 proteiini	g	6	8	0.8	1.19
 proteiini	g	6	8	0.9	2.49
+proteiini,(kval),virtsasta,osatutk.		13	20	0.1	1.0
+proteiini,(kval),virtsasta,osatutk.		13	20	0.2	1.0
+proteiini,(kval),virtsasta,osatutk.		13	20	0.3	1.0
+proteiini,(kval),virtsasta,osatutk.		13	20	0.4	1.0
+proteiini,(kval),virtsasta,osatutk.		13	20	0.5	1.0
+proteiini,(kval),virtsasta,osatutk.		13	20	0.6	2.0
+proteiini,(kval),virtsasta,osatutk.		13	20	0.7	2.0
+proteiini,(kval),virtsasta,osatutk.		13	20	0.8	2.0
+proteiini,(kval),virtsasta,osatutk.		13	20	0.9	2.0
 proteiini,selkäydinnesteestä	g/l	11	12	0.1	0.27
 proteiini,selkäydinnesteestä	g/l	11	12	0.2	0.33
 proteiini,selkäydinnesteestä	g/l	11	12	0.3	0.36
@@ -33668,6 +33740,15 @@ s-adalimumabi	mg/l	6	7	0.6	9.7
 s-adalimumabi	mg/l	6	7	0.7	11.0
 s-adalimumabi	mg/l	6	7	0.8	12.0
 s-adalimumabi	mg/l	6	7	0.9	15.2
+s-adalimumabipitoisuusmääritys	mg/l	7	12	0.1	5.3
+s-adalimumabipitoisuusmääritys	mg/l	7	12	0.2	7.4
+s-adalimumabipitoisuusmääritys	mg/l	7	12	0.3	8.9
+s-adalimumabipitoisuusmääritys	mg/l	7	12	0.4	9.8
+s-adalimumabipitoisuusmääritys	mg/l	7	12	0.5	11.2
+s-adalimumabipitoisuusmääritys	mg/l	7	12	0.6	12.3
+s-adalimumabipitoisuusmääritys	mg/l	7	12	0.7	13.5
+s-adalimumabipitoisuusmääritys	mg/l	7	12	0.8	15.1
+s-adalimumabipitoisuusmääritys	mg/l	7	12	0.9	17.3
 s-adenabg	eiu	22	24	0.1	29.0
 s-adenabg	eiu	22	24	0.2	40.0
 s-adenabg	eiu	22	24	0.3	47.0
@@ -34010,15 +34091,15 @@ s-alat	iu/l	19	25	0.6	24.0
 s-alat	iu/l	19	25	0.7	28.0
 s-alat	iu/l	19	25	0.8	34.0
 s-alat	iu/l	19	25	0.9	56.0
-s-alat	u/l	13787	36740	0.1	14.0
-s-alat	u/l	13787	36740	0.2	17.0
-s-alat	u/l	13787	36740	0.3	20.0
-s-alat	u/l	13787	36740	0.4	23.0
-s-alat	u/l	13787	36740	0.5	26.0
-s-alat	u/l	13787	36740	0.6	30.0
-s-alat	u/l	13787	36740	0.7	35.0
-s-alat	u/l	13787	36740	0.8	43.0
-s-alat	u/l	13787	36740	0.9	57.0
+s-alat	u/l	13787	36741	0.1	14.0
+s-alat	u/l	13787	36741	0.2	17.0
+s-alat	u/l	13787	36741	0.3	20.0
+s-alat	u/l	13787	36741	0.4	23.0
+s-alat	u/l	13787	36741	0.5	26.0
+s-alat	u/l	13787	36741	0.6	30.0
+s-alat	u/l	13787	36741	0.7	35.0
+s-alat	u/l	13787	36741	0.8	43.0
+s-alat	u/l	13787	36741	0.9	57.0
 s-alat		60	77	0.1	14.0
 s-alat		60	77	0.2	17.0
 s-alat		60	77	0.3	21.0
@@ -35387,15 +35468,15 @@ s-borrabg	au/ml	178	224	0.6	38.4
 s-borrabg	au/ml	178	224	0.7	58.0
 s-borrabg	au/ml	178	224	0.8	89.0
 s-borrabg	au/ml	178	224	0.9	140.0
-s-borrabg	responseequivalent/ml	131	175	0.1	10.0
-s-borrabg	responseequivalent/ml	131	175	0.2	11.0
-s-borrabg	responseequivalent/ml	131	175	0.3	12.0
-s-borrabg	responseequivalent/ml	131	175	0.4	14.0
-s-borrabg	responseequivalent/ml	131	175	0.5	16.0
-s-borrabg	responseequivalent/ml	131	175	0.6	20.0
-s-borrabg	responseequivalent/ml	131	175	0.7	27.0
-s-borrabg	responseequivalent/ml	131	175	0.8	34.0
-s-borrabg	responseequivalent/ml	131	175	0.9	41.0
+s-borrabg	responseequivalent/ml	184	243	0.1	10.0
+s-borrabg	responseequivalent/ml	184	243	0.2	11.0
+s-borrabg	responseequivalent/ml	184	243	0.3	12.0
+s-borrabg	responseequivalent/ml	184	243	0.4	13.0
+s-borrabg	responseequivalent/ml	184	243	0.5	16.0
+s-borrabg	responseequivalent/ml	184	243	0.6	20.0
+s-borrabg	responseequivalent/ml	184	243	0.7	25.0
+s-borrabg	responseequivalent/ml	184	243	0.8	32.0
+s-borrabg	responseequivalent/ml	184	243	0.9	39.0
 s-borrabg	ru/ml	42	52	0.1	6.0
 s-borrabg	ru/ml	42	52	0.2	8.1
 s-borrabg	ru/ml	42	52	0.3	10.5
@@ -35423,15 +35504,15 @@ s-borrabm	au/ml	330	395	0.6	19.0
 s-borrabm	au/ml	330	395	0.7	24.6
 s-borrabm	au/ml	330	395	0.8	36.0
 s-borrabm	au/ml	330	395	0.9	57.2
-s-borrabm	responseequivalent/ml	216	278	0.1	10.0
-s-borrabm	responseequivalent/ml	216	278	0.2	10.0
-s-borrabm	responseequivalent/ml	216	278	0.3	11.0
-s-borrabm	responseequivalent/ml	216	278	0.4	12.0
-s-borrabm	responseequivalent/ml	216	278	0.5	13.0
-s-borrabm	responseequivalent/ml	216	278	0.6	14.0
-s-borrabm	responseequivalent/ml	216	278	0.7	16.0
-s-borrabm	responseequivalent/ml	216	278	0.8	19.0
-s-borrabm	responseequivalent/ml	216	278	0.9	25.0
+s-borrabm	responseequivalent/ml	313	402	0.1	10.0
+s-borrabm	responseequivalent/ml	313	402	0.2	10.0
+s-borrabm	responseequivalent/ml	313	402	0.3	11.0
+s-borrabm	responseequivalent/ml	313	402	0.4	12.0
+s-borrabm	responseequivalent/ml	313	402	0.5	13.0
+s-borrabm	responseequivalent/ml	313	402	0.6	14.0
+s-borrabm	responseequivalent/ml	313	402	0.7	16.0
+s-borrabm	responseequivalent/ml	313	402	0.8	19.0
+s-borrabm	responseequivalent/ml	313	402	0.9	24.0
 s-borrabm	ru/ml	192	225	0.1	3.3
 s-borrabm	ru/ml	192	225	0.2	4.6
 s-borrabm	ru/ml	192	225	0.3	6.0
@@ -37097,15 +37178,15 @@ s-dmklots	nmol/l	157	1576	0.6	986.0
 s-dmklots	nmol/l	157	1576	0.7	1141.0
 s-dmklots	nmol/l	157	1576	0.8	1337.0
 s-dmklots	nmol/l	157	1576	0.9	1634.0
-s-dmklots	umol/l	108	962	0.1	0.3
-s-dmklots	umol/l	108	962	0.2	0.4
-s-dmklots	umol/l	108	962	0.3	0.5
-s-dmklots	umol/l	108	962	0.4	0.6
-s-dmklots	umol/l	108	962	0.5	0.7
-s-dmklots	umol/l	108	962	0.6	0.8
-s-dmklots	umol/l	108	962	0.7	1.0
-s-dmklots	umol/l	108	962	0.8	1.2
-s-dmklots	umol/l	108	962	0.9	1.5
+s-dmklots	umol/l	109	971	0.1	0.3
+s-dmklots	umol/l	109	971	0.2	0.4
+s-dmklots	umol/l	109	971	0.3	0.5
+s-dmklots	umol/l	109	971	0.4	0.6
+s-dmklots	umol/l	109	971	0.5	0.7
+s-dmklots	umol/l	109	971	0.6	0.8
+s-dmklots	umol/l	109	971	0.7	1.0
+s-dmklots	umol/l	109	971	0.8	1.2
+s-dmklots	umol/l	109	971	0.9	1.5
 s-dna,natiivi,vasta-aineet	kiu/l	39	55	0.1	0.6
 s-dna,natiivi,vasta-aineet	kiu/l	39	55	0.2	0.8
 s-dna,natiivi,vasta-aineet	kiu/l	39	55	0.3	1.1
@@ -37331,15 +37412,15 @@ s-ebvnabg	u/ml	25	28	0.6	254.0
 s-ebvnabg	u/ml	25	28	0.7	340.0
 s-ebvnabg	u/ml	25	28	0.8	397.0
 s-ebvnabg	u/ml	25	28	0.9	490.0
-s-echiab.	od	6	7	0.1	0.0
-s-echiab.	od	6	7	0.2	0.0
-s-echiab.	od	6	7	0.3	0.0
-s-echiab.	od	6	7	0.4	0.0
-s-echiab.	od	6	7	0.5	0.0
-s-echiab.	od	6	7	0.6	0.0
-s-echiab.	od	6	7	0.7	0.0
-s-echiab.	od	6	7	0.8	0.0
-s-echiab.	od	6	7	0.9	0.41
+s-echiab.	od	7	7	0.1	0.0
+s-echiab.	od	7	7	0.2	0.0
+s-echiab.	od	7	7	0.3	0.0
+s-echiab.	od	7	7	0.4	0.0
+s-echiab.	od	7	7	0.5	0.0
+s-echiab.	od	7	7	0.6	0.0
+s-echiab.	od	7	7	0.7	0.0
+s-echiab.	od	7	7	0.8	0.0
+s-echiab.	od	7	7	0.9	0.41
 s-ecp	ug/l	199	507	0.1	6.8
 s-ecp	ug/l	199	507	0.2	9.5
 s-ecp	ug/l	199	507	0.3	12.0
@@ -37592,15 +37673,15 @@ s-evircf	titre	36	41	0.6	16.0
 s-evircf	titre	36	41	0.7	16.0
 s-evircf	titre	36	41	0.8	16.0
 s-evircf	titre	36	41	0.9	32.0
-s-fascab	od	11	12	0.1	0.0
-s-fascab	od	11	12	0.2	0.0
-s-fascab	od	11	12	0.3	0.0
-s-fascab	od	11	12	0.4	0.0
-s-fascab	od	11	12	0.5	0.0
-s-fascab	od	11	12	0.6	0.0
-s-fascab	od	11	12	0.7	0.0
-s-fascab	od	11	12	0.8	0.0
-s-fascab	od	11	12	0.9	0.0
+s-fascab	od	19	21	0.1	0.0
+s-fascab	od	19	21	0.2	0.0
+s-fascab	od	19	21	0.3	0.0
+s-fascab	od	19	21	0.4	0.0
+s-fascab	od	19	21	0.5	0.0
+s-fascab	od	19	21	0.6	0.0
+s-fascab	od	19	21	0.7	0.0
+s-fascab	od	19	21	0.8	0.0
+s-fascab	od	19	21	0.9	0.0
 s-fenyt	umol/l	45	145	0.1	16.0
 s-fenyt	umol/l	45	145	0.2	26.0
 s-fenyt	umol/l	45	145	0.3	34.0
@@ -37628,15 +37709,15 @@ s-fenyylialaniini	mmol/l	24	26	0.6	0.07
 s-fenyylialaniini	mmol/l	24	26	0.7	0.074
 s-fenyylialaniini	mmol/l	24	26	0.8	0.078
 s-fenyylialaniini	mmol/l	24	26	0.9	0.088
-s-ferrit	ug/l	10582	25654	0.1	14.0
-s-ferrit	ug/l	10582	25654	0.2	22.0
-s-ferrit	ug/l	10582	25654	0.3	30.9
-s-ferrit	ug/l	10582	25654	0.4	40.0
-s-ferrit	ug/l	10582	25654	0.5	51.0
-s-ferrit	ug/l	10582	25654	0.6	65.0
-s-ferrit	ug/l	10582	25654	0.7	85.3
-s-ferrit	ug/l	10582	25654	0.8	120.0
-s-ferrit	ug/l	10582	25654	0.9	194.0
+s-ferrit	ug/l	10583	25656	0.1	14.0
+s-ferrit	ug/l	10583	25656	0.2	22.0
+s-ferrit	ug/l	10583	25656	0.3	30.9
+s-ferrit	ug/l	10583	25656	0.4	40.0
+s-ferrit	ug/l	10583	25656	0.5	51.0
+s-ferrit	ug/l	10583	25656	0.6	65.0
+s-ferrit	ug/l	10583	25656	0.7	85.3
+s-ferrit	ug/l	10583	25656	0.8	120.0
+s-ferrit	ug/l	10583	25656	0.9	194.0
 s-ferrit		57	78	0.1	6.0
 s-ferrit		57	78	0.2	8.0
 s-ferrit		57	78	0.3	10.0
@@ -37691,15 +37772,24 @@ s-fibrilla	u/ml	14	15	0.6	2.0
 s-fibrilla	u/ml	14	15	0.7	2.0
 s-fibrilla	u/ml	14	15	0.8	2.0
 s-fibrilla	u/ml	14	15	0.9	3.0
-s-filaab.	od	9	10	0.1	0.0
-s-filaab.	od	9	10	0.2	0.0
-s-filaab.	od	9	10	0.3	0.0
-s-filaab.	od	9	10	0.4	0.0
-s-filaab.	od	9	10	0.5	0.0
-s-filaab.	od	9	10	0.6	0.0
-s-filaab.	od	9	10	0.7	0.0
-s-filaab.	od	9	10	0.8	0.0
-s-filaab.	od	9	10	0.9	0.37
+s-filaab	od	7	8	0.1	0.0
+s-filaab	od	7	8	0.2	0.0
+s-filaab	od	7	8	0.3	0.0
+s-filaab	od	7	8	0.4	0.0
+s-filaab	od	7	8	0.5	0.0
+s-filaab	od	7	8	0.6	0.0
+s-filaab	od	7	8	0.7	0.0
+s-filaab	od	7	8	0.8	0.0
+s-filaab	od	7	8	0.9	0.0
+s-filaab.	od	13	15	0.1	0.0
+s-filaab.	od	13	15	0.2	0.0
+s-filaab.	od	13	15	0.3	0.0
+s-filaab.	od	13	15	0.4	0.0
+s-filaab.	od	13	15	0.5	0.0
+s-filaab.	od	13	15	0.6	0.0
+s-filaab.	od	13	15	0.7	0.0
+s-filaab.	od	13	15	0.8	0.0
+s-filaab.	od	13	15	0.9	0.36
 s-fit/pgf		12	16	0.1	6.0
 s-fit/pgf		12	16	0.2	9.0
 s-fit/pgf		12	16	0.3	18.0
@@ -38105,15 +38195,15 @@ s-gt	iu/l	17	21	0.6	27.0
 s-gt	iu/l	17	21	0.7	34.0
 s-gt	iu/l	17	21	0.8	45.0
 s-gt	iu/l	17	21	0.9	90.0
-s-gt	u/l	10035	19506	0.1	13.0
-s-gt	u/l	10035	19506	0.2	16.0
-s-gt	u/l	10035	19506	0.3	19.0
-s-gt	u/l	10035	19506	0.4	22.0
-s-gt	u/l	10035	19506	0.5	27.0
-s-gt	u/l	10035	19506	0.6	33.0
-s-gt	u/l	10035	19506	0.7	41.0
-s-gt	u/l	10035	19506	0.8	55.0
-s-gt	u/l	10035	19506	0.9	85.0
+s-gt	u/l	10036	19506	0.1	13.0
+s-gt	u/l	10036	19506	0.2	16.0
+s-gt	u/l	10036	19506	0.3	19.0
+s-gt	u/l	10036	19506	0.4	22.0
+s-gt	u/l	10036	19506	0.5	27.0
+s-gt	u/l	10036	19506	0.6	33.0
+s-gt	u/l	10036	19506	0.7	41.0
+s-gt	u/l	10036	19506	0.8	55.0
+s-gt	u/l	10036	19506	0.9	85.0
 s-gt		58	71	0.1	12.0
 s-gt		58	71	0.2	16.0
 s-gt		58	71	0.3	19.0
@@ -38843,15 +38933,15 @@ s-ica-vieri	mmol/l	6	7	0.6	1.21
 s-ica-vieri	mmol/l	6	7	0.7	1.22
 s-ica-vieri	mmol/l	6	7	0.8	1.24
 s-ica-vieri	mmol/l	6	7	0.9	1.28
-s-ictp	ug/l	59	82	0.1	2.7
-s-ictp	ug/l	59	82	0.2	3.3
-s-ictp	ug/l	59	82	0.3	3.8
-s-ictp	ug/l	59	82	0.4	4.4
-s-ictp	ug/l	59	82	0.5	4.9
-s-ictp	ug/l	59	82	0.6	5.8
-s-ictp	ug/l	59	82	0.7	6.6
-s-ictp	ug/l	59	82	0.8	8.1
-s-ictp	ug/l	59	82	0.9	11.8
+s-ictp	ug/l	61	85	0.1	2.7
+s-ictp	ug/l	61	85	0.2	3.3
+s-ictp	ug/l	61	85	0.3	3.8
+s-ictp	ug/l	61	85	0.4	4.4
+s-ictp	ug/l	61	85	0.5	4.9
+s-ictp	ug/l	61	85	0.6	5.8
+s-ictp	ug/l	61	85	0.7	6.6
+s-ictp	ug/l	61	85	0.8	8.1
+s-ictp	ug/l	61	85	0.9	11.3
 s-ifx	mg/l	39	129	0.1	2.1
 s-ifx	mg/l	39	129	0.2	3.7
 s-ifx	mg/l	39	129	0.3	4.8
@@ -39347,15 +39437,15 @@ s-infbcf	titre	51	59	0.6	16.0
 s-infbcf	titre	51	59	0.7	16.0
 s-infbcf	titre	51	59	0.8	16.0
 s-infbcf	titre	51	59	0.9	32.0
-s-infli	mg/l	144	471	0.1	2.4
-s-infli	mg/l	144	471	0.2	4.3
-s-infli	mg/l	144	471	0.3	5.88
-s-infli	mg/l	144	471	0.4	7.34
-s-infli	mg/l	144	471	0.5	9.0
-s-infli	mg/l	144	471	0.6	10.92
-s-infli	mg/l	144	471	0.7	12.8
-s-infli	mg/l	144	471	0.8	15.48
-s-infli	mg/l	144	471	0.9	20.52
+s-infli	mg/l	145	474	0.1	2.4
+s-infli	mg/l	145	474	0.2	4.3
+s-infli	mg/l	145	474	0.3	5.88
+s-infli	mg/l	145	474	0.4	7.39
+s-infli	mg/l	145	474	0.5	9.0
+s-infli	mg/l	145	474	0.6	10.92
+s-infli	mg/l	145	474	0.7	12.84
+s-infli	mg/l	145	474	0.8	15.48
+s-infli	mg/l	145	474	0.9	20.6
 s-infli	ug/l	6	9	0.1	2.1
 s-infli	ug/l	6	9	0.2	3.6
 s-infli	ug/l	6	9	0.3	4.7
@@ -39968,15 +40058,15 @@ s-klotsa	nmol/l	275	4424	0.6	1734.0
 s-klotsa	nmol/l	275	4424	0.7	1981.0
 s-klotsa	nmol/l	275	4424	0.8	2300.0
 s-klotsa	nmol/l	275	4424	0.9	2780.0
-s-klotsa	umol/l	118	1085	0.1	0.5
-s-klotsa	umol/l	118	1085	0.2	0.7
-s-klotsa	umol/l	118	1085	0.3	0.9
-s-klotsa	umol/l	118	1085	0.4	1.1
-s-klotsa	umol/l	118	1085	0.5	1.3
-s-klotsa	umol/l	118	1085	0.6	1.5
-s-klotsa	umol/l	118	1085	0.7	1.8
-s-klotsa	umol/l	118	1085	0.8	2.0
-s-klotsa	umol/l	118	1085	0.9	2.5
+s-klotsa	umol/l	119	1093	0.1	0.5
+s-klotsa	umol/l	119	1093	0.2	0.7
+s-klotsa	umol/l	119	1093	0.3	0.9
+s-klotsa	umol/l	119	1093	0.4	1.1
+s-klotsa	umol/l	119	1093	0.5	1.3
+s-klotsa	umol/l	119	1093	0.6	1.5
+s-klotsa	umol/l	119	1093	0.7	1.8
+s-klotsa	umol/l	119	1093	0.8	2.0
+s-klotsa	umol/l	119	1093	0.9	2.5
 s-klotsapiini	nmol/l	47	261	0.1	643.0
 s-klotsapiini	nmol/l	47	261	0.2	919.0
 s-klotsapiini	nmol/l	47	261	0.3	1160.0
@@ -40130,24 +40220,24 @@ s-kokonaisrasvahapot	mmol/l	24	26	0.6	13.4
 s-kokonaisrasvahapot	mmol/l	24	26	0.7	14.0
 s-kokonaisrasvahapot	mmol/l	24	26	0.8	14.7
 s-kokonaisrasvahapot	mmol/l	24	26	0.9	16.3
-s-kol	mmol/l	4219	5485	0.1	3.5
-s-kol	mmol/l	4219	5485	0.2	3.9
-s-kol	mmol/l	4219	5485	0.3	4.2
-s-kol	mmol/l	4219	5485	0.4	4.5
-s-kol	mmol/l	4219	5485	0.5	4.8
-s-kol	mmol/l	4219	5485	0.6	5.0
-s-kol	mmol/l	4219	5485	0.7	5.3
-s-kol	mmol/l	4219	5485	0.8	5.7
-s-kol	mmol/l	4219	5485	0.9	6.1
-s-kol-hdl	mmol/l	4210	5533	0.1	1.0
-s-kol-hdl	mmol/l	4210	5533	0.2	1.1
-s-kol-hdl	mmol/l	4210	5533	0.3	1.2
-s-kol-hdl	mmol/l	4210	5533	0.4	1.3
-s-kol-hdl	mmol/l	4210	5533	0.5	1.4
-s-kol-hdl	mmol/l	4210	5533	0.6	1.5
-s-kol-hdl	mmol/l	4210	5533	0.7	1.6
-s-kol-hdl	mmol/l	4210	5533	0.8	1.77
-s-kol-hdl	mmol/l	4210	5533	0.9	2.0
+s-kol	mmol/l	4219	5486	0.1	3.5
+s-kol	mmol/l	4219	5486	0.2	3.9
+s-kol	mmol/l	4219	5486	0.3	4.2
+s-kol	mmol/l	4219	5486	0.4	4.5
+s-kol	mmol/l	4219	5486	0.5	4.8
+s-kol	mmol/l	4219	5486	0.6	5.0
+s-kol	mmol/l	4219	5486	0.7	5.3
+s-kol	mmol/l	4219	5486	0.8	5.7
+s-kol	mmol/l	4219	5486	0.9	6.1
+s-kol-hdl	mmol/l	4211	5534	0.1	1.0
+s-kol-hdl	mmol/l	4211	5534	0.2	1.1
+s-kol-hdl	mmol/l	4211	5534	0.3	1.2
+s-kol-hdl	mmol/l	4211	5534	0.4	1.3
+s-kol-hdl	mmol/l	4211	5534	0.5	1.4
+s-kol-hdl	mmol/l	4211	5534	0.6	1.5
+s-kol-hdl	mmol/l	4211	5534	0.7	1.6
+s-kol-hdl	mmol/l	4211	5534	0.8	1.77
+s-kol-hdl	mmol/l	4211	5534	0.9	2.0
 s-kol-ldl	mmol/l	4059	5112	0.1	1.7
 s-kol-ldl	mmol/l	4059	5112	0.2	2.1
 s-kol-ldl	mmol/l	4059	5112	0.3	2.3
@@ -40517,15 +40607,15 @@ s-lam-ex		12	16	0.6	19.9
 s-lam-ex		12	16	0.7	30.4
 s-lam-ex		12	16	0.8	49.5
 s-lam-ex		12	16	0.9	186.0
-s-lamotri	umol/l	128	274	0.1	5.1
-s-lamotri	umol/l	128	274	0.2	7.8
-s-lamotri	umol/l	128	274	0.3	10.0
-s-lamotri	umol/l	128	274	0.4	12.7
-s-lamotri	umol/l	128	274	0.5	15.2
-s-lamotri	umol/l	128	274	0.6	18.0
-s-lamotri	umol/l	128	274	0.7	22.0
-s-lamotri	umol/l	128	274	0.8	26.8
-s-lamotri	umol/l	128	274	0.9	34.0
+s-lamotri	umol/l	129	275	0.1	5.1
+s-lamotri	umol/l	129	275	0.2	7.8
+s-lamotri	umol/l	129	275	0.3	10.0
+s-lamotri	umol/l	129	275	0.4	12.8
+s-lamotri	umol/l	129	275	0.5	15.2
+s-lamotri	umol/l	129	275	0.6	18.0
+s-lamotri	umol/l	129	275	0.7	22.0
+s-lamotri	umol/l	129	275	0.8	26.8
+s-lamotri	umol/l	129	275	0.9	34.0
 s-lamotri		16	28	0.1	5.1
 s-lamotri		16	28	0.2	7.8
 s-lamotri		16	28	0.3	9.4
@@ -41822,24 +41912,15 @@ s-osacdtr		36	42	0.6	2.69
 s-osacdtr		36	42	0.7	2.84
 s-osacdtr		36	42	0.8	2.98
 s-osacdtr		36	42	0.9	3.21
-s-osmol	mo/kgh2o	16	21	0.1	254.0
-s-osmol	mo/kgh2o	16	21	0.2	260.0
-s-osmol	mo/kgh2o	16	21	0.3	266.0
-s-osmol	mo/kgh2o	16	21	0.4	271.0
-s-osmol	mo/kgh2o	16	21	0.5	276.0
-s-osmol	mo/kgh2o	16	21	0.6	285.0
-s-osmol	mo/kgh2o	16	21	0.7	290.0
-s-osmol	mo/kgh2o	16	21	0.8	297.0
-s-osmol	mo/kgh2o	16	21	0.9	309.0
-s-osmol	mosm/kgh2o	371	547	0.1	254.0
-s-osmol	mosm/kgh2o	371	547	0.2	264.0
-s-osmol	mosm/kgh2o	371	547	0.3	272.0
-s-osmol	mosm/kgh2o	371	547	0.4	279.0
-s-osmol	mosm/kgh2o	371	547	0.5	285.0
-s-osmol	mosm/kgh2o	371	547	0.6	289.0
-s-osmol	mosm/kgh2o	371	547	0.7	292.0
-s-osmol	mosm/kgh2o	371	547	0.8	296.0
-s-osmol	mosm/kgh2o	371	547	0.9	302.0
+s-osmol	mosm/kgh2o	386	569	0.1	254.0
+s-osmol	mosm/kgh2o	386	569	0.2	264.0
+s-osmol	mosm/kgh2o	386	569	0.3	272.0
+s-osmol	mosm/kgh2o	386	569	0.4	279.0
+s-osmol	mosm/kgh2o	386	569	0.5	285.0
+s-osmol	mosm/kgh2o	386	569	0.6	289.0
+s-osmol	mosm/kgh2o	386	569	0.7	292.0
+s-osmol	mosm/kgh2o	386	569	0.8	296.0
+s-osmol	mosm/kgh2o	386	569	0.9	302.0
 s-osmol		56	65	0.1	255.0
 s-osmol		56	65	0.2	263.0
 s-osmol		56	65	0.3	267.0
@@ -42065,6 +42146,15 @@ s-pct		9	11	0.6	23.7
 s-pct		9	11	0.7	28.7
 s-pct		9	11	0.8	42.9
 s-pct		9	11	0.9	69.5
+s-pemfiab	ru/ml	6	9	0.1	25.0
+s-pemfiab	ru/ml	6	9	0.2	31.0
+s-pemfiab	ru/ml	6	9	0.3	36.0
+s-pemfiab	ru/ml	6	9	0.4	49.0
+s-pemfiab	ru/ml	6	9	0.5	60.0
+s-pemfiab	ru/ml	6	9	0.6	74.0
+s-pemfiab	ru/ml	6	9	0.7	96.0
+s-pemfiab	ru/ml	6	9	0.8	120.0
+s-pemfiab	ru/ml	6	9	0.9	150.0
 s-pemfiab	u/ml	59	134	0.1	9.0
 s-pemfiab	u/ml	59	134	0.2	11.0
 s-pemfiab	u/ml	59	134	0.3	14.0
@@ -43721,24 +43811,24 @@ s-scc-ag	ug/l	51	100	0.6	2.0
 s-scc-ag	ug/l	51	100	0.7	2.5
 s-scc-ag	ug/l	51	100	0.8	3.6
 s-scc-ag	ug/l	51	100	0.9	6.4
-s-schiaab	od	11	12	0.1	0.0
-s-schiaab	od	11	12	0.2	0.0
-s-schiaab	od	11	12	0.3	0.0
-s-schiaab	od	11	12	0.4	0.0
-s-schiaab	od	11	12	0.5	0.0
-s-schiaab	od	11	12	0.6	0.0
-s-schiaab	od	11	12	0.7	0.0
-s-schiaab	od	11	12	0.8	0.0
-s-schiaab	od	11	12	0.9	0.01
-s-schimab	od	12	12	0.1	0.0
-s-schimab	od	12	12	0.2	0.0
-s-schimab	od	12	12	0.3	0.0
-s-schimab	od	12	12	0.4	0.0
-s-schimab	od	12	12	0.5	0.0
-s-schimab	od	12	12	0.6	0.0
-s-schimab	od	12	12	0.7	0.0
-s-schimab	od	12	12	0.8	0.0
-s-schimab	od	12	12	0.9	0.15
+s-schiaab	od	20	21	0.1	0.0
+s-schiaab	od	20	21	0.2	0.0
+s-schiaab	od	20	21	0.3	0.0
+s-schiaab	od	20	21	0.4	0.0
+s-schiaab	od	20	21	0.5	0.0
+s-schiaab	od	20	21	0.6	0.0
+s-schiaab	od	20	21	0.7	0.0
+s-schiaab	od	20	21	0.8	0.0
+s-schiaab	od	20	21	0.9	0.0
+s-schimab	od	20	21	0.1	0.0
+s-schimab	od	20	21	0.2	0.0
+s-schimab	od	20	21	0.3	0.0
+s-schimab	od	20	21	0.4	0.0
+s-schimab	od	20	21	0.5	0.0
+s-schimab	od	20	21	0.6	0.0
+s-schimab	od	20	21	0.7	0.0
+s-schimab	od	20	21	0.8	0.0
+s-schimab	od	20	21	0.9	0.0
 s-scl70-ab	u/ml	9	12	0.1	0.7
 s-scl70-ab	u/ml	9	12	0.2	0.8
 s-scl70-ab	u/ml	9	12	0.3	0.9
@@ -44198,15 +44288,15 @@ s-strdnab	u/ml	11	13	0.6	233.0
 s-strdnab	u/ml	11	13	0.7	312.0
 s-strdnab	u/ml	11	13	0.8	467.0
 s-strdnab	u/ml	11	13	0.9	717.0
-s-stroab	od	11	12	0.1	0.0
-s-stroab	od	11	12	0.2	0.0
-s-stroab	od	11	12	0.3	0.0
-s-stroab	od	11	12	0.4	0.0
-s-stroab	od	11	12	0.5	0.0
-s-stroab	od	11	12	0.6	0.0
-s-stroab	od	11	12	0.7	0.0
-s-stroab	od	11	12	0.8	0.0
-s-stroab	od	11	12	0.9	0.4
+s-stroab	od	19	21	0.1	0.0
+s-stroab	od	19	21	0.2	0.0
+s-stroab	od	19	21	0.3	0.0
+s-stroab	od	19	21	0.4	0.0
+s-stroab	od	19	21	0.5	0.0
+s-stroab	od	19	21	0.6	0.0
+s-stroab	od	19	21	0.7	0.0
+s-stroab	od	19	21	0.8	0.0
+s-stroab	od	19	21	0.9	0.39
 s-sukupuolihormonejasitovaglobuliini	nmol/l	37	56	0.1	16.0
 s-sukupuolihormonejasitovaglobuliini	nmol/l	37	56	0.2	21.0
 s-sukupuolihormonejasitovaglobuliini	nmol/l	37	56	0.3	26.0
@@ -44765,15 +44855,24 @@ s-tob	mg/l	33	83	0.6	1.3
 s-tob	mg/l	33	83	0.7	1.5
 s-tob	mg/l	33	83	0.8	1.9
 s-tob	mg/l	33	83	0.9	2.9
-s-tocaab.	od	9	10	0.1	0.0
-s-tocaab.	od	9	10	0.2	0.0
-s-tocaab.	od	9	10	0.3	0.0
-s-tocaab.	od	9	10	0.4	0.0
-s-tocaab.	od	9	10	0.5	0.0
-s-tocaab.	od	9	10	0.6	0.0
-s-tocaab.	od	9	10	0.7	0.0
-s-tocaab.	od	9	10	0.8	0.0
-s-tocaab.	od	9	10	0.9	0.0
+s-tocaab	od	7	8	0.1	0.0
+s-tocaab	od	7	8	0.2	0.0
+s-tocaab	od	7	8	0.3	0.0
+s-tocaab	od	7	8	0.4	0.0
+s-tocaab	od	7	8	0.5	0.0
+s-tocaab	od	7	8	0.6	0.0
+s-tocaab	od	7	8	0.7	0.0
+s-tocaab	od	7	8	0.8	0.0
+s-tocaab	od	7	8	0.9	0.0
+s-tocaab.	od	13	15	0.1	0.0
+s-tocaab.	od	13	15	0.2	0.0
+s-tocaab.	od	13	15	0.3	0.0
+s-tocaab.	od	13	15	0.4	0.0
+s-tocaab.	od	13	15	0.5	0.0
+s-tocaab.	od	13	15	0.6	0.0
+s-tocaab.	od	13	15	0.7	0.0
+s-tocaab.	od	13	15	0.8	0.0
+s-tocaab.	od	13	15	0.9	0.0
 s-tomaate	u/ml	16	17	0.1	0.0
 s-tomaate	u/ml	16	17	0.2	0.01
 s-tomaate	u/ml	16	17	0.3	0.01
@@ -44855,15 +44954,15 @@ s-tpoab	iu/ml	908	1090	0.6	100.0
 s-tpoab	iu/ml	908	1090	0.7	190.0
 s-tpoab	iu/ml	908	1090	0.8	350.0
 s-tpoab	iu/ml	908	1090	0.9	630.0
-s-tpoab	u/ml	465	528	0.1	2.0
-s-tpoab	u/ml	465	528	0.2	7.8
-s-tpoab	u/ml	465	528	0.3	21.0
-s-tpoab	u/ml	465	528	0.4	32.0
-s-tpoab	u/ml	465	528	0.5	37.0
-s-tpoab	u/ml	465	528	0.6	47.0
-s-tpoab	u/ml	465	528	0.7	90.0
-s-tpoab	u/ml	465	528	0.8	214.0
-s-tpoab	u/ml	465	528	0.9	479.0
+s-tpoab	u/ml	466	529	0.1	2.0
+s-tpoab	u/ml	466	529	0.2	7.6
+s-tpoab	u/ml	466	529	0.3	20.4
+s-tpoab	u/ml	466	529	0.4	32.0
+s-tpoab	u/ml	466	529	0.5	37.0
+s-tpoab	u/ml	466	529	0.6	47.0
+s-tpoab	u/ml	466	529	0.7	90.0
+s-tpoab	u/ml	466	529	0.8	214.0
+s-tpoab	u/ml	466	529	0.9	478.2
 s-tputree	u/ml	8	8	0.1	0.0
 s-tputree	u/ml	8	8	0.2	0.0
 s-tputree	u/ml	8	8	0.3	0.0
@@ -44936,15 +45035,24 @@ s-triglyseriditosatutkimus	mmol/l	15	21	0.6	1.6
 s-triglyseriditosatutkimus	mmol/l	15	21	0.7	2.0
 s-triglyseriditosatutkimus	mmol/l	15	21	0.8	2.5
 s-triglyseriditosatutkimus	mmol/l	15	21	0.9	3.3
-s-trspab.	od	9	10	0.1	0.0
-s-trspab.	od	9	10	0.2	0.0
-s-trspab.	od	9	10	0.3	0.0
-s-trspab.	od	9	10	0.4	0.0
-s-trspab.	od	9	10	0.5	0.0
-s-trspab.	od	9	10	0.6	0.0
-s-trspab.	od	9	10	0.7	0.0
-s-trspab.	od	9	10	0.8	0.0
-s-trspab.	od	9	10	0.9	0.0
+s-trspab	od	7	7	0.1	0.0
+s-trspab	od	7	7	0.2	0.0
+s-trspab	od	7	7	0.3	0.0
+s-trspab	od	7	7	0.4	0.0
+s-trspab	od	7	7	0.5	0.0
+s-trspab	od	7	7	0.6	0.0
+s-trspab	od	7	7	0.7	0.0
+s-trspab	od	7	7	0.8	0.0
+s-trspab	od	7	7	0.9	0.0
+s-trspab.	od	13	15	0.1	0.0
+s-trspab.	od	13	15	0.2	0.0
+s-trspab.	od	13	15	0.3	0.0
+s-trspab.	od	13	15	0.4	0.0
+s-trspab.	od	13	15	0.5	0.0
+s-trspab.	od	13	15	0.6	0.0
+s-trspab.	od	13	15	0.7	0.0
+s-trspab.	od	13	15	0.8	0.0
+s-trspab.	od	13	15	0.9	0.0
 s-trviabe		6	6	0.1	0.0
 s-trviabe		6	6	0.2	0.0
 s-trviabe		6	6	0.3	0.0
@@ -45109,13 +45217,13 @@ s-ttgaba	eliau/ml	258	271	0.8	1.3
 s-ttgaba	eliau/ml	258	271	0.9	2.1
 s-ttgaba	form	15	15	0.1	0.2
 s-ttgaba	form	15	15	0.2	0.3
-s-ttgaba	form	15	15	0.3	0.3
+s-ttgaba	form	15	15	0.3	0.4
 s-ttgaba	form	15	15	0.4	0.5
-s-ttgaba	form	15	15	0.5	0.5
+s-ttgaba	form	15	15	0.5	0.6
 s-ttgaba	form	15	15	0.6	0.6
 s-ttgaba	form	15	15	0.7	0.7
-s-ttgaba	form	15	15	0.8	0.9
-s-ttgaba	form	15	15	0.9	1.7
+s-ttgaba	form	15	15	0.8	1.0
+s-ttgaba	form	15	15	0.9	2.1
 s-ttgaba	u/ml	3767	4911	0.1	0.2
 s-ttgaba	u/ml	3767	4911	0.2	0.3
 s-ttgaba	u/ml	3767	4911	0.3	0.4
@@ -45212,7 +45320,7 @@ s-tyglab	u/ml	53	109	0.3	3.0
 s-tyglab	u/ml	53	109	0.4	5.5
 s-tyglab	u/ml	53	109	0.5	12.5
 s-tyglab	u/ml	53	109	0.6	22.1
-s-tyglab	u/ml	53	109	0.7	35.5
+s-tyglab	u/ml	53	109	0.7	36.0
 s-tyglab	u/ml	53	109	0.8	78.0
 s-tyglab	u/ml	53	109	0.9	160.0
 s-tyglab		11	16	0.1	12.0
@@ -45818,6 +45926,15 @@ s-yerp3ab	titre	7	7	0.6	80.0
 s-yerp3ab	titre	7	7	0.7	80.0
 s-yerp3ab	titre	7	7	0.8	80.0
 s-yerp3ab	titre	7	7	0.9	160.0
+s-yersabg	responseequivalent	6	7	0.1	9.0
+s-yersabg	responseequivalent	6	7	0.2	10.0
+s-yersabg	responseequivalent	6	7	0.3	11.0
+s-yersabg	responseequivalent	6	7	0.4	12.0
+s-yersabg	responseequivalent	6	7	0.5	12.0
+s-yersabg	responseequivalent	6	7	0.6	14.0
+s-yersabg	responseequivalent	6	7	0.7	15.0
+s-yersabg	responseequivalent	6	7	0.8	19.0
+s-yersabg	responseequivalent	6	7	0.9	26.0
 s-zn	umol/l	46	58	0.1	10.0
 s-zn	umol/l	46	58	0.2	10.6
 s-zn	umol/l	46	58	0.3	11.0
@@ -47591,15 +47708,15 @@ u-al	umol/l	6	8	0.6	0.35
 u-al	umol/l	6	8	0.7	0.43
 u-al	umol/l	6	8	0.8	0.7
 u-al	umol/l	6	8	0.9	1.7
-u-alb	mg/l	10446	33260	0.1	3.4
-u-alb	mg/l	10446	33260	0.2	5.0
-u-alb	mg/l	10446	33260	0.3	6.0
-u-alb	mg/l	10446	33260	0.4	8.0
-u-alb	mg/l	10446	33260	0.5	12.0
-u-alb	mg/l	10446	33260	0.6	19.7
-u-alb	mg/l	10446	33260	0.7	36.6
-u-alb	mg/l	10446	33260	0.8	84.0
-u-alb	mg/l	10446	33260	0.9	276.0
+u-alb	mg/l	10446	33261	0.1	3.4
+u-alb	mg/l	10446	33261	0.2	5.0
+u-alb	mg/l	10446	33261	0.3	6.0
+u-alb	mg/l	10446	33261	0.4	8.0
+u-alb	mg/l	10446	33261	0.5	12.0
+u-alb	mg/l	10446	33261	0.6	19.7
+u-alb	mg/l	10446	33261	0.7	36.6
+u-alb	mg/l	10446	33261	0.8	84.0
+u-alb	mg/l	10446	33261	0.9	276.0
 u-alb-mi	mg/l	278	748	0.1	3.0
 u-alb-mi	mg/l	278	748	0.2	4.0
 u-alb-mi	mg/l	278	748	0.3	5.1
@@ -47609,15 +47726,15 @@ u-alb-mi	mg/l	278	748	0.6	17.0
 u-alb-mi	mg/l	278	748	0.7	32.0
 u-alb-mi	mg/l	278	748	0.8	75.2
 u-alb-mi	mg/l	278	748	0.9	290.0
-u-alb-o	estimate	4951	16391	0.1	0.0
-u-alb-o	estimate	4951	16391	0.2	0.0
-u-alb-o	estimate	4951	16391	0.3	0.0
-u-alb-o	estimate	4951	16391	0.4	0.0
-u-alb-o	estimate	4951	16391	0.5	0.0
-u-alb-o	estimate	4951	16391	0.6	0.0
-u-alb-o	estimate	4951	16391	0.7	0.0
-u-alb-o	estimate	4951	16391	0.8	0.0
-u-alb-o	estimate	4951	16391	0.9	0.0
+u-alb-o	estimate	5301	18089	0.1	0.0
+u-alb-o	estimate	5301	18089	0.2	0.0
+u-alb-o	estimate	5301	18089	0.3	0.0
+u-alb-o	estimate	5301	18089	0.4	0.0
+u-alb-o	estimate	5301	18089	0.5	0.0
+u-alb-o	estimate	5301	18089	0.6	0.0
+u-alb-o	estimate	5301	18089	0.7	0.0
+u-alb-o	estimate	5301	18089	0.8	0.0
+u-alb-o	estimate	5301	18089	0.9	0.0
 u-alb-o	form	18	28	0.1	0.0
 u-alb-o	form	18	28	0.2	0.0
 u-alb-o	form	18	28	0.3	0.0
@@ -47708,6 +47825,15 @@ u-albkrea		235	405	0.6	5.0
 u-albkrea		235	405	0.7	7.9
 u-albkrea		235	405	0.8	14.5
 u-albkrea		235	405	0.9	37.6
+u-albstix		19	23	0.1	1.0
+u-albstix		19	23	0.2	1.0
+u-albstix		19	23	0.3	1.0
+u-albstix		19	23	0.4	1.0
+u-albstix		19	23	0.5	2.0
+u-albstix		19	23	0.6	2.0
+u-albstix		19	23	0.7	2.0
+u-albstix		19	23	0.8	3.0
+u-albstix		19	23	0.9	5.0
 u-albumiini	mg/l	1742	2882	0.1	4.0
 u-albumiini	mg/l	1742	2882	0.2	5.0
 u-albumiini	mg/l	1742	2882	0.3	6.0
@@ -47726,6 +47852,15 @@ u-albumiini(kval)	estimate	970	1898	0.6	0.0
 u-albumiini(kval)	estimate	970	1898	0.7	0.0
 u-albumiini(kval)	estimate	970	1898	0.8	0.0
 u-albumiini(kval)	estimate	970	1898	0.9	0.0
+u-albumiini(kval)		223	385	0.1	1.0
+u-albumiini(kval)		223	385	0.2	1.0
+u-albumiini(kval)		223	385	0.3	1.0
+u-albumiini(kval)		223	385	0.4	1.0
+u-albumiini(kval)		223	385	0.5	1.0
+u-albumiini(kval)		223	385	0.6	1.0
+u-albumiini(kval)		223	385	0.7	2.0
+u-albumiini(kval)		223	385	0.8	2.0
+u-albumiini(kval)		223	385	0.9	2.0
 u-albumiini,kval.	estimate	7	9	0.1	0.0
 u-albumiini,kval.	estimate	7	9	0.2	0.0
 u-albumiini,kval.	estimate	7	9	0.3	0.0
@@ -47807,15 +47942,15 @@ u-amylp	u/l	11	11	0.6	174.0
 u-amylp	u/l	11	11	0.7	251.0
 u-amylp	u/l	11	11	0.8	349.0
 u-amylp	u/l	11	11	0.9	558.0
-u-annat	/sunf	7	10	0.1	0.0
-u-annat	/sunf	7	10	0.2	0.0
-u-annat	/sunf	7	10	0.3	0.0
-u-annat	/sunf	7	10	0.4	0.0
-u-annat	/sunf	7	10	0.5	0.0
-u-annat	/sunf	7	10	0.6	0.0
-u-annat	/sunf	7	10	0.7	0.0
-u-annat	/sunf	7	10	0.8	0.0
-u-annat	/sunf	7	10	0.9	0.0
+u-annat	u/field	7	10	0.1	0.0
+u-annat	u/field	7	10	0.2	0.0
+u-annat	u/field	7	10	0.3	0.0
+u-annat	u/field	7	10	0.4	0.0
+u-annat	u/field	7	10	0.5	0.0
+u-annat	u/field	7	10	0.6	0.0
+u-annat	u/field	7	10	0.7	0.0
+u-annat	u/field	7	10	0.8	0.0
+u-annat	u/field	7	10	0.9	0.0
 u-asetoniaineet(kval)	estimate	1325	2797	0.1	0.0
 u-asetoniaineet(kval)	estimate	1325	2797	0.2	0.0
 u-asetoniaineet(kval)	estimate	1325	2797	0.3	0.0
@@ -47825,6 +47960,15 @@ u-asetoniaineet(kval)	estimate	1325	2797	0.6	0.0
 u-asetoniaineet(kval)	estimate	1325	2797	0.7	0.0
 u-asetoniaineet(kval)	estimate	1325	2797	0.8	0.0
 u-asetoniaineet(kval)	estimate	1325	2797	0.9	0.0
+u-asetoniaineet(kval)		69	75	0.1	1.0
+u-asetoniaineet(kval)		69	75	0.2	1.0
+u-asetoniaineet(kval)		69	75	0.3	1.0
+u-asetoniaineet(kval)		69	75	0.4	1.0
+u-asetoniaineet(kval)		69	75	0.5	1.0
+u-asetoniaineet(kval)		69	75	0.6	1.0
+u-asetoniaineet(kval)		69	75	0.7	2.0
+u-asetoniaineet(kval)		69	75	0.8	2.0
+u-asetoniaineet(kval)		69	75	0.9	2.0
 u-b2miglo	mg/l	10	15	0.1	0.04
 u-b2miglo	mg/l	10	15	0.2	0.08
 u-b2miglo	mg/l	10	15	0.3	0.13
@@ -47852,24 +47996,24 @@ u-bakt	e6/l	369	1288	0.6	30.0
 u-bakt	e6/l	369	1288	0.7	94.0
 u-bakt	e6/l	369	1288	0.8	551.0
 u-bakt	e6/l	369	1288	0.9	5242.0
-u-bakt		45	82	0.1	0.0
-u-bakt		45	82	0.2	0.0
-u-bakt		45	82	0.3	0.0
-u-bakt		45	82	0.4	0.0
-u-bakt		45	82	0.5	0.0
-u-bakt		45	82	0.6	0.0
-u-bakt		45	82	0.7	0.0
-u-bakt		45	82	0.8	0.0
-u-bakt		45	82	0.9	0.0
-u-bakt.	/sunf	30	51	0.1	0.0
-u-bakt.	/sunf	30	51	0.2	0.0
-u-bakt.	/sunf	30	51	0.3	0.0
-u-bakt.	/sunf	30	51	0.4	0.0
-u-bakt.	/sunf	30	51	0.5	0.0
-u-bakt.	/sunf	30	51	0.6	0.0
-u-bakt.	/sunf	30	51	0.7	0.0
-u-bakt.	/sunf	30	51	0.8	0.0
-u-bakt.	/sunf	30	51	0.9	0.0
+u-bakt		50	99	0.1	0.0
+u-bakt		50	99	0.2	0.0
+u-bakt		50	99	0.3	0.0
+u-bakt		50	99	0.4	0.0
+u-bakt		50	99	0.5	0.0
+u-bakt		50	99	0.6	0.0
+u-bakt		50	99	0.7	0.0
+u-bakt		50	99	0.8	1.0
+u-bakt		50	99	0.9	3.0
+u-bakt.	u/field	31	55	0.1	0.0
+u-bakt.	u/field	31	55	0.2	0.0
+u-bakt.	u/field	31	55	0.3	0.0
+u-bakt.	u/field	31	55	0.4	0.0
+u-bakt.	u/field	31	55	0.5	0.0
+u-bakt.	u/field	31	55	0.6	0.0
+u-bakt.	u/field	31	55	0.7	0.0
+u-bakt.	u/field	31	55	0.8	0.0
+u-bakt.	u/field	31	55	0.9	0.0
 u-baktb		13	20	0.1	1.7
 u-baktb		13	20	0.2	6.0
 u-baktb		13	20	0.3	11.7
@@ -47915,15 +48059,24 @@ u-bkvnh	u/ml	7	19	0.6	79000.0
 u-bkvnh	u/ml	7	19	0.7	228000.0
 u-bkvnh	u/ml	7	19	0.8	540000.0
 u-bkvnh	u/ml	7	19	0.9	3488000.0
-u-bld-o		7	10	0.1	0.0
-u-bld-o		7	10	0.2	0.0
-u-bld-o		7	10	0.3	0.0
-u-bld-o		7	10	0.4	0.0
-u-bld-o		7	10	0.5	0.0
-u-bld-o		7	10	0.6	0.0
-u-bld-o		7	10	0.7	0.0
-u-bld-o		7	10	0.8	0.0
-u-bld-o		7	10	0.9	0.0
+u-bld-o		10	14	0.1	0.0
+u-bld-o		10	14	0.2	0.0
+u-bld-o		10	14	0.3	0.0
+u-bld-o		10	14	0.4	0.0
+u-bld-o		10	14	0.5	0.0
+u-bld-o		10	14	0.6	0.0
+u-bld-o		10	14	0.7	1.0
+u-bld-o		10	14	0.8	2.0
+u-bld-o		10	14	0.9	3.0
+u-blod-0		9	15	0.1	1.0
+u-blod-0		9	15	0.2	1.0
+u-blod-0		9	15	0.3	1.0
+u-blod-0		9	15	0.4	2.0
+u-blod-0		9	15	0.5	2.0
+u-blod-0		9	15	0.6	2.0
+u-blod-0		9	15	0.7	3.0
+u-blod-0		9	15	0.8	3.0
+u-blod-0		9	15	0.9	3.0
 u-ca	mmol/l	104	222	0.1	0.73
 u-ca	mmol/l	104	222	0.2	1.19
 u-ca	mmol/l	104	222	0.3	1.6
@@ -48077,15 +48230,15 @@ u-epiteelit	e6/l	240	420	0.6	2.5
 u-epiteelit	e6/l	240	420	0.7	3.7
 u-epiteelit	e6/l	240	420	0.8	6.0
 u-epiteelit	e6/l	240	420	0.9	12.9
-u-epitel	/sunf	49	131	0.1	0.0
-u-epitel	/sunf	49	131	0.2	0.0
-u-epitel	/sunf	49	131	0.3	0.0
-u-epitel	/sunf	49	131	0.4	0.0
-u-epitel	/sunf	49	131	0.5	0.0
-u-epitel	/sunf	49	131	0.6	0.0
-u-epitel	/sunf	49	131	0.7	0.0
-u-epitel	/sunf	49	131	0.8	1.0
-u-epitel	/sunf	49	131	0.9	2.0
+u-epitel	u/field	50	138	0.1	0.0
+u-epitel	u/field	50	138	0.2	0.0
+u-epitel	u/field	50	138	0.3	0.0
+u-epitel	u/field	50	138	0.4	0.0
+u-epitel	u/field	50	138	0.5	0.0
+u-epitel	u/field	50	138	0.6	0.0
+u-epitel	u/field	50	138	0.7	0.0
+u-epitel	u/field	50	138	0.8	1.0
+u-epitel	u/field	50	138	0.9	2.0
 u-epitel		47	112	0.1	0.0
 u-epitel		47	112	0.2	0.0
 u-epitel		47	112	0.3	0.0
@@ -48104,24 +48257,24 @@ u-epitla	e6/l	146	261	0.6	3.0
 u-epitla	e6/l	146	261	0.7	5.0
 u-epitla	e6/l	146	261	0.8	8.0
 u-epitla	e6/l	146	261	0.9	14.0
-u-eryt	/sunf	44	118	0.1	0.0
-u-eryt	/sunf	44	118	0.2	0.0
-u-eryt	/sunf	44	118	0.3	0.0
-u-eryt	/sunf	44	118	0.4	0.0
-u-eryt	/sunf	44	118	0.5	1.0
-u-eryt	/sunf	44	118	0.6	1.0
-u-eryt	/sunf	44	118	0.7	1.0
-u-eryt	/sunf	44	118	0.8	2.0
-u-eryt	/sunf	44	118	0.9	4.0
-u-eryt	e6/l	13528	45651	0.1	1.4
-u-eryt	e6/l	13528	45651	0.2	3.0
-u-eryt	e6/l	13528	45651	0.3	5.0
-u-eryt	e6/l	13528	45651	0.4	7.0
-u-eryt	e6/l	13528	45651	0.5	9.5
-u-eryt	e6/l	13528	45651	0.6	13.0
-u-eryt	e6/l	13528	45651	0.7	20.0
-u-eryt	e6/l	13528	45651	0.8	36.0
-u-eryt	e6/l	13528	45651	0.9	120.0
+u-ery		8	8	0.1	1.0
+u-ery		8	8	0.2	2.0
+u-ery		8	8	0.3	2.0
+u-ery		8	8	0.4	2.0
+u-ery		8	8	0.5	2.0
+u-ery		8	8	0.6	3.0
+u-ery		8	8	0.7	3.0
+u-ery		8	8	0.8	3.0
+u-ery		8	8	0.9	3.0
+u-eryt	e6/l	13558	45724	0.1	1.3
+u-eryt	e6/l	13558	45724	0.2	3.0
+u-eryt	e6/l	13558	45724	0.3	5.0
+u-eryt	e6/l	13558	45724	0.4	7.0
+u-eryt	e6/l	13558	45724	0.5	9.5
+u-eryt	e6/l	13558	45724	0.6	13.0
+u-eryt	e6/l	13558	45724	0.7	20.0
+u-eryt	e6/l	13558	45724	0.8	36.0
+u-eryt	e6/l	13558	45724	0.9	120.0
 u-eryt	form	54	119	0.1	0.0
 u-eryt	form	54	119	0.2	0.0
 u-eryt	form	54	119	0.3	0.0
@@ -48131,24 +48284,33 @@ u-eryt	form	54	119	0.6	1.0
 u-eryt	form	54	119	0.7	1.0
 u-eryt	form	54	119	0.8	2.0
 u-eryt	form	54	119	0.9	5.0
-u-eryt	u/field	154	256	0.1	0.0
-u-eryt	u/field	154	256	0.2	0.0
-u-eryt	u/field	154	256	0.3	0.0
-u-eryt	u/field	154	256	0.4	0.0
-u-eryt	u/field	154	256	0.5	1.0
-u-eryt	u/field	154	256	0.6	1.0
-u-eryt	u/field	154	256	0.7	2.0
-u-eryt	u/field	154	256	0.8	3.0
-u-eryt	u/field	154	256	0.9	7.0
-u-eryt-o	estimate	4803	14983	0.1	0.0
-u-eryt-o	estimate	4803	14983	0.2	0.0
-u-eryt-o	estimate	4803	14983	0.3	0.0
-u-eryt-o	estimate	4803	14983	0.4	0.0
-u-eryt-o	estimate	4803	14983	0.5	0.0
-u-eryt-o	estimate	4803	14983	0.6	0.0
-u-eryt-o	estimate	4803	14983	0.7	0.0
-u-eryt-o	estimate	4803	14983	0.8	0.0
-u-eryt-o	estimate	4803	14983	0.9	0.0
+u-eryt	u/field	199	374	0.1	0.0
+u-eryt	u/field	199	374	0.2	0.0
+u-eryt	u/field	199	374	0.3	0.0
+u-eryt	u/field	199	374	0.4	0.0
+u-eryt	u/field	199	374	0.5	1.0
+u-eryt	u/field	199	374	0.6	1.0
+u-eryt	u/field	199	374	0.7	2.0
+u-eryt	u/field	199	374	0.8	3.0
+u-eryt	u/field	199	374	0.9	5.0
+u-eryt,tk		7	8	0.1	0.0
+u-eryt,tk		7	8	0.2	0.0
+u-eryt,tk		7	8	0.3	1.0
+u-eryt,tk		7	8	0.4	1.0
+u-eryt,tk		7	8	0.5	2.0
+u-eryt,tk		7	8	0.6	3.0
+u-eryt,tk		7	8	0.7	3.0
+u-eryt,tk		7	8	0.8	4.0
+u-eryt,tk		7	8	0.9	4.0
+u-eryt-o	estimate	6817	21467	0.1	0.0
+u-eryt-o	estimate	6817	21467	0.2	0.0
+u-eryt-o	estimate	6817	21467	0.3	0.0
+u-eryt-o	estimate	6817	21467	0.4	0.0
+u-eryt-o	estimate	6817	21467	0.5	0.0
+u-eryt-o	estimate	6817	21467	0.6	0.0
+u-eryt-o	estimate	6817	21467	0.7	1.0
+u-eryt-o	estimate	6817	21467	0.8	1.0
+u-eryt-o	estimate	6817	21467	0.9	2.0
 u-eryt-o	form	47	70	0.1	0.0
 u-eryt-o	form	47	70	0.2	0.0
 u-eryt-o	form	47	70	0.3	0.0
@@ -48158,6 +48320,15 @@ u-eryt-o	form	47	70	0.6	0.0
 u-eryt-o	form	47	70	0.7	0.0
 u-eryt-o	form	47	70	0.8	0.0
 u-eryt-o	form	47	70	0.9	2.0
+u-eryt-pi		10	13	0.1	1.0
+u-eryt-pi		10	13	0.2	1.0
+u-eryt-pi		10	13	0.3	2.0
+u-eryt-pi		10	13	0.4	2.0
+u-eryt-pi		10	13	0.5	2.0
+u-eryt-pi		10	13	0.6	2.0
+u-eryt-pi		10	13	0.7	3.0
+u-eryt-pi		10	13	0.8	3.0
+u-eryt-pi		10	13	0.9	3.0
 u-eryt.		28	31	0.1	2.6
 u-eryt.		28	31	0.2	3.8
 u-eryt.		28	31	0.3	4.4
@@ -48185,15 +48356,15 @@ u-erytrosyytit	e6/l	2186	4728	0.6	11.5
 u-erytrosyytit	e6/l	2186	4728	0.7	16.2
 u-erytrosyytit	e6/l	2186	4728	0.8	27.8
 u-erytrosyytit	e6/l	2186	4728	0.9	77.7
-u-erytrosyytit		33	39	0.1	0.0
-u-erytrosyytit		33	39	0.2	0.0
-u-erytrosyytit		33	39	0.3	0.0
-u-erytrosyytit		33	39	0.4	1.0
-u-erytrosyytit		33	39	0.5	3.0
-u-erytrosyytit		33	39	0.6	6.0
-u-erytrosyytit		33	39	0.7	11.0
-u-erytrosyytit		33	39	0.8	28.0
-u-erytrosyytit		33	39	0.9	85.0
+u-erytrosyytit		34	40	0.1	0.0
+u-erytrosyytit		34	40	0.2	0.0
+u-erytrosyytit		34	40	0.3	0.0
+u-erytrosyytit		34	40	0.4	1.0
+u-erytrosyytit		34	40	0.5	3.0
+u-erytrosyytit		34	40	0.6	5.0
+u-erytrosyytit		34	40	0.7	11.0
+u-erytrosyytit		34	40	0.8	27.0
+u-erytrosyytit		34	40	0.9	79.0
 u-erytrosyytit(kval)	estimate	723	1331	0.1	0.0
 u-erytrosyytit(kval)	estimate	723	1331	0.2	0.0
 u-erytrosyytit(kval)	estimate	723	1331	0.3	0.0
@@ -48203,15 +48374,15 @@ u-erytrosyytit(kval)	estimate	723	1331	0.6	0.0
 u-erytrosyytit(kval)	estimate	723	1331	0.7	0.0
 u-erytrosyytit(kval)	estimate	723	1331	0.8	0.0
 u-erytrosyytit(kval)	estimate	723	1331	0.9	0.0
-u-erytrosyytit(kval)		6	8	0.1	0.0
-u-erytrosyytit(kval)		6	8	0.2	0.0
-u-erytrosyytit(kval)		6	8	0.3	0.0
-u-erytrosyytit(kval)		6	8	0.4	0.0
-u-erytrosyytit(kval)		6	8	0.5	0.0
-u-erytrosyytit(kval)		6	8	0.6	0.0
-u-erytrosyytit(kval)		6	8	0.7	0.0
-u-erytrosyytit(kval)		6	8	0.8	0.0
-u-erytrosyytit(kval)		6	8	0.9	0.0
+u-erytrosyytit(kval)		294	493	0.1	1.0
+u-erytrosyytit(kval)		294	493	0.2	1.0
+u-erytrosyytit(kval)		294	493	0.3	1.0
+u-erytrosyytit(kval)		294	493	0.4	1.0
+u-erytrosyytit(kval)		294	493	0.5	1.0
+u-erytrosyytit(kval)		294	493	0.6	2.0
+u-erytrosyytit(kval)		294	493	0.7	2.0
+u-erytrosyytit(kval)		294	493	0.8	3.0
+u-erytrosyytit(kval)		294	493	0.9	3.0
 u-erytrosyytit,osatutkimus	e6/l	9	12	0.1	3.7
 u-erytrosyytit,osatutkimus	e6/l	9	12	0.2	5.5
 u-erytrosyytit,osatutkimus	e6/l	9	12	0.3	7.8
@@ -48221,24 +48392,33 @@ u-erytrosyytit,osatutkimus	e6/l	9	12	0.6	16.5
 u-erytrosyytit,osatutkimus	e6/l	9	12	0.7	21.2
 u-erytrosyytit,osatutkimus	e6/l	9	12	0.8	36.8
 u-erytrosyytit,osatutkimus	e6/l	9	12	0.9	82.5
-u-gluk		32	37	0.1	0.0
-u-gluk		32	37	0.2	0.0
-u-gluk		32	37	0.3	0.0
-u-gluk		32	37	0.4	0.0
-u-gluk		32	37	0.5	0.0
-u-gluk		32	37	0.6	0.0
-u-gluk		32	37	0.7	0.0
-u-gluk		32	37	0.8	0.0
-u-gluk		32	37	0.9	0.2
-u-gluk-0		99	416	0.1	0.0
-u-gluk-0		99	416	0.2	0.0
-u-gluk-0		99	416	0.3	0.0
-u-gluk-0		99	416	0.4	0.0
-u-gluk-0		99	416	0.5	0.0
-u-gluk-0		99	416	0.6	0.0
-u-gluk-0		99	416	0.7	0.0
-u-gluk-0		99	416	0.8	0.0
-u-gluk-0		99	416	0.9	0.0
+u-erytstix		30	37	0.1	1.0
+u-erytstix		30	37	0.2	2.0
+u-erytstix		30	37	0.3	2.0
+u-erytstix		30	37	0.4	2.0
+u-erytstix		30	37	0.5	3.0
+u-erytstix		30	37	0.6	3.0
+u-erytstix		30	37	0.7	3.0
+u-erytstix		30	37	0.8	4.0
+u-erytstix		30	37	0.9	25.0
+u-gluk		44	57	0.1	0.0
+u-gluk		44	57	0.2	0.0
+u-gluk		44	57	0.3	0.0
+u-gluk		44	57	0.4	0.0
+u-gluk		44	57	0.5	0.0
+u-gluk		44	57	0.6	1.0
+u-gluk		44	57	0.7	2.0
+u-gluk		44	57	0.8	3.0
+u-gluk		44	57	0.9	4.0
+u-gluk-0		111	495	0.1	0.0
+u-gluk-0		111	495	0.2	0.0
+u-gluk-0		111	495	0.3	0.0
+u-gluk-0		111	495	0.4	0.0
+u-gluk-0		111	495	0.5	0.0
+u-gluk-0		111	495	0.6	0.0
+u-gluk-0		111	495	0.7	0.0
+u-gluk-0		111	495	0.8	0.0
+u-gluk-0		111	495	0.9	3.0
 u-gluk-de		15	15	0.1	1046.0
 u-gluk-de		15	15	0.2	1080.0
 u-gluk-de		15	15	0.3	1109.0
@@ -48248,15 +48428,15 @@ u-gluk-de		15	15	0.6	1186.0
 u-gluk-de		15	15	0.7	1206.0
 u-gluk-de		15	15	0.8	1247.0
 u-gluk-de		15	15	0.9	1480.0
-u-gluk-o	estimate	5103	18082	0.1	0.0
-u-gluk-o	estimate	5103	18082	0.2	0.0
-u-gluk-o	estimate	5103	18082	0.3	0.0
-u-gluk-o	estimate	5103	18082	0.4	0.0
-u-gluk-o	estimate	5103	18082	0.5	0.0
-u-gluk-o	estimate	5103	18082	0.6	0.0
-u-gluk-o	estimate	5103	18082	0.7	0.0
-u-gluk-o	estimate	5103	18082	0.8	0.0
-u-gluk-o	estimate	5103	18082	0.9	0.0
+u-gluk-o	estimate	5818	20499	0.1	0.0
+u-gluk-o	estimate	5818	20499	0.2	0.0
+u-gluk-o	estimate	5818	20499	0.3	0.0
+u-gluk-o	estimate	5818	20499	0.4	0.0
+u-gluk-o	estimate	5818	20499	0.5	0.0
+u-gluk-o	estimate	5818	20499	0.6	0.0
+u-gluk-o	estimate	5818	20499	0.7	0.0
+u-gluk-o	estimate	5818	20499	0.8	0.0
+u-gluk-o	estimate	5818	20499	0.9	1.0
 u-gluk-o	form	48	84	0.1	0.0
 u-gluk-o	form	48	84	0.2	0.0
 u-gluk-o	form	48	84	0.3	0.0
@@ -48275,6 +48455,15 @@ u-glukoosi(kval)	estimate	1182	2383	0.6	0.0
 u-glukoosi(kval)	estimate	1182	2383	0.7	0.0
 u-glukoosi(kval)	estimate	1182	2383	0.8	0.0
 u-glukoosi(kval)	estimate	1182	2383	0.9	0.0
+u-glukoosi(kval)		316	586	0.1	1.0
+u-glukoosi(kval)		316	586	0.2	2.0
+u-glukoosi(kval)		316	586	0.3	3.0
+u-glukoosi(kval)		316	586	0.4	3.0
+u-glukoosi(kval)		316	586	0.5	3.0
+u-glukoosi(kval)		316	586	0.6	3.0
+u-glukoosi(kval)		316	586	0.7	3.0
+u-glukoosi(kval)		316	586	0.8	3.0
+u-glukoosi(kval)		316	586	0.9	3.0
 u-glukoosi,(kval)	estimate	7	9	0.1	0.0
 u-glukoosi,(kval)	estimate	7	9	0.2	0.0
 u-glukoosi,(kval)	estimate	7	9	0.3	0.0
@@ -48284,6 +48473,15 @@ u-glukoosi,(kval)	estimate	7	9	0.6	0.0
 u-glukoosi,(kval)	estimate	7	9	0.7	0.0
 u-glukoosi,(kval)	estimate	7	9	0.8	0.0
 u-glukoosi,(kval)	estimate	7	9	0.9	0.0
+u-glukstix		9	11	0.1	2.0
+u-glukstix		9	11	0.2	2.0
+u-glukstix		9	11	0.3	3.0
+u-glukstix		9	11	0.4	3.0
+u-glukstix		9	11	0.5	3.0
+u-glukstix		9	11	0.6	3.0
+u-glukstix		9	11	0.7	4.0
+u-glukstix		9	11	0.8	4.0
+u-glukstix		9	11	0.9	50.0
 u-gran	u/field	41	49	0.1	0.0
 u-gran	u/field	41	49	0.2	0.0
 u-gran	u/field	41	49	0.3	0.0
@@ -48374,15 +48572,15 @@ u-hb-dec		15	15	0.6	1183.0
 u-hb-dec		15	15	0.7	1369.0
 u-hb-dec		15	15	0.8	1697.0
 u-hb-dec		15	15	0.9	1914.0
-u-hb-o		37	64	0.1	0.0
-u-hb-o		37	64	0.2	0.0
-u-hb-o		37	64	0.3	0.0
-u-hb-o		37	64	0.4	0.0
-u-hb-o		37	64	0.5	1.0
-u-hb-o		37	64	0.6	1.0
-u-hb-o		37	64	0.7	1.03
-u-hb-o		37	64	0.8	3.0
-u-hb-o		37	64	0.9	3.0
+u-hb-o		267	380	0.1	1.0
+u-hb-o		267	380	0.2	1.0
+u-hb-o		267	380	0.3	1.0
+u-hb-o		267	380	0.4	1.0
+u-hb-o		267	380	0.5	1.0
+u-hb-o		267	380	0.6	2.0
+u-hb-o		267	380	0.7	2.0
+u-hb-o		267	380	0.8	2.0
+u-hb-o		267	380	0.9	3.0
 u-hcg	iu/l	9	10	0.1	1.3
 u-hcg	iu/l	9	10	0.2	1.5
 u-hcg	iu/l	9	10	0.3	1.7
@@ -48392,6 +48590,15 @@ u-hcg	iu/l	9	10	0.6	2.3
 u-hcg	iu/l	9	10	0.7	2.7
 u-hcg	iu/l	9	10	0.8	21.0
 u-hcg	iu/l	9	10	0.9	2223.0
+u-hemoglobiini(kval)		28	32	0.1	1.0
+u-hemoglobiini(kval)		28	32	0.2	1.0
+u-hemoglobiini(kval)		28	32	0.3	1.0
+u-hemoglobiini(kval)		28	32	0.4	2.0
+u-hemoglobiini(kval)		28	32	0.5	2.0
+u-hemoglobiini(kval)		28	32	0.6	2.0
+u-hemoglobiini(kval)		28	32	0.7	3.0
+u-hemoglobiini(kval)		28	32	0.8	3.0
+u-hemoglobiini(kval)		28	32	0.9	3.0
 u-hyalie	e6/l	489	1527	0.1	0.0
 u-hyalie	e6/l	489	1527	0.2	0.0
 u-hyalie	e6/l	489	1527	0.3	0.0
@@ -48482,15 +48689,15 @@ u-iglcl	g/l	7	8	0.6	0.02
 u-iglcl	g/l	7	8	0.7	0.032
 u-iglcl	g/l	7	8	0.8	0.062
 u-iglcl	g/l	7	8	0.9	0.083
-u-intp	nmol/mmol	102	212	0.1	16.0
-u-intp	nmol/mmol	102	212	0.2	23.0
-u-intp	nmol/mmol	102	212	0.3	28.0
-u-intp	nmol/mmol	102	212	0.4	35.0
-u-intp	nmol/mmol	102	212	0.5	43.0
-u-intp	nmol/mmol	102	212	0.6	54.0
-u-intp	nmol/mmol	102	212	0.7	69.0
-u-intp	nmol/mmol	102	212	0.8	93.0
-u-intp	nmol/mmol	102	212	0.9	150.0
+u-intp	nmol/mmol	103	214	0.1	16.0
+u-intp	nmol/mmol	103	214	0.2	23.0
+u-intp	nmol/mmol	103	214	0.3	29.0
+u-intp	nmol/mmol	103	214	0.4	36.0
+u-intp	nmol/mmol	103	214	0.5	43.0
+u-intp	nmol/mmol	103	214	0.6	54.0
+u-intp	nmol/mmol	103	214	0.7	69.0
+u-intp	nmol/mmol	103	214	0.8	93.0
+u-intp	nmol/mmol	103	214	0.9	150.0
 u-isuhtu-krea(osatutk)	ug/g	8	8	0.1	58.0
 u-isuhtu-krea(osatutk)	ug/g	8	8	0.2	64.0
 u-isuhtu-krea(osatutk)	ug/g	8	8	0.3	85.0
@@ -48545,15 +48752,15 @@ u-kemseu,ph		14	28	0.6	6.0
 u-kemseu,ph		14	28	0.7	6.5
 u-kemseu,ph		14	28	0.8	7.0
 u-kemseu,ph		14	28	0.9	7.0
-u-kemseul	form	45	137	0.1	0.0
-u-kemseul	form	45	137	0.2	0.0
-u-kemseul	form	45	137	0.3	1.005
-u-kemseul	form	45	137	0.4	1.015
-u-kemseul	form	45	137	0.5	1.02
-u-kemseul	form	45	137	0.6	1.025
-u-kemseul	form	45	137	0.7	5.5
-u-kemseul	form	45	137	0.8	6.0
-u-kemseul	form	45	137	0.9	6.5
+u-kemseul	form	45	165	0.1	0.0
+u-kemseul	form	45	165	0.2	0.0
+u-kemseul	form	45	165	0.3	1.0
+u-kemseul	form	45	165	0.4	1.015
+u-kemseul	form	45	165	0.5	1.02
+u-kemseul	form	45	165	0.6	2.0
+u-kemseul	form	45	165	0.7	5.0
+u-kemseul	form	45	165	0.8	6.0
+u-kemseul	form	45	165	0.9	6.5
 u-kemseul	h	9	10	0.1	1.0
 u-kemseul	h	9	10	0.2	2.0
 u-kemseul	h	9	10	0.3	2.0
@@ -48563,6 +48770,33 @@ u-kemseul	h	9	10	0.6	3.5
 u-kemseul	h	9	10	0.7	4.0
 u-kemseul	h	9	10	0.8	4.0
 u-kemseul	h	9	10	0.9	4.0
+u-kemseul,eryt		44	110	0.1	1.0
+u-kemseul,eryt		44	110	0.2	1.0
+u-kemseul,eryt		44	110	0.3	1.0
+u-kemseul,eryt		44	110	0.4	1.0
+u-kemseul,eryt		44	110	0.5	2.0
+u-kemseul,eryt		44	110	0.6	2.0
+u-kemseul,eryt		44	110	0.7	2.0
+u-kemseul,eryt		44	110	0.8	3.0
+u-kemseul,eryt		44	110	0.9	3.0
+u-kemseul,gluk		11	26	0.1	1.0
+u-kemseul,gluk		11	26	0.2	1.0
+u-kemseul,gluk		11	26	0.3	2.0
+u-kemseul,gluk		11	26	0.4	3.0
+u-kemseul,gluk		11	26	0.5	3.0
+u-kemseul,gluk		11	26	0.6	3.0
+u-kemseul,gluk		11	26	0.7	3.0
+u-kemseul,gluk		11	26	0.8	3.0
+u-kemseul,gluk		11	26	0.9	4.0
+u-kemseul,leuk		45	135	0.1	1.0
+u-kemseul,leuk		45	135	0.2	1.0
+u-kemseul,leuk		45	135	0.3	2.0
+u-kemseul,leuk		45	135	0.4	2.0
+u-kemseul,leuk		45	135	0.5	2.0
+u-kemseul,leuk		45	135	0.6	3.0
+u-kemseul,leuk		45	135	0.7	3.0
+u-kemseul,leuk		45	135	0.8	3.0
+u-kemseul,leuk		45	135	0.9	4.0
 u-kemseul,omin.p		88	344	0.1	1.01
 u-kemseul,omin.p		88	344	0.2	1.015
 u-kemseul,omin.p		88	344	0.3	1.015
@@ -48590,6 +48824,33 @@ u-kemseul,ph		234	823	0.6	6.0
 u-kemseul,ph		234	823	0.7	6.5
 u-kemseul,ph		234	823	0.8	7.0
 u-kemseul,ph		234	823	0.9	7.0
+u-kemseul,prot		30	66	0.1	1.0
+u-kemseul,prot		30	66	0.2	1.0
+u-kemseul,prot		30	66	0.3	1.0
+u-kemseul,prot		30	66	0.4	1.0
+u-kemseul,prot		30	66	0.5	1.0
+u-kemseul,prot		30	66	0.6	2.0
+u-kemseul,prot		30	66	0.7	2.0
+u-kemseul,prot		30	66	0.8	2.0
+u-kemseul,prot		30	66	0.9	2.0
+u-kemseul,u-hb-o		11	24	0.1	1.0
+u-kemseul,u-hb-o		11	24	0.2	1.0
+u-kemseul,u-hb-o		11	24	0.3	1.0
+u-kemseul,u-hb-o		11	24	0.4	2.0
+u-kemseul,u-hb-o		11	24	0.5	2.0
+u-kemseul,u-hb-o		11	24	0.6	2.0
+u-kemseul,u-hb-o		11	24	0.7	2.0
+u-kemseul,u-hb-o		11	24	0.8	2.0
+u-kemseul,u-hb-o		11	24	0.9	3.0
+u-kemseul,u-leuk-o		17	40	0.1	1.0
+u-kemseul,u-leuk-o		17	40	0.2	1.0
+u-kemseul,u-leuk-o		17	40	0.3	2.0
+u-kemseul,u-leuk-o		17	40	0.4	2.0
+u-kemseul,u-leuk-o		17	40	0.5	2.0
+u-kemseul,u-leuk-o		17	40	0.6	3.0
+u-kemseul,u-leuk-o		17	40	0.7	3.0
+u-kemseul,u-leuk-o		17	40	0.8	3.0
+u-kemseul,u-leuk-o		17	40	0.9	4.0
 u-kemseul,u-ph		60	200	0.1	5.5
 u-kemseul,u-ph		60	200	0.2	6.0
 u-kemseul,u-ph		60	200	0.3	6.5
@@ -48599,6 +48860,15 @@ u-kemseul,u-ph		60	200	0.6	7.0
 u-kemseul,u-ph		60	200	0.7	7.0
 u-kemseul,u-ph		60	200	0.8	7.0
 u-kemseul,u-ph		60	200	0.9	7.5
+u-kemseul,u-prot-o		10	19	0.1	1.0
+u-kemseul,u-prot-o		10	19	0.2	1.0
+u-kemseul,u-prot-o		10	19	0.3	1.0
+u-kemseul,u-prot-o		10	19	0.4	1.0
+u-kemseul,u-prot-o		10	19	0.5	1.0
+u-kemseul,u-prot-o		10	19	0.6	2.0
+u-kemseul,u-prot-o		10	19	0.7	2.0
+u-kemseul,u-prot-o		10	19	0.8	2.0
+u-kemseul,u-prot-o		10	19	0.9	3.0
 u-kemseul,u-sg		6	16	0.1	1.01
 u-kemseul,u-sg		6	16	0.2	1.015
 u-kemseul,u-sg		6	16	0.3	1.015
@@ -48653,6 +48923,15 @@ u-kemvt,sg		11	18	0.6	1.02
 u-kemvt,sg		11	18	0.7	1.02
 u-kemvt,sg		11	18	0.8	1.025
 u-kemvt,sg		11	18	0.9	1.025
+u-ket-o		6	7	0.1	0.0
+u-ket-o		6	7	0.2	0.0
+u-ket-o		6	7	0.3	0.0
+u-ket-o		6	7	0.4	0.0
+u-ket-o		6	7	0.5	0.0
+u-ket-o		6	7	0.6	0.0
+u-ket-o		6	7	0.7	0.0
+u-ket-o		6	7	0.8	0.0
+u-ket-o		6	7	0.9	0.0
 u-keto,tk		9	9	0.1	0.0
 u-keto,tk		9	9	0.2	0.0
 u-keto,tk		9	9	0.3	0.0
@@ -48689,15 +48968,24 @@ u-keto-o	form	61	97	0.6	0.0
 u-keto-o	form	61	97	0.7	0.0
 u-keto-o	form	61	97	0.8	0.0
 u-keto-o	form	61	97	0.9	0.0
-u-keto-o	l	2129	6085	0.1	0.0
-u-keto-o	l	2129	6085	0.2	0.0
-u-keto-o	l	2129	6085	0.3	0.0
-u-keto-o	l	2129	6085	0.4	0.0
-u-keto-o	l	2129	6085	0.5	0.0
-u-keto-o	l	2129	6085	0.6	0.0
-u-keto-o	l	2129	6085	0.7	0.0
-u-keto-o	l	2129	6085	0.8	0.0
-u-keto-o	l	2129	6085	0.9	0.0
+u-keto-o	l	2739	6935	0.1	0.0
+u-keto-o	l	2739	6935	0.2	0.0
+u-keto-o	l	2739	6935	0.3	0.0
+u-keto-o	l	2739	6935	0.4	0.0
+u-keto-o	l	2739	6935	0.5	0.0
+u-keto-o	l	2739	6935	0.6	0.0
+u-keto-o	l	2739	6935	0.7	0.0
+u-keto-o	l	2739	6935	0.8	0.0
+u-keto-o	l	2739	6935	0.9	1.0
+u-ketoaineet(päiv.hoitaja)		18	22	0.1	1.0
+u-ketoaineet(päiv.hoitaja)		18	22	0.2	1.0
+u-ketoaineet(päiv.hoitaja)		18	22	0.3	1.0
+u-ketoaineet(päiv.hoitaja)		18	22	0.4	1.0
+u-ketoaineet(päiv.hoitaja)		18	22	0.5	1.0
+u-ketoaineet(päiv.hoitaja)		18	22	0.6	1.0
+u-ketoaineet(päiv.hoitaja)		18	22	0.7	2.0
+u-ketoaineet(päiv.hoitaja)		18	22	0.8	2.0
+u-ketoaineet(päiv.hoitaja)		18	22	0.9	2.0
 u-krea	mmol/l	15547	54857	0.1	3.1
 u-krea	mmol/l	15547	54857	0.2	4.1
 u-krea	mmol/l	15547	54857	0.3	5.0
@@ -48788,33 +49076,33 @@ u-kreintp	mmol/l	60	91	0.6	6.9
 u-kreintp	mmol/l	60	91	0.7	8.3
 u-kreintp	mmol/l	60	91	0.8	10.3
 u-kreintp	mmol/l	60	91	0.9	13.5
-u-leuk	/sunf	40	80	0.1	0.0
-u-leuk	/sunf	40	80	0.2	0.0
-u-leuk	/sunf	40	80	0.3	0.0
-u-leuk	/sunf	40	80	0.4	0.0
-u-leuk	/sunf	40	80	0.5	0.0
-u-leuk	/sunf	40	80	0.6	1.0
-u-leuk	/sunf	40	80	0.7	2.0
-u-leuk	/sunf	40	80	0.8	3.0
-u-leuk	/sunf	40	80	0.9	5.0
-u-leuk	e6/l	14590	48539	0.1	0.8
-u-leuk	e6/l	14590	48539	0.2	1.0
-u-leuk	e6/l	14590	48539	0.3	2.0
-u-leuk	e6/l	14590	48539	0.4	3.0
-u-leuk	e6/l	14590	48539	0.5	5.0
-u-leuk	e6/l	14590	48539	0.6	9.5
-u-leuk	e6/l	14590	48539	0.7	21.0
-u-leuk	e6/l	14590	48539	0.8	59.7
-u-leuk	e6/l	14590	48539	0.9	279.6
-u-leuk	u/field	99	177	0.1	0.0
-u-leuk	u/field	99	177	0.2	0.0
-u-leuk	u/field	99	177	0.3	0.0
-u-leuk	u/field	99	177	0.4	1.0
-u-leuk	u/field	99	177	0.5	1.0
-u-leuk	u/field	99	177	0.6	2.0
-u-leuk	u/field	99	177	0.7	4.0
-u-leuk	u/field	99	177	0.8	6.0
-u-leuk	u/field	99	177	0.9	14.0
+u-leuk	e6/l	14663	48700	0.1	0.8
+u-leuk	e6/l	14663	48700	0.2	1.0
+u-leuk	e6/l	14663	48700	0.3	2.0
+u-leuk	e6/l	14663	48700	0.4	3.0
+u-leuk	e6/l	14663	48700	0.5	5.0
+u-leuk	e6/l	14663	48700	0.6	9.1
+u-leuk	e6/l	14663	48700	0.7	20.6
+u-leuk	e6/l	14663	48700	0.8	59.0
+u-leuk	e6/l	14663	48700	0.9	277.3
+u-leuk	u/field	140	258	0.1	0.0
+u-leuk	u/field	140	258	0.2	0.0
+u-leuk	u/field	140	258	0.3	0.0
+u-leuk	u/field	140	258	0.4	0.0
+u-leuk	u/field	140	258	0.5	1.0
+u-leuk	u/field	140	258	0.6	2.0
+u-leuk	u/field	140	258	0.7	3.0
+u-leuk	u/field	140	258	0.8	5.0
+u-leuk	u/field	140	258	0.9	10.0
+u-leuk-0		16	28	0.1	0.0
+u-leuk-0		16	28	0.2	1.0
+u-leuk-0		16	28	0.3	1.0
+u-leuk-0		16	28	0.4	2.0
+u-leuk-0		16	28	0.5	2.0
+u-leuk-0		16	28	0.6	2.0
+u-leuk-0		16	28	0.7	3.0
+u-leuk-0		16	28	0.8	4.0
+u-leuk-0		16	28	0.9	4.0
 u-leuk-bv	e6/l	584	1930	0.1	0.9
 u-leuk-bv	e6/l	584	1930	0.2	1.7
 u-leuk-bv	e6/l	584	1930	0.3	2.7
@@ -48833,15 +49121,15 @@ u-leuk-de		15	15	0.6	1096.0
 u-leuk-de		15	15	0.7	1115.0
 u-leuk-de		15	15	0.8	1155.0
 u-leuk-de		15	15	0.9	1269.0
-u-leuk-o	estimate	4884	14755	0.1	0.0
-u-leuk-o	estimate	4884	14755	0.2	0.0
-u-leuk-o	estimate	4884	14755	0.3	0.0
-u-leuk-o	estimate	4884	14755	0.4	0.0
-u-leuk-o	estimate	4884	14755	0.5	0.0
-u-leuk-o	estimate	4884	14755	0.6	0.0
-u-leuk-o	estimate	4884	14755	0.7	0.0
-u-leuk-o	estimate	4884	14755	0.8	0.0
-u-leuk-o	estimate	4884	14755	0.9	0.0
+u-leuk-o	estimate	6771	22045	0.1	0.0
+u-leuk-o	estimate	6771	22045	0.2	0.0
+u-leuk-o	estimate	6771	22045	0.3	0.0
+u-leuk-o	estimate	6771	22045	0.4	0.0
+u-leuk-o	estimate	6771	22045	0.5	0.0
+u-leuk-o	estimate	6771	22045	0.6	0.0
+u-leuk-o	estimate	6771	22045	0.7	1.0
+u-leuk-o	estimate	6771	22045	0.8	2.0
+u-leuk-o	estimate	6771	22045	0.9	3.0
 u-leuk-o	form	60	89	0.1	0.0
 u-leuk-o	form	60	89	0.2	0.0
 u-leuk-o	form	60	89	0.3	0.0
@@ -48851,6 +49139,24 @@ u-leuk-o	form	60	89	0.6	0.0
 u-leuk-o	form	60	89	0.7	0.0
 u-leuk-o	form	60	89	0.8	1.0
 u-leuk-o	form	60	89	0.9	2.0
+u-leuk-pik		11	15	0.1	1.0
+u-leuk-pik		11	15	0.2	1.0
+u-leuk-pik		11	15	0.3	2.0
+u-leuk-pik		11	15	0.4	2.0
+u-leuk-pik		11	15	0.5	2.0
+u-leuk-pik		11	15	0.6	2.0
+u-leuk-pik		11	15	0.7	3.0
+u-leuk-pik		11	15	0.8	3.0
+u-leuk-pik		11	15	0.9	4.0
+u-leuk-pika		7	9	0.1	1.0
+u-leuk-pika		7	9	0.2	1.0
+u-leuk-pika		7	9	0.3	2.0
+u-leuk-pika		7	9	0.4	2.0
+u-leuk-pika		7	9	0.5	2.0
+u-leuk-pika		7	9	0.6	3.0
+u-leuk-pika		7	9	0.7	3.0
+u-leuk-pika		7	9	0.8	3.0
+u-leuk-pika		7	9	0.9	4.0
 u-leuk.		28	31	0.1	0.4
 u-leuk.		28	31	0.2	0.9
 u-leuk.		28	31	0.3	1.2
@@ -48896,15 +49202,15 @@ u-leukosyytit	e6/l	1537	3282	0.6	10.3
 u-leukosyytit	e6/l	1537	3282	0.7	26.0
 u-leukosyytit	e6/l	1537	3282	0.8	83.0
 u-leukosyytit	e6/l	1537	3282	0.9	379.8
-u-leukosyytit		28	32	0.1	0.0
-u-leukosyytit		28	32	0.2	1.0
-u-leukosyytit		28	32	0.3	1.0
-u-leukosyytit		28	32	0.4	3.0
-u-leukosyytit		28	32	0.5	6.0
-u-leukosyytit		28	32	0.6	15.0
-u-leukosyytit		28	32	0.7	47.0
-u-leukosyytit		28	32	0.8	181.0
-u-leukosyytit		28	32	0.9	612.0
+u-leukosyytit		30	34	0.1	0.0
+u-leukosyytit		30	34	0.2	1.0
+u-leukosyytit		30	34	0.3	1.0
+u-leukosyytit		30	34	0.4	3.0
+u-leukosyytit		30	34	0.5	5.0
+u-leukosyytit		30	34	0.6	11.8
+u-leukosyytit		30	34	0.7	36.0
+u-leukosyytit		30	34	0.8	174.0
+u-leukosyytit		30	34	0.9	567.0
 u-leukosyytit(kval)	estimate	1076	1915	0.1	0.0
 u-leukosyytit(kval)	estimate	1076	1915	0.2	0.0
 u-leukosyytit(kval)	estimate	1076	1915	0.3	0.0
@@ -48914,6 +49220,24 @@ u-leukosyytit(kval)	estimate	1076	1915	0.6	0.0
 u-leukosyytit(kval)	estimate	1076	1915	0.7	0.0
 u-leukosyytit(kval)	estimate	1076	1915	0.8	0.0
 u-leukosyytit(kval)	estimate	1076	1915	0.9	0.0
+u-leukosyytit(kval)		548	1025	0.1	1.0
+u-leukosyytit(kval)		548	1025	0.2	1.0
+u-leukosyytit(kval)		548	1025	0.3	2.0
+u-leukosyytit(kval)		548	1025	0.4	2.0
+u-leukosyytit(kval)		548	1025	0.5	2.0
+u-leukosyytit(kval)		548	1025	0.6	3.0
+u-leukosyytit(kval)		548	1025	0.7	3.0
+u-leukosyytit(kval)		548	1025	0.8	3.0
+u-leukosyytit(kval)		548	1025	0.9	3.0
+u-leukosyytit,laus		23	27	0.1	1.0
+u-leukosyytit,laus		23	27	0.2	1.0
+u-leukosyytit,laus		23	27	0.3	1.0
+u-leukosyytit,laus		23	27	0.4	2.0
+u-leukosyytit,laus		23	27	0.5	2.0
+u-leukosyytit,laus		23	27	0.6	2.0
+u-leukosyytit,laus		23	27	0.7	3.0
+u-leukosyytit,laus		23	27	0.8	3.0
+u-leukosyytit,laus		23	27	0.9	3.0
 u-leukosyytit,virtsatieinfektionseulonta	e6/l	93	161	0.1	1.0
 u-leukosyytit,virtsatieinfektionseulonta	e6/l	93	161	0.2	1.0
 u-leukosyytit,virtsatieinfektionseulonta	e6/l	93	161	0.3	2.0
@@ -48923,6 +49247,24 @@ u-leukosyytit,virtsatieinfektionseulonta	e6/l	93	161	0.6	18.0
 u-leukosyytit,virtsatieinfektionseulonta	e6/l	93	161	0.7	46.0
 u-leukosyytit,virtsatieinfektionseulonta	e6/l	93	161	0.8	154.0
 u-leukosyytit,virtsatieinfektionseulonta	e6/l	93	161	0.9	818.0
+u-leukosyytitstix		9	10	0.1	1.0
+u-leukosyytitstix		9	10	0.2	1.0
+u-leukosyytitstix		9	10	0.3	2.0
+u-leukosyytitstix		9	10	0.4	3.0
+u-leukosyytitstix		9	10	0.5	3.0
+u-leukosyytitstix		9	10	0.6	3.0
+u-leukosyytitstix		9	10	0.7	3.0
+u-leukosyytitstix		9	10	0.8	4.0
+u-leukosyytitstix		9	10	0.9	4.0
+u-leukstix		30	40	0.1	1.0
+u-leukstix		30	40	0.2	1.0
+u-leukstix		30	40	0.3	2.0
+u-leukstix		30	40	0.4	2.0
+u-leukstix		30	40	0.5	3.0
+u-leukstix		30	40	0.6	3.0
+u-leukstix		30	40	0.7	3.0
+u-leukstix		30	40	0.8	4.0
+u-leukstix		30	40	0.9	25.0
 u-levyep	e6/l	7471	23541	0.1	0.0
 u-levyep	e6/l	7471	23541	0.2	0.0
 u-levyep	e6/l	7471	23541	0.3	0.0
@@ -49049,15 +49391,15 @@ u-makrof	u/field	10	12	0.6	1.0
 u-makrof	u/field	10	12	0.7	1.0
 u-makrof	u/field	10	12	0.8	1.0
 u-makrof	u/field	10	12	0.9	2.0
-u-makrof.	/sunf	14	19	0.1	0.0
-u-makrof.	/sunf	14	19	0.2	0.0
-u-makrof.	/sunf	14	19	0.3	0.0
-u-makrof.	/sunf	14	19	0.4	0.0
-u-makrof.	/sunf	14	19	0.5	0.0
-u-makrof.	/sunf	14	19	0.6	0.0
-u-makrof.	/sunf	14	19	0.7	1.0
-u-makrof.	/sunf	14	19	0.8	1.0
-u-makrof.	/sunf	14	19	0.9	1.0
+u-makrof.	u/field	14	19	0.1	0.0
+u-makrof.	u/field	14	19	0.2	0.0
+u-makrof.	u/field	14	19	0.3	0.0
+u-makrof.	u/field	14	19	0.4	0.0
+u-makrof.	u/field	14	19	0.5	0.0
+u-makrof.	u/field	14	19	0.6	0.0
+u-makrof.	u/field	14	19	0.7	1.0
+u-makrof.	u/field	14	19	0.8	1.0
+u-makrof.	u/field	14	19	0.9	1.0
 u-mg	mmol/l	10	13	0.1	0.82
 u-mg	mmol/l	10	13	0.2	1.31
 u-mg	mmol/l	10	13	0.3	1.62
@@ -49139,15 +49481,15 @@ u-ni	umol/l	35	78	0.6	0.03
 u-ni	umol/l	35	78	0.7	0.03
 u-ni	umol/l	35	78	0.8	0.04
 u-ni	umol/l	35	78	0.9	0.06
-u-nitr		17	20	0.1	0.0
-u-nitr		17	20	0.2	0.0
-u-nitr		17	20	0.3	0.0
-u-nitr		17	20	0.4	0.0
-u-nitr		17	20	0.5	0.0
-u-nitr		17	20	0.6	0.0
-u-nitr		17	20	0.7	0.0
-u-nitr		17	20	0.8	0.0
-u-nitr		17	20	0.9	0.0
+u-nitr		18	20	0.1	0.0
+u-nitr		18	20	0.2	0.0
+u-nitr		18	20	0.3	0.0
+u-nitr		18	20	0.4	0.0
+u-nitr		18	20	0.5	0.0
+u-nitr		18	20	0.6	0.0
+u-nitr		18	20	0.7	0.0
+u-nitr		18	20	0.8	0.0
+u-nitr		18	20	0.9	0.0
 u-nitr-0		11	15	0.1	0.0
 u-nitr-0		11	15	0.2	0.0
 u-nitr-0		11	15	0.3	0.0
@@ -49166,15 +49508,15 @@ u-nitr-de		15	15	0.6	1058.0
 u-nitr-de		15	15	0.7	1066.0
 u-nitr-de		15	15	0.8	1087.0
 u-nitr-de		15	15	0.9	1127.0
-u-nitr-o	estimate	5267	18044	0.1	0.0
-u-nitr-o	estimate	5267	18044	0.2	0.0
-u-nitr-o	estimate	5267	18044	0.3	0.0
-u-nitr-o	estimate	5267	18044	0.4	0.0
-u-nitr-o	estimate	5267	18044	0.5	0.0
-u-nitr-o	estimate	5267	18044	0.6	0.0
-u-nitr-o	estimate	5267	18044	0.7	0.0
-u-nitr-o	estimate	5267	18044	0.8	0.0
-u-nitr-o	estimate	5267	18044	0.9	0.0
+u-nitr-o	estimate	5328	18576	0.1	0.0
+u-nitr-o	estimate	5328	18576	0.2	0.0
+u-nitr-o	estimate	5328	18576	0.3	0.0
+u-nitr-o	estimate	5328	18576	0.4	0.0
+u-nitr-o	estimate	5328	18576	0.5	0.0
+u-nitr-o	estimate	5328	18576	0.6	0.0
+u-nitr-o	estimate	5328	18576	0.7	0.0
+u-nitr-o	estimate	5328	18576	0.8	0.0
+u-nitr-o	estimate	5328	18576	0.9	0.0
 u-nitr-o	form	57	83	0.1	0.0
 u-nitr-o	form	57	83	0.2	0.0
 u-nitr-o	form	57	83	0.3	0.0
@@ -49193,6 +49535,15 @@ u-nitriitti(kval)	estimate	1255	2462	0.6	0.0
 u-nitriitti(kval)	estimate	1255	2462	0.7	0.0
 u-nitriitti(kval)	estimate	1255	2462	0.8	0.0
 u-nitriitti(kval)	estimate	1255	2462	0.9	0.0
+u-nitriitti(kval)		17	18	0.1	0.0
+u-nitriitti(kval)		17	18	0.2	0.0
+u-nitriitti(kval)		17	18	0.3	1.0
+u-nitriitti(kval)		17	18	0.4	1.0
+u-nitriitti(kval)		17	18	0.5	1.0
+u-nitriitti(kval)		17	18	0.6	1.0
+u-nitriitti(kval)		17	18	0.7	1.0
+u-nitriitti(kval)		17	18	0.8	1.0
+u-nitriitti(kval)		17	18	0.9	1.0
 u-om.p.		40	78	0.1	1.01
 u-om.p.		40	78	0.2	1.01
 u-om.p.		40	78	0.3	1.015
@@ -49337,24 +49688,15 @@ u-osmoie		22	27	0.6	656.0
 u-osmoie		22	27	0.7	711.0
 u-osmoie		22	27	0.8	793.0
 u-osmoie		22	27	0.9	944.0
-u-osmol	mo/kgh2o	23	29	0.1	169.0
-u-osmol	mo/kgh2o	23	29	0.2	220.0
-u-osmol	mo/kgh2o	23	29	0.3	273.0
-u-osmol	mo/kgh2o	23	29	0.4	318.0
-u-osmol	mo/kgh2o	23	29	0.5	363.0
-u-osmol	mo/kgh2o	23	29	0.6	418.0
-u-osmol	mo/kgh2o	23	29	0.7	478.0
-u-osmol	mo/kgh2o	23	29	0.8	554.0
-u-osmol	mo/kgh2o	23	29	0.9	649.0
-u-osmol	mosm/kgh2o	796	1104	0.1	172.0
-u-osmol	mosm/kgh2o	796	1104	0.2	230.0
-u-osmol	mosm/kgh2o	796	1104	0.3	278.0
-u-osmol	mosm/kgh2o	796	1104	0.4	321.0
-u-osmol	mosm/kgh2o	796	1104	0.5	367.0
-u-osmol	mosm/kgh2o	796	1104	0.6	415.0
-u-osmol	mosm/kgh2o	796	1104	0.7	471.0
-u-osmol	mosm/kgh2o	796	1104	0.8	543.0
-u-osmol	mosm/kgh2o	796	1104	0.9	642.0
+u-osmol	mosm/kgh2o	819	1134	0.1	172.0
+u-osmol	mosm/kgh2o	819	1134	0.2	230.0
+u-osmol	mosm/kgh2o	819	1134	0.3	278.0
+u-osmol	mosm/kgh2o	819	1134	0.4	321.0
+u-osmol	mosm/kgh2o	819	1134	0.5	367.0
+u-osmol	mosm/kgh2o	819	1134	0.6	415.0
+u-osmol	mosm/kgh2o	819	1134	0.7	471.0
+u-osmol	mosm/kgh2o	819	1134	0.8	543.0
+u-osmol	mosm/kgh2o	819	1134	0.9	642.0
 u-osmolaliteetti	mosm/kgh2o	285	521	0.1	226.0
 u-osmolaliteetti	mosm/kgh2o	285	521	0.2	280.0
 u-osmolaliteetti	mosm/kgh2o	285	521	0.3	324.0
@@ -49418,15 +49760,15 @@ u-ph	1	53	66	0.6	6.5
 u-ph	1	53	66	0.7	6.5
 u-ph	1	53	66	0.8	7.0
 u-ph	1	53	66	0.9	7.0
-u-ph	form	20073	68866	0.1	5.0
-u-ph	form	20073	68866	0.2	5.5
-u-ph	form	20073	68866	0.3	6.0
-u-ph	form	20073	68866	0.4	6.0
-u-ph	form	20073	68866	0.5	6.5
-u-ph	form	20073	68866	0.6	6.5
-u-ph	form	20073	68866	0.7	7.0
-u-ph	form	20073	68866	0.8	7.0
-u-ph	form	20073	68866	0.9	7.5
+u-ph	form	20073	68867	0.1	5.0
+u-ph	form	20073	68867	0.2	5.5
+u-ph	form	20073	68867	0.3	6.0
+u-ph	form	20073	68867	0.4	6.0
+u-ph	form	20073	68867	0.5	6.5
+u-ph	form	20073	68867	0.6	6.5
+u-ph	form	20073	68867	0.7	7.0
+u-ph	form	20073	68867	0.8	7.0
+u-ph	form	20073	68867	0.9	7.5
 u-ph	ph	12	22	0.1	5.0
 u-ph	ph	12	22	0.2	5.5
 u-ph	ph	12	22	0.3	5.5
@@ -49580,15 +49922,15 @@ u-prokre	mg/mmol	65	229	0.6	36.0
 u-prokre	mg/mmol	65	229	0.7	64.0
 u-prokre	mg/mmol	65	229	0.8	185.0
 u-prokre	mg/mmol	65	229	0.9	758.0
-u-prot	g/l	425	1506	0.1	0.05
-u-prot	g/l	425	1506	0.2	0.09
-u-prot	g/l	425	1506	0.3	0.1
-u-prot	g/l	425	1506	0.4	0.13
-u-prot	g/l	425	1506	0.5	0.2
-u-prot	g/l	425	1506	0.6	0.29
-u-prot	g/l	425	1506	0.7	0.4
-u-prot	g/l	425	1506	0.8	0.6
-u-prot	g/l	425	1506	0.9	1.1
+u-prot	g/l	472	1575	0.1	0.06
+u-prot	g/l	472	1575	0.2	0.09
+u-prot	g/l	472	1575	0.3	0.1
+u-prot	g/l	472	1575	0.4	0.15
+u-prot	g/l	472	1575	0.5	0.2
+u-prot	g/l	472	1575	0.6	0.3
+u-prot	g/l	472	1575	0.7	0.43
+u-prot	g/l	472	1575	0.8	0.72
+u-prot	g/l	472	1575	0.9	1.3
 u-prot	mg/l	421	1623	0.1	65.0
 u-prot	mg/l	421	1623	0.2	82.0
 u-prot	mg/l	421	1623	0.3	99.0
@@ -49598,6 +49940,15 @@ u-prot	mg/l	421	1623	0.6	181.0
 u-prot	mg/l	421	1623	0.7	238.0
 u-prot	mg/l	421	1623	0.8	376.0
 u-prot	mg/l	421	1623	0.9	915.0
+u-prot,tk		7	7	0.1	0.0
+u-prot,tk		7	7	0.2	0.0
+u-prot,tk		7	7	0.3	0.0
+u-prot,tk		7	7	0.4	1.0
+u-prot,tk		7	7	0.5	1.0
+u-prot,tk		7	7	0.6	1.0
+u-prot,tk		7	7	0.7	1.0
+u-prot,tk		7	7	0.8	1.0
+u-prot,tk		7	7	0.9	2.0
 u-prot-de		15	15	0.1	1101.0
 u-prot-de		15	15	0.2	1185.0
 u-prot-de		15	15	0.3	1256.0
@@ -49607,15 +49958,24 @@ u-prot-de		15	15	0.6	1443.0
 u-prot-de		15	15	0.7	1551.0
 u-prot-de		15	15	0.8	1652.0
 u-prot-de		15	15	0.9	1812.0
-u-prot-o	form	298	1078	0.1	0.0
-u-prot-o	form	298	1078	0.2	0.0
-u-prot-o	form	298	1078	0.3	0.0
-u-prot-o	form	298	1078	0.4	0.0
-u-prot-o	form	298	1078	0.5	0.0
-u-prot-o	form	298	1078	0.6	0.0
-u-prot-o	form	298	1078	0.7	0.0
-u-prot-o	form	298	1078	0.8	0.0
-u-prot-o	form	298	1078	0.9	0.0
+u-prot-o	form	1281	3497	0.1	0.0
+u-prot-o	form	1281	3497	0.2	0.0
+u-prot-o	form	1281	3497	0.3	1.0
+u-prot-o	form	1281	3497	0.4	1.0
+u-prot-o	form	1281	3497	0.5	1.0
+u-prot-o	form	1281	3497	0.6	1.0
+u-prot-o	form	1281	3497	0.7	1.0
+u-prot-o	form	1281	3497	0.8	2.0
+u-prot-o	form	1281	3497	0.9	2.0
+u-prot-pi		8	10	0.1	1.0
+u-prot-pi		8	10	0.2	1.0
+u-prot-pi		8	10	0.3	1.0
+u-prot-pi		8	10	0.4	1.0
+u-prot-pi		8	10	0.5	2.0
+u-prot-pi		8	10	0.6	2.0
+u-prot-pi		8	10	0.7	2.0
+u-prot-pi		8	10	0.8	2.0
+u-prot-pi		8	10	0.9	3.0
 u-proteiini	mg/l	14	52	0.1	76.0
 u-proteiini	mg/l	14	52	0.2	92.0
 u-proteiini	mg/l	14	52	0.3	112.0
@@ -49625,6 +49985,33 @@ u-proteiini	mg/l	14	52	0.6	194.0
 u-proteiini	mg/l	14	52	0.7	237.0
 u-proteiini	mg/l	14	52	0.8	312.0
 u-proteiini	mg/l	14	52	0.9	512.0
+u-proteiini(kval)		75	106	0.1	1.0
+u-proteiini(kval)		75	106	0.2	1.0
+u-proteiini(kval)		75	106	0.3	1.0
+u-proteiini(kval)		75	106	0.4	1.0
+u-proteiini(kval)		75	106	0.5	1.0
+u-proteiini(kval)		75	106	0.6	2.0
+u-proteiini(kval)		75	106	0.7	2.0
+u-proteiini(kval)		75	106	0.8	2.0
+u-proteiini(kval)		75	106	0.9	2.0
+u-proteiinitstix		6	6	0.1	1.0
+u-proteiinitstix		6	6	0.2	1.0
+u-proteiinitstix		6	6	0.3	1.0
+u-proteiinitstix		6	6	0.4	2.0
+u-proteiinitstix		6	6	0.5	2.0
+u-proteiinitstix		6	6	0.6	2.0
+u-proteiinitstix		6	6	0.7	3.0
+u-proteiinitstix		6	6	0.8	3.0
+u-proteiinitstix		6	6	0.9	4.0
+u-punasolutstix		8	9	0.1	1.0
+u-punasolutstix		8	9	0.2	2.0
+u-punasolutstix		8	9	0.3	2.0
+u-punasolutstix		8	9	0.4	2.0
+u-punasolutstix		8	9	0.5	2.0
+u-punasolutstix		8	9	0.6	3.0
+u-punasolutstix		8	9	0.7	3.0
+u-punasolutstix		8	9	0.8	3.0
+u-punasolutstix		8	9	0.9	3.0
 u-rakkoai	h	24	37	0.1	3.0
 u-rakkoai	h	24	37	0.2	4.0
 u-rakkoai	h	24	37	0.3	4.0
@@ -49688,6 +50075,24 @@ u-sakka,muuta		23	33	0.6	0.0
 u-sakka,muuta		23	33	0.7	0.0
 u-sakka,muuta		23	33	0.8	0.0
 u-sakka,muuta		23	33	0.9	0.0
+u-seulont,bld		10	13	0.1	1.0
+u-seulont,bld		10	13	0.2	1.0
+u-seulont,bld		10	13	0.3	2.0
+u-seulont,bld		10	13	0.4	2.0
+u-seulont,bld		10	13	0.5	2.0
+u-seulont,bld		10	13	0.6	3.0
+u-seulont,bld		10	13	0.7	3.0
+u-seulont,bld		10	13	0.8	3.0
+u-seulont,bld		10	13	0.9	3.0
+u-seulont,leu		11	16	0.1	1.0
+u-seulont,leu		11	16	0.2	2.0
+u-seulont,leu		11	16	0.3	2.0
+u-seulont,leu		11	16	0.4	2.0
+u-seulont,leu		11	16	0.5	2.0
+u-seulont,leu		11	16	0.6	3.0
+u-seulont,leu		11	16	0.7	3.0
+u-seulont,leu		11	16	0.8	4.0
+u-seulont,leu		11	16	0.9	4.0
 u-seulont,ph		25	42	0.1	5.0
 u-seulont,ph		25	42	0.2	5.5
 u-seulont,ph		25	42	0.3	5.5
@@ -49697,6 +50102,42 @@ u-seulont,ph		25	42	0.6	6.5
 u-seulont,ph		25	42	0.7	7.0
 u-seulont,ph		25	42	0.8	7.0
 u-seulont,ph		25	42	0.9	7.0
+u-seulont,pro		7	8	0.1	1.0
+u-seulont,pro		7	8	0.2	1.0
+u-seulont,pro		7	8	0.3	1.0
+u-seulont,pro		7	8	0.4	1.0
+u-seulont,pro		7	8	0.5	1.0
+u-seulont,pro		7	8	0.6	2.0
+u-seulont,pro		7	8	0.7	2.0
+u-seulont,pro		7	8	0.8	2.0
+u-seulont,pro		7	8	0.9	3.0
+u-seulonta,bld		17	25	0.1	1.0
+u-seulonta,bld		17	25	0.2	1.0
+u-seulonta,bld		17	25	0.3	2.0
+u-seulonta,bld		17	25	0.4	2.0
+u-seulonta,bld		17	25	0.5	2.0
+u-seulonta,bld		17	25	0.6	3.0
+u-seulonta,bld		17	25	0.7	3.0
+u-seulonta,bld		17	25	0.8	3.0
+u-seulonta,bld		17	25	0.9	3.0
+u-seulonta,ket		9	11	0.1	1.0
+u-seulonta,ket		9	11	0.2	1.0
+u-seulonta,ket		9	11	0.3	1.0
+u-seulonta,ket		9	11	0.4	1.0
+u-seulonta,ket		9	11	0.5	1.0
+u-seulonta,ket		9	11	0.6	2.0
+u-seulonta,ket		9	11	0.7	2.0
+u-seulonta,ket		9	11	0.8	2.0
+u-seulonta,ket		9	11	0.9	3.0
+u-seulonta,leu		19	32	0.1	1.0
+u-seulonta,leu		19	32	0.2	1.0
+u-seulonta,leu		19	32	0.3	2.0
+u-seulonta,leu		19	32	0.4	2.0
+u-seulonta,leu		19	32	0.5	2.0
+u-seulonta,leu		19	32	0.6	2.0
+u-seulonta,leu		19	32	0.7	3.0
+u-seulonta,leu		19	32	0.8	3.0
+u-seulonta,leu		19	32	0.9	4.0
 u-seulonta,ph		42	78	0.1	5.0
 u-seulonta,ph		42	78	0.2	5.5
 u-seulonta,ph		42	78	0.3	5.5
@@ -49706,6 +50147,15 @@ u-seulonta,ph		42	78	0.6	6.0
 u-seulonta,ph		42	78	0.7	6.5
 u-seulonta,ph		42	78	0.8	7.0
 u-seulonta,ph		42	78	0.9	7.0
+u-seulonta,pro		14	19	0.1	1.0
+u-seulonta,pro		14	19	0.2	1.0
+u-seulonta,pro		14	19	0.3	1.0
+u-seulonta,pro		14	19	0.4	1.0
+u-seulonta,pro		14	19	0.5	2.0
+u-seulonta,pro		14	19	0.6	2.0
+u-seulonta,pro		14	19	0.7	2.0
+u-seulonta,pro		14	19	0.8	2.0
+u-seulonta,pro		14	19	0.9	3.0
 u-sg	kg/l	214	382	0.1	1.005
 u-sg	kg/l	214	382	0.2	1.01
 u-sg	kg/l	214	382	0.3	1.01
@@ -49877,15 +50327,15 @@ u-suhtiv		52	76	0.6	1.02
 u-suhtiv		52	76	0.7	1.02
 u-suhtiv		52	76	0.8	1.025
 u-suhtiv		52	76	0.9	1.025
-u-tub.ep	/sunf	9	12	0.1	0.0
-u-tub.ep	/sunf	9	12	0.2	0.0
-u-tub.ep	/sunf	9	12	0.3	0.0
-u-tub.ep	/sunf	9	12	0.4	0.0
-u-tub.ep	/sunf	9	12	0.5	0.0
-u-tub.ep	/sunf	9	12	0.6	0.0
-u-tub.ep	/sunf	9	12	0.7	0.0
-u-tub.ep	/sunf	9	12	0.8	0.0
-u-tub.ep	/sunf	9	12	0.9	0.0
+u-tub.ep	u/field	9	12	0.1	0.0
+u-tub.ep	u/field	9	12	0.2	0.0
+u-tub.ep	u/field	9	12	0.3	0.0
+u-tub.ep	u/field	9	12	0.4	0.0
+u-tub.ep	u/field	9	12	0.5	0.0
+u-tub.ep	u/field	9	12	0.6	0.0
+u-tub.ep	u/field	9	12	0.7	0.0
+u-tub.ep	u/field	9	12	0.8	0.0
+u-tub.ep	u/field	9	12	0.9	0.0
 u-tubulep	u/field	10	11	0.1	0.0
 u-tubulep	u/field	10	11	0.2	1.0
 u-tubulep	u/field	10	11	0.3	1.0
@@ -49895,15 +50345,42 @@ u-tubulep	u/field	10	11	0.6	1.0
 u-tubulep	u/field	10	11	0.7	1.0
 u-tubulep	u/field	10	11	0.8	1.0
 u-tubulep	u/field	10	11	0.9	2.0
-u-tutk-1		22	59	0.1	0.0
-u-tutk-1		22	59	0.2	0.0
-u-tutk-1		22	59	0.3	0.0
-u-tutk-1		22	59	0.4	5.0
-u-tutk-1		22	59	0.5	5.0
-u-tutk-1		22	59	0.6	5.0
-u-tutk-1		22	59	0.7	6.0
-u-tutk-1		22	59	0.8	6.0
-u-tutk-1		22	59	0.9	7.0
+u-tutk-1		22	72	0.1	0.0
+u-tutk-1		22	72	0.2	0.0
+u-tutk-1		22	72	0.3	1.0
+u-tutk-1		22	72	0.4	2.0
+u-tutk-1		22	72	0.5	5.0
+u-tutk-1		22	72	0.6	5.0
+u-tutk-1		22	72	0.7	5.0
+u-tutk-1		22	72	0.8	6.0
+u-tutk-1		22	72	0.9	7.0
+u-tutk-1,eryt		9	23	0.1	1.0
+u-tutk-1,eryt		9	23	0.2	1.0
+u-tutk-1,eryt		9	23	0.3	1.0
+u-tutk-1,eryt		9	23	0.4	2.0
+u-tutk-1,eryt		9	23	0.5	2.0
+u-tutk-1,eryt		9	23	0.6	2.0
+u-tutk-1,eryt		9	23	0.7	2.0
+u-tutk-1,eryt		9	23	0.8	3.0
+u-tutk-1,eryt		9	23	0.9	3.0
+u-tutk-1,keto		6	8	0.1	1.0
+u-tutk-1,keto		6	8	0.2	1.0
+u-tutk-1,keto		6	8	0.3	1.0
+u-tutk-1,keto		6	8	0.4	1.0
+u-tutk-1,keto		6	8	0.5	1.0
+u-tutk-1,keto		6	8	0.6	1.0
+u-tutk-1,keto		6	8	0.7	2.0
+u-tutk-1,keto		6	8	0.8	2.0
+u-tutk-1,keto		6	8	0.9	2.0
+u-tutk-1,leuk		10	30	0.1	1.0
+u-tutk-1,leuk		10	30	0.2	1.0
+u-tutk-1,leuk		10	30	0.3	2.0
+u-tutk-1,leuk		10	30	0.4	2.0
+u-tutk-1,leuk		10	30	0.5	2.0
+u-tutk-1,leuk		10	30	0.6	3.0
+u-tutk-1,leuk		10	30	0.7	4.0
+u-tutk-1,leuk		10	30	0.8	4.0
+u-tutk-1,leuk		10	30	0.9	4.0
 u-tutk-1,ph		69	251	0.1	5.5
 u-tutk-1,ph		69	251	0.2	5.5
 u-tutk-1,ph		69	251	0.3	5.5
@@ -49913,6 +50390,15 @@ u-tutk-1,ph		69	251	0.6	6.5
 u-tutk-1,ph		69	251	0.7	6.5
 u-tutk-1,ph		69	251	0.8	7.0
 u-tutk-1,ph		69	251	0.9	7.0
+u-tutk-1,prot		6	14	0.1	1.0
+u-tutk-1,prot		6	14	0.2	1.0
+u-tutk-1,prot		6	14	0.3	1.0
+u-tutk-1,prot		6	14	0.4	1.0
+u-tutk-1,prot		6	14	0.5	2.0
+u-tutk-1,prot		6	14	0.6	2.0
+u-tutk-1,prot		6	14	0.7	2.0
+u-tutk-1,prot		6	14	0.8	2.0
+u-tutk-1,prot		6	14	0.9	3.0
 u-tutk-1,sg		30	98	0.1	1.01
 u-tutk-1,sg		30	98	0.2	1.01
 u-tutk-1,sg		30	98	0.3	1.01
@@ -49940,6 +50426,24 @@ u-tutk-1,u-ph		7	19	0.6	7.0
 u-tutk-1,u-ph		7	19	0.7	7.0
 u-tutk-1,u-ph		7	19	0.8	7.5
 u-tutk-1,u-ph		7	19	0.9	7.5
+u-tutk-1-,blo		25	45	0.1	1.0
+u-tutk-1-,blo		25	45	0.2	1.0
+u-tutk-1-,blo		25	45	0.3	1.0
+u-tutk-1-,blo		25	45	0.4	1.0
+u-tutk-1-,blo		25	45	0.5	2.0
+u-tutk-1-,blo		25	45	0.6	2.0
+u-tutk-1-,blo		25	45	0.7	3.0
+u-tutk-1-,blo		25	45	0.8	3.0
+u-tutk-1-,blo		25	45	0.9	3.0
+u-tutk-1-,leu		21	40	0.1	1.0
+u-tutk-1-,leu		21	40	0.2	1.0
+u-tutk-1-,leu		21	40	0.3	1.0
+u-tutk-1-,leu		21	40	0.4	2.0
+u-tutk-1-,leu		21	40	0.5	2.0
+u-tutk-1-,leu		21	40	0.6	2.0
+u-tutk-1-,leu		21	40	0.7	2.0
+u-tutk-1-,leu		21	40	0.8	3.0
+u-tutk-1-,leu		21	40	0.9	3.0
 u-tutk-1-,ph		75	167	0.1	5.5
 u-tutk-1-,ph		75	167	0.2	5.5
 u-tutk-1-,ph		75	167	0.3	6.0
@@ -49949,6 +50453,15 @@ u-tutk-1-,ph		75	167	0.6	6.0
 u-tutk-1-,ph		75	167	0.7	6.5
 u-tutk-1-,ph		75	167	0.8	7.0
 u-tutk-1-,ph		75	167	0.9	7.0
+u-tutk-1-,pro		13	20	0.1	1.0
+u-tutk-1-,pro		13	20	0.2	1.0
+u-tutk-1-,pro		13	20	0.3	1.0
+u-tutk-1-,pro		13	20	0.4	1.0
+u-tutk-1-,pro		13	20	0.5	2.0
+u-tutk-1-,pro		13	20	0.6	2.0
+u-tutk-1-,pro		13	20	0.7	2.0
+u-tutk-1-,pro		13	20	0.8	2.0
+u-tutk-1-,pro		13	20	0.9	2.0
 u-tutk-1-,sg		66	135	0.1	1.01
 u-tutk-1-,sg		66	135	0.2	1.01
 u-tutk-1-,sg		66	135	0.3	1.015
@@ -49958,15 +50471,51 @@ u-tutk-1-,sg		66	135	0.6	1.02
 u-tutk-1-,sg		66	135	0.7	1.02
 u-tutk-1-,sg		66	135	0.8	1.025
 u-tutk-1-,sg		66	135	0.9	1.025
-u-tutk-1-oma,ph		90	246	0.1	5.5
-u-tutk-1-oma,ph		90	246	0.2	5.5
-u-tutk-1-oma,ph		90	246	0.3	6.0
-u-tutk-1-oma,ph		90	246	0.4	6.0
-u-tutk-1-oma,ph		90	246	0.5	6.0
-u-tutk-1-oma,ph		90	246	0.6	6.5
-u-tutk-1-oma,ph		90	246	0.7	7.0
-u-tutk-1-oma,ph		90	246	0.8	7.0
-u-tutk-1-oma,ph		90	246	0.9	7.5
+u-tutk-1-oma,blo		34	65	0.1	1.0
+u-tutk-1-oma,blo		34	65	0.2	1.0
+u-tutk-1-oma,blo		34	65	0.3	1.0
+u-tutk-1-oma,blo		34	65	0.4	2.0
+u-tutk-1-oma,blo		34	65	0.5	2.0
+u-tutk-1-oma,blo		34	65	0.6	2.0
+u-tutk-1-oma,blo		34	65	0.7	3.0
+u-tutk-1-oma,blo		34	65	0.8	3.0
+u-tutk-1-oma,blo		34	65	0.9	3.0
+u-tutk-1-oma,glu		6	13	0.1	1.0
+u-tutk-1-oma,glu		6	13	0.2	1.0
+u-tutk-1-oma,glu		6	13	0.3	2.0
+u-tutk-1-oma,glu		6	13	0.4	2.0
+u-tutk-1-oma,glu		6	13	0.5	3.0
+u-tutk-1-oma,glu		6	13	0.6	3.0
+u-tutk-1-oma,glu		6	13	0.7	3.0
+u-tutk-1-oma,glu		6	13	0.8	3.0
+u-tutk-1-oma,glu		6	13	0.9	3.0
+u-tutk-1-oma,leu		29	61	0.1	1.0
+u-tutk-1-oma,leu		29	61	0.2	1.0
+u-tutk-1-oma,leu		29	61	0.3	1.0
+u-tutk-1-oma,leu		29	61	0.4	1.0
+u-tutk-1-oma,leu		29	61	0.5	2.0
+u-tutk-1-oma,leu		29	61	0.6	2.0
+u-tutk-1-oma,leu		29	61	0.7	2.0
+u-tutk-1-oma,leu		29	61	0.8	3.0
+u-tutk-1-oma,leu		29	61	0.9	3.0
+u-tutk-1-oma,ph		90	247	0.1	5.5
+u-tutk-1-oma,ph		90	247	0.2	5.5
+u-tutk-1-oma,ph		90	247	0.3	6.0
+u-tutk-1-oma,ph		90	247	0.4	6.0
+u-tutk-1-oma,ph		90	247	0.5	6.0
+u-tutk-1-oma,ph		90	247	0.6	6.5
+u-tutk-1-oma,ph		90	247	0.7	7.0
+u-tutk-1-oma,ph		90	247	0.8	7.0
+u-tutk-1-oma,ph		90	247	0.9	7.5
+u-tutk-1-oma,pro		18	29	0.1	1.0
+u-tutk-1-oma,pro		18	29	0.2	1.0
+u-tutk-1-oma,pro		18	29	0.3	1.0
+u-tutk-1-oma,pro		18	29	0.4	1.0
+u-tutk-1-oma,pro		18	29	0.5	1.0
+u-tutk-1-oma,pro		18	29	0.6	2.0
+u-tutk-1-oma,pro		18	29	0.7	2.0
+u-tutk-1-oma,pro		18	29	0.8	2.0
+u-tutk-1-oma,pro		18	29	0.9	2.0
 u-tutk-1-oma,sg		80	206	0.1	1.01
 u-tutk-1-oma,sg		80	206	0.2	1.01
 u-tutk-1-oma,sg		80	206	0.3	1.015
@@ -50012,15 +50561,24 @@ u-veri(kval)	estimate	374	692	0.6	0.0
 u-veri(kval)	estimate	374	692	0.7	0.0
 u-veri(kval)	estimate	374	692	0.8	0.0
 u-veri(kval)	estimate	374	692	0.9	0.0
-u-veri-o	form	79	255	0.1	0.0
-u-veri-o	form	79	255	0.2	0.0
-u-veri-o	form	79	255	0.3	0.0
-u-veri-o	form	79	255	0.4	0.0
-u-veri-o	form	79	255	0.5	0.0
-u-veri-o	form	79	255	0.6	0.0
-u-veri-o	form	79	255	0.7	0.0
-u-veri-o	form	79	255	0.8	0.0
-u-veri-o	form	79	255	0.9	0.0
+u-veri(kval)		196	375	0.1	1.0
+u-veri(kval)		196	375	0.2	1.0
+u-veri(kval)		196	375	0.3	1.0
+u-veri(kval)		196	375	0.4	1.0
+u-veri(kval)		196	375	0.5	2.0
+u-veri(kval)		196	375	0.6	2.0
+u-veri(kval)		196	375	0.7	3.0
+u-veri(kval)		196	375	0.8	3.0
+u-veri(kval)		196	375	0.9	3.0
+u-veri-o	form	139	460	0.1	0.0
+u-veri-o	form	139	460	0.2	0.0
+u-veri-o	form	139	460	0.3	0.0
+u-veri-o	form	139	460	0.4	0.0
+u-veri-o	form	139	460	0.5	0.0
+u-veri-o	form	139	460	0.6	1.0
+u-veri-o	form	139	460	0.7	1.0
+u-veri-o	form	139	460	0.8	2.0
+u-veri-o	form	139	460	0.9	3.0
 u-virtsaliuska,pikatesti,osavastausu-ph		6	8	0.1	5.5
 u-virtsaliuska,pikatesti,osavastausu-ph		6	8	0.2	5.5
 u-virtsaliuska,pikatesti,osavastausu-ph		6	8	0.3	6.0
@@ -50075,15 +50633,15 @@ u-välimuotoisetepiteelit	u/field	6	7	0.6	0.0
 u-välimuotoisetepiteelit	u/field	6	7	0.7	0.0
 u-välimuotoisetepiteelit	u/field	6	7	0.8	0.0
 u-välimuotoisetepiteelit	u/field	6	7	0.9	0.0
-u-överg.ep	/sunf	9	12	0.1	0.0
-u-överg.ep	/sunf	9	12	0.2	0.0
-u-överg.ep	/sunf	9	12	0.3	0.0
-u-överg.ep	/sunf	9	12	0.4	0.0
-u-överg.ep	/sunf	9	12	0.5	0.0
-u-överg.ep	/sunf	9	12	0.6	0.0
-u-överg.ep	/sunf	9	12	0.7	0.0
-u-överg.ep	/sunf	9	12	0.8	0.0
-u-överg.ep	/sunf	9	12	0.9	0.0
+u-överg.ep	u/field	9	12	0.1	0.0
+u-överg.ep	u/field	9	12	0.2	0.0
+u-överg.ep	u/field	9	12	0.3	0.0
+u-överg.ep	u/field	9	12	0.4	0.0
+u-överg.ep	u/field	9	12	0.5	0.0
+u-överg.ep	u/field	9	12	0.6	0.0
+u-överg.ep	u/field	9	12	0.7	0.0
+u-överg.ep	u/field	9	12	0.8	0.0
+u-överg.ep	u/field	9	12	0.9	0.0
 ua-be	mmol/l	11	12	0.1	-8.5
 ua-be	mmol/l	11	12	0.2	-5.7
 ua-be	mmol/l	11	12	0.3	-4.3
@@ -51200,6 +51758,15 @@ verenvalkosolut	e9/l	86	368	0.6	7.9
 verenvalkosolut	e9/l	86	368	0.7	8.6
 verenvalkosolut	e9/l	86	368	0.8	9.7
 verenvalkosolut	e9/l	86	368	0.9	11.2
+veri,virtsasta(osoitus),osatutk.		30	52	0.1	1.0
+veri,virtsasta(osoitus),osatutk.		30	52	0.2	1.0
+veri,virtsasta(osoitus),osatutk.		30	52	0.3	1.0
+veri,virtsasta(osoitus),osatutk.		30	52	0.4	1.0
+veri,virtsasta(osoitus),osatutk.		30	52	0.5	1.0
+veri,virtsasta(osoitus),osatutk.		30	52	0.6	2.0
+veri,virtsasta(osoitus),osatutk.		30	52	0.7	2.0
+veri,virtsasta(osoitus),osatutk.		30	52	0.8	2.0
+veri,virtsasta(osoitus),osatutk.		30	52	0.9	3.0
 vieri-crp		20	55	0.1	2.0
 vieri-crp		20	55	0.2	3.1
 vieri-crp		20	55	0.3	5.2

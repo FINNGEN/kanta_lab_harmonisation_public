@@ -48,6 +48,7 @@ TEST_NAME	MEASUREMENT_UNIT	value_source	n_records	n_subjects
 -bnp	ng/l	Source	43	15
 -c-reaktiivinenproteiini(kval)		Source	21	13
 -c-reaktiivinenproteiinipikatesti	mg/l	Source	8	6
+-c3d		Extracted	34	26
 -c6-ind		Extracted	23	19
 -c6-ind		Source	42	38
 -ca12-5	u/ml	Source	15	15
@@ -85,6 +86,7 @@ TEST_NAME	MEASUREMENT_UNIT	value_source	n_records	n_subjects
 -cv19ag	umol/l	Source	6	6
 -cv19ag		Extracted	96	8
 -cv19ag		Source	13	10
+-cyp4f2	form	Extracted	9	9
 -cyp4f2		Extracted	1661	1637
 -cyp4f2-geeninnukleotidivariaatiot,dna-tutkimus		Extracted	8	8
 -d-dimqpik	mg/l	Source	15	15
@@ -140,8 +142,10 @@ TEST_NAME	MEASUREMENT_UNIT	value_source	n_records	n_subjects
 -hemoglobiinipika		Source	68	53
 -i-ind		Extracted	61	61
 -i-ind		Source	9788	2488
+-igg		Extracted	113	96
 -immunoglobuliini,alaluokkag1	g/l	Source	111	62
 -immunoglobuliini,alaluokkag2	g/l	Source	112	62
+-immunoglobuliinig		Extracted	64	53
 -intem/a10	mm	Source	38	20
 -intem/a15	mm	Source	38	20
 -intem/a5	mm	Source	38	20
@@ -157,6 +161,7 @@ TEST_NAME	MEASUREMENT_UNIT	value_source	n_records	n_subjects
 -kol	mmol/l	Source	17	17
 -kol/adp	s	Source	23	18
 -kol/adr	s	Source	22	18
+-komplementtic3d		Extracted	15	10
 -krea	umol/l	Source	810	558
 -kreatiniini,vieritutkimus	umol/l	Source	142	123
 -kt/v,daugirdaksenkaava		Extracted	232	74
@@ -199,6 +204,7 @@ TEST_NAME	MEASUREMENT_UNIT	value_source	n_records	n_subjects
 -opitulos		Source	17	15
 -pat		Source	11	11
 -pekaanipähkinä	u/ml	Source	13	13
+-pes.jäl	e6/ml	Extracted	988	495
 -pes.jäl	e6/ml	Source	499	278
 -pes.til	ml	Source	1411	688
 -ph		Extracted	993	770
@@ -214,14 +220,17 @@ TEST_NAME	MEASUREMENT_UNIT	value_source	n_records	n_subjects
 -prot		Extracted	8	7
 -psa-v	%	Source	6	6
 -psa-v/t	%	Source	217	105
+-pyör.s.	e6/ml	Extracted	987	756
 -pyör.s.	e6/ml	Source	664	508
 -s.yht.	e6	Extracted	920	721
 -s.yht.	e6	Source	660	520
 -seerumi-askitesalbumiinigradientti	g/l	Source	10	9
+-siitt.	e6/ml	Extracted	1964	942
 -siitt.	e6/ml	Source	1198	651
 -simpukka	u/ml	Source	7	7
 -slco1b1		Extracted	923	889
 -straag-os		Extracted	25	23
+-sul.jäl	e6/ml	Extracted	17	10
 -sul.jäl	e6/ml	Source	9	6
 -tffesat	%	Source	61	54
 -tilav.	ml	Extracted	25	24
@@ -474,8 +483,8 @@ NA	mg/mmol	Source	148	148
 NA	ml/min/173m2	Source	19	19
 NA	mm/h	Source	359	335
 NA	mmol/l	Source	8634	2034
-NA	mmol/m	Source	662	656
-NA	mosm/k	Source	76	67
+NA	mmol/mol	Source	662	656
+NA	mosm/kgh2o	Source	76	67
 NA	mu/l	Source	1133	1068
 NA	ng/l	Source	158	128
 NA	nmol/l	Source	172	153
@@ -758,11 +767,15 @@ albumiini	g/l	Source	9082	4675
 albumiini	mg/l	Source	539	203
 albumiini()	%	Source	6	6
 albumiini(kval)	estimate	Source	1812	1151
+albumiini(kval)		Extracted	149	112
+albumiini(kval)		QCOut	48	32
+albumiini(kval),vieritutkimus		Extracted	13	12
 albumiini,bronkoalveolaarihuuhtelunesteestä	mg/l	Source	10	10
 albumiini,fraktio,seerumi	g/l	Source	8	6
 albumiini,keräysvirtsa	ug/min	Source	8	8
 albumiini,laskennallinen	ug/min	Source	51	39
 albumiini,osoitus,virtsa	estimate	Source	5280	2708
+albumiini,osoitus,virtsa		Extracted	636	387
 albumiini,plasma(alb)	g/l	Source	16	16
 albumiini,plasmasta,osatutk.11162	g/l	Source	10	9
 albumiini,proteiinifraktio	g/l	Source	1286	632
@@ -986,7 +999,9 @@ asat/trombosyytit-indeksi		Extracted	20	17
 asat/trombosyytit-indeksi		Source	180	108
 asat/trombosyytti-indeksi		Source	8	7
 asetoniaineet(kval)	estimate	Source	1990	1215
+asetoniaineet(kval)		Extracted	24	23
 asetoniaineet(kval)		Source	17	17
+asetoniaineet(kval),virtsasta,osatutk.		Extracted	59	57
 asetyylikoliinireseptori,vasta-aineet	nmol/l	Source	10	10
 askivuosia	u/24h	Source	177	177
 asparagiini	umol/l	Source	10	6
@@ -1029,6 +1044,7 @@ b-6-tgn	umol/l	Extracted	6	6
 b-6-tgn	umol/l	Source	110	80
 b-6-tgn		Extracted	612	395
 b-6-tgn		Source	126	94
+b-adp	auc	Extracted	364	77
 b-adp	auc	Source	28	26
 b-aivoinr	inr	Source	203	188
 b-amokbat	%	Source	13	13
@@ -1037,6 +1053,7 @@ b-angap		Extracted	138	61
 b-anionivaje	mmol/l	Extracted	11	7
 b-anionivaje	mmol/l	Source	11662	2774
 b-anionivaje		Extracted	10	7
+b-aspi	auc	Extracted	364	77
 b-aspi	auc	Source	28	26
 b-b-cd19	e6/l	Source	931	587
 b-b-cd19	e9/l	Extracted	1409	739
@@ -1217,7 +1234,7 @@ b-ehba1c	mmol/mol	Source	7	6
 b-eos	%	Source	25787	14017
 b-eos	e6/l	Source	168	128
 b-eos	e9/l	Extracted	428883	76985
-b-eos	e9/l	Source	1139473	205666
+b-eos	e9/l	Source	1139474	205667
 b-eos,tk		Extracted	11	11
 b-eos,tk		Source	15	15
 b-eosabs	%	Source	84	77
@@ -1252,10 +1269,9 @@ b-erybla(19978b-erybla),osatutkimus	e9/l	Source	802	594
 b-erybla,osatutkimus(19978b-erybla)	e9/l	Source	1577	976
 b-erybla,osatutkimus(b-erybla)	e9/l	Source	3732	1897
 b-eryt	%	Source	866	404
-b-eryt	e12/	Source	18	14
-b-eryt	e12/l	Extracted	2990222	255054
+b-eryt	e12/l	Extracted	2990223	255054
 b-eryt	e12/l	QCOut	93	67
-b-eryt	e12/l	Source	8544080	466618
+b-eryt	e12/l	Source	8544098	466618
 b-eryt	e9/l	QCOut	777	638
 b-eryt	form	Source	34	34
 b-eryt-vt	e12/l	Extracted	263	238
@@ -1314,8 +1330,7 @@ b-fidd-o		Extracted	132	118
 b-fidd-o		Source	131	114
 b-fidd-p	mg/l	Source	27	24
 b-fidd-pika	mg/l	Source	28	26
-b-fidd-pt	mg/i	Source	44	42
-b-fidd-pt	mg/l	Source	143	125
+b-fidd-pt	mg/l	Source	187	167
 b-fidd-pt		Source	37	34
 b-fidd-v		Source	57	55
 b-fidd-vt	mg/l	Source	2435	2236
@@ -1390,7 +1405,7 @@ b-gluk/pik	mmol/l	Source	947	556
 b-gluk/pika		Source	1750	1038
 b-gluk/tt		Source	114	30
 b-gluk/tth		Source	46	25
-b-glukhoi	mmol/l	Source	52	45
+b-glukhoi	mmol/l	Source	53	46
 b-glukhoi		Extracted	50	47
 b-glukhoi		Source	45	25
 b-glukoche		Source	57	46
@@ -1406,7 +1421,7 @@ b-happiosapaine	kpa	Source	106	22
 b-hb	e12/l	Source	14	13
 b-hb	e9/l	Source	1228	686
 b-hb	form	Source	34	34
-b-hb	g/l	Extracted	931291	148128
+b-hb	g/l	Extracted	931290	148127
 b-hb	g/l	Source	10856185	473239
 b-hb	mg/l	Extracted	9	9
 b-hb,tk		Extracted	529	404
@@ -1460,10 +1475,9 @@ b-hba1c	form	Source	16	14
 b-hba1c	mmol	Extracted	138	104
 b-hba1c	mmol	Source	1219	545
 b-hba1c	mmol/l	Source	193	138
-b-hba1c	mmol/m	Source	10023	7577
 b-hba1c	mmol/ml	Source	230	158
 b-hba1c	mmol/mol	Extracted	393983	113025
-b-hba1c	mmol/mol	Source	1756466	382088
+b-hba1c	mmol/mol	Source	1766488	382726
 b-hba1c,t		Extracted	4688	1897
 b-hba1c,t		Source	559	485
 b-hba1c,tk		Source	6493	2700
@@ -1478,7 +1492,7 @@ b-hba1c-p		Extracted	51	45
 b-hba1c-pika	%	Extracted	20	14
 b-hba1c-pika	mmol/mol	Extracted	22	19
 b-hba1c-pika		Extracted	11	10
-b-hba1c/p	mmol/mol	Source	568	179
+b-hba1c/p	mmol/mol	Source	567	179
 b-hba1c/p		Extracted	10	9
 b-hba1c/pi		Extracted	985	421
 b-hba1c/pika	mmol/mol	Extracted	28	25
@@ -1524,9 +1538,8 @@ b-hemoglobiini,poc-tutkimuspolab	g/l	Source	57	32
 b-hemoglobiini,vieritutkimus	g/l	Source	74	59
 b-hemoglobiini,vieritutkimus		Extracted	54	31
 b-hemoglobiini,vieritutkimus		Source	455	323
-b-hemoglobiini-a1c	mmol/m	Source	15628	11665
-b-hemoglobiini-a1c	mmol/mol	Extracted	92	63
-b-hemoglobiini-a1c	mmol/mol	Source	96999	58002
+b-hemoglobiini-a1c	mmol/mol	Extracted	96	65
+b-hemoglobiini-a1c	mmol/mol	Source	112627	69230
 b-hemoglobiini-a1c		Source	44	38
 b-hemoglobiini-a1c(kela65)	mmol/mol	Source	53	53
 b-hemoglobiini-a1c,(mmol/mol)pika,hoitoyksiköt	mmol/mol	Source	327	165
@@ -1535,8 +1548,7 @@ b-hemoglobiini-a1c,glykoitunut	mmol/mol	Source	271	197
 b-hemoglobiini-a1c,glykoitunut		Extracted	9	9
 b-hemoglobiini-a1c,glykoitunut(ko)	%	Extracted	24	22
 b-hemoglobiini-a1c,pika		Source	24	13
-b-hemoglobiini-a1c,verestä	mmol/m	Source	115	97
-b-hemoglobiini-a1c,verestä	mmol/mol	Source	87	60
+b-hemoglobiini-a1c,verestä	mmol/mol	Source	202	118
 b-hemoglobiini-a1c,vieritesti	mmol/mol	Extracted	54	41
 b-hemoglobiini-a1c,vieritesti	mmol/mol	Source	122	71
 b-hemoglobiini-a1c,vieritesti		Source	243	195
@@ -1729,7 +1741,7 @@ b-leuc		Extracted	6	6
 b-leuc-v		Extracted	538	390
 b-leuc-v		Source	459	344
 b-leudiff	e9/l	Source	20	18
-b-leuk	e9/l	Extracted	2903375	241905
+b-leuk	e9/l	Extracted	2903377	241906
 b-leuk	e9/l	Source	8093015	464196
 b-leuk	form	Source	34	34
 b-leuk	g/l	Source	776	637
@@ -2047,7 +2059,7 @@ b-pvk+t	form	Source	373	266
 b-pvk+t	g/l	Source	3042	1097
 b-pvk+t	paketti	Source	269	242
 b-pvk+t	pg	Source	3065	1108
-b-pvk+t	tehtu	Source	20	20
+b-pvk+t	tehty	Source	20	20
 b-pvk+tkd	%	Source	567	157
 b-pvk+tkd		Extracted	782	583
 b-pvk+tkd,baso	%	Source	4387	573
@@ -2073,7 +2085,7 @@ b-pvk+tkd,neut	%	Source	4407	573
 b-pvk+tkd,neut	e9/l	Source	4373	573
 b-pvk+tkd,rdw	%	Source	4299	568
 b-pvk+tkd,rdw		Extracted	7	7
-b-pvk+tkd,trom	eg/l	Source	4413	573
+b-pvk+tkd,trom	e9/l	Source	4413	573
 b-pvk+tkd,trom		Extracted	8	7
 b-pvk+tmd	%	Source	108	33
 b-pvk,b-eryt		Extracted	14	14
@@ -2111,11 +2123,10 @@ b-rte-abs	e9/l	Extracted	36	29
 b-sauv	%	Source	14	11
 b-seleeni	umol/l	Source	10	10
 b-seleenikokoveren	umol/l	Source	11	11
-b-sezary	%lumfosuuteist	Source	49	29
+b-sezary	%lymfosyyteist	Source	49	29
 b-shba1c	mmol/mol	Source	13	13
 b-siklosporiini,massaspektrometrinen,verestä	ug/l	Source	53	7
-b-siklosporiinia,massaspektrometrinen	ug/l	Source	1049	83
-b-siklosporiinia,massaspektrometrinen	âug/l	Source	34	18
+b-siklosporiinia,massaspektrometrinen	ug/l	Source	1083	83
 b-siklosporiinia,massaspektrometrinen		Extracted	12	10
 b-sirolim	ug/l	Source	459	48
 b-sirolim		Extracted	38	16
@@ -2150,8 +2161,7 @@ b-tacrolimus	ug/l	Source	755	94
 b-tacroms	ug/l	Source	54151	1760
 b-tacroms		Source	134	41
 b-takrolimuusi,massaspekrometrinen	ug/l	Source	563	35
-b-takrolimuusi,massaspektrometrinen	ug/l	Source	3330	191
-b-takrolimuusi,massaspektrometrinen	âug/l	Source	127	67
+b-takrolimuusi,massaspektrometrinen	ug/l	Source	3457	192
 b-takrolimuusi,massaspektrometrinen		Extracted	92	35
 b-takt	%	Source	37	30
 b-tb1	iu/ml	Source	13	12
@@ -2205,10 +2215,11 @@ b-tnt-vt		Source	62	42
 b-tnt/pika		Extracted	49	39
 b-tntp	ng/l	Source	50	49
 b-tntpikatesti		Extracted	10	8
+b-trap	auc	Extracted	364	77
 b-trap	auc	Source	28	26
 b-trom	%	Source	136	51
 b-trom	dalmed	Source	19	16
-b-trom	e9/l	Extracted	2724572	225110
+b-trom	e9/l	Extracted	2724573	225110
 b-trom	e9/l	Source	8387296	465458
 b-trom	form	Source	34	34
 b-trom-s	e9/l	Source	587	233
@@ -2218,9 +2229,8 @@ b-tromb	e9/l	Extracted	75209	16809
 b-tromb	e9/l	Source	323379	39546
 b-tromboplastiiniaika,pikamittaus,inr		Source	157	152
 b-trombos	e9/l	Source	2826	641
-b-trombosyytit	e/l	Source	97	47
 b-trombosyytit	e9/l	Extracted	26669	17782
-b-trombosyytit	e9/l	Source	494439	88960
+b-trombosyytit	e9/l	Source	494536	88976
 b-trombosyytit,adp-reseptoriestäjävasteverifynow-laitteella	pru	Source	6	6
 b-trombosyytit,adp-vasteverifynow-laitteella	pru	Source	86	76
 b-trombosyytit,poc-tutkimus	e9/l	Source	585	151
@@ -2234,7 +2244,9 @@ b-tromsit		Extracted	24	16
 b-tromto	form	Source	6	6
 b-troponiinit(kval)	ng/l	Source	13	7
 b-troponiinit(kval)		Source	19	16
+b-trveadp	pru	Extracted	332	300
 b-trveadp	pru	Source	435	286
+b-trveasa	au	Extracted	147	125
 b-trveasa	au	Source	193	163
 b-tt-inrv		Extracted	95	59
 b-tt-inrv		Source	3359	144
@@ -2248,7 +2260,7 @@ b-tvk	pg	Source	17	14
 b-täydellinenverenkuva(hb,mcv/hkr,erytrosyytit,leukosyytit,trombosyytit,leukosyyttieneritte	form	Source	33	24
 b-urea-vt	mmol/l	Source	1121	851
 b-vakuly	estimate	Source	12	12
-b-vakuly	u/500lu	Source	14	14
+b-vakuly	u/500ly	Source	14	14
 b-vasp	%	Source	172	164
 b-vasp		Extracted	24	24
 b-verensokeripikatesti		Extracted	88	69
@@ -2496,6 +2508,7 @@ ca12-5antigeeni	u/ml	Source	560	296
 ca15-3antigeeni	u/ml	Source	201	117
 ca19-9antigeeni	u/ml	Source	509	298
 calprotectinulosteesta	ug/g	Source	27	23
+cand-odl.		Extracted	63	39
 cand-odl.		Source	56	30
 cashewpähkinä(f202),ige-vasta-aineet	u/ml	Source	7	7
 cashewpähkinä,igevasta-aineet,seerumista	u/ml	Source	14	14
@@ -2632,15 +2645,15 @@ cbhbo2satp	%	Source	1695	710
 cbhco3pika	mmol/l	Source	4580	1489
 cbpco2pika	kpa	Source	3196	1193
 cbpo2pika	kpa	Source	1697	711
-cd3+(kaikki)tsolut	x109/l	Source	14	11
-cd3+solut	x109/l	Source	20	17
+cd3+(kaikki)tsolut	e9/l	Source	14	11
+cd3+solut	e9/l	Source	20	17
 cd3+solut		Extracted	9	8
 cd4	%	Source	1036	473
-cd4	%/lumf	Source	1920	761
+cd4	%/lymf	Source	1920	761
 cd4		Extracted	43	34
-cd4+solut	x109/l	Source	19	16
+cd4+solut	e9/l	Source	19	16
 cd4+solut		Extracted	9	8
-cd4+tsolut	x109/l	Source	14	11
+cd4+tsolut	e9/l	Source	14	11
 cd4/cd8		Extracted	201	163
 cd4/cd8		Source	3746	1214
 cd4/cd8suh		Extracted	12	11
@@ -2656,9 +2669,9 @@ cd45ra-,ccr7+cd8t-solut	%	Source	14	11
 cd45ra-,ccr7-cd4t-solut	%	Source	14	11
 cd45ra-,ccr7-cd8t-solut	%	Source	14	11
 cd4jacd8t-solujensuhde		Extracted	14	11
-cd8+solut	x109/l	Source	20	17
+cd8+solut	e9/l	Source	20	17
 cd8+solut		Extracted	9	8
-cd8+tsolut	x109/l	Source	14	11
+cd8+tsolut	e9/l	Source	14	11
 cefaclor,igevasta-aineet,seerumista	u/ml	Source	10	10
 cfp-10	tpl	Source	76	73
 cfp-10	täplää	Source	7	7
@@ -2697,7 +2710,7 @@ cp-crp-hy	mg/l	Source	11226	4025
 cp-crp-lb	mg/l	Source	247	127
 cp-glucos	mmol/l	Source	3565	651
 cp-gluk	mmol/l	Extracted	2187	179
-cp-gluk	mmol/l	Source	2869	385
+cp-gluk	mmol/l	Source	2872	388
 cp-gluk-hy	mmol/l	Extracted	9618	595
 cp-gluk-hy	mmol/l	Source	6390	700
 cp-gluk-l		Extracted	12	11
@@ -2721,7 +2734,7 @@ cp-inr-lb		Source	75	65
 cp-inr-vt		Extracted	369	47
 cp-inr-vt		Source	1524	228
 cp-k	mmol/l	Source	307	134
-cp-keto	mmpl/l	Source	11	8
+cp-keto	mmol/l	Source	11	8
 cp-laktaat	mmol/l	Source	301	140
 cp-na	mmol/l	Source	305	133
 cp-ohbuthy	mmol/l	Source	28	26
@@ -2790,7 +2803,7 @@ cu-aika(s)	s	Source	1457	669
 cu-aika(s)		Extracted	69	66
 cu-alb	ug/min	Extracted	1777	1221
 cu-alb	ug/min	Source	5529	2907
-cu-alb-mi	ug/min	Extracted	1369	947
+cu-alb-mi	ug/min	Extracted	1370	947
 cu-alb-mi	ug/min	Source	5897	2873
 cu-albumiini	ug/min	Source	40	33
 cu-albumiini,keräysvirtsasta	ug/min	Source	8	8
@@ -2808,6 +2821,7 @@ cu-vm		Extracted	706	505
 cu-vm		Source	27	27
 cxcl13-kemokiinipitoisuus,likvorista	ng/l	Source	6	6
 cxcl13-komokiinipitoisuus,selkäydinnesta	ng/l	Source	11	11
+cyp4f2-geeninnukleotidivariaa	form	Extracted	9	9
 cyp4f2-geeninnukleotidivariaa		Extracted	7	7
 cyp4f2-geeninnukleotidivariaatiot,dna-tutkimus		Extracted	747	738
 cytomegalovirus,dna-osoitus,	iu/ml	Source	7	6
@@ -3031,6 +3045,8 @@ e-6-me-mp	umol/l	Source	21	19
 e-6-tgn	umol/l	Source	26	24
 e-akantos	%	Source	65	57
 e-cdw	%	Source	255	200
+e-coomb-o		Extracted	78	56
+e-coombp		Extracted	103	96
 e-dysmorf	%	Source	65	57
 e-erybla	e9/l	Source	380	143
 e-eryrtosyytit,keskitilavuus,pikatesti	fl	Source	30	28
@@ -3092,7 +3108,7 @@ e-mchcp	g/l	Source	1281	194
 e-mchp	pg	Source	1279	194
 e-mcv	%	Source	3171	1399
 e-mcv	e12/l	Source	189	85
-e-mcv	fl	Extracted	915204	149074
+e-mcv	fl	Extracted	915206	149074
 e-mcv	fl	QCOut	6	6
 e-mcv	fl	Source	10813011	473176
 e-mcv	form	Source	34	34
@@ -3151,8 +3167,8 @@ eikäytössä	mg/l	Source	23	22
 eikäytössä	ug/l	Source	63	38
 ekg		Source	136	106
 ekg-12	form	Source	46	44
-ekg-12	tehtu	Source	14	13
-ekg-12		Extracted	66	57
+ekg-12	tehty	Source	14	13
+ekg-12		Extracted	67	58
 ekg-12		Source	17	15
 ekg-atk		Extracted	88	84
 elastaasi1	ug/g	Source	44	25
@@ -3245,10 +3261,14 @@ erytropoietiini,seerumista	iu/l	Source	86	80
 erytrosyytit	e12/l	Source	16915	4702
 erytrosyytit	e6/l	Source	8636	4952
 erytrosyytit	u/field	Source	44	23
+erytrosyytit		Extracted	49	46
 erytrosyytit		Source	10	10
 erytrosyytit(b-eryt)	e12/l	Source	61	53
 erytrosyytit(kval)	estimate	Source	2448	1638
+erytrosyytit(kval)		Extracted	337	243
+erytrosyytit(kval)		QCOut	89	59
 erytrosyytit(kval)(1345u-eryt-o)osatutkimus	estimate	Source	51	47
+erytrosyytit(kval),vieritesti		Extracted	19	17
 erytrosyytit,keskitilavuus	fl	Source	1360	1054
 erytrosyytit,keskitilavuus(e-mcv)	fl	Source	61	53
 erytrosyytit,keskitilavuus,pvkosatutkimus	fl	Source	84	47
@@ -3275,7 +3295,9 @@ etanersepti,pitoisuus	mg/l	Source	20	20
 etanoli(kaasukromat)	mmol/l	Source	6	6
 etanoli,plasma	promille	Source	71	41
 etanoli,plasmasta	promille	Source	52	34
+ex-eos		Extracted	7	7
 ex-eos		Source	68	60
+ex-neut		Extracted	9	9
 ex-neut		Source	53	49
 f-antitry	ug/g	Source	563	305
 f-calpro	ug/g	Extracted	14693	9864
@@ -3285,13 +3307,12 @@ f-calprotectin	ug/g	Source	92	85
 f-calprotectin,ulosteesta		Extracted	9	6
 f-cl	mmol/l	Source	14	8
 f-elast1	ug/g	Extracted	1838	1497
-f-elast1	ug/g	Source	11883	8395
-f-elast1	âug/g	Source	44	31
+f-elast1	ug/g	Source	11927	8422
 f-elastaasi-1	ug/g	Source	150	123
 f-elastaasi-1		Extracted	64	50
 f-elastaasi1	ug/g	Source	332	256
 f-elastaasi1,ulosteesta	ug/g	Source	12	8
-f-hhb	ug/g	Source	399	317
+f-hhb	ug/g	Source	408	322
 f-hhb-o	form	Source	18	10
 f-k	mmol/l	Source	10	6
 f-kalprotektiini	ug/g	Source	1704	1246
@@ -3493,9 +3514,8 @@ fp-gastr17	pmol/l	Source	24	23
 fp-glkg	ng/l	Source	15	10
 fp-gln	umol/l	Source	55	26
 fp-glu	umol/l	Source	55	26
-fp-gluk	mmol/	Source	10	10
 fp-gluk	mmol/l	Extracted	400768	127431
-fp-gluk	mmol/l	Source	1635674	382332
+fp-gluk	mmol/l	Source	1635684	382334
 fp-gluk	nmol/l	Source	551	347
 fp-gluk(0	mmol/l	Source	18	14
 fp-gluk(0)	mmol/l	Source	30	29
@@ -3573,17 +3593,16 @@ fp-kalsium(pi)	mmol/l	Source	29	25
 fp-kalsium,ionisoitunut	mmol/l	Source	172	113
 fp-kol	mmol	Source	7	7
 fp-kol	mmol/l	Extracted	247500	92460
-fp-kol	mmol/l	Source	1215302	329781
+fp-kol	mmol/l	Source	1215309	329781
 fp-kol-hd	mmol/l	Source	91	90
 fp-kol-hdl	mmol/l	Extracted	236907	88103
 fp-kol-hdl	mmol/l	QCOut	83	83
 fp-kol-hdl	mmol/l	Source	1165248	324720
 fp-kol-ind		Extracted	2589	1541
 fp-kol-ind		Source	2479	1698
-fp-kol-ldl	mmol/	Source	19	19
 fp-kol-ldl	mmol/l	Extracted	296314	105756
 fp-kol-ldl	mmol/l	QCOut	41	40
-fp-kol-ldl	mmol/l	Source	1323593	336442
+fp-kol-ldl	mmol/l	Source	1323612	336443
 fp-kolesteroli	mmol/l	Extracted	562	480
 fp-kolesteroli	mmol/l	Source	21840	14191
 fp-kolesteroli		Source	19	17
@@ -3708,7 +3727,7 @@ fp-trfesat	%	Source	95935	34038
 fp-trigl	mmol/l	Source	8568	1590
 fp-trigl		Source	78	76
 fp-trigly	mmol/l	Extracted	240743	90259
-fp-trigly	mmol/l	Source	1156867	322591
+fp-trigly	mmol/l	Source	1156868	322591
 fp-triglyseridit	mmol/l	Extracted	90	83
 fp-triglyseridit	mmol/l	Source	27056	17016
 fp-triglyseridit		Source	8	8
@@ -3814,13 +3833,12 @@ fs-kalsium-ioni.aktuaali		Extracted	26	23
 fs-kasvuhormoni	ug/l	Source	38	31
 fs-kasvuhormoni,paastoseerumi	ug/l	Source	8	7
 fs-kasvuhormonirasitus,0-näyte	ug/l	Source	7	6
-fs-kol	mmol/	Source	7	6
 fs-kol	mmol/l	Extracted	3726	2950
-fs-kol	mmol/l	Source	274741	114137
+fs-kol	mmol/l	Source	274748	114138
 fs-kol-hdl	mmol/l	Extracted	4055	3152
-fs-kol-hdl	mmol/l	Source	273754	113699
+fs-kol-hdl	mmol/l	Source	273755	113700
 fs-kol-ldl	mmol/l	Extracted	3665	2897
-fs-kol-ldl	mmol/l	Source	275478	114379
+fs-kol-ldl	mmol/l	Source	275479	114380
 fs-kol/hdl		Extracted	69	64
 fs-kol/hdl/mbo		Extracted	163	135
 fs-kol/kol-hdl-suhde		Source	56	46
@@ -3866,9 +3884,9 @@ fs-lipidit	form	Source	51	41
 fs-lipidit	g/l	Source	161	124
 fs-lipidit	mmol/l	Source	512	127
 fs-lipidit	paketti	Source	259	220
-fs-lipidit	tehtu	Source	11	11
+fs-lipidit	tehty	Source	11	11
 fs-lipidit		Extracted	67	56
-fs-lipiditpaketti	tehtu	Source	6	6
+fs-lipiditpaketti	tehty	Source	6	6
 fs-lipiditpaketti		Extracted	6	6
 fs-lipo(a)	mg/l	Source	1010	903
 fs-lipo(a)		Extracted	7	7
@@ -3938,9 +3956,8 @@ fs-trfesat	osuus	Source	11154	4990
 fs-trfesat,fs-fe		Source	15	11
 fs-trfesat,osatutkimus	1	Source	14	10
 fs-trfesat,osatutkimus		Extracted	6	6
-fs-trigly	mmol/	Source	24	18
 fs-trigly	mmol/l	Extracted	4075	3169
-fs-trigly	mmol/l	Source	279629	114982
+fs-trigly	mmol/l	Source	279653	114988
 fs-triglyseridit	mmol/l	Source	3445	2496
 fs-triglyseridit		Extracted	34	34
 fs-triglyseridit(kela65)	mmol/l	Source	39	39
@@ -4018,7 +4035,7 @@ glomerulussuodosnopeus,estimoitukreatiniini-kystatiinic		Extracted	47	45
 glomerulussuodosnopeus,estimoitukystatiinic:stä	ml/min/173m2	Source	555	371
 glomerulussuodosnopeus,estimoitukystatiinic:stä(klooni)		Extracted	66	61
 glomerulussuodosnopeusestimoituckd-epikaavallakystatiinic:stä	ml/min/173m2	Source	21	19
-glu		Extracted	17	9
+glu		Extracted	18	10
 glu		Source	9	9
 glucocheck		Source	82	60
 gluk-5min		Extracted	9	9
@@ -4058,8 +4075,10 @@ glukoosi(gluk.ras0)	mmol/l	Source	11	11
 glukoosi(gluk.ras2h)	mmol/l	Source	11	11
 glukoosi(hoitaja)	mmol/l	Source	976	112
 glukoosi(kval)	estimate	Source	2638	1690
+glukoosi(kval)		Extracted	239	154
 glukoosi(kval)		Source	18	18
 glukoosi(kval)(1479u-gluk-o)osatutkimus	estimate	Source	51	47
+glukoosi(kval),virtsasta,osatutk.		Extracted	202	103
 glukoosi(päiv.hoitaja)	mmol/l	Source	56	53
 glukoosi(päiv.hoitaja)		Extracted	620	385
 glukoosi(verikaasulaite),kap	mmol/l	Source	798	528
@@ -4105,6 +4124,7 @@ glukoosikoe,1hnäyte,osatutk.glukras	mmol/l	Source	45	35
 glukoosikoe,2hnäyte	mmol/l	Source	65	62
 glukoosikoe,2hnäyte		Extracted	9	9
 glukoosikoe,2hnäyte,osatutk.glukras	mmol/l	Source	67	57
+glukoosinosoitusvirtsasta		Extracted	17	13
 glukoosinpikamittaus	1	Source	987	427
 glukoosinpikamittaus		Source	446	124
 glukoosinpikamääritys	1	Source	42	40
@@ -4248,7 +4268,7 @@ hba1c-vier	mmol/mol	Source	100	62
 hba1c-vieri	mmol/mol	Source	111	65
 hba1cpika	%	Extracted	278	207
 hba1cpika	mmol	Extracted	96	80
-hba1cpika	mmol/mol	Extracted	259	184
+hba1cpika	mmol/mol	Extracted	261	185
 hba1cpika		Extracted	58	45
 hba1cpika		Source	616	370
 hba1cpikatesti	mmol	Extracted	51	30
@@ -4337,7 +4357,7 @@ hemoglobiini-a1c,65+	mmol/mol	Source	16	16
 hemoglobiini-a1c,entsymaattisellamenetelmällä	mmol/mol	Source	54	40
 hemoglobiini-a1c,glykoitunut(6128b-hba1c)	mmol/mol	Source	754	522
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	Source	1452	796
-hemoglobiini-a1c,verestä	mmol/m	Source	1766	1278
+hemoglobiini-a1c,verestä	mmol/mol	Source	1766	1278
 hemoglobiini-a1c,vieritesti	mmol/mol	Source	53	36
 hemoglobiini-a1c,vieritutkimu	mmol/mol	Source	44	39
 hemoglobiini-a1ckela65	mmol/mol	Source	15	15
@@ -4485,9 +4505,9 @@ i-stathct	%	Source	39	39
 i-stathct	%pcv	Source	67	58
 i-stathct		Extracted	1241	617
 i-statk	mmol/l	Extracted	1238	623
-i-statk	mmol/l	Source	166	139
+i-statk	mmol/l	Source	167	140
 i-statna	mmol/l	Extracted	1239	622
-i-statna	mmol/l	Source	169	141
+i-statna	mmol/l	Source	170	141
 i-staturea	mmol/l	Source	39	35
 i-staturea		Extracted	523	327
 i-staturea(bun)		Extracted	12	12
@@ -4575,7 +4595,7 @@ inr-vt		Source	45	24
 inr/hoito		Extracted	1127	25
 inrpika	inr	Source	227	215
 inrpika		Extracted	166	27
-inrpika		Source	392	38
+inrpika		Source	390	37
 inrpikamittari		Extracted	17	7
 inrpikamittari		Source	15	7
 inrvieri	inr	Source	1324	68
@@ -4671,14 +4691,13 @@ kalsium,ionisoitunut,ph7.4-korjattu,kapillaariverestä,osatutk	mmol/l	Source	31	
 kalsium,ionisoitunut,ph7.4-korjattu,seerumista	mmol/l	Source	107	93
 kalsium,ionisoitunut,ph7.4-korjattu,seerumista,osatutk	mmol/l	Source	1747	598
 kalsium,ionisoitunut,ph7.4-korjattu,venaverestä,osatutk	mmol/l	Source	115	49
-kalsium,ionisoitunut,ph7.4korjattu	mmol/l/p	Source	51	43
+kalsium,ionisoitunut,ph7.4korjattu	mmol/l	Source	51	43
 kalsium,ionisoitunut,plasmasta	mmol/l	Source	162	121
 kalsium,ionisoitunut,venaverestä,osatutk	mmol/l	Source	115	49
 kalsium,ionisoitunut,vieritesti	mmol/l	Source	14	14
 kalsium,ionisoitunut,vieritesti		Extracted	12	12
 kalsium,ionisoitunutph	ph	Source	5806	1862
-kalsium,ionisoitunutseerumista	mmol/l	Source	18	17
-kalsium,ionisoitunutseerumista	mmol/l/p	Source	7	7
+kalsium,ionisoitunutseerumista	mmol/l	Source	25	24
 kalsium,ionsoitunut(7.4),koneveri	mmol/l	Source	502	33
 kalsium,normalisoitupitoisuus		Extracted	46	35
 kalsium,osatutkimus(4598p-ca)	mmol/l	Source	90	82
@@ -4718,6 +4737,7 @@ keruloplasmiini,seerumista	mg/l	Source	25	25
 keräyksenkesto	min	Source	457	276
 keskisoluhemoglobiini	pg	Source	89	70
 keskisoluhemoglobiinikonsentraatio	g/l	Source	89	70
+ketoaineetvirtsasta		Extracted	10	7
 kiivi	u/ml	Source	13	13
 kiivi		Extracted	6	6
 kirsikka	u/ml	Source	10	10
@@ -4935,8 +4955,7 @@ l-bas	%	Extracted	16	13
 l-bas	%	Source	9107	2469
 l-baso	%	Extracted	20010	10197
 l-baso	%	Source	984107	145106
-l-baso	e/l	Source	32	25
-l-baso	e9/l	Source	4040	1349
+l-baso	e9/l	Source	4072	1355
 l-baso(a)	%	Extracted	49035	16624
 l-baso(a)	%	Source	93444	26538
 l-baso-hy	%	Source	143	120
@@ -5287,12 +5306,15 @@ leuk-vt		Source	24	22
 leukosyytit	e6/l	Source	561	462
 leukosyytit	e9/l	Source	31100	9546
 leukosyytit	u/field	Source	33	16
-leukosyytit		Extracted	250	219
+leukosyytit		Extracted	251	220
 leukosyytit		Source	83	68
 leukosyytit(b-leuk)	e9/l	Source	63	55
 leukosyytit(kval)	estimate	Source	2276	1605
+leukosyytit(kval)		Extracted	505	304
+leukosyytit(kval)		QCOut	142	96
 leukosyytit(kval)		Source	8	8
 leukosyytit(kval)(2223u-leuk-o)osatutkimus	estimate	Source	50	47
+leukosyytit(kval),vieritutkimus		Extracted	19	16
 leukosyytit(leuk)	e9/l	Source	31	29
 leukosyytit,monitumaiset,nivelnesteestä,osatutk	%	Source	15	14
 leukosyytit,monitumaiset,pleuranesteestä,osatutk	%	Source	10	9
@@ -5313,10 +5335,12 @@ leukosyytit,vieritutkimus		Source	20	18
 leukosyytit,virtsa	e6/l	Source	8314	2994
 leukosyytit,virtsansolujenerittelylaskenta	u/field	Source	15	7
 leukosyytit,virtsasta	e6/l	Source	2922	1308
+leukosyytit,virtsasta,osoitus,osatutk.		Extracted	448	252
 leukosyytit,yksitumaiset,nivelnesteestä,osatutk	%	Source	15	14
 leukosyytit,yksitumaiset,pleuranesteestä,osatutk	%	Source	10	9
 leukosyytitpikatesti		Extracted	114	82
 leukosyytti,pikatesti,veri	e9/l	Source	162	146
+leukosyyttienosoittaminenvirtsasta		Extracted	31	23
 leukpika	e9/l	Source	793	476
 leukpika		Extracted	127	90
 leukpika		Source	106	73
@@ -5369,10 +5393,12 @@ li-borabmv	au/ml	Source	14	13
 li-borabmv		Extracted	10	9
 li-borrabg	au/ml	Source	46	39
 li-borrabg	u	Source	188	180
+li-borrabg	wme	Extracted	86	83
 li-borrabg	wme	Source	165	157
 li-borrabg		Extracted	7	7
 li-borrabm	au/ml	Source	24	20
 li-borrabm	u	Source	71	67
+li-borrabm	wme	Extracted	38	37
 li-borrabm	wme	Source	87	83
 li-borrabm		Extracted	11	11
 li-borrelia,iggvasta-aineet	au/ml	Source	8	8
@@ -5587,19 +5613,22 @@ ly-t-cd4/8	ratio	Extracted	73	52
 ly-t-cd4/8	ratio	Source	1765	747
 ly-t-cd4/cd8,t-auttaja/estäjäsolujensuhde		Extracted	126	100
 ly-t-cd8	%	Source	3097	1451
-ly-tbspota	sp/e6lum	Source	77	73
-ly-tbspota	spot/e6lu	Source	23	22
-ly-tbspota	spot/e6lumfos	Source	424	402
+ly-tbspota	sp/e6lym	Source	77	73
+ly-tbspota	spot/e6ly	Source	23	22
+ly-tbspota	spot/e6lymfos	Extracted	277	266
+ly-tbspota	spot/e6lymfos	Source	424	402
 ly-tbspota		Extracted	9	8
 ly-tbspota		Source	9	9
-ly-tbspotb	sp/e6lum	Source	79	75
-ly-tbspotb	spot/e6lu	Source	23	22
-ly-tbspotb	spot/e6lumfos	Source	424	402
+ly-tbspotb	sp/e6lym	Source	79	75
+ly-tbspotb	spot/e6ly	Source	23	22
+ly-tbspotb	spot/e6lymfos	Extracted	277	266
+ly-tbspotb	spot/e6lymfos	Source	424	402
 ly-tbspotb		Extracted	9	8
 ly-tbspotb		Source	9	9
-ly-tbspppd	sp/e6lum	Source	78	74
-ly-tbspppd	spot/e6lu	Source	23	22
-ly-tbspppd	spot/e6lumfos	Source	180	171
+ly-tbspppd	sp/e6lym	Source	78	74
+ly-tbspppd	spot/e6ly	Source	23	22
+ly-tbspppd	spot/e6lymfos	Extracted	273	262
+ly-tbspppd	spot/e6lymfos	Source	180	171
 ly-tbspppd		Extracted	10	9
 ly-tbspppd		Source	251	243
 ly-tcd4/8		Source	10	9
@@ -5977,6 +6006,7 @@ niittynur.	mm	Source	18	18
 nikkeli	ug/l	Source	8	8
 nikkeli,virtsa	umol/l	Source	91	33
 nitriitti(kval)	estimate	Source	2489	1697
+nitriitti(kval)		Extracted	13	10
 nitriitti(kval)		Source	14	14
 nitriitti(kval)(3094u-nitr-o)osatutkimus	estimate	Source	49	45
 nivelnesteenneutrofiilit	%	Source	10	8
@@ -5989,6 +6019,7 @@ nkt-solut(cd3+,cd56+,tcrg/dnegat.lymfosyytit)	%	Source	14	11
 nlt	%	Extracted	1177	432
 nlt	%	Source	4706	1873
 no-ex	form	Source	15	13
+no-ex	ppb	Extracted	66	60
 no-ex	ppb	Source	283	181
 no-ex		Source	13	10
 nollanäyte	mmol/l	Source	24	23
@@ -6011,7 +6042,7 @@ normetanefriini,seerumi	nmol/l	Source	104	91
 normetanefriini,vrk-virtsastaosatutk2337	umol	Source	7	6
 normetanefriini,vuorokausivirtsa	umol/l	Source	10	8
 normetanefriiniseerumista	nmol/l	Source	92	73
-ns-eos		Extracted	26	25
+ns-eos		Extracted	28	27
 ns-eos		Source	89	89
 ns-eosinofiilit		Extracted	12	12
 ns-neut		Source	55	55
@@ -6129,16 +6160,16 @@ oma-ghb-a1c	mmol/mol	Extracted	3249	1035
 oma-ghb-a1c		Extracted	777	377
 oma-ghb-a1c		Source	536	239
 oma-ghba1c	%	Extracted	1078	465
-oma-ghba1c	mmol/mol	Extracted	1076	413
+oma-ghba1c	mmol/mol	Extracted	1077	413
 oma-ghba1c		Extracted	89	58
 oma-ghba1c2		Extracted	6	6
 oma-glu(glukoosi)epoc	1	Source	390	279
 oma-glu(glukoosi)epoc		Source	105	82
 oma-gluepoc		Source	154	122
-oma-gluk	mmol/l	Extracted	1034	520
+oma-gluk	mmol/l	Extracted	1035	521
 oma-gluk	mmol/l	Source	17865	2653
 oma-hb	g/l	Extracted	16	15
-oma-hb		Extracted	1416	869
+oma-hb		Extracted	1417	870
 oma-hb		Source	4888	1872
 oma-hb-a1c		Extracted	71	40
 oma-hb-a1c		Source	144	58
@@ -6204,27 +6235,27 @@ oma-trop-2		Extracted	15	13
 oma-trop-2		Source	117	82
 oma-troponiini		Source	27	21
 oma-u-keto-o		Source	25	24
-oma-u-tutk,u-alb		Extracted	46	40
+oma-u-tutk,u-alb		Extracted	221	187
 oma-u-tutk,u-alb		Source	127	119
-oma-u-tutk,u-alb-o		Extracted	488	365
+oma-u-tutk,u-alb-o		Extracted	599	444
 oma-u-tutk,u-alb-o		Source	48	41
-oma-u-tutk,u-eryt		Extracted	56	49
+oma-u-tutk,u-eryt		Extracted	387	295
 oma-u-tutk,u-eryt		Source	128	120
-oma-u-tutk,u-eryt-o		Extracted	453	356
+oma-u-tutk,u-eryt-o		Extracted	603	450
 oma-u-tutk,u-eryt-o		Source	57	48
-oma-u-tutk,u-gluk		Extracted	47	42
+oma-u-tutk,u-gluk		Extracted	88	80
 oma-u-tutk,u-gluk		Source	128	120
-oma-u-tutk,u-gluk-o		Extracted	655	477
+oma-u-tutk,u-gluk-o		Extracted	668	486
 oma-u-tutk,u-gluk-o		Source	55	46
-oma-u-tutk,u-keto-o		Extracted	618	450
+oma-u-tutk,u-keto-o		Extracted	661	477
 oma-u-tutk,u-keto-o		Source	54	45
-oma-u-tutk,u-leuk		Extracted	57	50
+oma-u-tutk,u-leuk		Extracted	375	269
 oma-u-tutk,u-leuk		Source	128	120
-oma-u-tutk,u-leuk-o		Extracted	490	383
+oma-u-tutk,u-leuk-o		Extracted	635	471
 oma-u-tutk,u-leuk-o		Source	57	48
-oma-u-tutk,u-nitr		Extracted	37	35
+oma-u-tutk,u-nitr		Extracted	46	44
 oma-u-tutk,u-nitr		Source	128	120
-oma-u-tutk,u-nitr-o		Extracted	613	455
+oma-u-tutk,u-nitr-o		Extracted	615	456
 oma-u-tutk,u-nitr-o		Source	56	47
 oma-u-tutk,u-ph		Extracted	2308	1344
 oma-u-tutk,u-ph		Source	171	158
@@ -6662,7 +6693,7 @@ p-fibrspr	g/l	Source	137	132
 p-fibrspr		Extracted	34	31
 p-fid-hy		Extracted	42	40
 p-fid-hy		Source	27	26
-p-fidd	mg/l	Extracted	12311	9876
+p-fidd	mg/l	Extracted	12310	9875
 p-fidd	mg/l	Source	122906	68968
 p-fidd(vieri)		Source	49	46
 p-fidd,osoitus	mg/l	Source	17	17
@@ -6818,8 +6849,7 @@ p-gluk120		Extracted	64	52
 p-gluk120,osatutk.		Extracted	154	127
 p-gluk1h	mmol/l	Source	181	129
 p-gluk1h		Source	38	27
-p-gluk2h	mmol/l	Source	92	78
-p-gluk2h	mmoll/l	Source	169	114
+p-gluk2h	mmol/l	Source	261	192
 p-gluk2h		Extracted	63	61
 p-gluk2h		Source	68	51
 p-gluk2t	mmol/l	Source	13	13
@@ -6834,7 +6864,7 @@ p-glukhoi	mmol/l	Source	279	193
 p-glukhoi		Extracted	380	292
 p-glukoma	mmol/l	Source	17	16
 p-glukoosi	mmol/l	Source	15414	8711
-p-glukoosi		Extracted	78	52
+p-glukoosi		Extracted	79	53
 p-glukoosi		Source	26	25
 p-glukoosi(2h)	mmol/l	Source	6	6
 p-glukoosi,0-näyte	mmol/l	Source	21	19
@@ -6985,13 +7015,13 @@ p-inr-oma		Extracted	192	28
 p-inr-oma		Source	154	36
 p-inr-pi		Source	2838	113
 p-inr-pik	inr	Source	8	7
-p-inr-pik		Extracted	1721	74
+p-inr-pik		Extracted	1720	73
 p-inr-pika	%	Extracted	38	24
 p-inr-pika	%	Source	3790	180
 p-inr-poc	inr	Source	11	7
 p-inr-poc		Extracted	203	30
-p-inr-poc		Source	81	33
-p-inr-pt	inruikk	Source	330	60
+p-inr-poc		Source	78	33
+p-inr-pt	inr	Source	333	61
 p-inr-pt		Source	81	16
 p-inr-vt	inr	Source	1439	970
 p-inr-vt		Extracted	3095	230
@@ -7131,10 +7161,9 @@ p-kpika	mmol/l	Source	302	229
 p-krea	1	Source	6	6
 p-krea	ml/min/173m2	Source	185	124
 p-krea	mmol/l	Source	7	7
-p-krea	uml/l	Source	122	104
 p-krea	umol	Source	1295	373
 p-krea	umol/l	Extracted	636466	129972
-p-krea	umol/l	Source	7714691	413582
+p-krea	umol/l	Source	7714813	413612
 p-krea(gf	umol/l	Source	14	11
 p-krea(gf		Extracted	19	19
 p-krea(gfre)	umol/l	Source	92	63
@@ -7275,10 +7304,9 @@ p-myoglobiini		Extracted	18	16
 p-mypa	mg/l	Source	1748	384
 p-mypa		Extracted	43	22
 p-mypa		Source	15	10
-p-na	mmol/	Source	14	12
 p-na	mmol/l	Extracted	657237	131649
 p-na	mmol/l	QCOut	7	6
-p-na	mmol/l	Source	7217376	419736
+p-na	mmol/l	Source	7217390	419736
 p-na-hoi	mmol/l	Source	15	13
 p-na-pa	mmol/l	Source	200	168
 p-na-pika	mmol/l	Source	31	31
@@ -7467,7 +7495,7 @@ p-ps-agv	%	Source	6028	5354
 p-ps-agv	form	Source	7	6
 p-ps-agv		Extracted	370	346
 p-psa	ug/l	Extracted	90742	32808
-p-psa	ug/l	Source	378137	84460
+p-psa	ug/l	Source	378136	84459
 p-psa,leikattupotilas	ug/l	Source	825	224
 p-psa,sädehoidettupotilas		Extracted	1201	234
 p-psa-i	%	Source	188	101
@@ -7648,10 +7676,8 @@ p-tromboplastiiniaika,inr-tulos	inr	Source	11781	2987
 p-tromboplastiiniaika,inr-tulostus	1	Source	78	11
 p-tromboplastiiniaika,inr-tulostus	inr	Extracted	1443	191
 p-tromboplastiiniaika,inr-tulostus	inr	Source	51146	7668
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikk|	Source	43	35
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikkã¶	Source	198	94
-p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	Source	112	104
-p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inruikkã¶	Source	9	9
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	Source	242	124
+p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	Source	124	113
 p-tromboplastiiniaika,inr-tulostus,vieritutkimus		Extracted	106	27
 p-tromboplastiiniaika,inr-tulostus,vieritutkimus		Source	113	13
 p-tromboplastiiniaika,inrtulostus		Source	201	25
@@ -8106,9 +8132,16 @@ pika-neu		Extracted	38	31
 pika-neut		Extracted	75	57
 pika-tnt		Extracted	30	22
 pika-tropt		Extracted	75	56
-pika-virts,u-ph		Extracted	43	39
+pika-virts,u-hb-o		Extracted	11	11
+pika-virts,u-leuk-o		Extracted	14	14
+pika-virts,u-ph		Extracted	44	40
+pika-virts,u-prot-o		Extracted	10	10
 pika-virts,u-suhti-o		Extracted	42	38
+pika-virtsaliuska,u-hb-o		Extracted	53	38
+pika-virtsaliuska,u-keto-o		Extracted	15	13
+pika-virtsaliuska,u-leuk-o		Extracted	54	40
 pika-virtsaliuska,u-ph		Extracted	168	109
+pika-virtsaliuska,u-prot-o		Extracted	37	29
 pika-virtsaliuska,u-suhti-o		Extracted	167	108
 pikacrp	mg/l	Source	574	198
 pikadiffibasofiilit	%	Source	17	14
@@ -8167,7 +8200,7 @@ plasmaninr(k)		Extracted	338	66
 plasmankalium(k)	mmol/l	Source	3107	849
 plasmankalsium	mmol/l	Source	10	9
 plasmankalsium-ioni,aktuaali	mmol/l	Source	395	317
-plasmanketoaineetkapillaarinäyte	mmpl/l	Source	9	8
+plasmanketoaineetkapillaarinäyte	mmol/l	Source	9	8
 plasmankreatiinikinaasi	u/l	Source	33	29
 plasmankreatiniini(k)	umol/l	Source	3139	848
 plasmanlaktaattidehydrogenaasi	u/l	Source	9	9
@@ -8250,7 +8283,9 @@ prostataspesifinenantigeenivapaa/kokonaispitois	%	Source	144	97
 proteiini	g	Source	80	61
 proteiini	g/l	Source	10	10
 proteiini		Source	6	6
+proteiini(kval)		Extracted	34	33
 proteiini(kval)		Source	12	12
+proteiini,(kval),virtsasta,osatutk.		Extracted	203	137
 proteiini,nivelneste	g/l	Source	7	7
 proteiini,selkäydinnesteestä	g/l	Source	126	113
 proteiini,ty,seerumista	g/l	Source	910	309
@@ -8495,6 +8530,7 @@ pt-lämpötila	%	Source	8	8
 pt-lämpötila	°c	Source	23035	7270
 pt-nfs		Extracted	21	21
 pt-nilkkuä	%	Source	9	9
+pt-no-ex	ppb	Extracted	26	25
 pt-paino	kg	Source	2690	905
 pt-paino		Extracted	146	126
 pt-papepyy		Source	13	12
@@ -8554,6 +8590,10 @@ pähkinäpen	u/ml	Source	10	10
 pähkinäpen		Extracted	21	21
 pähkinät		Extracted	6	6
 päivystysaik.hemoglobiinisormenpäästä		Extracted	37	31
+päivystysaik.virtsanseulonta,osavastausgluk		Extracted	6	6
+päivystysaik.virtsanseulonta,osavastausleuk		Extracted	14	14
+päivystysaik.virtsanseulonta,osavastausprot		Extracted	13	10
+päivystysaik.virtsanseulonta,osavastausveri		Extracted	12	12
 päärynä	u/ml	Source	6	6
 pöly-s	u/ml	Source	13	13
 pölyerittely	u/ml	Source	19	19
@@ -8683,8 +8723,7 @@ s-adalimumabi	mg/l	Source	75	63
 s-adalimumabi,pitoisuus	mg/l	Source	18	16
 s-adalimumabi,seerumista	mg/l	Source	36	19
 s-adalimumabi,vasta-aineet	au/ml	Source	6	6
-s-adalimumabipitoisuusmääritys	mg/l	Source	83	56
-s-adalimumabipitoisuusmääritys	âug/ml	Source	43	36
+s-adalimumabipitoisuusmääritys	mg/l	Source	126	74
 s-adalimumabivasta-ainemääritys	au/ml	Source	23	19
 s-adeabcf	titre	Source	53	45
 s-adeabcf		Extracted	7	7
@@ -8715,7 +8754,7 @@ s-afmuut	u/l	Extracted	65	62
 s-afmuut	u/l	Source	1615	1372
 s-afmuut		Extracted	12	12
 s-afos	iu/l	Source	240	188
-s-afos	u/l	Source	72424	47231
+s-afos	u/l	Source	72425	47232
 s-afos		Extracted	614	567
 s-afos		Source	43	34
 s-afos(isoentsyymeihinliittyvä)	u/l	Source	127	122
@@ -8763,8 +8802,7 @@ s-alaniiniaminotransferaasi	u/l	Source	1879	1427
 s-alaniiniaminotransferaasi(kela65)	u/l	Source	72	70
 s-alaniiniaminotransferaasikela65	u/l	Source	19	19
 s-alat	iu/l	Source	251	195
-s-alat	u/i	Source	12	12
-s-alat	u/l	Source	367402	137870
+s-alat	u/l	Source	367414	137876
 s-alat		Extracted	190	147
 s-alat		Source	586	461
 s-alat,65+	u/l	Source	20	20
@@ -9150,6 +9188,7 @@ s-borrabc6	li	Source	6	6
 s-borrabg	au/ml	Extracted	32	30
 s-borrabg	au/ml	Source	2216	1753
 s-borrabg	form	Source	15	12
+s-borrabg	responseequivalent/ml	Extracted	683	581
 s-borrabg	responseequivalent/ml	Source	1756	1316
 s-borrabg	ru/ml	Source	524	429
 s-borrabg	titre	Source	6	6
@@ -9158,6 +9197,7 @@ s-borrabg		Extracted	390	309
 s-borrabm	au/ml	Extracted	93	88
 s-borrabm	au/ml	Source	3860	3230
 s-borrabm	form	Source	22	20
+s-borrabm	responseequivalent/ml	Extracted	1240	1063
 s-borrabm	responseequivalent/ml	Source	2781	2163
 s-borrabm	ru/ml	Source	2257	1926
 s-borrabm	titre	Source	7	7
@@ -9245,7 +9285,7 @@ s-c4		Extracted	219	176
 s-c4h	g/l	Source	7	7
 s-ca	g/l	Source	13	10
 s-ca	mmol/l	Extracted	2536	2052
-s-ca	mmol/l	Source	22451	17446
+s-ca	mmol/l	Source	22452	17447
 s-ca		Extracted	67	65
 s-ca		Source	6	6
 s-ca(7.4)	mmol/l	Extracted	18112	9611
@@ -9267,7 +9307,7 @@ s-ca-ion	mmol/l	Source	496907	120529
 s-ca-ion/ph7.40		Extracted	1639	1462
 s-ca-iona	mmol/l	Extracted	11947	7283
 s-ca-iona	mmol/l	Source	404875	93443
-s-ca12-5	u/ml	Source	45636	13526
+s-ca12-5	u/ml	Source	45637	13527
 s-ca12-5		Extracted	372	282
 s-ca12-5		Source	9	7
 s-ca12-5antigeeni	u/ml	Source	570	224
@@ -9396,7 +9436,7 @@ s-chtrabg		Extracted	19	19
 s-chtrabg		Source	27	24
 s-cic	ugeq/ml	Extracted	121	113
 s-cic	ugeq/ml	Source	643	570
-s-ck	u/l	Source	12712	9675
+s-ck	u/l	Source	12713	9676
 s-ck		Extracted	30	30
 s-ck		Source	24	23
 s-ck-b	u/l	Source	17	17
@@ -9446,7 +9486,8 @@ s-cmv-abg	eiu	Source	15	14
 s-cmv-abg	u/ml	Source	8	7
 s-cmvabg	au/ml	Source	3539	2763
 s-cmvabg	eiu	Source	1666	1118
-s-cmvabg	u/ml	Source	2900	2236
+s-cmvabg	u/ml	QCOut	18	10
+s-cmvabg	u/ml	Source	2882	2228
 s-cmvabg		Extracted	293	262
 s-cmvabm	u/ml	Source	237	192
 s-cmvabm		Extracted	151	130
@@ -9597,8 +9638,7 @@ s-dmklots	nmol/l	Extracted	1509	331
 s-dmklots	nmol/l	Source	14259	1519
 s-dmklots	umol/l	Extracted	613	232
 s-dmklots	umol/l	QCOut	63	22
-s-dmklots	umol/l	Source	8953	981
-s-dmklots	âumol/l	Source	86	44
+s-dmklots	umol/l	Source	9039	991
 s-dmriski	%	Source	21	21
 s-dmriski	form	Source	8	7
 s-dmriski		Extracted	20	20
@@ -9658,6 +9698,7 @@ s-ebvabm	u/ml	Source	200	183
 s-ebvabm		Extracted	51	46
 s-ebvavi	%	Source	233	210
 s-ebvnabg	u/ml	Source	285	258
+s-echiab	od	Extracted	7	6
 s-echiab	od	Source	15	15
 s-echiab.	od	Source	72	66
 s-ecp	mg/l	QCOut	11	11
@@ -9742,6 +9783,7 @@ s-evircf	titre	Source	409	355
 s-evircf		Extracted	27	25
 s-fabal		Source	10	7
 s-fakb	g/l	Source	46	42
+s-fascab	od	Extracted	89	84
 s-fascab	od	Source	126	119
 s-fascab		Extracted	16	16
 s-fascab.	od	Source	7	7
@@ -9753,10 +9795,8 @@ s-fenytv	umol/l	Source	245	109
 s-fenytv		Extracted	29	18
 s-fenyylialaniini	mmol/l	Source	267	245
 s-ferrit	ug/l	Extracted	40	35
-s-ferrit	ug/l	Source	256501	105814
+s-ferrit	ug/l	Source	256520	105825
 s-ferrit	umol/l	Source	23	21
-s-ferrit	uq/l	Source	6	6
-s-ferrit	μg/l	Source	9	9
 s-ferrit		Extracted	667	489
 s-ferrit		Source	113	83
 s-ferritiini	ug/l	Source	745	461
@@ -9767,8 +9807,10 @@ s-ffa	mmol/l	Source	518	96
 s-fibrill	u/ml	Source	9	9
 s-fibrilla	u/ml	Source	150	147
 s-fibrillarin,vasta-aineet	u/ml	Source	57	54
+s-filaab	od	Extracted	39	37
 s-filaab	od	Source	41	41
 s-filaab		Extracted	25	24
+s-filaab.	od	Extracted	50	47
 s-filaab.	od	Source	100	93
 s-fit/pgf		Extracted	88	70
 s-fit/pgf		Source	76	59
@@ -9804,7 +9846,7 @@ s-fusmong	mg/l	Source	37	37
 s-fx29ryh	u/ml	Source	10	10
 s-fx31ryh	u/ml	Source	6	6
 s-fx7ryh	u/ml	Source	6	6
-s-gabapen	umol/l	Source	23	20
+s-gabapen	umol/l	Source	25	22
 s-gad-ab	ru	Source	19	16
 s-gadab	iu/ml	Extracted	136	122
 s-gadab	iu/ml	Source	1694	1560
@@ -9903,7 +9945,7 @@ s-gq1babm	index	Extracted	18	17
 s-gq1babm	index	Source	20	20
 s-gråbo	u/ml	Source	13	12
 s-gt	iu/l	Source	216	174
-s-gt	u/l	Source	195062	100356
+s-gt	u/l	Source	195067	100360
 s-gt		Extracted	258	210
 s-gt		Source	454	377
 s-gt-cdt	%	Source	13	6
@@ -9940,7 +9982,6 @@ s-hbsab	u/l	Source	1281	1176
 s-hbsab		Extracted	605	541
 s-hbsab		Source	12	12
 s-hbsagkv	iu/ml	Extracted	25	13
-s-hbvnh	e8	Extracted	13	9
 s-hbvnh	iu/ml	Extracted	59	23
 s-hbvnh	iu/ml	Source	64	21
 s-hcg	iu/l	Extracted	322	123
@@ -10157,8 +10198,7 @@ s-ica	jdfu	Source	57	56
 s-ica		Extracted	23	23
 s-ica-vier	mmol/l	Source	24	23
 s-ica-vieri	mmol/l	Source	74	64
-s-ictp	ug/l	Source	826	592
-s-ictp	âug/l	Source	32	28
+s-ictp	ug/l	Source	858	612
 s-if-ab	au/ml	Source	20	20
 s-ifx	mg/l	Extracted	57	43
 s-ifx	mg/l	Source	1242	391
@@ -10302,9 +10342,8 @@ s-infbcf	titre	Source	588	513
 s-infbcf		Extracted	46	43
 s-infl		Source	10	7
 s-infli	mg/l	Extracted	124	97
-s-infli	mg/l	Source	4594	1430
+s-infli	mg/l	Source	4625	1436
 s-infli	ug/l	Source	95	62
-s-infli	âug/ml	Source	31	25
 s-infli		Extracted	999	355
 s-infliab	au/ml	Source	447	291
 s-infliks	mg/l	Extracted	18	15
@@ -10455,6 +10494,7 @@ s-ketiap		Extracted	201	100
 s-ketiapiini	nmol/l	Source	27	17
 s-ketiapiini		Source	8	7
 s-keto,tk		Extracted	126	107
+s-keto-o		Extracted	18	11
 s-kiivie	u/ml	Source	105	104
 s-kikhere	u/ml	Source	15	15
 s-kimmyre	u/ml	Source	7	7
@@ -10485,8 +10525,7 @@ s-klotsa	nmol/l	Extracted	3765	638
 s-klotsa	nmol/l	Source	40483	2678
 s-klotsa	umol/l	Extracted	833	246
 s-klotsa	umol/l	QCOut	16	10
-s-klotsa	umol/l	Source	10002	1094
-s-klotsa	âumol/l	Source	85	43
+s-klotsa	umol/l	Source	10087	1098
 s-klotsa,-dmklotsa	nmol/l	Source	19	8
 s-klotsa,-dmklotsa	umol/l	Source	30	9
 s-klotsaj	nmol/l	Source	76	35
@@ -10530,13 +10569,13 @@ s-koivunsiitepöly,igevasta-aineet,rast,allergia	u/ml	Source	40	24
 s-kokonaisrasvahapot	mmol/l	Source	266	244
 s-kol	mg/ml	Source	9	9
 s-kol	mmol/l	Extracted	2693	2196
-s-kol	mmol/l	Source	52166	40391
+s-kol	mmol/l	Source	52167	40392
 s-kol		Extracted	39	38
 s-kol-hdl	mmol/l	Extracted	3147	2524
-s-kol-hdl	mmol/l	Source	52192	39948
+s-kol-hdl	mmol/l	Source	52195	39951
 s-kol-hdl		Extracted	15	15
 s-kol-ldl	mmol/l	Extracted	2721	2212
-s-kol-ldl	mmol/l	Source	48401	38773
+s-kol-ldl	mmol/l	Source	48402	38774
 s-kol/hdl		Extracted	465	434
 s-kol/kol-hdl-suhde		Extracted	80	62
 s-kolbal		Source	10	7
@@ -10603,7 +10642,7 @@ s-krea	umol/l	Source	17889	11078
 s-krea		Extracted	46	31
 s-kreapaketti	umol/l	Source	15	14
 s-kreatiinikinaasi	u/l	Source	41	38
-s-kreatiinikinaasi,kokonaisaktiivisuus	u/l	Source	10	6
+s-kreatiinikinaasi,kokonaisaktiivisuus	u/l	Source	11	7
 s-kreatiniini	mmol/l	Source	8	8
 s-kreatiniini	umol/l	Source	927	830
 s-krtiin	umol/l	Source	335	252
@@ -10650,8 +10689,7 @@ s-lam-va	mg/l	Source	37	25
 s-lammepe	u/ml	Source	8	8
 s-lamotr	umol/l	Source	25	16
 s-lamotri	umol/l	Extracted	19	19
-s-lamotri	umol/l	Source	2724	1285
-s-lamotri	âumol/l	Source	8	7
+s-lamotri	umol/l	Source	2732	1288
 s-lamotri		Extracted	286	168
 s-lamotrig	umol/l	Source	26	13
 s-lamotrigiini	umol/l	Source	161	88
@@ -10718,7 +10756,7 @@ s-limete	u/ml	Source	7	7
 s-linetso		Extracted	20	8
 s-linssie	u/ml	Source	17	16
 s-lipidit	mmol/l	Source	11	11
-s-lipidit	tehtu	Source	18	17
+s-lipidit	tehty	Source	18	17
 s-lipoa1	g/l	Source	23142	20971
 s-lipob	g/l	Source	23143	20972
 s-lis1ba		Extracted	7	7
@@ -11070,10 +11108,8 @@ s-osacdtr	g/l	Source	4461	2885
 s-osacdtr		Extracted	26	22
 s-osacdtr		Source	394	340
 s-osmol	form	Source	19	14
-s-osmol	mo/kgh2o	Source	218	161
-s-osmol	mo/kgho	Source	6	6
 s-osmol	mosm/kgh2o	Extracted	313	256
-s-osmol	mosm/kgh2o	Source	5162	3467
+s-osmol	mosm/kgh2o	Source	5386	3620
 s-osmol		Extracted	519	440
 s-osmol		Source	138	127
 s-osmolaliteetti	mosm/kgh2o	Source	286	217
@@ -11148,6 +11184,7 @@ s-peak-3	g/l	Source	25	20
 s-peak-4	g/l	Source	25	20
 s-pekpähe	u/ml	Source	31	31
 s-pelsiee	u/ml	Source	20	20
+s-pemfiab	ru/ml	Extracted	32	23
 s-pemfiab	ru/ml	Source	59	37
 s-pemfiab	titre	Source	19	12
 s-pemfiab	u/ml	Source	1342	590
@@ -11202,6 +11239,7 @@ s-pistaae		Extracted	22	22
 s-pitorbe	u/ml	Source	54	50
 s-pitorbe		Extracted	19	19
 s-pl-abm	mpl	Source	6	6
+s-pla2rab	ru/ml	Extracted	12	6
 s-pla2rab	ru/ml	Source	25	11
 s-pla2rab	titre	Extracted	81	15
 s-pla2rab	titre	Source	378	52
@@ -11610,8 +11648,10 @@ s-sappihapot	umol/l	Source	49	35
 s-sappihapot		Extracted	78	55
 s-scc-ag	ug/l	Source	1002	514
 s-scc-ag		Extracted	20	14
+s-schiaab	od	Extracted	89	84
 s-schiaab	od	Source	126	119
 s-schiaab		Extracted	24	23
+s-schimab	od	Extracted	89	84
 s-schimab	od	Source	127	120
 s-schimab		Extracted	24	23
 s-scl70-ab	u/ml	Source	122	90
@@ -11716,12 +11756,15 @@ s-stpn1	mg/l	Extracted	10	9
 s-stpn1	mg/l	Source	458	328
 s-stpn1		Extracted	97	68
 s-stpn10a	fmiau/ml	Source	29	21
+s-stpn10a	ug/mlgmc	Extracted	67	34
 s-stpn10a	ug/mlgmc	Source	43	26
 s-stpn10a		Extracted	39	27
 s-stpn11a	fmiau/ml	Source	30	21
+s-stpn11a	ug/mlgmc	Extracted	78	39
 s-stpn11a	ug/mlgmc	Source	46	28
 s-stpn11a		Extracted	42	28
 s-stpn12f	fmiau/ml	Source	11	10
+s-stpn12f	ug/mlgmc	Extracted	46	24
 s-stpn12f	ug/mlgmc	Source	29	23
 s-stpn12f		Extracted	17	14
 s-stpn14	mg/l	Extracted	9	9
@@ -11729,9 +11772,11 @@ s-stpn14	mg/l	Source	438	307
 s-stpn14		Extracted	81	58
 s-stpn15b	fmiau/ml	Source	24	18
 s-stpn15b	mg/l	Source	9	7
+s-stpn15b	ug/mlgmc	Extracted	67	34
 s-stpn15b	ug/mlgmc	Source	38	26
 s-stpn15b		Extracted	43	28
 s-stpn17f	fmiau/ml	Source	27	20
+s-stpn17f	ug/mlgmc	Extracted	72	36
 s-stpn17f	ug/mlgmc	Source	42	27
 s-stpn17f		Extracted	30	22
 s-stpn18c	mg/l	Extracted	14	12
@@ -11742,15 +11787,18 @@ s-stpn19f	mg/l	Source	495	335
 s-stpn19f		Extracted	96	63
 s-stpn2	fmiau/ml	Source	25	19
 s-stpn2	mg/l	Source	8	7
+s-stpn2	ug/mlgmc	Extracted	69	33
 s-stpn2	ug/mlgmc	Source	37	25
 s-stpn2		Extracted	34	24
 s-stpn20	fmiau/ml	Source	29	20
 s-stpn20		Extracted	39	28
+s-stpn20a	ug/mlgmc	Extracted	82	39
 s-stpn20a	ug/mlgmc	Source	40	27
 s-stpn23f	mg/l	Extracted	11	10
 s-stpn23f	mg/l	Source	515	343
 s-stpn23f		Extracted	99	64
 s-stpn33f	fmiau/ml	Source	22	18
+s-stpn33f	ug/mlgmc	Extracted	74	37
 s-stpn33f	ug/mlgmc	Source	39	26
 s-stpn33f		Extracted	29	23
 s-stpn4	mg/l	Extracted	13	11
@@ -11767,6 +11815,7 @@ s-stpn7f	mg/l	Source	527	349
 s-stpn7f		Extracted	117	72
 s-stpn8	fmiau/ml	Source	22	19
 s-stpn8	mg/l	Source	7	6
+s-stpn8	ug/mlgmc	Extracted	73	37
 s-stpn8	ug/mlgmc	Source	40	27
 s-stpn8		Extracted	33	25
 s-stpn9v	mg/l	Extracted	13	12
@@ -11787,6 +11836,7 @@ s-streptococcuspneumoniae,serot.6b,vasta-aineet	mg/l	Source	10	6
 s-streptococcuspneumoniae,serot.7f,vasta-aineet	mg/l	Source	10	6
 s-streptococcuspneumoniae,serot.7f,vasta-aineet		Extracted	9	6
 s-streptococcuspneumoniae,serot.9v,vasta-aineet	mg/l	Source	10	6
+s-stroab	od	Extracted	88	83
 s-stroab	od	Source	126	119
 s-stroab		Extracted	15	15
 s-stroab.	od	Source	7	7
@@ -11951,8 +12001,10 @@ s-tnt	ng/l	Source	164	150
 s-tnt		Extracted	46	42
 s-tob	mg/l	Source	835	328
 s-tob		Extracted	102	32
+s-tocaab	od	Extracted	40	38
 s-tocaab	od	Source	42	42
 s-tocaab		Extracted	22	22
+s-tocaab.	od	Extracted	50	47
 s-tocaab.	od	Source	100	93
 s-toksoplasma,iggvasta-aineet	iu/ml	Source	6	6
 s-tomaate	u/ml	Source	170	168
@@ -11985,7 +12037,7 @@ s-tpo-ab		Extracted	37	34
 s-tpoab	form	Source	13	11
 s-tpoab	iu/ml	Extracted	3435	2993
 s-tpoab	iu/ml	Source	7470	6396
-s-tpoab	u/ml	Source	5286	4656
+s-tpoab	u/ml	Source	5290	4660
 s-tputree	u/ml	Source	83	83
 s-tputree		Extracted	6	6
 s-tr1tutkosatutkimus,papp-a:nosuus,seerumista	mu/l	Source	112	110
@@ -11998,7 +12050,7 @@ s-treponemapallidum,hemagglutinaatio	titre	Source	24	10
 s-tria14e	u/ml	Source	76	75
 s-tria14e		Extracted	47	47
 s-trigly	mmol/l	Extracted	3095	2481
-s-trigly	mmol/l	Source	47648	38380
+s-trigly	mmol/l	Source	47650	38381
 s-trigly		Extracted	7	7
 s-triglyseridit	mmol/l	Source	377	348
 s-triglyseridit(paketti)	mmol/l	Source	44	38
@@ -12007,9 +12059,11 @@ s-trijodityroniini,vapaa	pmol/l	Source	63	50
 s-trijodityroniini,vapaa(ko)	pmol/l	Source	10	10
 s-trivire	u/ml	Source	9	9
 s-trpaab		Extracted	12	12
+s-trspab	od	Extracted	39	37
 s-trspab	od	Source	38	38
 s-trspab	titre	Source	8	8
 s-trspab		Extracted	27	26
+s-trspab.	od	Extracted	50	47
 s-trspab.	od	Source	100	93
 s-trviabe	u/ml	Source	6	6
 s-trviabe		Extracted	60	60
@@ -12064,7 +12118,7 @@ s-tygl-va	u/ml	Source	1184	437
 s-tygl-va		Extracted	31	28
 s-tyglab	iu/ml	Extracted	32	29
 s-tyglab	iu/ml	Source	1579	573
-s-tyglab	u/ml	Source	1097	537
+s-tyglab	u/ml	Source	1098	538
 s-tyglab		Extracted	165	114
 s-tymidiinikinaasi	u/l	Source	333	152
 s-tymidk	u/l	Source	1893	1025
@@ -12703,7 +12757,7 @@ tromboplastiiniaika,inr-tulostus	inr	Source	14781	3196
 tromboplastiiniaika,inr-tulostus,kapillaariverestä		Extracted	160	40
 tromboplastiiniaika,inr-tulostus,kapillaariverestä		Source	711	92
 tromboplastiiniaika,inr-tulostus,laaduntarkkailu	inr	Source	129	32
-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	Source	66	56
+tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	Source	67	57
 tromboplastiiniaika,inr-tulostus,plasma	inr	Source	14065	3217
 tromboplastiiniaika,inr-tulostus,plasma		Source	24	24
 tromboplastiiniaika,inr-tulostus,plasmasta	inr	Source	22193	4580
@@ -12814,15 +12868,17 @@ u-a1miglo	mg/l	Source	515	334
 u-a1mikre		Extracted	115	70
 u-aika	t	Source	19	14
 u-al	umol/l	Source	84	67
-u-alaniini	mmol/molkr	Source	8	6
+u-alaniini	mmol/mol	Source	8	6
 u-alb	mg/l	Extracted	59020	26203
-u-alb	mg/l	Source	273589	89507
+u-alb	mg/l	Source	273590	89508
 u-alb-lb	mg/l	Source	70	51
 u-alb-mi	mg/l	Extracted	472	239
 u-alb-mi	mg/l	Source	7016	2685
-u-alb-o	estimate	Extracted	44716	17407
-u-alb-o	estimate	Source	119196	42189
+u-alb-o	estimate	Extracted	61374	23930
+u-alb-o	estimate	QCOut	322	255
+u-alb-o	estimate	Source	119197	42190
 u-alb-o	form	Source	289	182
+u-alb-stix		Extracted	53	48
 u-alb/kre	g/mol	Source	142	67
 u-alb/kre	mg/mmol	Source	2590	1380
 u-alb/kre		Extracted	79	51
@@ -12839,13 +12895,15 @@ u-albkrea	mg/mmol/l	Source	81	49
 u-albkrea		Extracted	4058	2355
 u-albkres	mg/mmol	Source	10	9
 u-albkrlb	mg/mmol	Source	41	30
-u-albstix		Extracted	30	26
+u-albstix		Extracted	237	198
 u-albu	%	Source	35	34
 u-albumiini	mg/l	Extracted	2093	1962
 u-albumiini	mg/l	Source	26734	16011
 u-albumiini(kval)	estimate	Source	18984	9709
-u-albumiini(kval)		Extracted	45	42
+u-albumiini(kval)		Extracted	3842	2227
+u-albumiini(kval)		QCOut	8	7
 u-albumiini,kval.	estimate	Source	91	74
+u-albumiini,kval.		Extracted	11	9
 u-albumiini,virtsasta,osatutkimus	mg/l	Source	25	21
 u-albumiini-kreatiniini-suhde,osatutk.		Extracted	394	309
 u-albumiini/kreatiniini-suhdemikroalbuminuria	mg/mmol	Source	27	24
@@ -12862,12 +12920,12 @@ u-amyl		Extracted	97	91
 u-amylaasi	u/l	Source	10	10
 u-amylp	u/l	Source	115	110
 u-amylp		Extracted	12	12
-u-annat	/sunf	Source	104	79
+u-annat	u/field	Source	104	79
 u-as-i	nmol/l	Source	16	13
 u-as-i	ug/l	Source	26	19
 u-asetoniaineet(kval)	estimate	Source	27972	13250
-u-asetoniaineet(kval)		Extracted	45	42
-u-asparagiinihappo	mmol/molkr	Source	8	6
+u-asetoniaineet(kval)		Extracted	750	690
+u-asparagiinihappo	mmol/mol	Source	8	6
 u-b2miglo	mg/l	Source	158	105
 u-b2miglo	ug/l	Source	6	6
 u-bact		Extracted	3531	2771
@@ -12876,10 +12934,10 @@ u-bact,mittaustulos		Extracted	24	23
 u-bakt	e6/l	Source	12886	3692
 u-bakt	estimate	Source	47	38
 u-bakt	u/field	Source	11	10
-u-bakt		Extracted	7	7
+u-bakt		Extracted	106	59
+u-bakt		QCOut	72	43
 u-bakt		Source	817	454
-u-bakt.	/sunf	Source	514	304
-u-bakt.	/sunfält	Source	40	33
+u-bakt.	u/field	Source	554	314
 u-baktalv		Source	13	9
 u-baktb		Extracted	201	139
 u-baktbv	e6/l	Source	3962	1595
@@ -12890,6 +12948,7 @@ u-bakteerit		Extracted	8	6
 u-bakteerit,virtsatieinfektionseulonta	e6/l	Source	1610	932
 u-baktvi	e6	Extracted	45	28
 u-baktvi	e6/l	Source	60	23
+u-baktvi	form	Extracted	21	17
 u-baktvi	form	Source	11	7
 u-baktvi		Extracted	50	33
 u-baktvi		Source	18	12
@@ -12898,7 +12957,9 @@ u-bil-o	estimate	Source	223	28
 u-bkvnh	e6	Extracted	7	6
 u-bkvnh	u/ml	Extracted	91	37
 u-bkvnh	u/ml	Source	103	54
+u-bld-o		Extracted	48	39
 u-bld-o		Source	98	71
+u-blod-0		Extracted	127	85
 u-blod-0		Source	27	24
 u-ca	mmol/l	Source	2229	1048
 u-ca		Extracted	63	61
@@ -12913,7 +12974,7 @@ u-cokrea	ug/g	Source	24	11
 u-cot	ng/ml	Source	30	26
 u-cot	ug/l	Source	97	66
 u-cr	form	Source	10	9
-u-cr	ug/l	Source	34	27
+u-cr	ug/l	Source	35	28
 u-cr	umol/l	Source	218	134
 u-cr		Source	13	10
 u-ctgcnho	umol/l	Source	8	8
@@ -12941,54 +13002,67 @@ u-epiteelisolut		Extracted	148	129
 u-epiteelisolut,osatutkimus	e6/l	Source	150	112
 u-epiteelisolut,osatutkimus1940		Extracted	10	10
 u-epiteelit	e6/l	Source	4205	2400
-u-epitel	/sunf	Source	1316	494
-u-epitel	sunf	Source	66	53
+u-epitel	u/field	Source	1382	506
 u-epitel		Source	1121	473
 u-epitla	e6/l	Source	2611	1464
 u-epitlevy	u/field	Source	14	11
 u-epitmuut	u/field	Source	13	10
+u-ery		Extracted	78	74
 u-ery		Source	11	10
 u-erylier	u/field	Source	16	15
-u-eryt	/sunf	Source	1182	446
-u-eryt	e6/l	Extracted	175990	62865
-u-eryt	e6/l	Source	280527	99895
+u-eryt	e6/l	Extracted	176718	63283
+u-eryt	e6/l	Source	280529	99896
 u-eryt	form	Source	1195	543
 u-eryt	u	Source	33	29
-u-eryt	u/field	Source	2564	1546
-u-eryt,tk		Extracted	52	49
+u-eryt	u/field	Source	3747	1991
+u-eryt,tk		Extracted	80	74
 u-eryt-0		Source	13	12
-u-eryt-o	estimate	Extracted	37507	16248
-u-eryt-o	estimate	Source	112326	40741
+u-eryt-o	estimate	Extracted	100989	42506
+u-eryt-o	estimate	QCOut	1361	879
+u-eryt-o	estimate	Source	112328	40742
 u-eryt-o	form	Source	706	477
+u-eryt-ov		Extracted	20	13
+u-eryt-pi		Extracted	139	108
+u-eryt-pika		Extracted	63	54
+u-eryt-vt		Extracted	6	6
 u-eryt.	e6/l	Source	10	8
 u-eryt.		Extracted	316	286
 u-erytla	e6/l	Source	2594	1461
 u-erytrosyytit	e6/l	Source	47279	21863
 u-erytrosyytit	u/field	Source	13	12
-u-erytrosyytit		Extracted	388	327
+u-erytrosyytit		Extracted	398	336
 u-erytrosyytit(kval)	estimate	Source	13311	7239
-u-erytrosyytit(kval)		Extracted	83	65
+u-erytrosyytit(kval)		Extracted	4924	2942
+u-erytrosyytit(kval)		QCOut	14	11
+u-erytrosyytit(kval),osatutkimus		Extracted	44	27
 u-erytrosyytit,osatutkimus	e6/l	Source	120	91
-u-erytstix		Extracted	63	53
-u-etanoliamiini	mmol/molkr	Source	7	6
+u-erytrosyytitkval		Extracted	15	15
+u-erytstix		Extracted	377	303
+u-etanoliamiini	mmol/mol	Source	7	6
 u-globul	%	Source	35	34
 u-globuliiniifraktionosuus,elektroforeesi	%	Source	12	12
 u-gluk	form	Source	17	16
 u-gluk	g/l	Source	16	12
 u-gluk	mmol/l	Source	46	30
-u-gluk		Extracted	375	323
+u-gluk		Extracted	575	446
+u-gluk-0		Extracted	73	49
+u-gluk-0		QCOut	714	260
 u-gluk-0		Source	4169	995
 u-gluk-de		Source	152	150
-u-gluk-o	estimate	Extracted	45856	17452
-u-gluk-o	estimate	Source	134968	43916
+u-gluk-o	estimate	Extracted	69019	26608
+u-gluk-o	estimate	QCOut	998	566
+u-gluk-o	estimate	Source	134975	43919
 u-gluk-o	form	Source	842	483
 u-gluk-o.		Source	10	10
+u-gluk-pi		Extracted	17	15
 u-glukoosi(kval)	estimate	Source	23839	11828
-u-glukoosi(kval)		Extracted	48	45
+u-glukoosi(kval)		Extracted	5856	3158
+u-glukoosi(kval)		QCOut	8	6
 u-glukoosi,(kval)	estimate	Source	90	70
-u-glukstix		Extracted	14	13
-u-glutamiini	mmol/molkr	Source	8	6
-u-glysiini	mmol/molkr	Source	8	6
+u-glukoosi,(kval)		Extracted	14	11
+u-glukstix		Extracted	114	94
+u-glutamiini	mmol/mol	Source	8	6
+u-glysiini	mmol/mol	Source	8	6
 u-gralier	u/field	Source	16	15
 u-gran	u/field	Source	491	410
 u-gran		Extracted	188	177
@@ -12996,9 +13070,9 @@ u-hapaamuusaste(kval)		Source	804	548
 u-happamuus		Source	204	137
 u-happamuusaste	1	Source	273	176
 u-happamuusaste	5170	Source	19	19
-u-happamuusaste		Extracted	5930	4074
+u-happamuusaste		Extracted	5931	4074
 u-happamuusaste		Source	6130	2901
-u-happamuusaste(kval)	form	Extracted	81	61
+u-happamuusaste(kval)	form	Extracted	82	62
 u-happamuusaste(kval)	form	Source	3530	1651
 u-happamuusaste(kval.)		Source	27	22
 u-happamuusaste,huumeseulonta		Extracted	7	7
@@ -13007,16 +13081,15 @@ u-happamuusaste,vieritestihoitoyksikössä		Extracted	101	89
 u-happamuusaste,vieritestihoitoyksikössä		Source	418	310
 u-hb		Source	8	8
 u-hb-dec		Source	152	150
-u-hb-o	A	Source	19	17
 u-hb-o	form	Source	66	49
-u-hb-o		Extracted	387	250
-u-hb-o		Source	258	178
+u-hb-o		Extracted	3525	2527
+u-hb-o		Source	277	195
 u-hb-o.		Source	10	10
 u-hcg	iu/l	Extracted	61	59
 u-hcg	iu/l	Source	39	36
 u-hcg	u/l	Source	16	16
 u-hcg-o		Extracted	7	7
-u-hemoglobiini(kval)		Extracted	52	49
+u-hemoglobiini(kval)		Extracted	329	285
 u-hg	nmol/l	Source	109	42
 u-huum-10,lämpötila		Extracted	130	6
 u-huum-10,ominaispaino		Extracted	193	10
@@ -13044,8 +13117,7 @@ u-immunoglobuliini,kappa-kevyetketjut	g/l	Source	8	7
 u-immunoglobuliini,kevyetketjut,kappa	mg/l	Source	14	14
 u-immunoglobuliini,kevyetketjut,lambda	mg/l	Source	7	7
 u-immunoglobuliini,lambda-kevyetketjut	g/l	Source	7	6
-u-intp	nmol/mmol	Source	2126	1027
-u-intp	nmol/mmolkr	Source	14	9
+u-intp	nmol/mmol	Source	2140	1034
 u-intp	ratio	Source	47	30
 u-intp		Extracted	54	35
 u-isuhtu-krea(osatutk)	ug/g	Source	88	82
@@ -13067,43 +13139,88 @@ u-kappa	mg/l	Source	30	28
 u-kappa		Extracted	10	9
 u-kemiallinenseulonta,hoitoyksikönvieritesti,virtsa		Extracted	11	11
 u-kemiallinenseulonta,hoitoyksikönvieritesti,virtsa		Source	22	22
+u-kemiallinenseulonta,osavastausu-alb-o		Extracted	11	7
+u-kemiallinenseulonta,osavastausu-leuk-o		Extracted	13	8
 u-kemiallinenseulonta,osavastausu-ph	1	Source	52	36
 u-kemiallinenseulonta,osavastausu-suhtih	1	Source	47	35
+u-kemiallinenseulonta,osavastausu-veri-o		Extracted	23	16
 u-kemiallinenseulontapolab,osavastausu-ph	1	Source	8	8
 u-kemiallinenseulontapolab,osavastausu-suhtih	1	Source	7	7
 u-kemseu,op		Extracted	233	106
 u-kemseu,ph		Extracted	283	148
-u-kemseul	form	Extracted	226	110
+u-kemseul	form	Extracted	511	218
 u-kemseul	form	Source	1148	366
 u-kemseul	h	Extracted	100	96
+u-kemseul,bld		Extracted	26	25
+u-kemseul,eryt		Extracted	1103	440
+u-kemseul,gluk		Extracted	261	112
+u-kemseul,ket		Extracted	8	8
+u-kemseul,leu		Extracted	32	28
+u-kemseul,leuk		Extracted	1352	451
 u-kemseul,omin.p		Extracted	3445	889
 u-kemseul,op		Extracted	345	167
-u-kemseul,ph		Extracted	5346	1690
+u-kemseul,ph		Extracted	5347	1690
 u-kemseul,ph		Source	2886	1023
+u-kemseul,pro		Extracted	13	13
+u-kemseul,prot		Extracted	664	302
 u-kemseul,suhti		Extracted	21	17
+u-kemseul,u-alb-o		Extracted	51	29
+u-kemseul,u-eryt		Extracted	30	18
+u-kemseul,u-gluk		Extracted	19	10
+u-kemseul,u-gluk-o		Extracted	135	55
+u-kemseul,u-hb-o		Extracted	244	114
+u-kemseul,u-keto		Extracted	10	8
+u-kemseul,u-keto-o		Extracted	64	55
+u-kemseul,u-leuc		Extracted	28	20
+u-kemseul,u-leuk-o		Extracted	409	170
 u-kemseul,u-ph		Extracted	1829	524
 u-kemseul,u-ph		Source	175	77
+u-kemseul,u-prot		Extracted	30	16
+u-kemseul,u-prot-o		Extracted	195	106
 u-kemseul,u-sg		Extracted	168	64
 u-kemseul,u-suhti		Extracted	1474	433
 u-kemseul,u-suhtih		Source	168	77
+u-kemseul,u-veri-o		Extracted	43	26
 u-kemseula,osavastausu-ph		Source	34	24
 u-kemseula,osavastausu-suhtih		Source	31	23
+u-kemseula,osavastausu-veri-o		Extracted	8	7
+u-kemseula,u-alb-o		Extracted	49	30
+u-kemseula,u-gluk-o		Extracted	33	7
+u-kemseula,u-keto-o		Extracted	15	12
+u-kemseula,u-leuk-o		Extracted	85	39
 u-kemseula,u-ph		Source	326	112
 u-kemseula,u-suhtih		Source	310	110
+u-kemseula,u-veri-o		Extracted	95	48
+u-kemvt,blo		Extracted	71	49
+u-kemvt,glu		Extracted	16	13
+u-kemvt,ket		Extracted	10	9
+u-kemvt,leu		Extracted	56	44
 u-kemvt,ph		Extracted	51	46
+u-kemvt,pro		Extracted	38	32
 u-kemvt,sg		Extracted	189	119
+u-ket		Extracted	46	42
 u-ket-0		Source	15	14
 u-ket-o		Source	74	59
+u-keto		Extracted	31	31
 u-keto		Source	24	23
 u-keto,tk		Extracted	97	93
+u-keto-0		Extracted	48	41
 u-keto-0		Source	12	12
 u-keto-de		Source	153	150
 u-keto-o	estimate	Source	136999	44068
 u-keto-o	form	Source	971	613
-u-keto-o	l	Extracted	48896	18219
-u-keto-o	l	Source	11962	3151
+u-keto-o	l	Extracted	57159	24545
+u-keto-o	l	QCOut	230	195
+u-keto-o	l	Source	11968	3156
 u-keto-o.		Source	10	10
-u-ketoaineet(päiv.hoitaja)		Extracted	10	10
+u-keto-ov		Extracted	8	8
+u-keto-pi		Extracted	55	47
+u-keto-pika		Extracted	34	34
+u-ketoaineet		Extracted	6	6
+u-ketoaineet(päiv.hoitaja)		Extracted	220	184
+u-ketoaineet,vieritutkimus		Extracted	18	17
+u-ketoniaineetstix		Extracted	36	36
+u-ketostix		Extracted	54	52
 u-ki		Source	37	27
 u-kollageenii:naminoterminaalinentelopeptidi	nmol/mmol	Source	8	8
 u-kporf1	nmol/l	Source	20	18
@@ -13136,23 +13253,26 @@ u-kreintp	mmol/l	Extracted	55	54
 u-kreintp	mmol/l	Source	858	573
 u-lambda	mg/l	Source	30	21
 u-leu/µl		Extracted	7	7
-u-leuk	/sunf	Source	802	406
-u-leuk	/sunfält	Source	7	6
-u-leuk	e6/l	Extracted	175115	62880
-u-leuk	e6/l	Source	310277	112293
+u-leuk	e6/l	Extracted	176717	63842
+u-leuk	e6/l	Source	310280	112293
 u-leuk	u	Source	43	36
-u-leuk	u/field	Source	1776	995
+u-leuk	u/field	Source	2585	1404
 u-leuk(pi)	e6/l	Source	14	14
+u-leuk-0		Extracted	215	123
 u-leuk-0		Source	67	58
 u-leuk-bv	e6/l	Extracted	1442	845
 u-leuk-bv	e6/l	Source	17864	5620
 u-leuk-de		Source	152	150
-u-leuk-o	A	Source	27	19
-u-leuk-o	estimate	Extracted	32906	15736
-u-leuk-o	estimate	Source	114645	41851
+u-leuk-o	estimate	Extracted	101619	41356
+u-leuk-o	estimate	QCOut	4160	1593
+u-leuk-o	estimate	Source	114672	41870
 u-leuk-o	form	Source	897	608
 u-leuk-o	u/field	Source	53	48
 u-leuk-o.		Source	10	10
+u-leuk-ov		Extracted	20	16
+u-leuk-pik		Extracted	154	115
+u-leuk-pika		Extracted	91	72
+u-leuk-vt		Extracted	9	9
 u-leuk.	e6/l	Source	10	8
 u-leuk.		Extracted	316	286
 u-leukb		Extracted	201	139
@@ -13162,12 +13282,16 @@ u-leukla	e6/l	Source	2574	1461
 u-leukosyystit	e6/l	Source	16	13
 u-leukosyytit	e6/l	Source	32822	15376
 u-leukosyytit	u/field	Source	15	14
-u-leukosyytit		Extracted	316	277
+u-leukosyytit		Extracted	336	296
 u-leukosyytit(kval)	estimate	Source	19150	10761
-u-leukosyytit(kval)		Extracted	10	10
-u-leukosyytit,laus		Extracted	39	36
+u-leukosyytit(kval)		Extracted	10230	5470
+u-leukosyytit(kval)		QCOut	23	20
+u-leukosyytit(kval),osatutkperustutkimuksissa		Extracted	15	13
+u-leukosyytit,laus		Extracted	275	238
 u-leukosyytit,virtsatieinfektionseulonta	e6/l	Source	1619	937
-u-leukstix		Extracted	49	41
+u-leukosyytitstix		Extracted	104	93
+u-leukosyyttiosoitus		Extracted	12	12
+u-leukstix		Extracted	402	307
 u-levyep	e6/l	Extracted	153511	52473
 u-levyep	e6/l	Source	81904	35259
 u-levyep	u/field	Source	387	333
@@ -13194,11 +13318,11 @@ u-lieriöt,osatutkuf1000	e6/l	Source	145	108
 u-lierla	e6/l	Source	2608	1464
 u-ly	u/field	Source	15	14
 u-lymf		Extracted	10	10
-u-lysiini	mmol/molkr	Source	7	6
+u-lysiini	mmol/mol	Source	7	6
 u-lzm	mg/l	Source	17	17
 u-makrof	u/field	Source	121	104
 u-makrof		Extracted	11	10
-u-makrof.	/sunf	Source	193	143
+u-makrof.	u/field	Source	194	143
 u-mapga	mmol/l	Source	24	12
 u-metnefl	umol/l	Source	6	6
 u-mg	mmol/l	Source	137	109
@@ -13225,15 +13349,15 @@ u-ni	umol/l	Source	778	355
 u-ni		Source	27	18
 u-nikkelinjakreatiniininsuhde	ug/g	Source	7	6
 u-nikrea	ug/g	Source	16	6
-u-nitr		Extracted	202	179
+u-nitr		Extracted	206	183
 u-nitr-0		Source	157	110
 u-nitr-de		Source	152	150
-u-nitr-o	estimate	Extracted	42545	17554
-u-nitr-o	estimate	Source	137904	45634
+u-nitr-o	estimate	Extracted	47851	19135
+u-nitr-o	estimate	Source	137906	45635
 u-nitr-o	form	Source	834	575
 u-nitr-o.		Source	10	10
 u-nitriitti(kval)	estimate	Source	24624	12556
-u-nitriitti(kval)		Extracted	42	40
+u-nitriitti(kval)		Extracted	185	176
 u-normetl	umol/l	Source	7	7
 u-oksal	umol/l	Source	9	8
 u-om.p		Extracted	67	45
@@ -13253,7 +13377,7 @@ u-ominaispainovv65		Extracted	103	100
 u-ominp-h		Extracted	7256	3280
 u-ominp-h		Source	5774	2410
 u-osmest	mosm/kgh2o	Extracted	7280	5160
-u-osmest	mosm/kgh2o	Source	92485	31220
+u-osmest	mosm/kgh2o	Source	92486	31220
 u-osmoe	mosm/kgh2o	Source	398	290
 u-osmoest	e6/l	Source	2426	581
 u-osmoest	mosm/kgh2o	Extracted	5163	2300
@@ -13265,10 +13389,8 @@ u-osmoet	mosm/kgh2o	Source	356	218
 u-osmoie	mosm/kgh2o	Source	281	129
 u-osmoie		Extracted	278	227
 u-osmol	form	Source	27	23
-u-osmol	mo/kgh2o	Source	295	232
-u-osmol	mo/kgho	Source	10	9
 u-osmol	mosm/kgh2o	Extracted	2786	2236
-u-osmol	mosm/kgh2o	Source	8256	6041
+u-osmol	mosm/kgh2o	Source	8561	6266
 u-osmolaliteetti	mosm/kgh2o	Source	5218	2852
 u-osmolaliteetti		Extracted	181	163
 u-osmolaliteetti,estimoitu	mosm/kgh2o	Extracted	119	101
@@ -13284,8 +13406,8 @@ u-pbg	umol/l	Source	248	213
 u-pbg	umol/mmol	Source	6	6
 u-pbg		Extracted	16	15
 u-ph	1	Source	663	536
-u-ph	form	Extracted	387310	127891
-u-ph	form	QCOut	104	99
+u-ph	form	Extracted	387311	127892
+u-ph	form	QCOut	107	102
 u-ph	form	Source	301254	109284
 u-ph	ph	Extracted	7	6
 u-ph	ph	Source	222	123
@@ -13298,7 +13420,7 @@ u-ph-huu		Source	5922	2474
 u-ph-hy		Extracted	645	519
 u-ph-hy		Source	1791	1073
 u-ph-o	N	Extracted	16564	12861
-u-ph-o	N	QCOut	27	27
+u-ph-o	N	QCOut	28	28
 u-ph-o	N	Source	38997	12278
 u-ph-o	form	Source	1988	1492
 u-ph-pika		Extracted	656	385
@@ -13324,28 +13446,39 @@ u-pienetepiteelisolut,uf5000	e6/l	Source	11	10
 u-pikre		Source	18	10
 u-prokre	g/mol	Source	1074	237
 u-prokre	mg/mmol	Source	2295	652
-u-prot	g/l	Extracted	1500	905
-u-prot	g/l	Source	13563	3591
+u-prot	g/l	Extracted	2154	1358
+u-prot	g/l	QCOut	40	37
+u-prot	g/l	Source	13564	3592
 u-prot	mg/l	Extracted	226	184
 u-prot	mg/l	Source	16007	4041
-u-prot,tk		Extracted	50	47
+u-prot,tk		Extracted	77	72
+u-prot-0		Extracted	9	9
 u-prot-0		Source	42	39
 u-prot-de		Source	155	152
-u-prot-o	form	Extracted	192	134
+u-prot-o	form	Extracted	24381	10956
 u-prot-o	form	Source	10590	2883
 u-prot-o.		Source	10	10
+u-prot-ov		Extracted	16	14
+u-prot-pi		Extracted	102	82
+u-prot-pika		Extracted	56	52
 u-prot12h	mg/l	Source	30	10
 u-proteiini	g/l	Source	54	34
 u-proteiini	mg/l	Source	525	140
+u-proteiini(kval)		Extracted	1062	759
+u-proteiini(kval),osatutkimus		Extracted	17	10
 u-proteiini,(u-prot-fr,valetietue)	g/l	Source	6	6
 u-proteiini,virtsasta	g/l	Source	15	13
 u-proteiini,virtsasta		Source	14	9
 u-proteiininjakreatiniininsuhde	g/mol	Source	24	6
 u-proteiininjakreatiniininsuhde	mg/mmol	Source	42	15
+u-proteiininosoitus		Extracted	6	6
+u-proteiinitstix		Extracted	58	55
 u-protkre	mg/mmol	Source	121	20
 u-protks	g/l	Source	8	7
+u-punasolutstix		Extracted	94	87
 u-pyr	ug/l	Source	11	8
 u-rakkoai	h	Source	373	242
+u-sakka,bakt		Extracted	63	50
 u-sakka,epit		Extracted	359	228
 u-sakka,epit:		Extracted	36	27
 u-sakka,eryt	u/field	Extracted	1164	589
@@ -13357,12 +13490,32 @@ u-sakka,leuk:		Extracted	31	24
 u-sakka,lier		Extracted	346	223
 u-sakka,makrof		Extracted	350	225
 u-sakka,muuta		Extracted	338	230
-u-seriini	mmol/molkr	Source	8	6
+u-seriini	mmol/mol	Source	8	6
+u-seul-pika,gluk		Extracted	13	10
+u-seul-pika,ket		Extracted	14	14
+u-seul-pika,leuk		Extracted	54	40
+u-seul-pika,prot		Extracted	40	35
+u-seul-pika,veri		Extracted	44	33
+u-seula,u-gluk		Extracted	8	7
+u-seula,u-leuk		Extracted	15	13
 u-seula,u-ph		Extracted	35	24
+u-seula,u-prot		Extracted	14	13
+u-seula,u-veri		Extracted	14	13
+u-seulont,bld		Extracted	133	101
+u-seulont,glu		Extracted	16	14
+u-seulont,ket		Extracted	61	57
+u-seulont,leu		Extracted	165	118
 u-seulont,ph		Extracted	424	259
-u-seulonta,ph		Extracted	783	423
+u-seulont,pro		Extracted	86	72
+u-seulonta,bld		Extracted	255	179
+u-seulonta,glu		Extracted	56	42
+u-seulonta,ket		Extracted	113	96
+u-seulonta,leu		Extracted	320	190
+u-seulonta,ph		Extracted	784	423
+u-seulonta,pro		Extracted	199	143
 u-sg	kg/l	Extracted	1159	881
 u-sg	kg/l	Source	2662	1662
+u-sokeristix		Extracted	42	39
 u-solu.		Extracted	7	7
 u-solu.		Source	17	17
 u-solut	e6/l	Source	233	138
@@ -13391,20 +13544,20 @@ u-suhteellinentiheys,kval,vierit.hoitoyksikös		Source	415	311
 u-suhteellinentiheys,osatutkimus		Extracted	204	81
 u-suhteellinentiheys,osatutkperustutkimuksissa		Source	16	16
 u-suhteellinentiheyskg/l		Source	2102	1196
-u-suhteellinentiheysstix		Extracted	563	471
+u-suhteellinentiheysstix		Extracted	564	472
 u-suhteellinentiheysstix		Source	937	701
 u-suhti	1	Source	664	536
 u-suhti	form	Source	38	31
 u-suhti	g/ml	Source	3083	2233
-u-suhti	kg/l	Extracted	159114	45118
-u-suhti	kg/l	QCOut	145	134
+u-suhti	kg/l	Extracted	159115	45119
+u-suhti	kg/l	QCOut	146	135
 u-suhti	kg/l	Source	168731	58724
 u-suhti	ratio	Source	606	94
 u-suhti-o		Extracted	5267	2358
-u-suhti-o		Source	40673	9805
+u-suhti-o		Source	40675	9805
 u-suhti.		Extracted	2968	1543
 u-suhti.		Source	21937	9721
-u-suhtih	kg/l	Extracted	7679	2418
+u-suhtih	kg/l	Extracted	7680	2418
 u-suhtih	kg/l	Source	38929	12305
 u-suhtih-o		Extracted	133	89
 u-suhtihu		Source	17	16
@@ -13417,23 +13570,48 @@ u-trypg-2		Extracted	10	7
 u-trypg-2-ospkl		Source	6	6
 u-trypg2	ug/l	Source	41	39
 u-trypg2		Extracted	9	9
-u-tub.ep	/sunf	Source	127	96
+u-tub.ep	u/field	Source	128	96
 u-tublier	u/field	Source	22	21
 u-tublier		Extracted	6	6
 u-tubulep	u/field	Source	114	103
 u-tubulep		Extracted	36	35
 u-tutk-1	form	Source	10	9
-u-tutk-1		Extracted	290	120
+u-tutk-1		Extracted	421	131
 u-tutk-1		Source	304	131
 u-tutk-1(oma),ph		Source	25	6
+u-tutk-1,eryt		Extracted	236	95
+u-tutk-1,gluk		Extracted	55	19
+u-tutk-1,keto		Extracted	89	68
+u-tutk-1,leuk		Extracted	306	106
 u-tutk-1,ph		Source	2509	688
+u-tutk-1,prot		Extracted	145	64
 u-tutk-1,sg		Source	984	304
+u-tutk-1,u-gluk		Extracted	19	11
+u-tutk-1,u-keto		Extracted	10	8
+u-tutk-1,u-leuk		Extracted	50	28
 u-tutk-1,u-omp		Source	172	68
 u-tutk-1,u-ph		Source	192	74
+u-tutk-1,u-prot		Extracted	45	20
+u-tutk-1,u-veri		Extracted	69	33
+u-tutk-1-,blo		Extracted	451	252
+u-tutk-1-,glu		Extracted	55	28
+u-tutk-1-,ket		Extracted	42	40
+u-tutk-1-,leu		Extracted	401	213
 u-tutk-1-,ph		Extracted	1670	756
+u-tutk-1-,pro		Extracted	201	131
 u-tutk-1-,sg		Extracted	1351	661
-u-tutk-1-oma,ph		Extracted	2468	901
+u-tutk-1-oma,blo		Extracted	650	342
+u-tutk-1-oma,glu		Extracted	134	62
+u-tutk-1-oma,ket		Extracted	64	54
+u-tutk-1-oma,leu		Extracted	617	290
+u-tutk-1-oma,ph		Extracted	2470	901
+u-tutk-1-oma,pro		Extracted	292	184
 u-tutk-1-oma,sg		Extracted	2060	807
+u-tutkimus1,seulonta,osavastausblo		Extracted	57	47
+u-tutkimus1,seulonta,osavastausglu		Extracted	31	23
+u-tutkimus1,seulonta,osavastausket		Extracted	9	9
+u-tutkimus1,seulonta,osavastausleu		Extracted	60	46
+u-tutkimus1,seulonta,osavastauspro		Extracted	37	34
 u-tutkimus1,seulonta,osavastaussg		Extracted	165	117
 u-ubg-de		Source	8	8
 u-uporf1	nmol/l	Source	20	18
@@ -13445,9 +13623,15 @@ u-urea	mmol/l	Source	763	472
 u-urea		Extracted	10	10
 u-vahlier	u/field	Source	17	16
 u-veri(kval)	estimate	Source	6926	3741
-u-veri-o	form	Extracted	15	15
+u-veri(kval)		Extracted	3756	1962
+u-veri-o	form	Extracted	818	482
+u-veri-o	form	QCOut	1252	436
 u-veri-o	form	Source	2539	781
+u-virtsaliuska,pikatesti,osavastausu-gluk-o		Extracted	10	9
+u-virtsaliuska,pikatesti,osavastausu-hb-o		Extracted	36	29
+u-virtsaliuska,pikatesti,osavastausu-leuk-o		Extracted	25	20
 u-virtsaliuska,pikatesti,osavastausu-ph		Extracted	86	66
+u-virtsaliuska,pikatesti,osavastausu-prot-o		Extracted	29	24
 u-virtsaliuska,pikatesti,osavastausu-suhti-o		Extracted	81	62
 u-virtsanhemoglobiini	form	Source	7	7
 u-virtsanleukosyytit	form	Source	7	6
@@ -13466,7 +13650,7 @@ u-välimuotoisetepiteelisolut		Extracted	15	10
 u-välimuotoisetepiteelit	u/field	Source	75	63
 u-välimuotoisetepiteelit		Extracted	7	7
 u-zn	umol/l	Source	7	6
-u-överg.ep	/sunf	Source	124	93
+u-överg.ep	u/field	Source	125	94
 ua-be	mmol/l	Extracted	11	11
 ua-be	mmol/l	Source	109	108
 ua-be		Extracted	320	310
@@ -13513,8 +13697,7 @@ urea,ennendialyysia,plasmasta	mmol/l	Source	163	25
 urea,ennendialyysiä	mmol/l	Source	247	37
 urea,pikatesti	mmol/l	Source	259	176
 ureapika	mmol/l	Source	894	721
-ureavieri	mmol/	Source	44	41
-ureavieri	mmol/l	Source	15	15
+ureavieri	mmol/l	Source	59	56
 ureavieri		Extracted	42	36
 ureavieri		Source	11	11
 us-epo	u/l	Source	7	7
@@ -13569,6 +13752,7 @@ valiini	umol/l	Source	10	6
 valko.papu	u/ml	Source	16	16
 valkosolu,vasta-aineet,	titre	Source	37	36
 valkosolu,vasta-aineet,värjäytymiskuviop-anca	titre	Source	18	17
+valkuaisaineetvirtsasta		Extracted	28	21
 vapaanjakokonais-psa:nsuhde	%	Source	28	18
 varfariinihoitotavoitetasolla	%	Source	113	81
 varheriskinarviointi		Source	13	12
@@ -13798,6 +13982,7 @@ venlafaksiininjadesmetyylivenlafaksiininyhteenlaskettupitoisuus	nmol/l	Source	8	
 verenhemoglobiini	g/l	Source	29	22
 verenleukosyytit,hoitoyksikkötekeepikatestillä		Extracted	33	27
 verenm.tuberculosis-herkistyneetsolut,gammainterferoni,eritys	iu/ml	Source	8	8
+verenosoittaminenvirtsasta		Extracted	35	26
 verenpaine		Source	55	55
 verenph,hoitoyksikönvieritesti,veri		Extracted	35	30
 verensokeri		Extracted	29	20
@@ -13807,8 +13992,9 @@ verensokeri,vieritutkimus		Extracted	43	27
 verensokeri,vieritutkimus		Source	17	16
 verensokeripikatesti	u	Source	18	11
 verenvalkosolut	e9/l	Source	3682	868
-veri		Extracted	6	6
+veri		Extracted	8	8
 veri		Source	11	11
+veri,virtsasta(osoitus),osatutk.		Extracted	524	301
 verikaasuanalyysi+hbo2sat+hb+na+k+ca-ion+gluklaskimoveresrä,osavastausagapk	mmol/l	Source	22	10
 verikaasuanalyysi+hbo2sat+hb+na+k+ca-ion+gluklaskimoveresrä,osavastausbe(ecf)	mmol/l	Source	25	12
 verikaasuanalyysi+hbo2sat+hb+na+k+ca-ion+gluklaskimoveresrä,osavastausca++	mmol/l	Source	25	12
@@ -13866,6 +14052,7 @@ virtsansolujenhl7-siirtoon	e6/l	Source	5530	3080
 virtsansolujenhl7-siirtoon		Extracted	314	246
 virtsanstixominaispaino		Source	9	8
 virtsanstixph		Source	26	20
+virtsanstixproteiinit		Extracted	6	6
 virtsansuhteellinentiheys	kg/l	Source	152	114
 virtsansuhteellinentiheys		Extracted	112	73
 virtsansuhteellinentiheys,vieritesti		Source	31	28

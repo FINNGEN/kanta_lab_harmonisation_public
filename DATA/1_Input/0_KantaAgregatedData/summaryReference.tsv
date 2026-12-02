@@ -33,9 +33,9 @@ TEST_NAME	MEASUREMENT_UNIT	DEMOGRAPHICS_BIN	REFERENCE_RANGE_LOW_MEAN	REFERENCE_R
 -s.yht.	e6	Adult-Male	39.0		1449	1104
 -s.yht.	e6	Minor-Male	39.0		16	13
 -s.yht.		Adult-Male	39.0		72	60
--siitt.	e6/ml	Adult-Male	15.0		1185	641
--siitt.	e6/ml	Minor-Male	15.0		13	10
--siitt.		Adult-Male	15.0		1791	904
+-siitt.	e6/ml	Adult-Male	15.0		2860	1350
+-siitt.	e6/ml	Minor-Male	15.0		16	13
+-siitt.		Adult-Male	15.0		116	84
 -tilav.	ml	Adult-Male	1.5		1621	1194
 -tilav.	ml	Minor-Male	1.5		18	14
 -transferriininrautakyllästeisyys	%	Adult-Female	15.0	50.0	11	10
@@ -627,7 +627,7 @@ b-eos	%	Adult-Male	0.982984	5.269241	7640	4339
 b-eos	%	Minor-Female	1.0	5.0	12	12
 b-eos	e6/l	Adult-Female	26.746977	362.831628	43	37
 b-eos	e6/l	Adult-Male	24.5045	340.066	20	19
-b-eos	e9/l	Adult-Female	0.033535	0.434734	823757	133201
+b-eos	e9/l	Adult-Female	0.033535	0.434734	823758	133201
 b-eos	e9/l	Adult-Male	0.032933	0.436028	639791	91821
 b-eos	e9/l	Minor-Female	0.036546	0.411831	3102	1157
 b-eos	e9/l	Minor-Male	0.029161	0.403075	2602	608
@@ -675,12 +675,11 @@ b-erybla,osatutkimus(b-erybla)	e9/l	Adult-Female		0.02	1546	911
 b-erybla,osatutkimus(b-erybla)	e9/l	Adult-Male		0.02	1270	736
 b-eryt	%	Adult-Female	0.0	14.989796	98	60
 b-eryt	%	Adult-Male	0.0	14.0	223	144
-b-eryt	e12/	Adult-Male	4.25	5.7	12	9
-b-eryt	e12/l	Adult-Female	3.899116	5.200582	5994261	278550
-b-eryt	e12/l	Adult-Male	4.267923	5.699953	4948090	193040
+b-eryt	e12/l	Adult-Female	3.899116	5.200582	5994268	278550
+b-eryt	e12/l	Adult-Male	4.267923	5.699953	4948102	193040
 b-eryt	e12/l	Minor-Female	3.96075	5.208589	53057	5262
 b-eryt	e12/l	Minor-Male	4.103861	5.313309	51146	3044
-b-eryt		Adult-Female	3.89995	5.200559	34336	13202
+b-eryt		Adult-Female	3.89995	5.200559	34335	13201
 b-eryt		Adult-Male	4.260311	5.698229	32736	10948
 b-eryt		Minor-Female	3.926389	5.216667	144	81
 b-eryt		Minor-Male	4.171739	5.453623	69	47
@@ -740,10 +739,8 @@ b-fidd-o	mg/l	Adult-Female	0.102381	0.5	327	223
 b-fidd-o	mg/l	Adult-Male	0.099324	0.5	170	131
 b-fidd-o		Adult-Female	0.013821	0.416667	126	106
 b-fidd-o		Adult-Male	0.011864	0.413559	59	50
-b-fidd-pt	mg/i	Adult-Female	0.0	0.49	24	23
-b-fidd-pt	mg/i	Adult-Male	0.0	0.49	17	16
-b-fidd-pt	mg/l	Adult-Female	0.0	0.5	14	14
-b-fidd-pt	mg/l	Adult-Male	0.0	0.5	24	21
+b-fidd-pt	mg/l	Adult-Female	0.0	0.493684	38	37
+b-fidd-pt	mg/l	Adult-Male	0.0	0.495854	41	37
 b-fidd-pt		Adult-Female	0.0	0.499259	27	25
 b-fidd-pt		Adult-Male	0.0	0.499333	15	14
 b-fidd-vt	mg/l	Adult-Female	0.0	0.5	1695	1542
@@ -815,11 +812,11 @@ b-gluk/pika		Adult-Male	3.5	5.5	836	463
 b-happamuusaste		Adult-Female	7.32	7.42	690	304
 b-happamuusaste		Adult-Male	7.32	7.42	754	289
 b-hb	e12/l	Adult-Female	117.0	155.0	7	7
-b-hb	g/l	Adult-Female	117.00014	154.998987	6156585	278910
+b-hb	g/l	Adult-Female	117.00014	154.998987	6156584	278910
 b-hb	g/l	Adult-Male	133.994894	167.000648	5072894	193391
 b-hb	g/l	Minor-Female	115.968076	151.48129	50934	5269
 b-hb	g/l	Minor-Male	119.784688	155.181158	49570	3020
-b-hb		Adult-Female	117.194101	155.120301	36177	14363
+b-hb		Adult-Female	117.194096	155.120297	36178	14364
 b-hb		Adult-Male	133.769443	166.824547	34408	12026
 b-hb		Minor-Female	117.414013	155.477707	157	93
 b-hb		Minor-Male	126.736111	161.875	72	49
@@ -872,14 +869,12 @@ b-hba1c	mmol	Adult-Female	20.0	42.0	608	283
 b-hba1c	mmol	Adult-Male	20.0	42.0	610	262
 b-hba1c	mmol/l	Adult-Female	20.0	42.0	67	60
 b-hba1c	mmol/l	Adult-Male	20.0	42.0	119	71
-b-hba1c	mmol/m	Adult-Female	20.0	42.0	5473	4315
-b-hba1c	mmol/m	Adult-Male	20.0	42.0	4539	3256
 b-hba1c	mmol/ml	Adult-Female	20.0	42.0	87	59
 b-hba1c	mmol/ml	Adult-Male	20.0	42.0	143	99
-b-hba1c	mmol/mol	Adult-Female	19.999926	41.974447	1090608	232060
-b-hba1c	mmol/mol	Adult-Male	19.999982	41.973197	903831	166736
-b-hba1c	mmol/mol	Minor-Female	20.0	41.961392	3419	1199
-b-hba1c	mmol/mol	Minor-Male	20.0	41.958323	3887	961
+b-hba1c	mmol/mol	Adult-Female	19.999926	41.974575	1096081	232487
+b-hba1c	mmol/mol	Adult-Male	19.999982	41.973331	908370	166939
+b-hba1c	mmol/mol	Minor-Female	20.0	41.961482	3427	1200
+b-hba1c	mmol/mol	Minor-Male	20.0	41.958355	3890	962
 b-hba1c		Adult-Female	19.994257	41.906674	2863	2222
 b-hba1c		Adult-Male	20.0	41.916232	2686	2081
 b-hba1c		Minor-Female	20.0	41.930233	43	34
@@ -937,14 +932,12 @@ b-hemoglobiini,poc-tutkimus	g/l	Adult-Female	117.0	155.0	258	76
 b-hemoglobiini,poc-tutkimus	g/l	Adult-Male	134.0	167.0	270	72
 b-hemoglobiini,poc-tutkimuspolab	g/l	Adult-Female	117.0	155.0	29	18
 b-hemoglobiini,poc-tutkimuspolab	g/l	Adult-Male	134.0	167.0	28	14
-b-hemoglobiini-a1c	mmol/m	Adult-Female	20.0	42.0	8990	6781
-b-hemoglobiini-a1c	mmol/m	Adult-Male	20.0	42.0	6636	4882
-b-hemoglobiini-a1c	mmol/mol	Adult-Female	20.0	42.0	57853	35639
-b-hemoglobiini-a1c	mmol/mol	Adult-Male	20.0	42.0	39153	22368
+b-hemoglobiini-a1c	mmol/mol	Adult-Female	20.0	42.0	66844	42145
+b-hemoglobiini-a1c	mmol/mol	Adult-Male	20.0	42.0	45792	27088
 b-hemoglobiini-a1c	mmol/mol	Minor-Female	20.0	42.0	30	19
-b-hemoglobiini-a1c	mmol/mol	Minor-Male	20.0	42.0	44	18
-b-hemoglobiini-a1c		Adult-Female	20.0	42.0	63	58
-b-hemoglobiini-a1c		Adult-Male	20.0	42.0	55	48
+b-hemoglobiini-a1c	mmol/mol	Minor-Male	20.0	42.0	46	20
+b-hemoglobiini-a1c		Adult-Female	20.0	42.0	62	57
+b-hemoglobiini-a1c		Adult-Male	20.0	42.0	52	46
 b-hemoglobiini-a1c(kela65)	mmol/mol	Adult-Female	20.0	42.0	28	28
 b-hemoglobiini-a1c(kela65)	mmol/mol	Adult-Male	20.0	42.0	25	25
 b-hemoglobiini-a1c,entsymaattisellamenetelmällä	mmol/mol	Adult-Female	20.0	42.0	6	6
@@ -954,10 +947,8 @@ b-hemoglobiini-a1c,glykoitunut	mmol/mol	Adult-Female	20.0	42.0	186	131
 b-hemoglobiini-a1c,glykoitunut	mmol/mol	Adult-Male	20.0	42.0	51	38
 b-hemoglobiini-a1c,glykoitunut		Adult-Female	4.0	6.0	30	30
 b-hemoglobiini-a1c,glykoitunut		Adult-Male	4.0	6.0	16	16
-b-hemoglobiini-a1c,verestä	mmol/m	Adult-Female	20.0	42.0	39	31
-b-hemoglobiini-a1c,verestä	mmol/m	Adult-Male	20.0	42.0	42	33
-b-hemoglobiini-a1c,verestä	mmol/mol	Adult-Female	20.0	42.0	43	29
-b-hemoglobiini-a1c,verestä	mmol/mol	Adult-Male	20.0	42.0	44	31
+b-hemoglobiini-a1c,verestä	mmol/mol	Adult-Female	20.0	42.0	82	43
+b-hemoglobiini-a1c,verestä	mmol/mol	Adult-Male	20.0	42.0	86	42
 b-hemoglobiinia1c,glykoitunut,pikatesti,osavastauspika-ghb-a1c	%	Adult-Female	4.0	6.0	19	11
 b-hemoglobiinia1c,glykoitunut,pikatesti,osavastauspika-ghb-a1c	%	Adult-Male	4.0	6.0	24	14
 b-hemoglobiinia1c,glykoitunut,pikatesti,osavastauspika-hba1c	mmol/mol	Adult-Female	20.0	42.0	19	11
@@ -1128,11 +1119,11 @@ b-lasko		Adult-Male	0.125	21.125	40	33
 b-leuc	e9/l	Adult-Female	3.4	8.2	1975	567
 b-leuc	e9/l	Adult-Male	3.4	8.2	1753	454
 b-leuc	e9/l	Minor-Female	3.4	8.2	26	10
-b-leuk	e9/l	Adult-Female	3.397699	8.20037	5746331	277254
+b-leuk	e9/l	Adult-Female	3.397699	8.20037	5746332	277254
 b-leuk	e9/l	Adult-Male	3.398589	8.201547	4741953	192084
 b-leuk	e9/l	Minor-Female	4.553	12.937183	52414	5071
 b-leuk	e9/l	Minor-Male	4.657657	13.377901	50534	2958
-b-leuk		Adult-Female	3.399687	8.200356	35420	13815
+b-leuk		Adult-Female	3.399687	8.200356	35419	13814
 b-leuk		Adult-Male	3.399991	8.201897	33470	11396
 b-leuk		Minor-Female	3.75503	9.794675	169	88
 b-leuk		Minor-Male	4.112329	11.39863	73	51
@@ -1501,9 +1492,9 @@ b-pvk+tkd,rdw	%	Adult-Male	0.0	14.0	1752	214
 b-pvk+tkd,rdw	%	Minor-Female	0.0	15.0	46	17
 b-pvk+tkd,rdw		Adult-Female	0.0	15.0	15	14
 b-pvk+tkd,rdw		Adult-Male	0.0	14.0	14	12
-b-pvk+tkd,trom	eg/l	Adult-Female	150.0	360.0	2562	350
-b-pvk+tkd,trom	eg/l	Adult-Male	150.0	360.0	1804	216
-b-pvk+tkd,trom	eg/l	Minor-Female	151.06383	361.914894	47	18
+b-pvk+tkd,trom	e9/l	Adult-Female	150.0	360.0	2562	350
+b-pvk+tkd,trom	e9/l	Adult-Male	150.0	360.0	1804	216
+b-pvk+tkd,trom	e9/l	Minor-Female	151.06383	361.914894	47	18
 b-pvk+tkd,trom		Adult-Female	150.0	360.0	16	14
 b-pvk+tkd,trom		Adult-Male	150.0	360.0	15	14
 b-rchr	pg	Adult-Female	26.0	33.0	26	24
@@ -1594,11 +1585,11 @@ b-tntsaa-kar		Adult-Female	0.0	50.0	25	20
 b-tntsaa-kar		Adult-Male	0.0	50.0	13	8
 b-trom	dalmed	Adult-Female	145.0	360.0	19	16
 b-trom	e9/l	Adult-Female	149.90501	360.04168	5809300	277368
-b-trom	e9/l	Adult-Male	149.934891	360.033972	4794358	192009
+b-trom	e9/l	Adult-Male	149.93489	360.033972	4794359	192009
 b-trom	e9/l	Minor-Female	187.937471	429.164939	56518	5252
 b-trom	e9/l	Minor-Male	191.746916	435.66831	54156	3061
 b-trom		Adult-Female	149.996188	360.007907	35412	13676
-b-trom		Adult-Male	149.997027	360.102542	33635	11305
+b-trom		Adult-Male	149.997175	360.102545	33634	11304
 b-trom		Minor-Female	184.573059	423.310502	438	125
 b-trom		Minor-Male	191.333333	435.533333	300	91
 b-tromb	e9/l	Adult-Female	150.0	360.013844	176247	22697
@@ -1609,10 +1600,8 @@ b-tromb		Adult-Female	150.0	360.377358	212	176
 b-tromb		Adult-Male	150.0	360.0	248	190
 b-trombos	e9/l	Adult-Female	150.0	360.0	1460	345
 b-trombos	e9/l	Adult-Male	150.0	360.0	1356	290
-b-trombosyytit	e/l	Adult-Female	150.0	360.0	45	22
-b-trombosyytit	e/l	Adult-Male	150.0	360.0	52	25
-b-trombosyytit	e9/l	Adult-Female	149.986164	360.0	295253	64632
-b-trombosyytit	e9/l	Adult-Male	149.998651	360.0	222373	39079
+b-trombosyytit	e9/l	Adult-Female	149.986167	360.0	295298	64645
+b-trombosyytit	e9/l	Adult-Male	149.998651	360.0	222425	39083
 b-trombosyytit	e9/l	Minor-Female	153.04878	365.487805	82	42
 b-trombosyytit	e9/l	Minor-Male	153.125	365.625	64	35
 b-trombosyytit		Adult-Female	150.0	360.0	1365	950
@@ -1978,7 +1967,7 @@ cp-crp-hy		Adult-Female		6.108949	1799	1074
 cp-crp-hy		Adult-Male		6.189258	1173	745
 cp-crp-hy		Minor-Female		7.857143	42	30
 cp-crp-hy		Minor-Male		7.4	25	18
-cp-gluk	mmol/l	Adult-Female	4.0	6.0	1623	20
+cp-gluk	mmol/l	Adult-Female	4.0	6.000185	1626	23
 cp-gluk	mmol/l	Adult-Male	4.000293	6.000439	683	27
 cp-gluk-hy	mmol/l	Adult-Female	4.0	11.0	4654	489
 cp-gluk-hy	mmol/l	Adult-Male	4.0	11.0	11344	516
@@ -2251,13 +2240,13 @@ e-mcv	%	Adult-Male	0.443243	14.459459	185	128
 e-mcv	e12/l	Adult-Female	3.9	5.2	121	49
 e-mcv	e12/l	Adult-Male	4.25	5.7	65	34
 e-mcv	fl	Adult-Female	81.999341	97.992688	6117622	278858
-e-mcv	fl	Adult-Male	82.001417	97.999441	5038265	193290
+e-mcv	fl	Adult-Male	82.001417	97.999441	5038267	193290
 e-mcv	fl	Minor-Female	76.619745	91.778188	51760	5300
 e-mcv	fl	Minor-Male	75.246792	90.296622	49649	3026
 e-mcv	l/l	Adult-Female	0.35	0.46	108	38
 e-mcv	l/l	Adult-Male	0.39	0.5	64	32
 e-mcv		Adult-Female	81.9611	97.961811	36195	14488
-e-mcv		Adult-Male	81.971018	97.971686	34366	12062
+e-mcv		Adult-Male	81.971016	97.971685	34364	12060
 e-mcv		Minor-Female	79.505682	96.392045	176	92
 e-mcv		Minor-Male	77.360465	94.883721	86	59
 e-mcv(erytrosyytit,keskitilavuus)	fl	Adult-Female	82.0	98.0	34199	7855
@@ -2488,12 +2477,10 @@ f-calpro		Minor-Female	0.0	98.309179	207	160
 f-calpro		Minor-Male	0.0	98.93617	141	117
 f-calprotectin,ulosteesta		Adult-Female	0.0	100.0	12	8
 f-ehec		Adult-Female	0.0	0.0	13	13
-f-elast1	ug/g	Adult-Female	199.937636	99999.0	3207	2377
-f-elast1	ug/g	Adult-Male	199.912011	99999.0	2273	1637
+f-elast1	ug/g	Adult-Female	199.9381	99999.0	3231	2390
+f-elast1	ug/g	Adult-Male	199.912778	99999.0	2293	1651
 f-elast1	ug/g	Minor-Female	200.0		20	15
 f-elast1	ug/g	Minor-Male	200.0		21	18
-f-elast1	âug/g	Adult-Female	200.0		24	17
-f-elast1	âug/g	Adult-Male	200.0		20	14
 f-elast1		Adult-Female	199.925651	99999.0	1345	1217
 f-elast1		Adult-Male	200.0	99999.0	815	701
 f-elast1		Minor-Female	200.0		6	6
@@ -2675,9 +2662,8 @@ fp-fosfaatti		Adult-Female	0.76	1.41	80	76
 fp-fosfaatti		Adult-Male	0.71	1.23	63	60
 fp-fosfaatti,epäorgaaninen	mmol/l	Adult-Female	0.76	1.41	9	6
 fp-fosfaatti,epäorgaaninen	mmol/l	Adult-Male	0.71	1.23	1077	226
-fp-gluk	mmol/	Adult-Male	4.0	6.0	10	10
 fp-gluk	mmol/l	Adult-Female	4.018244	6.011909	1063293	237720
-fp-gluk	mmol/l	Adult-Male	4.019362	6.013298	793324	163235
+fp-gluk	mmol/l	Adult-Male	4.019362	6.013298	793334	163237
 fp-gluk	mmol/l	Minor-Female	3.939459	6.353105	2625	1762
 fp-gluk	mmol/l	Minor-Male	3.892714	6.549294	1345	823
 fp-gluk	nmol/l	Adult-Female	4.0	6.02093	258	171
@@ -2741,7 +2727,7 @@ fp-kalsium(ko)	mmol/l	Adult-Female	2.15	2.51	10	10
 fp-kalsium(pi)	mmol/l	Adult-Female	2.15	2.51	22	19
 fp-kalsium(pi)	mmol/l	Adult-Male	2.15	2.51	7	6
 fp-kol	mmol/l	Adult-Female	0.838746	5.018931	644382	187819
-fp-kol	mmol/l	Adult-Male	0.76431	5.018952	516457	134571
+fp-kol	mmol/l	Adult-Male	0.764146	5.018952	516464	134571
 fp-kol	mmol/l	Minor-Female	0.384615	4.999828	2907	1117
 fp-kol	mmol/l	Minor-Male	0.25	4.999276	2764	871
 fp-kol		Adult-Female	0.866667	5.011156	1751	1502
@@ -2760,8 +2746,7 @@ fp-kol-ind		Adult-Female		4.0	1270	870
 fp-kol-ind		Adult-Male		4.0	1200	815
 fp-kol-ind		Minor-Female		4.0	16	14
 fp-kol-ind		Minor-Male		4.0	14	9
-fp-kol-ldl	mmol/	Adult-Female	0.0	3.0	18	18
-fp-kol-ldl	mmol/l	Adult-Female	0.139506	3.010734	652435	183369
+fp-kol-ldl	mmol/l	Adult-Female	0.139437	3.010734	652453	183369
 fp-kol-ldl	mmol/l	Adult-Male	0.135353	3.010738	521740	131320
 fp-kol-ldl	mmol/l	Minor-Female	0.23	3.001952	2510	1007
 fp-kol-ldl	mmol/l	Minor-Male	0.0	3.000209	2388	792
@@ -3034,9 +3019,8 @@ fs-kalsium,ionisoitunut,ph7.4:ssa	mmol/l	Adult-Female	1.18	1.3	1616	607
 fs-kalsium,ionisoitunut,ph7.4:ssa	mmol/l	Adult-Male	1.18	1.3	997	400
 fs-kalsium,ionisoitunut,ph7.4:ssa	mmol/l	Minor-Male	1.18	1.3	26	7
 fs-kalsium,ionisoitunut,ph7.4:ssa		Adult-Female	1.18	1.3	8	7
-fs-kol	mmol/	Adult-Male	0.0	5.0	7	6
 fs-kol	mmol/l	Adult-Female	0.0288	5.000019	148404	66148
-fs-kol	mmol/l	Adult-Male	0.03153	5.000069	121068	46596
+fs-kol	mmol/l	Adult-Male	0.031474	5.000069	121075	46597
 fs-kol	mmol/l	Minor-Female		5.0	90	55
 fs-kol	mmol/l	Minor-Male		5.0	62	46
 fs-kol		Adult-Female	1.3	5.014	200	162
@@ -3152,8 +3136,7 @@ fs-trfesat		Adult-Female	0.15	0.45	180	113
 fs-trfesat		Adult-Male	0.15	0.45	275	129
 fs-trfesat,fs-fe		Adult-Male	0.15	0.45	9	7
 fs-trfesat,osatutkimus	1	Adult-Female	0.15	0.45	12	8
-fs-trigly	mmol/	Adult-Female	0.0	1.7	24	18
-fs-trigly	mmol/l	Adult-Female	0.00962	1.896057	149900	66110
+fs-trigly	mmol/l	Adult-Female	0.00958	1.896025	149924	66117
 fs-trigly	mmol/l	Adult-Male	0.007887	1.894052	121587	46553
 fs-trigly	mmol/l	Minor-Female	0.0	1.821528	144	80
 fs-trigly	mmol/l	Minor-Male		1.857009	107	65
@@ -3348,8 +3331,8 @@ hemoglobiini-a1c,glykoitunut(6128b-hba1c)	mmol/mol	Adult-Female	20.0	42.0	359	26
 hemoglobiini-a1c,glykoitunut(6128b-hba1c)	mmol/mol	Adult-Male	20.0	42.0	395	257
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	Adult-Female	20.0	42.0	578	349
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	Adult-Male	20.0	42.0	871	446
-hemoglobiini-a1c,verestä	mmol/m	Adult-Female	20.0	42.0	936	690
-hemoglobiini-a1c,verestä	mmol/m	Adult-Male	20.0	42.0	830	588
+hemoglobiini-a1c,verestä	mmol/mol	Adult-Female	20.0	42.0	936	690
+hemoglobiini-a1c,verestä	mmol/mol	Adult-Male	20.0	42.0	830	588
 hemoglobiini-a1c,vieritutkimu	mmol/mol	Adult-Female	20.0	42.0	20	20
 hemoglobiini-a1c,vieritutkimu	mmol/mol	Adult-Male	20.0	42.0	15	15
 hepatiittie-virus,igg	index	Adult-Female		0.8	32	32
@@ -3600,11 +3583,9 @@ l-baso	%	Adult-Female	0.0	0.999707	521831	82720
 l-baso	%	Adult-Male	0.0	0.999701	428676	61071
 l-baso	%	Minor-Female	0.0	0.999952	18775	1971
 l-baso	%	Minor-Male	0.0	1.00002	19648	1649
-l-baso	e/l	Adult-Female	0.0	0.09	14	13
-l-baso	e/l	Adult-Male	0.0	0.09	17	11
-l-baso	e9/l	Adult-Female	0.0	0.090638	1535	543
-l-baso	e9/l	Adult-Male	0.0	0.090244	1228	355
-l-baso	e9/l	Minor-Female	0.0	0.090357	28	16
+l-baso	e9/l	Adult-Female	0.0	0.090633	1549	545
+l-baso	e9/l	Adult-Male	0.0	0.090241	1245	359
+l-baso	e9/l	Minor-Female	0.0	0.090345	29	16
 l-baso		Adult-Female	0.0	0.999723	3252	1703
 l-baso		Adult-Male	0.0	0.999006	2715	1497
 l-baso		Minor-Female	0.0	1.0	414	46
@@ -4173,16 +4154,17 @@ li-bam42	ng/l	Adult-Female	622.0		17	17
 li-bam42	ng/l	Adult-Male	560.363636		11	11
 li-bam42		Adult-Female	598.829268		82	82
 li-bam42		Adult-Male	593.653846		52	52
-li-borrabg	wme	Adult-Female		3.0	76	70
-li-borrabg	wme	Adult-Male		3.0	81	79
-li-borrabg		Adult-Female		3.0	651	626
-li-borrabg		Adult-Male		3.0	328	314
+li-borrabg	wme	Adult-Female		3.0	86	77
+li-borrabg	wme	Adult-Male		3.0	90	87
+li-borrabg	wme	Minor-Male		3.0	6	6
+li-borrabg		Adult-Female		3.0	641	616
+li-borrabg		Adult-Male		3.0	319	305
 li-borrabg		Minor-Female		3.0	30	30
-li-borrabg		Minor-Male		3.0	23	22
-li-borrabm	wme	Adult-Female		3.0	49	46
-li-borrabm	wme	Adult-Male		3.0	29	28
-li-borrabm		Adult-Female		3.0	679	649
-li-borrabm		Adult-Male		3.0	381	366
+li-borrabg		Minor-Male		3.0	22	21
+li-borrabm	wme	Adult-Female		3.0	55	51
+li-borrabm	wme	Adult-Male		3.0	33	31
+li-borrabm		Adult-Female		3.0	673	643
+li-borrabm		Adult-Male		3.0	377	362
 li-borrabm		Minor-Female		3.0	29	29
 li-borrabm		Minor-Male		3.0	23	22
 li-cxcl13		Adult-Female		7.8	15	15
@@ -4961,7 +4943,7 @@ p-c3	g/l	Adult-Male	0.726922	1.449159	3590	2586
 p-c3	g/l	Minor-Female	0.710172	1.412069	58	33
 p-c3	g/l	Minor-Male	0.71	1.41	7	7
 p-c3		Adult-Female	0.695771	1.392796	279	239
-p-c3		Adult-Male	0.702188	1.401562	96	91
+p-c3		Adult-Male	0.702188	1.401563	96	91
 p-c4	g/l	Adult-Female	0.115073	0.347171	9304	5063
 p-c4	g/l	Adult-Male	0.116025	0.345581	3444	2472
 p-c4	g/l	Minor-Female	0.119107	0.34	56	33
@@ -5196,11 +5178,11 @@ p-fibriinind-dimeerit,pika	mg/l	Adult-Female		0.5	13	11
 p-fibriinind-dimeerit,pika	mg/l	Adult-Male		0.5	10	9
 p-fibrspr	g/l	Adult-Female	1.8	4.0	10	9
 p-fibrspr		Adult-Female	1.8	4.0	9	9
-p-fidd	mg/l	Adult-Female	0.025983	0.498057	71197	42930
+p-fidd	mg/l	Adult-Female	0.025983	0.498057	71196	42930
 p-fidd	mg/l	Adult-Male	0.029464	0.497676	50094	26807
 p-fidd	mg/l	Minor-Female	0.042857	0.499906	2130	293
 p-fidd	mg/l	Minor-Male	0.057143	0.499915	2352	288
-p-fidd		Adult-Female	0.026602	0.493133	14592	11412
+p-fidd		Adult-Female	0.026602	0.493134	14593	11413
 p-fidd		Adult-Male	0.020516	0.493971	8729	6678
 p-fidd		Minor-Female	0.035	0.499197	498	195
 p-fidd		Minor-Male	0.014286	0.498319	476	155
@@ -5317,8 +5299,8 @@ p-gluk-vt	mmol/l	Adult-Female	3.874658	6.130137	146	102
 p-gluk-vt		Adult-Female	4.2	6.15	6	6
 p-gluk0	mmol/l	Adult-Female	4.0	6.0	27	24
 p-gluk1h	mmol/l	Adult-Female	0.0	11.077083	96	61
-p-gluk2h	mmoll/l	Adult-Female	0.0	7.8	129	84
-p-gluk2h	mmoll/l	Adult-Male	0.0	7.8	40	30
+p-gluk2h	mmol/l	Adult-Female	0.0	7.8	129	84
+p-gluk2h	mmol/l	Adult-Male	0.0	7.8	40	30
 p-glukoosi	mmol/l	Adult-Female	4.000762	6.00156	5771	3172
 p-glukoosi	mmol/l	Adult-Male	4.000939	6.000196	5114	2586
 p-glukoosi,paikallisanalytiikka,kuivakemia	mmol/l	Adult-Female	4.0	6.0	64	60
@@ -5447,7 +5429,7 @@ p-k	mmol/l	Minor-Male	3.305002	5.141066	38467	2212
 p-k	mmol/mol	Adult-Female	3.456322	4.8	87	75
 p-k	mmol/mol	Adult-Male	3.46	4.8	60	54
 p-k		Adult-Female	3.441526	4.805871	24086	10858
-p-k		Adult-Male	3.440047	4.804986	25290	10089
+p-k		Adult-Male	3.440045	4.804987	25289	10089
 p-k		Minor-Female	3.420863	4.860432	139	71
 p-k		Minor-Male	3.383486	4.869725	109	60
 p-k-pa	mmol/l	Adult-Female	3.4	4.7	105	85
@@ -5714,9 +5696,8 @@ p-myogl		Adult-Male	27.636364	71.858156	423	312
 p-myogl		Minor-Female	25.0	55.894737	19	11
 p-myogl		Minor-Male	28.0	71.0	8	6
 p-myoglobiini		Adult-Female		58.0	12	11
-p-na	mmol/	Adult-Male	137.0	149.0	9	7
-p-na	mmol/l	Adult-Female	136.999051	144.413787	3817251	247809
-p-na	mmol/l	Adult-Male	136.998888	144.421109	3680362	173923
+p-na	mmol/l	Adult-Female	136.999051	144.413793	3817256	247809
+p-na	mmol/l	Adult-Male	136.998888	144.42112	3680371	173923
 p-na	mmol/l	Minor-Female	136.999477	144.835041	36300	3299
 p-na	mmol/l	Minor-Male	136.999618	144.867856	39298	2229
 p-na		Adult-Female	136.999811	144.021165	21168	8902
@@ -5911,7 +5892,7 @@ p-ps-agv	%	Minor-Female	50.0	137.0	25	23
 p-ps-agv	%	Minor-Male	66.0	150.0	20	17
 p-ps-agv		Adult-Female	54.622642	132.632075	106	101
 p-ps-agv		Adult-Male	68.842105	147.078947	38	33
-p-psa	ug/l	Adult-Male	0.0	5.794913	393475	85510
+p-psa	ug/l	Adult-Male	0.0	5.794922	393474	85509
 p-psa		Adult-Male	0.0	5.91778	41198	8433
 p-psa-i	%	Adult-Male	10.0	100.0	188	101
 p-psa-suh	%	Adult-Male	15.191515	99.970642	39621	14680
@@ -6509,11 +6490,11 @@ pujoe		Adult-Female	0.0	0.35	16	15
 pujoe		Adult-Male	0.0	0.35	12	12
 punasolojenkokojakauma	%	Adult-Female		15.0	853	814
 punasolojenkokojakauma	%	Adult-Male		14.0	294	277
-punasolujenkokojakauma	%	Adult-Female	0.0	15.0	163813	46107
+punasolujenkokojakauma	%	Adult-Female	0.0	15.0	163812	46107
 punasolujenkokojakauma	%	Adult-Male	0.0	14.000023	132203	29650
 punasolujenkokojakauma	%	Minor-Female	0.0	15.0	171	42
 punasolujenkokojakauma	%	Minor-Male	0.0	14.878641	206	51
-punasolujenkokojakauma		Adult-Female	0.0	15.0	1991	1414
+punasolujenkokojakauma		Adult-Female	0.0	15.0	1992	1415
 punasolujenkokojakauma		Adult-Male	0.0	14.0	2009	1267
 punasolujenkokojaukauma	%	Adult-Female		15.0	68	68
 punasolujenkokojaukauma	%	Adult-Male		14.0	41	40
@@ -6601,7 +6582,7 @@ s-afmaksa	u/l	Adult-Female	0.0	71.003415	1757	1416
 s-afmaksa	u/l	Adult-Male	0.0	70.996117	1030	795
 s-afmaksa		Adult-Female		71.16	25	24
 s-afmaksa		Adult-Male		71.0	13	13
-s-afos	u/l	Adult-Female	35.0	105.001449	41399	27421
+s-afos	u/l	Adult-Female	35.0	105.001449	41400	27422
 s-afos	u/l	Adult-Male	35.00089	105.008936	28088	17905
 s-afos	u/l	Minor-Female	68.333333	212.333333	15	13
 s-afos		Adult-Female	35.218341	106.484716	229	205
@@ -6636,8 +6617,8 @@ s-alaniini	mmol/l	Adult-Male	0.2	0.579	93	83
 s-alaniiniaminotransferaasi	u/l	Adult-Female	1.419847	36.458015	655	531
 s-alaniiniaminotransferaasi	u/l	Adult-Male	2.922794	55.84375	544	361
 s-alaniiniaminotransferaasi		Adult-Female	0.0	35.0	18	17
-s-alat	u/l	Adult-Female	4.38732	35.106828	203888	81251
-s-alat	u/l	Adult-Male	3.023296	50.001923	153328	53736
+s-alat	u/l	Adult-Female	4.38732	35.106825	203893	81253
+s-alat	u/l	Adult-Male	3.022714	50.001923	153332	53739
 s-alat	u/l	Minor-Female	7.391304	35.768072	332	200
 s-alat	u/l	Minor-Male		49.389671	213	124
 s-alat		Adult-Female	3.333333	35.102083	2400	1993
@@ -6959,33 +6940,33 @@ s-borrab,c6-indeksi		Adult-Female		1.1	10	10
 s-borrab,c6-indeksi		Adult-Male		1.1	9	9
 s-borrabg	au/ml	Adult-Female	0.0	9.999198	998	836
 s-borrabg	au/ml	Adult-Male	0.0	9.999391	657	529
-s-borrabg	responseequivalent/ml	Adult-Female		9.0	897	681
-s-borrabg	responseequivalent/ml	Adult-Male		9.0	612	445
-s-borrabg	responseequivalent/ml	Minor-Female		9.0	33	27
-s-borrabg	responseequivalent/ml	Minor-Male		9.0	17	14
+s-borrabg	responseequivalent/ml	Adult-Female		9.0	1272	975
+s-borrabg	responseequivalent/ml	Adult-Male		9.0	897	668
+s-borrabg	responseequivalent/ml	Minor-Female		9.0	48	38
+s-borrabg	responseequivalent/ml	Minor-Male		9.0	25	20
 s-borrabg	ru/ml	Adult-Female		10.0	304	249
 s-borrabg	ru/ml	Adult-Male		10.0	212	173
 s-borrabg	u/ml	Adult-Female	0.0	4.0	13	10
-s-borrabg		Adult-Female	0.0	9.779463	10605	8891
-s-borrabg		Adult-Male	0.0	9.654079	5455	4622
-s-borrabg		Minor-Female	0.0	9.209302	215	186
-s-borrabg		Minor-Male	0.0	12.476821	151	134
+s-borrabg		Adult-Female	0.0	9.808035	10230	8634
+s-borrabg		Adult-Male	0.0	9.690135	5170	4415
+s-borrabg		Minor-Female	0.0	9.225	200	176
+s-borrabg		Minor-Male	0.0	12.671329	143	129
 s-borrabm	au/ml	Adult-Female	0.0	17.994298	2315	1983
 s-borrabm	au/ml	Adult-Male	0.0	17.998156	1139	944
 s-borrabm	au/ml	Minor-Female	0.0	18.0	10	10
 s-borrabm	au/ml	Minor-Male	0.0	18.0	8	8
 s-borrabm	form	Adult-Female	0.0	18.0	9	9
 s-borrabm	form	Adult-Male	0.0	18.0	12	10
-s-borrabm	responseequivalent/ml	Adult-Female		9.0	1688	1337
-s-borrabm	responseequivalent/ml	Adult-Male		9.0	693	517
-s-borrabm	responseequivalent/ml	Minor-Female		9.0	70	58
-s-borrabm	responseequivalent/ml	Minor-Male		9.0	29	28
+s-borrabm	responseequivalent/ml	Adult-Female		9.0	2529	1999
+s-borrabm	responseequivalent/ml	Adult-Male		9.0	1037	800
+s-borrabm	responseequivalent/ml	Minor-Female		9.0	104	83
+s-borrabm	responseequivalent/ml	Minor-Male		9.0	50	44
 s-borrabm	ru/ml	Adult-Female		18.0	1421	1220
 s-borrabm	ru/ml	Adult-Male		18.0	769	649
-s-borrabm		Adult-Female	0.0	14.071738	6645	5700
-s-borrabm		Adult-Male	0.0	12.946271	3875	3322
-s-borrabm		Minor-Female	0.0	10.656442	163	141
-s-borrabm		Minor-Male	0.0	30.269841	126	108
+s-borrabm		Adult-Female	0.0	14.806633	5804	5075
+s-borrabm		Adult-Male	0.0	13.330728	3531	3059
+s-borrabm		Minor-Female	0.0	11.093023	129	116
+s-borrabm		Minor-Male	0.0	34.52381	105	93
 s-borrc6	au	Adult-Female	0.0	2.09	13	10
 s-borrc6	au	Adult-Male	0.0	2.09	10	7
 s-borrc6	u	Adult-Female	0.0	0.9	7	7
@@ -7099,11 +7080,11 @@ s-ca-ion	mmol/l	Adult-Female	1.157405	1.301347	267436	72321
 s-ca-ion	mmol/l	Adult-Male	1.157793	1.301066	226819	46704
 s-ca-ion	mmol/l	Minor-Female	1.15978	1.300118	1184	443
 s-ca-ion	mmol/l	Minor-Male	1.158977	1.300491	1242	361
-s-ca-ion		Adult-Female	1.153519	1.300926	486	427
+s-ca-ion		Adult-Female	1.153526	1.300928	485	426
 s-ca-ion		Adult-Male	1.154313	1.300988	415	315
 s-ca-ion/ph7.40		Adult-Female	1.16	1.3	1155	1014
 s-ca-ion/ph7.40		Adult-Male	1.16	1.3	484	448
-s-ca12-5	u/ml	Adult-Female	0.0	34.999818	42212	11711
+s-ca12-5	u/ml	Adult-Female	0.0	34.999818	42213	11712
 s-ca12-5	u/ml	Adult-Male	0.0	34.999552	223	153
 s-ca12-5	u/ml	Minor-Female		35.0	135	44
 s-ca12-5	u/ml	Minor-Male		35.0	45	17
@@ -7206,7 +7187,7 @@ s-chtrabg	u/ml	Adult-Male		17.768116	69	69
 s-chtrabg		Adult-Female	0.0	15.108108	37	35
 s-chtrabg		Adult-Male	0.0	10.0	14	14
 s-ck	u/l	Adult-Female	34.691936	209.63799	7044	5607
-s-ck	u/l	Adult-Male	40.611193	292.838733	4074	2908
+s-ck	u/l	Adult-Male	40.611043	292.835583	4075	2909
 s-ck	u/l	Minor-Female	32.857143	211.428571	14	12
 s-ck		Adult-Female	32.2	200.666667	30	28
 s-ck		Adult-Male	24.0	242.142857	7	7
@@ -7476,12 +7457,11 @@ s-fenyt	umol/l	Adult-Male	40.0	80.0	44	13
 s-fenyt		Adult-Female	40.0	80.0	35	12
 s-fenyylialaniini	mmol/l	Adult-Female	0.035	0.085	174	162
 s-fenyylialaniini	mmol/l	Adult-Male	0.035	0.085	93	83
-s-ferrit	ug/l	Adult-Female	12.176482	174.638796	187866	75025
-s-ferrit	ug/l	Adult-Male	25.484455	336.835819	56127	26939
+s-ferrit	ug/l	Adult-Female	12.176544	174.63696	187880	75033
+s-ferrit	ug/l	Adult-Male	25.484616	336.838069	56129	26940
 s-ferrit	ug/l	Minor-Female	9.977077	170.951289	349	241
 s-ferrit	ug/l	Minor-Male	20.671642	281.985075	134	84
 s-ferrit	umol/l	Adult-Female	13.0	150.0	23	21
-s-ferrit	μg/l	Adult-Female	13.0	150.0	8	8
 s-ferrit		Adult-Female	14.046667	133.12	1950	1631
 s-ferrit		Adult-Male	21.676856	245.344978	229	192
 s-ferritiini	ug/l	Adult-Female	10.019449	214.948136	617	369
@@ -7560,8 +7540,8 @@ s-goodpk		Adult-Female		7.0	10	10
 s-gråbo	u/ml	Adult-Female	0.0	0.35	7	6
 s-gråbo		Adult-Female	0.0	0.35	62	59
 s-gråbo		Adult-Male	0.0	0.35	27	27
-s-gt	u/l	Adult-Female	1.390443	40.082308	102178	56190
-s-gt	u/l	Adult-Male	1.309892	60.005175	83263	40438
+s-gt	u/l	Adult-Female	1.397962	40.082306	102181	56193
+s-gt	u/l	Adult-Male	1.315599	60.005175	83265	40439
 s-gt	u/l	Minor-Female	8.8	41.777778	18	16
 s-gt		Adult-Female	3.846154	40.406504	246	225
 s-gt		Adult-Male	6.666667	60.0	78	67
@@ -7675,7 +7655,7 @@ s-hevosennhilse,igevasta-aineet	u/ml	Adult-Female		0.35	10	10
 s-histidiini	mmol/l	Adult-Female	0.06	0.109	172	160
 s-histidiini	mmol/l	Adult-Male	0.06	0.109	93	83
 s-homeer	u/ml	Adult-Female	0.0	0.349831	118	116
-s-homeer	u/ml	Adult-Male	0.0	0.349688	32	32
+s-homeer	u/ml	Adult-Male	0.0	0.349687	32	32
 s-homeer		Adult-Female	0.0	0.349167	24	23
 s-homeer		Adult-Male	0.0	0.35	8	8
 s-homeryh	u/ml	Adult-Female		0.35	31	29
@@ -7949,10 +7929,8 @@ s-kisshie		Minor-Male		0.35	41	39
 s-klobat	umol/l	Adult-Female	0.125	1.0375	8	7
 s-klotsa	nmol/l	Adult-Female	1081.500563	1781.33831	2840	498
 s-klotsa	nmol/l	Adult-Male	1099.677589	1818.489492	3940	597
-s-klotsa	umol/l	Adult-Female	2.075671	4.935244	4920	480
-s-klotsa	umol/l	Adult-Male	2.559843	5.232815	5339	551
-s-klotsa	âumol/l	Adult-Female	1.1	1.8	32	17
-s-klotsa	âumol/l	Adult-Male	1.1	1.8	53	26
+s-klotsa	umol/l	Adult-Female	2.069366	4.914984	4952	482
+s-klotsa	umol/l	Adult-Male	2.545493	5.199073	5392	556
 s-klotsa		Adult-Female	257.582234	421.854822	197	114
 s-klotsa		Adult-Male	178.591353	292.71203	266	133
 s-klotsapiini	nmol/l	Adult-Female	1100.0	1800.0	810	184
@@ -8010,15 +7988,15 @@ s-koivunsiitepöly,igevasta-aineet		Adult-Female	0.0	0.35	57	55
 s-koivunsiitepöly,igevasta-aineet		Adult-Male	0.0	0.35	13	13
 s-kokonaisrasvahapot	mmol/l	Adult-Female	7.3	16.8	174	162
 s-kokonaisrasvahapot	mmol/l	Adult-Male	7.3	16.8	92	82
-s-kol	mmol/l	Adult-Female	0.0	5.0	28149	22363
+s-kol	mmol/l	Adult-Female	0.0	5.0	28150	22364
 s-kol	mmol/l	Adult-Male	0.0	5.0	24689	18559
 s-kol		Adult-Female	0.0	5.0	32	31
 s-kol		Adult-Male	0.0	5.0	8	8
-s-kol-hdl	mmol/l	Adult-Female	1.165632	4.0	26437	21201
+s-kol-hdl	mmol/l	Adult-Female	1.165634	4.0	26439	21203
 s-kol-hdl	mmol/l	Adult-Male	1.000024	3.9991	24791	18684
 s-kol-hdl		Adult-Female	1.116667	4.0	6	6
 s-kol-hdl		Adult-Male	1.0	4.0	10	10
-s-kol-ldl	mmol/l	Adult-Female	0.0	3.0	26691	21894
+s-kol-ldl	mmol/l	Adult-Female	0.0	3.0	26692	21895
 s-kol-ldl	mmol/l	Adult-Male	0.0	3.0	23400	18071
 s-kolesteroli	mmol/l	Adult-Female	0.0	5.0	9	9
 s-kolesteroli	mmol/l	Adult-Male	0.0	5.0	14	14
@@ -8348,10 +8326,8 @@ s-omega-6-rasvahapot	mmol/l	Adult-Female	3.0	5.4	168	158
 s-omega-6-rasvahapot	mmol/l	Adult-Male	3.0	5.4	92	82
 s-omenae	u/ml	Adult-Female		0.35	9	9
 s-osmol	form	Adult-Female	281.175	299.4375	16	12
-s-osmol	mo/kgh2o	Adult-Female	281.666667	300.0	24	20
-s-osmol	mo/kgho	Adult-Female	280.0	300.0	6	6
-s-osmol	mosm/kgh2o	Adult-Female	284.763351	299.973822	1146	855
-s-osmol	mosm/kgh2o	Adult-Male	284.795219	299.968625	1004	776
+s-osmol	mosm/kgh2o	Adult-Female	284.67585	299.97449	1176	880
+s-osmol	mosm/kgh2o	Adult-Male	284.771457	299.968781	1009	780
 s-osmol	mosm/kgh2o	Minor-Female	285.0	300.0	14	7
 s-osmol	mosm/kgh2o	Minor-Male	285.0	300.0	9	7
 s-osmol		Adult-Female	282.003413	299.972696	293	264
@@ -8767,7 +8743,7 @@ s-tati		Adult-Female		8.707692	13	7
 s-tattare	u/ml	Adult-Female		0.35	6	6
 s-tbeabg	u/ml	Adult-Female		86.333333	6	6
 s-tbeabg		Adult-Female		16.0	9	9
-s-tbeabg		Adult-Male	0.0	16.0	7	7
+s-tbeabg		Adult-Male		16.0	6	6
 s-tbeabm	index	Adult-Female		0.9	8	7
 s-tbeabm	index	Adult-Male		0.9	8	8
 s-teikab		Adult-Female		2.0	7	7
@@ -8888,8 +8864,8 @@ s-transglutaminaasivasta-aineet	u/ml	Adult-Female		7.0	10	7
 s-transglutaminaasivasta-aineet	u/ml	Adult-Male		7.0	9	7
 s-transglutaminaasivasta-aineet		Adult-Female		7.0	588	573
 s-transglutaminaasivasta-aineet		Adult-Male		7.0	225	219
-s-trigly	mmol/l	Adult-Female	0.0	1.99993	25749	21326
-s-trigly	mmol/l	Adult-Male	0.0	1.999974	22840	17803
+s-trigly	mmol/l	Adult-Female	0.0	1.99993	25750	21327
+s-trigly	mmol/l	Adult-Male	0.0	1.999974	22841	17803
 s-triglyseridit	mmol/l	Adult-Female	0.0	2.0	181	169
 s-triglyseridit	mmol/l	Adult-Male	0.0	1.991	100	90
 s-trijodityroniini,vapaa	pmol/l	Adult-Female	3.127273	6.336364	55	44
@@ -8936,14 +8912,14 @@ s-tshrefl	mu/l	Adult-Male	0.498148	3.608333	324	210
 s-tshrefl		Adult-Female	0.477778	3.7	9	7
 s-ttgaba	eliau/ml	Adult-Female		7.0	1679	1595
 s-ttgaba	eliau/ml	Adult-Male		7.0	947	901
-s-ttgaba	form	Adult-Female	0.0	7.0	88	86
-s-ttgaba	form	Adult-Male	0.0	7.0	51	50
+s-ttgaba	form	Adult-Female	0.0	7.0	89	87
+s-ttgaba	form	Adult-Male	0.0	7.0	53	51
 s-ttgaba	u/ml	Adult-Female	0.0	7.000116	25952	20690
 s-ttgaba	u/ml	Adult-Male	0.0	7.0	11041	8924
 s-ttgaba	u/ml	Minor-Female	0.0	7.0	604	394
 s-ttgaba	u/ml	Minor-Male	0.0	7.0	184	135
-s-ttgaba		Adult-Female	0.0	7.001509	53677	43954
-s-ttgaba		Adult-Male	0.0	7.000659	22759	19154
+s-ttgaba		Adult-Female	0.0	7.001509	53676	43954
+s-ttgaba		Adult-Male	0.0	7.000659	22757	19153
 s-ttgaba		Minor-Female	0.0	7.00099	3030	1558
 s-ttgaba		Minor-Male	0.0	7.0	2283	1079
 s-ttgabg	u/ml	Adult-Female	0.0	7.025862	117	103
@@ -9550,16 +9526,16 @@ u-epitel		Adult-Male	0.0	4.0	432	225
 u-epitla	e6/l	Adult-Female		10.0	1567	910
 u-epitla	e6/l	Adult-Male		10.0	1026	545
 u-epitla	e6/l	Minor-Female		10.0	13	7
-u-eryt	e6/l	Adult-Female	0.0	14.597586	217077	70982
-u-eryt	e6/l	Adult-Male	0.0	14.651044	208192	57847
+u-eryt	e6/l	Adult-Female	0.0	14.595569	217107	70996
+u-eryt	e6/l	Adult-Male	0.0	14.650411	208201	57848
 u-eryt	e6/l	Minor-Female	0.0	14.895965	5229	1215
 u-eryt	e6/l	Minor-Male	0.0	14.363325	5835	910
 u-eryt	form	Adult-Female	0.0	2.0	711	261
 u-eryt	form	Adult-Male	0.0	2.046997	383	212
 u-eryt	u/field	Adult-Female	0.0	2.0	65	54
 u-eryt	u/field	Adult-Male	0.0	2.0	19	18
-u-eryt		Adult-Female	0.0	13.791677	4229	3257
-u-eryt		Adult-Male	0.0	13.651072	6947	4555
+u-eryt		Adult-Female	0.0	13.890212	4199	3235
+u-eryt		Adult-Male	0.0	13.668781	6938	4546
 u-eryt		Minor-Female	0.0	15.675926	108	60
 u-eryt		Minor-Male	0.0	14.619718	71	43
 u-eryt,tk		Adult-Female		0.0	75	70
@@ -9603,7 +9579,7 @@ u-hyalier		Adult-Male		1.0	57	44
 u-hyallie	e6/l	Adult-Female	0.0	1.0	94	58
 u-hyallie	e6/l	Adult-Male	0.0	1.0	52	41
 u-i	ug/l	Adult-Female	100.0	199.0	29	17
-u-intp	nmol/mmol	Adult-Female	14.0	65.147541	61	45
+u-intp	nmol/mmol	Adult-Female	14.0	65.692308	65	48
 u-intp	nmol/mmol	Adult-Male	13.0	64.578947	19	10
 u-kemiallinenseulonta,osavastausu-suhtih	1	Adult-Female	1.01	1.04	30	20
 u-kemiallinenseulonta,osavastausu-suhtih	1	Adult-Male	1.01	1.04	17	15
@@ -9632,14 +9608,14 @@ u-kreatiniini,virtsasta		Adult-Female	1.7	19.4	274	263
 u-kreatiniini,virtsasta		Adult-Male	2.3	23.5	180	178
 u-kreatiniini,virtsasta(huumeseulonnanyhteydessä)	mmol/l	Adult-Female	2.1	99999.0	8	8
 u-kreintp	mmol/l	Adult-Female	3.0	16.8625	8	8
-u-leuk	e6/l	Adult-Female	0.0	9.979994	236470	78640
-u-leuk	e6/l	Adult-Male	0.0	9.987658	221335	61852
+u-leuk	e6/l	Adult-Female	0.0	9.978053	236516	78665
+u-leuk	e6/l	Adult-Male	0.0	9.987161	221346	61853
 u-leuk	e6/l	Minor-Female	0.0	9.997758	5353	1227
 u-leuk	e6/l	Minor-Male	0.0	10.0	5946	923
 u-leuk	u/field	Adult-Female	0.0	5.636364	11	10
 u-leuk	u/field	Adult-Male	0.0	6.5	10	10
-u-leuk		Adult-Female	0.0	9.771438	9201	5767
-u-leuk		Adult-Male	0.0	9.887498	8231	4547
+u-leuk		Adult-Female	0.0	9.820535	9155	5729
+u-leuk		Adult-Male	0.0	9.90073	8220	4538
 u-leuk		Minor-Female	0.0	10.0	105	76
 u-leuk		Minor-Male	0.0	10.0	52	35
 u-leuk-bv	e6/l	Adult-Female		10.0	10283	3438
@@ -9745,11 +9721,8 @@ u-osmoie		Adult-Female	233.333333	900.0	30	23
 u-osmoie		Adult-Male	281.818182	900.0	22	19
 u-osmol	form	Adult-Female	496.875	1200.0	16	14
 u-osmol	form	Adult-Male	531.25	1200.0	8	6
-u-osmol	mo/kgh2o	Adult-Female	600.0	1200.0	17	16
-u-osmol	mo/kgh2o	Adult-Male	600.0	1200.0	8	7
-u-osmol	mo/kgho	Adult-Female	600.0	1200.0	7	6
-u-osmol	mosm/kgh2o	Adult-Female	56.156654	1199.203452	3013	2238
-u-osmol	mosm/kgh2o	Adult-Male	54.742218	1198.978599	2056	1545
+u-osmol	mosm/kgh2o	Adult-Female	60.454396	1199.209746	3037	2260
+u-osmol	mosm/kgh2o	Adult-Male	57.643928	1198.984035	2067	1554
 u-osmol	mosm/kgh2o	Minor-Female	50.0	1200.0	13	8
 u-osmol	mosm/kgh2o	Minor-Male	50.0	1200.0	24	16
 u-osmol		Adult-Female	50.0	1200.0	51	36
@@ -9766,13 +9739,13 @@ u-osmole	mosm/kgh2o	Minor-Male	150.0	900.0	12	8
 u-osmole		Adult-Female	187.179487	900.0	39	35
 u-osmole		Adult-Male	168.571429	900.0	70	61
 u-pbg	umol/l	Adult-Female	0.0	9.125	16	14
-u-ph	form	Adult-Female	4.999845	7.242748	164224	47784
+u-ph	form	Adult-Female	4.999845	7.242745	164226	47785
 u-ph	form	Adult-Male	4.99995	7.256766	99906	31265
 u-ph	form	Minor-Female	5.0	7.341558	770	373
 u-ph	form	Minor-Male	5.0	7.326923	416	130
 u-ph	ph	Adult-Female	5.0	8.8	90	35
 u-ph	ph	Adult-Male	5.0	8.681818	132	88
-u-ph		Adult-Female	4.999837	8.851147	6147	3389
+u-ph		Adult-Female	4.999837	8.852051	6144	3386
 u-ph		Adult-Male	5.0	8.900771	5835	2740
 u-ph		Minor-Female	5.0	8.961538	26	8
 u-ph-0		Adult-Female	5.0	7.0	1154	228
@@ -9798,16 +9771,16 @@ u-pienetepiteelisolut	e6/l	Minor-Female		10.0	44	17
 u-pienetepiteelisolut	e6/l	Minor-Male		10.0	15	10
 u-prokre	g/mol	Adult-Female	0.0	20.0	9	7
 u-prokre	g/mol	Adult-Male	0.0	20.0	56	29
-u-prot	g/l	Adult-Female	0.0	0.09911	4721	1308
-u-prot	g/l	Adult-Male	0.0	0.118573	8033	1897
+u-prot	g/l	Adult-Female	0.0	0.098671	4742	1327
+u-prot	g/l	Adult-Male	0.0	0.118426	8043	1906
 u-prot	g/l	Minor-Female	0.0	0.1	164	28
 u-prot	g/l	Minor-Male	0.0	0.1	178	28
 u-prot	mg/l	Adult-Female	0.0	185.402999	4268	1470
 u-prot	mg/l	Adult-Male	0.0	181.007345	6671	1720
 u-prot	mg/l	Minor-Female	0.0	170.93709	1526	176
 u-prot	mg/l	Minor-Male	0.0	175.349922	1929	206
-u-prot		Adult-Female	0.0	43.228911	6347	2329
-u-prot		Adult-Male	0.0	43.115155	6064	2139
+u-prot		Adult-Female	0.0	43.372415	6326	2313
+u-prot		Adult-Male	0.0	43.186373	6054	2129
 u-prot		Minor-Female	0.0	133.896014	276	95
 u-prot		Minor-Male	0.0	163.815175	257	105
 u-prot,tk		Adult-Female		0.0	77	72
@@ -9845,11 +9818,11 @@ u-suhti	g/ml	Adult-Male	1.015		927	695
 u-suhti	g/ml	Minor-Female	1.015		36	34
 u-suhti	g/ml	Minor-Male	1.015		22	20
 u-suhti	kg/l	Adult-Female	1.013082	1.021801	126563	32534
-u-suhti	kg/l	Adult-Male	1.012957	1.021847	74285	20940
+u-suhti	kg/l	Adult-Male	1.012957	1.021847	74287	20942
 u-suhti	kg/l	Minor-Female	1.013838	1.021717	575	236
 u-suhti	kg/l	Minor-Male	1.013709	1.021478	282	74
 u-suhti		Adult-Female	1.007418	1.02804	10740	6639
-u-suhti		Adult-Male	1.006814	1.028227	8702	4819
+u-suhti		Adult-Male	1.006812	1.028227	8700	4817
 u-suhti		Minor-Female	1.010418	1.025731	67	44
 u-suhti		Minor-Male	1.009429	1.028091	28	16
 u-suhti-o		Adult-Female	1.015		22063	5019
@@ -9879,8 +9852,8 @@ uraatti,plasmasta	umol/l	Adult-Female	155.0	400.0	1288	618
 uraatti,plasmasta	umol/l	Adult-Male	230.0	480.0	2284	788
 urea	mmol	Adult-Female	300.0	600.0	14	9
 urea	mmol	Adult-Male	300.0	600.0	23	15
-ureavieri	mmol/	Adult-Female	3.080769	7.842308	26	24
-ureavieri	mmol/	Adult-Male	3.483333	8.1	18	17
+ureavieri	mmol/l	Adult-Female	3.080769	7.842308	26	24
+ureavieri	mmol/l	Adult-Male	3.483333	8.1	18	17
 val.vap.b-hemoglobiini-a1c,verestä	mmol/mol	Adult-Female	20.0	42.0	10	10
 val.vap.s-alkalinenfosfataasi	u/l	Adult-Female	35.0	105.0	9	9
 val.vap.s-kalium	mmol/l	Adult-Female	3.5375	5.0	8	8

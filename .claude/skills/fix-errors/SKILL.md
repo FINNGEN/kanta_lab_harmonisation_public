@@ -16,12 +16,25 @@ commits of a pair (`git show <hash>`) before working on it again. This skill hol
 a case teaches one that changes how to work, add it as one line in the step it belongs to, with no case
 narrative.
 
-Two scripts in `scripts/` do the analysis of every case, run from the root of the repo:
+Two scripts in `scripts/` do the analysis of every case, and a third that of a unit problem, all run from the
+root of the repo:
 
 - `python3 .claude/skills/fix-errors/scripts/showPairs.py <pattern|concept_id> [...] [--min-n N]` — the
   evidence (step 2): the pairs whose `TEST_NAME` contains a pattern or whose concept or Group is an id,
   their rows of `mapping.tsv` and `unitFix.tsv`, their concepts and Groups, and the target units of the
   concepts of their properties.
+- `python3 .claude/skills/fix-errors/scripts/suggestUnitFix.py <TEST_NAME[unit]|pattern> [...]` — the unit fix
+  (steps 2 and 4) of a pair: the concept it should convert into, every unit that converts into the concept's
+  `HARMONISED_UNIT` tested on the pair's deciles and reference ranges, and the result (Suggest fix, Unit is right,
+  Review, No unit fits, or why it is not decidable), with the `unitFix.tsv` row to propose and the `mapping.tsv`
+  row the fix also needs when it is missing. Its reference is built like step 5's (the approved pairs of the LOINC
+  Group or concept) but is not the same pool: it leaves out pairs fixed by a rule and admits small pairs, so its KS
+  can differ from the `KS` column. Confidence: High when the values (decile KS) and the ranges agree on the unit;
+  Medium when only one of them does, or the values pass only on the median. A pair with an `ERROR` status is
+  reported as a table error, not evaluated: fix its row first. `--failed` lists every pair whose rows do not
+  harmonize (qualitative and panel concepts left out), `--check-rules` gives a verdict for every row of
+  `unitFix.tsv`, evaluated as if it did not exist. With up to 5 pairs it also prints each pair's candidates. A test
+  name starting with `-` is a pair, not an option.
 - `python3 .claude/skills/fix-errors/scripts/compareWithHead.py` — the result (steps 5 and 6): the pairs that
   changed against `HEAD`, the records newly approved and the change of the status counts.
 
@@ -50,6 +63,9 @@ When the user does not name a pair, list the open errors and propose an order:
   `MissingConversion`, then `LoincGroupUnitsMissmatch`, then the values (`DISAGREE`, `WARNING`). A unit or
   mapping fix often changes the values status, and a wrong pair in a Group can make the others disagree.
 - Pairs of the same `TEST_NAME` (several units) or of the same concept are worked together.
+- For unit problems, `suggestUnitFix.py --failed` lists the pairs whose rows do not harmonize with what can be
+  decided for each, largest first; `--check-rules` gives each `unitFix.tsv` row a verdict, and the ones that are not
+  Confirmed are worth a look.
 
 ## 2. Gather the evidence
 
@@ -66,6 +82,7 @@ Run `showPairs.py` on the `TEST_NAME` stems and the concepts of the case. For a 
 | the concept and its LOINC axes | `targetTable.tsv`: `concept_name`, `has_component`, `has_property`, `has_system`, `has_scale_type`, `harmonised_unit`, `harmonised_unit_source`, the Groups |
 | the other pairs of the concept or Group | the evaluated table, same `concept_id` or `group_concept_id`: their units and deciles |
 | the warning that holds the error | the `message` of its row in the `_warning.tsv` of step 4 or in `ks_test_warning.tsv` |
+| the unit fix, for a unit problem (a whole-number `log10_D5`, "Error: values with missing units", a `MISSING` pair with values) | `suggestUnitFix.py` on the pair: the candidates (unit, conversion, KS, range match), the chosen unit's `log10_D5`, and the result; an `ERROR` pair is fixed in its row first, then rerun |
 | where the target unit comes from, when it is in question | `target_unit_source`, and the target units of the other concepts of the same property (end of `showPairs.py`): a unit few concepts of the property have points to a lab2clean error, not a missing rule |
 
 The `TEST_NAME` prefix gives the specimen; check it against `has_system` of the concept. As the approved
@@ -130,6 +147,12 @@ Show the effect you expect: the new `mapping_status`, the `HARMONISED_UNIT`, the
 (will the pair be compared, and against which pairs), and for a unit fix the deciles after the conversion
 against the reference.
 
+- A `Suggest fix` of `suggestUnitFix.py` is a candidate solution: propose its `unitFix.tsv` row with the evidence
+  (High: values and ranges agree; Medium: one of them), never add it without the user's answer. The fixed unit is
+  a unit `unitHarmonisation.tsv` converts from (e.g. `e9/l`), never the `HARMONISED_UNIT` (`10*9/L`). The fixed
+  pair (`TEST_NAME[UNIT]`) must be in `mapping.tsv`: when the script gives a `mapping.tsv` row for it, propose both
+  rows (the mapping one `APPROVED` `FALSE` unless the user approves it). Do not propose a fix around an `IGNORE` or
+  `NOT-APPROVED` row: that row is a decision; reopen it only if the user asks.
 - When there is more than one way to fix it, give the options (A, B, ...) with the recommended one first,
   and say why the others are left out.
 - End with **one question that covers every decision** the user must take (e.g. "remap to 3000185, keep

@@ -621,7 +621,8 @@ TEST_NAME	MEASUREMENT_UNIT	TEST_OUTCOME	n_TEST_OUTCOME	n_subjects
 -pat		N	11	11
 -pdgfr(ib)		N	30	30
 -pekaanipähkinä	u/ml	N	12	12
--pes.jäl		N	824	442
+-pes.jäl	e6/ml	N	754	403
+-pes.jäl		N	70	57
 -pes.til	ml	N	796	431
 -ph		A	17	14
 -ph		L	13	13
@@ -671,7 +672,7 @@ TEST_NAME	MEASUREMENT_UNIT	TEST_OUTCOME	n_TEST_OUTCOME	n_subjects
 -psa-v/t	%	A	48	28
 -punktionesteenimmunofenotyypitys		N	9	7
 -pvlnho		N	31	24
--pyör.s.		N	766	624
+-pyör.s.	e6/ml	N	764	622
 -päivystyslisäkolmestatutkimuksesta		N	23	17
 -rbaknho		N	14	14
 -resistentitgramnegatiivisetsauvat,viljely		N	24	18
@@ -746,10 +747,12 @@ TEST_NAME	MEASUREMENT_UNIT	TEST_OUTCOME	n_TEST_OUTCOME	n_subjects
 -sienvi		A	129	128
 -sienvi		N	1572	1288
 -sienvr		N	807	716
--siitt.	e6/ml	A	325	193
--siitt.		A	120	87
--siitt.		L	634	356
--siitt.		N	1352	700
+-siitt.	e6/ml	A	330	197
+-siitt.	e6/ml	L	610	344
+-siitt.	e6/ml	N	1331	685
+-siitt.		A	115	82
+-siitt.		L	24	17
+-siitt.		N	21	16
 -simpukka	u/ml	N	6	6
 -sklerodermatutkimus,immunoblottaus		N	30	30
 -slco1b1		N	1450	1403
@@ -773,7 +776,8 @@ TEST_NAME	MEASUREMENT_UNIT	TEST_OUTCOME	n_TEST_OUTCOME	n_subjects
 -strjvi		N	1091	960
 -strovi		N	9	9
 -strvi		A	117	100
--sul.jäl		N	23	13
+-sul.jäl	e6/ml	N	12	6
+-sul.jäl		N	11	8
 -syto		A	16	16
 -syto		AA	838	549
 -syto		N	356	316
@@ -1635,8 +1639,8 @@ b-6-tgn	umol/l	A	9	7
 b-6-tgn		N	317	238
 b-acinetobactercalcoaceticus-baumannii		N	9	7
 b-adp	auc	A	6	6
-b-adp		L	243	56
-b-adp		N	113	46
+b-adp	auc	L	243	56
+b-adp	auc	N	111	46
 b-agu-d		N	6	6
 b-angap	mmol/l	A	11853	2756
 b-angap		A	122	50
@@ -1648,9 +1652,9 @@ b-aortmut		N	7	7
 b-apoe-d		N	44	44
 b-aptem		N	54	35
 b-aspi	auc	A	9	9
-b-aspi		H	18	6
-b-aspi		L	284	67
-b-aspi		N	64	31
+b-aspi	auc	H	18	6
+b-aspi	auc	L	284	67
+b-aspi	auc	N	62	31
 b-asyykar		N	16	12
 b-atrytyd		N	48	44
 b-b-cd19	e6/l	A	398	242
@@ -2030,7 +2034,7 @@ b-eryt	%	A	64	35
 b-eryt	%	H	6	6
 b-eryt	%	N	740	337
 b-eryt	e12/l	A	2720489	198878
-b-eryt	e12/l	H	106808	31240
+b-eryt	e12/l	H	106809	31240
 b-eryt	e12/l	HH	150	19
 b-eryt	e12/l	L	1341883	109942
 b-eryt	e12/l	N	2135867	332216
@@ -2038,7 +2042,7 @@ b-eryt	e9/l	A	123	96
 b-eryt	e9/l	N	646	571
 b-eryt		A	21476	4131
 b-eryt		H	14	14
-b-eryt		L	253	241
+b-eryt		L	252	240
 b-eryt		N	2646	2248
 b-eryt-vt	e12/l	L	73	65
 b-eryt-vt	e12/l	N	187	171
@@ -2132,10 +2136,8 @@ b-fidd-o	mg/l	H	208	160
 b-fidd-o	mg/l	N	342	267
 b-fidd-o		H	73	66
 b-fidd-o		N	124	109
-b-fidd-pt	mg/i	A	25	24
-b-fidd-pt	mg/i	N	19	19
-b-fidd-pt	mg/l	A	62	56
-b-fidd-pt	mg/l	N	14	13
+b-fidd-pt	mg/l	A	87	80
+b-fidd-pt	mg/l	N	33	32
 b-fidd-pt		A	21	19
 b-fidd-pt		N	21	20
 b-fidd-v		A	29	29
@@ -2230,12 +2232,12 @@ b-hb	g/l	AA	181	96
 b-hb	g/l	H	107624	36507
 b-hb	g/l	L	1425414	116831
 b-hb	g/l	LL	25924	6466
-b-hb	g/l	N	2081935	332488
+b-hb	g/l	N	2081934	332488
 b-hb		A	24002	4706
 b-hb		AA	16	16
 b-hb		H	20	20
 b-hb		L	302	274
-b-hb		N	2583	2312
+b-hb		N	2584	2313
 b-hb-a1	%	N	7	6
 b-hb-a1	mmol/mol	N	12	11
 b-hb-a1c	%	A	15680	6887
@@ -2292,15 +2294,12 @@ b-hba1c	mmol	A	438	174
 b-hba1c	mmol/l	A	10	7
 b-hba1c	mmol/l	H	10	10
 b-hba1c	mmol/l	N	169	119
-b-hba1c	mmol/m	A	1518	928
-b-hba1c	mmol/m	H	1640	1313
-b-hba1c	mmol/m	N	5069	4402
 b-hba1c	mmol/ml	H	34	24
 b-hba1c	mmol/ml	N	195	140
-b-hba1c	mmol/mol	A	500558	86561
-b-hba1c	mmol/mol	H	315456	64654
+b-hba1c	mmol/mol	A	502076	86642
+b-hba1c	mmol/mol	H	317096	65726
 b-hba1c	mmol/mol	L	154	111
-b-hba1c	mmol/mol	N	408587	193448
+b-hba1c	mmol/mol	N	413656	196745
 b-hba1c		A	1470	1044
 b-hba1c		H	328	261
 b-hba1c		L	789	618
@@ -2376,13 +2375,10 @@ b-hemoglobiini,poc-tutkimuspolab	g/l	L	21	9
 b-hemoglobiini,poc-tutkimuspolab	g/l	N	36	24
 b-hemoglobiini,vieritutkimus	g/l	A	36	26
 b-hemoglobiini,vieritutkimus	g/l	N	11	10
-b-hemoglobiini-a1c	mmol/m	A	4946	3217
-b-hemoglobiini-a1c	mmol/m	H	34	28
-b-hemoglobiini-a1c	mmol/m	N	325	300
-b-hemoglobiini-a1c	mmol/mol	A	19612	8945
-b-hemoglobiini-a1c	mmol/mol	H	14527	8247
-b-hemoglobiini-a1c	mmol/mol	N	43759	32608
-b-hemoglobiini-a1c		A	18	14
+b-hemoglobiini-a1c	mmol/mol	A	24562	12104
+b-hemoglobiini-a1c	mmol/mol	H	14561	8275
+b-hemoglobiini-a1c	mmol/mol	N	44084	32803
+b-hemoglobiini-a1c		A	14	11
 b-hemoglobiini-a1c		H	6	6
 b-hemoglobiini-a1c		N	34	33
 b-hemoglobiini-a1c(kela65)	mmol/mol	H	13	13
@@ -2396,10 +2392,8 @@ b-hemoglobiini-a1c,glykoitunut		A	12	12
 b-hemoglobiini-a1c,glykoitunut		N	48	48
 b-hemoglobiini-a1c,glykoitunut(ko)	%	N	20	18
 b-hemoglobiini-a1c,pika		A	24	13
-b-hemoglobiini-a1c,verestä	mmol/m	A	43	31
-b-hemoglobiini-a1c,verestä	mmol/m	N	40	36
-b-hemoglobiini-a1c,verestä	mmol/mol	A	53	32
-b-hemoglobiini-a1c,verestä	mmol/mol	N	34	31
+b-hemoglobiini-a1c,verestä	mmol/mol	A	96	38
+b-hemoglobiini-a1c,verestä	mmol/mol	N	74	54
 b-hemoglobiini-a1ckela65	mmol/mol	N	7	7
 b-hemoglobiini-a1cvalinnanvapaus	mmol/mol	N	7	7
 b-hemoglobiinia1c,glykoitunut,pikatesti,osavastauspika-ghb-a1c	%	H	41	25
@@ -3266,9 +3260,9 @@ b-pvk+tkd,neut	e9/l	N	3534	542
 b-pvk+tkd,rdw	%	H	1301	158
 b-pvk+tkd,rdw	%	N	2998	531
 b-pvk+tkd,rdw		H	8	8
-b-pvk+tkd,trom	eg/l	H	521	112
-b-pvk+tkd,trom	eg/l	L	282	64
-b-pvk+tkd,trom	eg/l	N	3610	543
+b-pvk+tkd,trom	e9/l	H	521	112
+b-pvk+tkd,trom	e9/l	L	282	64
+b-pvk+tkd,trom	e9/l	N	3610	543
 b-pvk+tmd	%	H	12	10
 b-pvk+tmd	%	L	8	8
 b-pvk+tmd		N	5011	2595
@@ -3448,9 +3442,9 @@ b-tntp	ng/l	H	37	36
 b-tp53-d		N	110	104
 b-tpmt-d		N	40	39
 b-trap	auc	A	8	8
-b-trap		H	27	14
-b-trap		L	196	50
-b-trap		N	143	51
+b-trap	auc	H	27	14
+b-trap	auc	L	196	50
+b-trap	auc	N	141	51
 b-trfupfa		N	181	156
 b-trimatp		A	10	10
 b-trimatp		N	1037	1035
@@ -3461,13 +3455,13 @@ b-trom	e9/l	A	1545739	164727
 b-trom	e9/l	AA	135	65
 b-trom	e9/l	H	464858	78073
 b-trom	e9/l	HH	546	162
-b-trom	e9/l	L	327016	44203
+b-trom	e9/l	L	327017	44204
 b-trom	e9/l	LL	18226	1949
 b-trom	e9/l	N	2660250	336007
 b-trom		A	12845	3057
 b-trom		AA	19	18
 b-trom		H	41	37
-b-trom		L	241	226
+b-trom		L	240	225
 b-trom		LL	21	11
 b-trom		N	2777	2213
 b-trom-s	e9/l	A	29	9
@@ -3488,10 +3482,9 @@ b-trombos	e9/l	A	153	84
 b-trombos	e9/l	H	129	58
 b-trombos	e9/l	L	82	35
 b-trombos	e9/l	N	1387	492
-b-trombosyytit	e/l	H	16	10
 b-trombosyytit	e9/l	A	79724	17725
-b-trombosyytit	e9/l	H	12301	4267
-b-trombosyytit	e9/l	L	9726	2800
+b-trombosyytit	e9/l	H	12317	4275
+b-trombosyytit	e9/l	L	9727	2800
 b-trombosyytit	e9/l	LL	191	63
 b-trombosyytit	e9/l	N	107027	46256
 b-trombosyytit		A	74	60
@@ -3515,11 +3508,12 @@ b-troponiinit(kval)		A	9	8
 b-troponiinit(kval)		N	102	92
 b-troponin-t,kvantitatiivinen-oma		N	19	16
 b-trveadp	pru	A	39	35
-b-trveadp		H	13	13
-b-trveadp		N	328	291
+b-trveadp	pru	H	13	13
+b-trveadp	pru	N	319	289
+b-trveadp		N	9	9
 b-trveasa	au	A	36	32
-b-trveasa		H	17	14
-b-trveasa		N	133	117
+b-trveasa	au	H	17	14
+b-trveasa	au	N	130	115
 b-tt-inrv		A	914	138
 b-tvk	%	A	23	21
 b-tvk	%	H	13	9
@@ -4116,20 +4110,20 @@ cb-standardibikarbonaatti	mmol/l	N	7019	4445
 cb-standardibikarbonaatti		A	60	37
 cb-standardibikarbonaatti		N	76	67
 cb-tt-inr	inr	A	429	44
-cb-tt-inr		A	48	23
+cb-tt-inr		A	47	22
 cb-ttinrvt		A	59	24
 cb-vekaas		N	18	16
 cbhbo2satp	%	A	1359	567
 cbhco3pika	mmol/l	A	1965	608
 cbpco2pika	kpa	A	1343	490
 cbpo2pika	kpa	A	1095	442
-cd3+(kaikki)tsolut	x109/l	A	10	7
-cd3+solut	x109/l	A	15	13
+cd3+(kaikki)tsolut	e9/l	A	10	7
+cd3+solut	e9/l	A	15	13
 cd3+solut		A	7	6
-cd4	%/lumf	A	136	108
-cd4+solut	x109/l	A	15	13
+cd4	%/lymf	A	136	108
+cd4+solut	e9/l	A	15	13
 cd4+solut		A	7	6
-cd4+tsolut	x109/l	A	11	8
+cd4+tsolut	e9/l	A	11	8
 cd45ra+,ccr7+cd4t-solut	%	A	6	6
 cd45ra+,ccr7+cd4t-solut	%	N	8	7
 cd45ra+,ccr7+cd8t-solut	%	A	8	7
@@ -4142,9 +4136,9 @@ cd45ra-,ccr7+cd4t-solut	%	A	9	7
 cd45ra-,ccr7+cd8t-solut	%	A	10	8
 cd45ra-,ccr7-cd4t-solut	%	N	10	7
 cd45ra-,ccr7-cd8t-solut	%	N	12	9
-cd8+solut	x109/l	A	15	12
+cd8+solut	e9/l	A	15	12
 cd8+solut		A	7	6
-cd8+tsolut	x109/l	A	10	7
+cd8+tsolut	e9/l	A	10	7
 cefalexin		N	931	326
 cenp-a-ib		A	8	8
 cfp-10	tpl	A	6	6
@@ -4254,7 +4248,7 @@ cp-glukoosi,ihopistosn,vieritestihoitoyksikössä	mmol/l	A	3329	202
 cp-glukoosi,ihopistosn,vieritestihoitoyksikössä	mmol/l	H	134	24
 cp-hco3st	mmol/l	A	173	84
 cp-k	mmol/l	A	16	13
-cp-keto	mmpl/l	N	11	8
+cp-keto	mmol/l	N	11	8
 cp-laktaat	mmol/l	A	11	10
 cp-na	mmol/l	A	13	9
 cp-ohbuthy	mmol/l	A	10	10
@@ -4798,7 +4792,7 @@ e-mcv	e12/l	A	81	37
 e-mcv	e12/l	N	105	54
 e-mcv	fl	A	1102854	113054
 e-mcv	fl	H	507067	59919
-e-mcv	fl	L	150398	28704
+e-mcv	fl	L	150400	28706
 e-mcv	fl	N	2834921	339957
 e-mcv	l/l	A	51	22
 e-mcv	l/l	N	121	53
@@ -4806,7 +4800,7 @@ e-mcv	pg	A	45	40
 e-mcv	pg	N	725	599
 e-mcv		A	7383	1961
 e-mcv		H	51	48
-e-mcv		L	212	206
+e-mcv		L	210	204
 e-mcv		N	2783	2366
 e-mcv(erytrosyytit,keskitilavuus)	fl	A	11277	2389
 e-mcv-vt	fl	H	27	26
@@ -4922,7 +4916,7 @@ ekg,12kytkentäälevossa(asiakkanottama)		N	285	211
 ekg,oma(9526pt-ekg-oma)		N	88	76
 ekg,oma(pt-ekg-oma)		N	61	46
 ekg-12	form	N	38	36
-ekg-12	tehtu	N	12	11
+ekg-12	tehty	N	12	11
 ekg-12		A	10	10
 ekg-12		IND	45	43
 ekg-12		N	35372	23429
@@ -5284,10 +5278,8 @@ f-ehistnh		N	9	8
 f-ehistnho		N	34	34
 f-elast1	ug/g	A	3689	2373
 f-elast1	ug/g	H	282	196
-f-elast1	ug/g	L	1362	932
-f-elast1	ug/g	N	1608	1470
-f-elast1	âug/g	L	27	19
-f-elast1	âug/g	N	17	15
+f-elast1	ug/g	L	1389	951
+f-elast1	ug/g	N	1625	1485
 f-elast1		A	1389	946
 f-elast1		L	395	364
 f-elast1		N	1223	1125
@@ -5359,14 +5351,14 @@ f-hemoglopiini3		N	9	8
 f-hepyag		A	1857	1454
 f-hepyag		N	7629	6663
 f-hhb	ug/g	A	7	6
-f-hhb	ug/g	H	346	278
-f-hhb	ug/g	N	11	11
+f-hhb	ug/g	H	352	281
+f-hhb	ug/g	N	14	14
 f-hhb		N	501	346
 f-hhb-1		N	400	320
 f-hhb-2		N	400	320
 f-hhb-o	form	N	16	8
 f-hhb-o		A	4224	2397
-f-hhb-o		N	9218	4264
+f-hhb-o		N	9209	4261
 f-hhb-o1		N	23	23
 f-hhb-o2		N	25	25
 f-hhb-o3		N	25	25
@@ -5822,14 +5814,13 @@ fp-gastr17	pmol/l	N	7	7
 fp-gastr17		L	6	6
 fp-gln	umol/l	N	37	24
 fp-glu	umol/l	N	54	26
-fp-gluk	mmol/	N	8	8
-fp-gluk	mmol/l	A	549667	138393
+fp-gluk	mmol/l	A	549669	138394
 fp-gluk	mmol/l	AA	6	6
 fp-gluk	mmol/l	H	327859	102096
 fp-gluk	mmol/l	HH	379	321
 fp-gluk	mmol/l	L	1476	1302
 fp-gluk	mmol/l	LL	8	8
-fp-gluk	mmol/l	N	341818	170371
+fp-gluk	mmol/l	N	341826	170373
 fp-gluk	nmol/l	A	279	164
 fp-gluk	nmol/l	N	6	6
 fp-gluk		A	1097	958
@@ -5915,9 +5906,9 @@ fp-kalsium(ko)	mmol/l	N	10	10
 fp-kalsium(pi)	mmol/l	N	27	24
 fp-kalsium,ionisoitunut	mmol/l	A	38	23
 fp-kalsium,ionisoitunut		N	23	22
-fp-kol	mmol/l	A	233354	102940
+fp-kol	mmol/l	A	233357	102942
 fp-kol	mmol/l	H	134569	72920
-fp-kol	mmol/l	N	225545	115627
+fp-kol	mmol/l	N	225549	115627
 fp-kol		A	1017	858
 fp-kol		H	24	23
 fp-kol		N	505	487
@@ -5932,11 +5923,10 @@ fp-kol-hdl		L	32	32
 fp-kol-hdl		N	887	833
 fp-kol-ind		A	1486	1063
 fp-kol-ind		N	1887	1214
-fp-kol-ldl	mmol/	N	15	15
-fp-kol-ldl	mmol/l	A	224795	97069
+fp-kol-ldl	mmol/l	A	224799	97071
 fp-kol-ldl	mmol/l	AA	18	17
 fp-kol-ldl	mmol/l	H	153631	76233
-fp-kol-ldl	mmol/l	N	241242	119718
+fp-kol-ldl	mmol/l	N	241257	119725
 fp-kol-ldl		A	875	741
 fp-kol-ldl		H	36	35
 fp-kol-ldl		N	1461	1212
@@ -6147,7 +6137,7 @@ fp-trigly	mmol/l	A	158847	66402
 fp-trigly	mmol/l	AA	14	9
 fp-trigly	mmol/l	H	76611	41890
 fp-trigly	mmol/l	L	107	88
-fp-trigly	mmol/l	N	257024	129406
+fp-trigly	mmol/l	N	257025	129406
 fp-trigly		A	811	624
 fp-trigly		H	9	9
 fp-trigly		N	653	633
@@ -6327,21 +6317,20 @@ fs-kalsium,ionisoitunut,ph7.4:ssa	mmol/l	L	402	139
 fs-kalsium,ionisoitunut,ph7.4:ssa	mmol/l	N	50	46
 fs-kalsium-ioni.aktuaali	mmol/l	N	216	182
 fs-kalsium-ioni.aktuaali		N	31	28
-fs-kol	mmol/	N	6	6
-fs-kol	mmol/l	A	7987	5458
+fs-kol	mmol/l	A	7988	5459
 fs-kol	mmol/l	H	125302	64185
-fs-kol	mmol/l	N	42860	30118
+fs-kol	mmol/l	N	42866	30120
 fs-kol		H	27	27
 fs-kol		N	62	60
 fs-kol-hdl	mmol/l	A	2073	1485
 fs-kol-hdl	mmol/l	H	1937	1763
 fs-kol-hdl	mmol/l	L	34258	18372
-fs-kol-hdl	mmol/l	N	60316	39047
+fs-kol-hdl	mmol/l	N	60317	39048
 fs-kol-hdl		L	256	205
 fs-kol-hdl		N	64	60
 fs-kol-ldl	mmol/l	A	8611	5885
 fs-kol-ldl	mmol/l	H	137590	69106
-fs-kol-ldl	mmol/l	N	38339	27302
+fs-kol-ldl	mmol/l	N	38340	27303
 fs-kol-ldl		H	27	27
 fs-kol-ldl		N	72	67
 fs-kol/hdl		N	24	24
@@ -6523,10 +6512,9 @@ fs-trfesat		A	143	115
 fs-trfesat,fs-fe		A	6	6
 fs-trfesat,fs-fe		N	9	9
 fs-trfesat,osatutkimus	1	N	11	8
-fs-trigly	mmol/	N	18	15
-fs-trigly	mmol/l	A	3703	2461
+fs-trigly	mmol/l	A	3709	2464
 fs-trigly	mmol/l	H	59326	30875
-fs-trigly	mmol/l	N	62413	40263
+fs-trigly	mmol/l	N	62431	40277
 fs-trigly		H	11	9
 fs-trigly		N	61	59
 fs-triglyseridit	mmol/l	A	673	477
@@ -6927,7 +6915,7 @@ hemoglobiini-a1c,glykoitunut(6128b-hba1c)	mmol/mol	N	560	442
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	A	343	150
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	N	1109	706
 hemoglobiini-a1c,glykoitunut(b-hba1c)		N	31	30
-hemoglobiini-a1c,verestä	mmol/m	A	658	393
+hemoglobiini-a1c,verestä	mmol/mol	A	658	393
 hemoglobiini-a1c,vieritesti	mmol/mol	A	51	35
 hemoglobiini-a1c,vieritutkimu	mmol/mol	A	39	35
 hemoglobiini-a1ckela65	mmol/mol	N	13	13
@@ -7314,7 +7302,7 @@ kalsium,ionisoitunut,ph7.4-korjattu,seerumista,osatutk	mmol/l	H	14	14
 kalsium,ionisoitunut,ph7.4-korjattu,seerumista,osatutk	mmol/l	L	82	54
 kalsium,ionisoitunut,ph7.4-korjattu,venaverestä,osatutk	mmol/l	A	38	21
 kalsium,ionisoitunut,ph7.4-korjattu,venaverestä,osatutk	mmol/l	L	8	6
-kalsium,ionisoitunut,ph7.4korjattu	mmol/l/p	N	50	43
+kalsium,ionisoitunut,ph7.4korjattu	mmol/l	N	50	43
 kalsium,ionisoitunut,plasmasta	mmol/l	H	10	8
 kalsium,ionisoitunut,plasmasta	mmol/l	L	59	48
 kalsium,ionisoitunut,plasmasta	mmol/l	N	93	77
@@ -7683,7 +7671,7 @@ l-bas		N	104	65
 l-baso	%	A	48921	17812
 l-baso	%	H	51701	16730
 l-baso	%	N	310229	67966
-l-baso	e9/l	A	108	70
+l-baso	e9/l	A	110	70
 l-baso	e9/l	N	190	146
 l-baso		A	349	223
 l-baso		N	1970	955
@@ -8337,15 +8325,16 @@ li-borrab		A	9	9
 li-borrab		N	703	673
 li-borrabg	u	A	12	12
 li-borrabg	u	H	172	166
-li-borrabg	wme	A	149	142
-li-borrabg		A	34	33
-li-borrabg		H	74	72
-li-borrabg		N	946	917
+li-borrabg	wme	A	155	148
+li-borrabg	wme	H	71	69
+li-borrabg	wme	N	11	11
+li-borrabg		A	28	27
+li-borrabg		N	935	907
 li-borrabm	u	H	67	63
 li-borrabm	wme	A	80	77
+li-borrabm	wme	H	37	37
 li-borrabm		A	17	17
-li-borrabm		H	41	41
-li-borrabm		N	1088	1054
+li-borrabm		N	1086	1052
 li-borrelia,iggvasta-aineet	u	A	13	13
 li-borrelia,igmvasta-aineet	u	A	7	7
 li-borrelia,intratekaalinen,iggvasta-aineet		N	7	7
@@ -8717,14 +8706,18 @@ ly-t-cd8	%	L	36	29
 ly-t-cd8	%	N	877	548
 ly-t-cd8		A	75	47
 ly-t-cd8		N	10	10
-ly-tbspota	spot/e6lumfos	A	17	17
-ly-tbspota		H	22	19
-ly-tbspota		N	481	442
-ly-tbspotb	spot/e6lumfos	A	28	25
-ly-tbspotb		H	33	28
-ly-tbspotb		N	471	436
+ly-tbspota	spot/e6lymfos	A	17	17
+ly-tbspota	spot/e6lymfos	H	18	15
+ly-tbspota	spot/e6lymfos	N	260	252
+ly-tbspota		N	221	211
+ly-tbspotb	spot/e6lymfos	A	28	25
+ly-tbspotb	spot/e6lymfos	H	26	21
+ly-tbspotb	spot/e6lymfos	N	252	248
+ly-tbspotb		H	8	8
+ly-tbspotb		N	219	209
+ly-tbspppd	spot/e6lymfos	N	273	262
 ly-tbspppd		H	83	83
-ly-tbspppd		N	418	378
+ly-tbspppd		N	145	136
 ly-tcd4/8.		A	328	159
 ly-tcd4/8.		H	58	45
 ly-tcd4/8.		L	123	92
@@ -9428,7 +9421,7 @@ p-adam13	%	N	98	77
 p-adam13		A	7	7
 p-adamts13,aktiivisuus	%	A	25	15
 p-adamts13,aktiivisuus	%	N	25	6
-p-adennh		N	122	27
+p-adennh		N	113	27
 p-adennho		N	39	21
 p-adrenokortikotropiini	ng/l	A	72	49
 p-adrenokortikotropiini	ng/l	H	6	6
@@ -9704,7 +9697,7 @@ p-c-reaktiivinenproteiini	mg/l	H	482	272
 p-c-reaktiivinenproteiini	mg/l	HH	81	46
 p-c-reaktiivinenproteiini	mg/l	N	387	311
 p-c-reaktiivinenproteiini		A	16911	4822
-p-c-reaktiivinenproteiini		N	1812	1329
+p-c-reaktiivinenproteiini		N	1811	1329
 p-c-reaktiivinenproteiini(kval)	mg/l	A	182	142
 p-c-reaktiivinenproteiini(kval)	mg/l	H	97	93
 p-c-reaktiivinenproteiini(kval)	mg/l	L	23	20
@@ -9976,7 +9969,7 @@ p-dvitamiini-25-oh	nmol/l	N	25	22
 p-ebvnh	iu/ml	A	1037	322
 p-ebvnh	iu/ml	N	21	11
 p-ebvnh		A	26	19
-p-ebvnh		N	5884	2380
+p-ebvnh		N	5880	2380
 p-edta		N	99	99
 p-edtapak		N	26	20
 p-efa		N	37	17
@@ -10283,8 +10276,8 @@ p-gluk120,osatutk.		N	157	128
 p-gluk1h	mmol/l	H	9	7
 p-gluk1h	mmol/l	N	87	56
 p-gluk2h	mmol/l	A	27	24
-p-gluk2h	mmoll/l	H	40	31
-p-gluk2h	mmoll/l	N	129	92
+p-gluk2h	mmol/l	H	41	32
+p-gluk2h	mmol/l	N	129	92
 p-gluk60,osatutk.		N	72	55
 p-gluk:	mmol/l	A	118	61
 p-glukoosi	mmol/l	A	5981	3159
@@ -10507,7 +10500,7 @@ p-inr		HH	185	161
 p-inr		L	249	206
 p-inr		N	126	66
 p-inr-poc		A	31	17
-p-inr-pt	inruikk	A	129	47
+p-inr-pt	inr	A	129	47
 p-inr-pt		A	45	16
 p-inr-vt	inr	A	953	811
 p-inr-vt	inr	N	42	18
@@ -10725,7 +10718,7 @@ p-krea	mmol/l	N	7	7
 p-krea	umol	A	314	97
 p-krea	umol/l	A	1724765	161728
 p-krea	umol/l	AA	35	17
-p-krea	umol/l	H	746276	65248
+p-krea	umol/l	H	746279	65249
 p-krea	umol/l	HH	13970	1260
 p-krea	umol/l	L	281417	44909
 p-krea	umol/l	N	1667513	238604
@@ -10957,7 +10950,7 @@ p-myoglobiini		N	10	8
 p-mypa	mg/l	A	12	7
 p-mypa	mg/l	N	402	177
 p-mypa		N	26	21
-p-na	mmol/l	A	1192270	174203
+p-na	mmol/l	A	1192275	174205
 p-na	mmol/l	AA	19	13
 p-na	mmol/l	H	90631	30475
 p-na	mmol/l	HH	520	237
@@ -11260,7 +11253,7 @@ p-ps-agv		N	51	49
 p-psa	ug/l	A	59291	14972
 p-psa	ug/l	H	27798	7960
 p-psa	ug/l	HH	27	17
-p-psa	ug/l	N	101762	36926
+p-psa	ug/l	N	101761	36925
 p-psa		A	68	55
 p-psa		N	18461	4098
 p-psa,sädehoidettupotilas		N	10	10
@@ -11557,12 +11550,12 @@ p-tromboplastiiniaika,inr-tulostus	inr	L	209	69
 p-tromboplastiiniaika,inr-tulostus	inr	N	6601	576
 p-tromboplastiiniaika,inr-tulostus		A	117	95
 p-tromboplastiiniaika,inr-tulostus		N	20	17
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikk|	A	8	8
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikkã¶	H	48	18
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikkã¶	L	71	60
-p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inruikkã¶	N	79	36
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	A	8	8
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	H	48	18
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	L	71	60
+p-tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	N	80	37
 p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	A	101	99
-p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inruikkã¶	N	9	9
+p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	N	11	11
 p-tromboplastiiniaika,inr-tulostus,vieritutkimus		A	66	20
 p-tromboplastiiniaika,inr-tulostus,vieritutkimus		N	37	19
 p-tromboplastiiniaika,inrtulostus		N	201	25
@@ -12102,7 +12095,7 @@ plasmankalium(k)	mmol/l	L	180	110
 plasmankalium(k)	mmol/l	LL	21	15
 plasmankalium(k)	mmol/l	N	2810	837
 plasmankalsium	mmol/l	N	9	9
-plasmanketoaineetkapillaarinäyte	mmpl/l	N	9	8
+plasmanketoaineetkapillaarinäyte	mmol/l	N	9	8
 plasmankreatiinikinaasi	u/l	H	6	6
 plasmankreatiinikinaasi	u/l	L	10	9
 plasmankreatiinikinaasi	u/l	N	17	15
@@ -13052,7 +13045,7 @@ s-afos	iu/l	N	240	188
 s-afos	u/l	A	3763	3116
 s-afos	u/l	H	9192	5710
 s-afos	u/l	L	664	543
-s-afos	u/l	N	26002	20049
+s-afos	u/l	N	26003	20050
 s-afos		A	244	224
 s-afos		H	150	134
 s-afos		L	104	85
@@ -13116,11 +13109,10 @@ s-alaniiniaminotransferaasi		N	52	46
 s-alaniiniaminotransferaasi(kela65)	u/l	N	67	65
 s-alaniiniaminotransferaasikela65	u/l	N	19	19
 s-alat	iu/l	N	251	195
-s-alat	u/i	N	10	10
 s-alat	u/l	A	3924	2286
 s-alat	u/l	H	69154	32423
 s-alat	u/l	L	211	107
-s-alat	u/l	N	114124	71428
+s-alat	u/l	N	114134	71435
 s-alat		A	125	81
 s-alat		H	34	30
 s-alat		L	40	27
@@ -13773,26 +13765,26 @@ s-borrabg	au/ml	H	1128	932
 s-borrabg	au/ml	N	239	222
 s-borrabg	form	N	10	9
 s-borrabg	responseequivalent/ml	A	1167	896
-s-borrabg	responseequivalent/ml	H	461	348
-s-borrabg	responseequivalent/ml	N	7	7
+s-borrabg	responseequivalent/ml	H	1133	895
+s-borrabg	responseequivalent/ml	N	18	18
 s-borrabg	ru/ml	H	368	298
 s-borrabg	u/ml	A	18	14
 s-borrabg		A	523	423
-s-borrabg		H	1035	844
-s-borrabg		N	6947	6212
+s-borrabg		H	363	298
+s-borrabg		N	6936	6202
 s-borrabm	au/ml	A	117	92
 s-borrabm	au/ml	H	1310	1038
 s-borrabm	au/ml	N	1308	1210
 s-borrabm	form	N	20	18
 s-borrabm	responseequivalent/ml	A	1991	1600
-s-borrabm	responseequivalent/ml	H	550	431
-s-borrabm	responseequivalent/ml	N	17	17
+s-borrabm	responseequivalent/ml	H	1777	1453
+s-borrabm	responseequivalent/ml	N	30	30
 s-borrabm	ru/ml	A	12	12
 s-borrabm	ru/ml	H	591	447
 s-borrabm	ru/ml	N	46	43
 s-borrabm		A	321	257
-s-borrabm		H	1650	1377
-s-borrabm		N	5474	4934
+s-borrabm		H	423	350
+s-borrabm		N	5461	4921
 s-borrc6	au	A	12	7
 s-borrc6	au	N	11	11
 s-borrc6	li	A	20	15
@@ -13951,7 +13943,7 @@ s-ca	g/l	N	13	10
 s-ca	mmol/l	A	205	168
 s-ca	mmol/l	H	1172	1011
 s-ca	mmol/l	L	400	358
-s-ca	mmol/l	N	11729	9848
+s-ca	mmol/l	N	11730	9849
 s-ca		L	17	17
 s-ca		N	8	8
 s-ca(7.4)	mmol/l	A	12714	3498
@@ -14179,7 +14171,7 @@ s-cic	ugeq/ml	N	172	161
 s-ck	u/l	A	206	158
 s-ck	u/l	H	1393	893
 s-ck	u/l	L	214	197
-s-ck	u/l	N	3864	3387
+s-ck	u/l	N	3865	3388
 s-ck		A	14	14
 s-ck		L	27	26
 s-ck		N	7	7
@@ -14529,7 +14521,7 @@ s-dsg3ab	iu	A	17	13
 s-dsg3ab	u/ml	A	167	76
 s-dsg3ab	u/ml	H	50	28
 s-dsg3ab		A	23	10
-s-dsg3ab		H	15	8
+s-dsg3ab		H	11	6
 s-dsg3ab		N	306	245
 s-dsgab		N	202	145
 s-duloks	ng/ml	L	10	6
@@ -14681,8 +14673,7 @@ s-evircf		N	31	27
 s-evirnho		N	34	30
 s-extra		N	1129	1118
 s-fakb	g/l	N	35	31
-s-fascab	od	N	13	13
-s-fascab		N	76	72
+s-fascab	od	N	86	80
 s-fenob	umol/l	A	29	13
 s-fenob		A	13	11
 s-fenyt	umol/l	A	589	229
@@ -14699,11 +14690,10 @@ s-fenyylialaniini	mmol/l	H	30	27
 s-fenyylialaniini	mmol/l	N	237	218
 s-ferrit	ug/l	A	18883	9775
 s-ferrit	ug/l	AA	8	8
-s-ferrit	ug/l	H	14085	8699
-s-ferrit	ug/l	L	10952	8060
-s-ferrit	ug/l	N	81771	53508
+s-ferrit	ug/l	H	14089	8702
+s-ferrit	ug/l	L	10953	8060
+s-ferrit	ug/l	N	81784	53517
 s-ferrit	umol/l	N	13	12
-s-ferrit	μg/l	N	7	7
 s-ferrit		A	954	643
 s-ferrit		L	1764	1499
 s-ferrit		N	87	77
@@ -14718,9 +14708,8 @@ s-ferritiini,valinnanvapauskokeiluunliittyvätutkimus	ug/l	N	7	7
 s-fibrilla	u/ml	A	6	6
 s-fibrillarin,vasta-aineet	u/ml	N	46	44
 s-fibrillarin,vasta-aineet		N	22	22
-s-filaab	od	N	11	11
-s-filaab		N	30	29
-s-filaab.		N	44	41
+s-filaab	od	N	38	36
+s-filaab.	od	N	44	41
 s-fisk		N	94	89
 s-fit/pgf		N	27	21
 s-flekain	umol/l	A	66	47
@@ -14764,7 +14753,7 @@ s-fusariummoniliformae,igevasta-aineet		N	12	12
 s-fusmone	u/ml	N	9	9
 s-fusmone		N	6	6
 s-gabapen	umol/l	A	11	9
-s-gabapen	umol/l	N	7	6
+s-gabapen	umol/l	N	8	7
 s-gabapen		A	9	9
 s-gadab	iu/ml	A	408	358
 s-gadab	iu/ml	H	218	198
@@ -14890,10 +14879,10 @@ s-gq1babm		N	21	21
 s-gråbo	u/ml	A	9	8
 s-gråbo		N	91	88
 s-gt	iu/l	N	216	174
-s-gt	u/l	A	2966	1678
+s-gt	u/l	A	2967	1679
 s-gt	u/l	H	40514	19154
 s-gt	u/l	L	36	32
-s-gt	u/l	N	48112	38200
+s-gt	u/l	N	48116	38204
 s-gt		A	97	67
 s-gt		H	29	24
 s-gt		L	9	9
@@ -15320,8 +15309,8 @@ s-ica-vier	mmol/l	N	12	11
 s-ica-vieri	mmol/l	L	24	21
 s-ica-vieri	mmol/l	N	46	43
 s-ictp	ug/l	A	374	302
-s-ictp	âug/l	H	15	13
-s-ictp	âug/l	N	17	16
+s-ictp	ug/l	H	18	16
+s-ictp	ug/l	N	23	21
 s-ictp		A	29	27
 s-if-ab	au/ml	N	11	11
 s-ifnaab		N	8	8
@@ -15818,12 +15807,10 @@ s-klotsa	nmol/l	H	1742	337
 s-klotsa	nmol/l	L	1480	330
 s-klotsa	nmol/l	N	9759	1067
 s-klotsa	umol/l	A	5554	896
-s-klotsa	umol/l	H	63	23
-s-klotsa	umol/l	L	162	35
-s-klotsa	umol/l	N	549	204
-s-klotsa	âumol/l	H	18	15
-s-klotsa	âumol/l	L	24	15
-s-klotsa	âumol/l	N	38	23
+s-klotsa	umol/l	H	81	38
+s-klotsa	umol/l	HH	6	6
+s-klotsa	umol/l	L	186	50
+s-klotsa	umol/l	N	587	222
 s-klotsa		A	292	174
 s-klotsa		L	28	19
 s-klotsa		N	140	94
@@ -15898,18 +15885,18 @@ s-koivunsiitepöly,igevasta-aineet,rast,allergia	u/ml	H	40	24
 s-kokonaisrasvahapot	mmol/l	H	16	15
 s-kokonaisrasvahapot	mmol/l	N	250	231
 s-kol	mmol/l	A	341	266
-s-kol	mmol/l	H	22246	18745
+s-kol	mmol/l	H	22247	18746
 s-kol	mmol/l	N	31049	25070
 s-kol		H	40	39
 s-kol-hdl	mmol/l	A	102	80
 s-kol-hdl	mmol/l	H	1069	1028
 s-kol-hdl	mmol/l	I	6	6
-s-kol-hdl	mmol/l	L	8364	7077
-s-kol-hdl	mmol/l	N	43592	34386
+s-kol-hdl	mmol/l	L	8365	7078
+s-kol-hdl	mmol/l	N	43594	34388
 s-kol-hdl		L	13	13
 s-kol-hdl		N	6	6
 s-kol-ldl	mmol/l	A	444	352
-s-kol-ldl	mmol/l	H	21149	18189
+s-kol-ldl	mmol/l	H	21150	18190
 s-kol-ldl	mmol/l	I	6	6
 s-kol-ldl	mmol/l	N	28777	24118
 s-kol-ldl		L	9	9
@@ -16636,12 +16623,10 @@ s-osacdt	mg/l	N	321	274
 s-osacdtr	g/l	N	317	270
 s-osmol	form	A	12	9
 s-osmol	form	N	7	6
-s-osmol	mo/kgh2o	A	155	120
-s-osmol	mo/kgh2o	N	9	8
-s-osmol	mosm/kgh2o	A	2610	1948
+s-osmol	mosm/kgh2o	A	2770	2065
 s-osmol	mosm/kgh2o	H	94	82
 s-osmol	mosm/kgh2o	L	333	306
-s-osmol	mosm/kgh2o	N	427	335
+s-osmol	mosm/kgh2o	N	437	344
 s-osmol		A	321	276
 s-osmol		H	27	20
 s-osmol		L	108	99
@@ -16763,13 +16748,13 @@ s-pekpähe	u/ml	A	7	7
 s-pekpähe		N	7	7
 s-pelsiee	u/ml	N	8	8
 s-pemfiab	ru/ml	A	36	25
-s-pemfiab	ru/ml	H	22	13
+s-pemfiab	ru/ml	H	54	36
 s-pemfiab	titre	H	6	6
 s-pemfiab	u/ml	A	892	382
 s-pemfiab	u/ml	H	296	143
 s-pemfiab	u/ml	N	14	13
 s-pemfiab		A	83	59
-s-pemfiab		H	60	42
+s-pemfiab		H	28	22
 s-pemfiab		N	1095	960
 s-pemfigoidi,bp180-antigeeni,vasta-aineet	ru/ml	A	8	7
 s-pemfigoidi,bp180-antigeeni,vasta-aineet	u/ml	A	24	19
@@ -16837,11 +16822,11 @@ s-pitorbe	u/ml	A	37	33
 s-pl12-o		N	423	403
 s-pl7ab-o		N	423	403
 s-pla2rab	ru/ml	A	20	8
+s-pla2rab	ru/ml	H	15	9
 s-pla2rab	titre	A	249	45
 s-pla2rab	titre	H	61	12
 s-pla2rab	titre	N	27	13
 s-pla2rab		A	7	6
-s-pla2rab		H	12	6
 s-pla2rab		N	767	567
 s-plab		N	963	774
 s-plasab		N	9	9
@@ -17474,9 +17459,9 @@ s-scc-ag	ug/l	H	36	26
 s-scc-ag	ug/l	N	242	118
 s-scc-ag		A	14	10
 s-scc-ag		N	51	44
-s-schiaab		N	76	72
+s-schiaab	od	N	76	72
 s-schimab	od	A	10	7
-s-schimab		N	76	72
+s-schimab	od	N	75	71
 s-scl-70-vasta-aineet(blotting)		N	15	15
 s-scl70ab	u/ml	A	76	42
 s-scl70ab	u/ml	H	11	9
@@ -17674,22 +17659,27 @@ s-statrae	u/ml	N	9	9
 s-sterab		N	12	11
 s-stpn1	mg/l	N	127	92
 s-stpn1		N	36	31
-s-stpn10a		N	60	30
-s-stpn11a		N	60	30
-s-stpn12f		N	60	30
+s-stpn10a	ug/mlgmc	N	47	25
+s-stpn10a		N	13	10
+s-stpn11a	ug/mlgmc	N	57	29
+s-stpn12f	ug/mlgmc	N	36	20
+s-stpn12f		N	24	18
 s-stpn14	mg/l	N	112	79
 s-stpn14		N	51	39
-s-stpn15b		N	60	30
-s-stpn17f		N	60	30
+s-stpn15b	ug/mlgmc	N	44	24
+s-stpn15b		N	16	13
+s-stpn17f	ug/mlgmc	N	53	27
+s-stpn17f		N	7	6
 s-stpn18c	mg/l	N	148	97
 s-stpn18c		N	15	13
 s-stpn19f	mg/l	N	128	86
 s-stpn19f		N	35	29
-s-stpn2		N	60	30
-s-stpn20a		N	60	30
+s-stpn2	ug/mlgmc	N	52	26
+s-stpn2		N	8	7
+s-stpn20a	ug/mlgmc	N	58	29
 s-stpn23f	mg/l	N	140	94
 s-stpn23f		N	23	21
-s-stpn33f		N	60	30
+s-stpn33f	ug/mlgmc	N	54	28
 s-stpn4	mg/l	N	123	86
 s-stpn4		N	40	35
 s-stpn5	mg/l	N	117	84
@@ -17698,16 +17688,16 @@ s-stpn6b	mg/l	N	125	86
 s-stpn6b		N	38	32
 s-stpn7f	mg/l	N	140	91
 s-stpn7f		N	23	20
-s-stpn8		N	60	30
+s-stpn8	ug/mlgmc	N	52	26
+s-stpn8		N	8	6
 s-stpn9v	mg/l	N	133	93
 s-stpn9v		N	30	25
 s-strdnab	u/ml	A	44	34
 s-strdnab	u/ml	H	16	16
 s-strdnab	u/ml	N	19	18
 s-strdnab		N	123	119
-s-stroab	od	A	9	7
-s-stroab	od	N	13	13
-s-stroab		N	76	72
+s-stroab	od	A	10	8
+s-stroab	od	N	85	79
 s-sukupuolihormonejasitovaglobuliini	nmol/l	A	37	24
 s-sukupuolihormonejasitovaglobuliini	nmol/l	H	55	41
 s-sukupuolihormonejasitovaglobuliini	nmol/l	L	18	10
@@ -17792,7 +17782,7 @@ s-tbeab		A	9	6
 s-tbeab		N	461	427
 s-tbeabg	ru/ml	A	104	91
 s-tbeabg	u/ml	H	6	6
-s-tbeabg		A	51	41
+s-tbeabg		A	50	40
 s-tbeabg		N	483	443
 s-tbeabm	index	N	18	17
 s-tbeabm		A	114	97
@@ -17956,9 +17946,9 @@ s-tnt		N	630	610
 s-tob	mg/l	A	75	27
 s-tob	mg/l	N	141	48
 s-tob		N	86	36
-s-tocaab	od	N	14	14
-s-tocaab		N	33	32
-s-tocaab.		N	45	42
+s-tocaab	od	N	41	39
+s-tocaab		N	6	6
+s-tocaab.	od	N	45	42
 s-tomaate	u/ml	A	10	10
 s-tomaate	u/ml	H	9	9
 s-tomaate	u/ml	N	56	56
@@ -18001,7 +17991,7 @@ s-tpoab	iu/ml	A	3876	3117
 s-tpoab	iu/ml	H	2314	1944
 s-tpoab	iu/ml	N	809	749
 s-tpoab	u/ml	A	626	501
-s-tpoab	u/ml	H	1601	1333
+s-tpoab	u/ml	H	1603	1335
 s-tpoab	u/ml	N	831	802
 s-tpoab		A	737	630
 s-tpoab		H	99	88
@@ -18032,9 +18022,9 @@ s-treponemapallidumv-a		N	7	7
 s-treponemapallidumvasta-aineet,osatutkimus		N	7	6
 s-tria14e	u/ml	A	7	7
 s-trigly	mmol/l	A	153	121
-s-trigly	mmol/l	H	8414	7452
+s-trigly	mmol/l	H	8415	7452
 s-trigly	mmol/l	I	6	6
-s-trigly	mmol/l	N	40335	33051
+s-trigly	mmol/l	N	40336	33052
 s-triglyseridit	mmol/l	A	12	11
 s-triglyseridit	mmol/l	H	29	29
 s-triglyseridit	mmol/l	N	333	309
@@ -18050,9 +18040,8 @@ s-trpaab		A	801	299
 s-trpaab		H	9	9
 s-trpaab		N	15522	10773
 s-trpaab,osatutkimus		N	9	7
-s-trspab	od	N	9	9
-s-trspab		N	30	29
-s-trspab.		N	46	43
+s-trspab	od	N	36	34
+s-trspab.	od	N	46	43
 s-trypg2	ug/l	A	364	67
 s-trypg2	ug/l	H	39	8
 s-trypg2		A	22	6
@@ -18104,12 +18093,12 @@ s-tshrefl		N	5340	4279
 s-tshreflpt		N	1404	1278
 s-ttgaba	eliau/ml	H	111	92
 s-ttgaba	eliau/ml	N	12	12
-s-ttgaba	form	A	8	6
+s-ttgaba	form	A	11	8
 s-ttgaba	form	N	145	144
 s-ttgaba	u/ml	A	1734	1075
 s-ttgaba	u/ml	H	917	594
 s-ttgaba	u/ml	N	13029	11606
-s-ttgaba		A	328	297
+s-ttgaba		A	325	295
 s-ttgaba		H	97	81
 s-ttgaba		N	31607	27685
 s-ttgaba,s-kudostransglutaminaasi,igavasta-aineet		N	74	70
@@ -18167,7 +18156,7 @@ s-tyglab	iu/ml	A	356	170
 s-tyglab	iu/ml	H	119	75
 s-tyglab	iu/ml	N	196	125
 s-tyglab	u/ml	A	330	104
-s-tyglab	u/ml	H	281	162
+s-tyglab	u/ml	H	282	163
 s-tyglab	u/ml	N	260	167
 s-tyglab		A	52	41
 s-tyglab		H	44	31
@@ -18483,9 +18472,9 @@ s-yersabg	iu/ml	H	11	11
 s-yersabg	ratio	A	20	16
 s-yersabg	ratio	H	16	15
 s-yersabg	responseequivalent	A	39	32
-s-yersabg	responseequivalent	H	23	21
+s-yersabg	responseequivalent	H	24	22
 s-yersabg		A	21	18
-s-yersabg		H	9	9
+s-yersabg		H	8	8
 s-yersabg		N	56	55
 s-yersabl		N	28	26
 s-yersinia,iga-vasta-aineet	ratio	A	12	12
@@ -19437,7 +19426,7 @@ u-a1mikre		H	77	51
 u-a1mikre		N	42	27
 u-al	umol/l	N	34	24
 u-al		N	8	7
-u-alb	mg/l	A	50063	16043
+u-alb	mg/l	A	50064	16044
 u-alb	mg/l	H	38978	13273
 u-alb	mg/l	N	46372	27376
 u-alb		A	572	289
@@ -19449,11 +19438,11 @@ u-alb-lb	mg/l	A	22	15
 u-alb-mi	mg/l	A	89	76
 u-alb-mi	mg/l	N	1299	703
 u-alb-mi		N	542	412
-u-alb-o	estimate	A	6	6
-u-alb-o	estimate	N	7786	4970
+u-alb-o	estimate	A	204	185
+u-alb-o	estimate	N	8181	5180
 u-alb-o	form	N	281	176
-u-alb-o		A	39590	16480
-u-alb-o		N	24642	11381
+u-alb-o		A	39393	16309
+u-alb-o		N	24247	11121
 u-alb/kre	g/mol	A	114	50
 u-alb/kre	mg/mmol	A	906	411
 u-alb/kre	mg/mmol	L	10	7
@@ -19539,7 +19528,7 @@ u-amylaasi	u/l	N	7	7
 u-amylp	u/l	A	8	8
 u-amylp	u/l	H	11	11
 u-amylp	u/l	N	34	30
-u-annat	/sunf	N	104	79
+u-annat	u/field	N	104	79
 u-annat		N	2048	590
 u-as-i	ug/l	N	7	7
 u-as-i		N	8	6
@@ -19561,8 +19550,7 @@ u-bakt	e6/l	H	10	8
 u-bakt		A	5074	3695
 u-bakt		N	110163	42434
 u-bakt-vi		A	868	311
-u-bakt.	/sunf	N	514	304
-u-bakt.	/sunfält	N	40	33
+u-bakt.	u/field	N	554	314
 u-bakt.		N	1622	514
 u-baktalv		A	38	35
 u-baktalv		N	26	14
@@ -19582,7 +19570,7 @@ u-bakteeri,jatkoviljelyseulottunäyte(ko)		N	95	61
 u-bakteeri,partikkelilask.jatko		A	2861	1394
 u-bakteeri,partikkelilaskenta,jatko		N	41	25
 u-bakteeri,viljely	form	N	20	17
-u-bakteeri,viljely		A	56	45
+u-bakteeri,viljely		A	55	44
 u-bakteeri,viljely		N	5172	3079
 u-bakteeri,viljely,		N	67	41
 u-bakteeri,viljely,virtsa		N	379	211
@@ -19617,8 +19605,9 @@ u-bakts		N	1045	571
 u-baktseu		N	15801	4662
 u-baktsjvi		A	32	26
 u-baktsjvi(seulonnanjatkoviljely;eivoipyytääerikseen)		A	24	15
+u-baktvi	form	N	28	22
 u-baktvi		A	19790	9435
-u-baktvi		N	193773	72770
+u-baktvi		N	193752	72769
 u-baktviviljely,65+		N	8	8
 u-barb-o		N	78	72
 u-bendi-o		A	2747	1081
@@ -19727,13 +19716,11 @@ u-epiteelisolut,osatutkimus	e6/l	N	46	36
 u-epiteelisolut,osatutkimus1940		N	9	9
 u-epiteelit	e6/l	A	462	339
 u-epiteelit	e6/l	N	771	623
-u-epitel	/sunf	N	1316	494
-u-epitel	sunf	N	66	53
+u-epitel	u/field	N	1382	506
 u-epitel		A	57	45
 u-epitel		N	1937	833
 u-epitla	e6/l	A	393	299
-u-eryt	/sunf	N	1182	446
-u-eryt	e6/l	A	74782	35334
+u-eryt	e6/l	A	74783	35335
 u-eryt	e6/l	H	73843	31296
 u-eryt	e6/l	N	100205	47973
 u-eryt	form	A	191	137
@@ -19741,17 +19728,17 @@ u-eryt	form	N	998	471
 u-eryt	u	A	11	11
 u-eryt	u/field	A	102	88
 u-eryt	u/field	H	19	14
-u-eryt	u/field	N	108	94
-u-eryt		A	4109	2960
+u-eryt	u/field	N	1291	540
+u-eryt		A	4108	2959
 u-eryt		H	3595	2574
 u-eryt		N	2528	1726
 u-eryt-0		A	140	86
 u-eryt-hy		A	1349	799
-u-eryt-o	estimate	A	12	8
-u-eryt-o	estimate	N	11686	5457
+u-eryt-o	estimate	A	25806	12199
+u-eryt-o	estimate	N	13099	5957
 u-eryt-o	form	N	647	427
-u-eryt-o		A	47713	20739
-u-eryt-o		N	30734	14363
+u-eryt-o		A	21921	9153
+u-eryt-o		N	29321	13935
 u-erytdys		A	16	14
 u-erytdys		N	23	23
 u-erytla	e6/l	A	841	539
@@ -19793,10 +19780,11 @@ u-gluk		N	140	110
 u-gluk-0		A	111	61
 u-gluk-0		N	8271	1625
 u-gluk-hy		A	286	169
-u-gluk-o	estimate	N	13318	5443
+u-gluk-o	estimate	A	9978	4459
+u-gluk-o	estimate	N	14378	5810
 u-gluk-o	form	N	783	433
-u-gluk-o		A	31823	11896
-u-gluk-o		N	160630	64205
+u-gluk-o		A	21860	7747
+u-gluk-o		N	159570	63876
 u-gluk-o.		N	6967	4041
 u-glukoosi		N	31	28
 u-glukoosi(kval)	estimate	N	200	172
@@ -19818,12 +19806,11 @@ u-happamuusaste		A	1512	919
 u-happamuusaste		H	1073	883
 u-happamuusaste		N	3857	2987
 u-happamuusaste(kval)	form	H	86	79
-u-happamuusaste(kval)	form	N	111	81
+u-happamuusaste(kval)	form	N	112	81
 u-happamuusaste,huumeseulonta		N	31	17
 u-hb		N	14	12
-u-hb-o	A	A	19	17
 u-hb-o	form	N	57	42
-u-hb-o		A	55736	17887
+u-hb-o		A	55755	17903
 u-hb-o		N	116507	47288
 u-hb-o.		N	6982	4046
 u-hcg	iu/l	N	64	61
@@ -19887,6 +19874,7 @@ u-infektio,tutkimuspaketti		N	36	31
 u-inh-o		A	33	13
 u-intp	nmol/mmol	A	468	303
 u-intp	nmol/mmol	H	65	43
+u-intp	nmol/mmol	N	7	7
 u-intp	ratio	A	10	9
 u-intp		A	17	14
 u-intp		H	218	161
@@ -19895,7 +19883,7 @@ u-intp		N	670	417
 u-isuhtu-krea(osatutk)	ug/g	N	88	82
 u-jatkoviljely		A	826	735
 u-jcvnh	u/ml	A	45	20
-u-jcvnh		N	289	90
+u-jcvnh		N	292	92
 u-jodidi	ug/l	A	62	32
 u-jodidi,suhteutettu	ug/g	N	7	7
 u-jodidi,suhteutettu		N	9	9
@@ -19916,11 +19904,12 @@ u-kemiallinenseulontapolab,osavastausu-suhtih	1	N	7	7
 u-kemiallinenseulontasatadiag		N	57	51
 u-kemiallinenseulontatyks		N	123	105
 u-kemiallinenseulontatykslab		N	151	131
+u-kemseul	form	A	37	22
 u-kemseul	form	H	15	11
 u-kemseul	form	L	48	41
 u-kemseul	form	N	122	72
 u-kemseul	h	N	9	8
-u-kemseul		A	9153	4743
+u-kemseul		A	9117	4722
 u-kemseul		IND	23	22
 u-kemseul		L	98	75
 u-kemseul		N	162994	68243
@@ -19939,10 +19928,10 @@ u-keto-0		N	1478	382
 u-keto-hy		A	298	259
 u-keto-o	estimate	N	7189	4609
 u-keto-o	form	N	915	567
-u-keto-o	l	A	7	7
-u-keto-o	l	N	11196	2658
-u-keto-o		A	20160	14628
-u-keto-o		N	154381	61439
+u-keto-o	l	A	3617	3031
+u-keto-o	l	N	11500	2761
+u-keto-o		A	16556	11711
+u-keto-o		N	154077	61342
 u-keto-o.		N	6956	4036
 u-ketoaineet		N	79	58
 u-ketoaineet,kval		A	8	8
@@ -19993,17 +19982,15 @@ u-käsma		N	252	204
 u-lepnag		A	21	20
 u-lepnag		N	754	707
 u-leu/µl		N	7	7
-u-leuk	/sunf	N	802	406
-u-leuk	/sunfält	N	7	6
-u-leuk	e6/l	A	85201	38492
-u-leuk	e6/l	H	81021	35237
-u-leuk	e6/l	N	110906	54741
+u-leuk	e6/l	A	85236	38519
+u-leuk	e6/l	H	81022	35238
+u-leuk	e6/l	N	110916	54746
 u-leuk	u/field	A	107	89
 u-leuk	u/field	H	6	6
-u-leuk	u/field	N	28	26
-u-leuk		A	6989	4167
-u-leuk		H	7434	4221
-u-leuk		N	3147	2067
+u-leuk	u/field	N	837	435
+u-leuk		A	6956	4136
+u-leuk		H	7433	4220
+u-leuk		N	3137	2058
 u-leuk(pi)	e6/l	N	10	10
 u-leuk-0		A	276	151
 u-leuk-0		N	1829	467
@@ -20011,14 +19998,13 @@ u-leuk-bv	e6/l	A	8519	3179
 u-leuk-bv	e6/l	N	1101	802
 u-leuk-bv		N	55	48
 u-leuk-hy		A	1201	690
-u-leuk-o	A	A	27	19
-u-leuk-o	estimate	A	25	22
-u-leuk-o	estimate	N	14122	6058
+u-leuk-o	estimate	A	25016	10712
+u-leuk-o	estimate	N	18318	6776
 u-leuk-o	form	A	9	6
-u-leuk-o	form	N	834	555
+u-leuk-o	form	N	835	556
 u-leuk-o	u/field	N	47	43
-u-leuk-o		A	100471	35687
-u-leuk-o		N	54612	25164
+u-leuk-o		A	75507	25993
+u-leuk-o		N	50415	24308
 u-leuk-o.		N	6982	4047
 u-leuk-op		A	8	7
 u-leuk.		N	100358	39869
@@ -20086,7 +20072,7 @@ u-lieriöt,uf5000		N	25	22
 u-lierla	e6/l	A	15	13
 u-liuskakokeet		N	8	6
 u-liuskakokeet,pika		N	31	26
-u-makrof.	/sunf	N	193	143
+u-makrof.	u/field	N	194	143
 u-makrof.		N	1958	577
 u-makrofag		N	40	26
 u-manip		N	28	28
@@ -20129,10 +20115,11 @@ u-ni	umol/l	N	132	112
 u-ni		N	50	44
 u-nitr-0		N	1963	549
 u-nitr-hy		A	361	254
-u-nitr-o	estimate	N	14837	6220
-u-nitr-o	form	N	789	538
-u-nitr-o		A	41227	18158
-u-nitr-o		N	162625	65578
+u-nitr-o	estimate	A	588	271
+u-nitr-o	estimate	N	14855	6225
+u-nitr-o	form	N	790	539
+u-nitr-o		A	40642	17941
+u-nitr-o		N	162606	65575
 u-nitr-o.		N	6513	3812
 u-nitri-o		A	292	184
 u-nitriitti(kval)	estimate	N	229	196
@@ -20189,12 +20176,10 @@ u-osmoie	mosm/kgh2o	A	11	10
 u-osmoie		N	52	42
 u-osmol	form	A	19	16
 u-osmol	form	N	8	8
-u-osmol	mo/kgh2o	A	257	198
-u-osmol	mo/kgho	A	10	9
-u-osmol	mosm/kgh2o	A	819	624
+u-osmol	mosm/kgh2o	A	1086	826
 u-osmol	mosm/kgh2o	L	45	43
 u-osmol	mosm/kgh2o	LL	11	10
-u-osmol	mosm/kgh2o	N	2576	2063
+u-osmol	mosm/kgh2o	N	2580	2067
 u-osmol		A	57	35
 u-osmol		N	13	13
 u-osmolaliteetti	mosm/kgh2o	A	22	22
@@ -20218,14 +20203,14 @@ u-pbg	umol/l	A	17	13
 u-pbg	umol/l	N	29	28
 u-pbg		N	10	10
 u-pbg-o		N	67	63
-u-ph	form	A	46635	17736
+u-ph	form	A	46636	17737
 u-ph	form	H	44888	17343
-u-ph	form	L	26	26
+u-ph	form	L	28	28
 u-ph	form	N	158652	67484
 u-ph	ph	N	228	127
-u-ph		A	178	155
+u-ph		A	177	154
 u-ph		H	98	87
-u-ph		L	73	70
+u-ph		L	70	67
 u-ph		N	1538	1427
 u-ph,huumetutkimuksiin		N	11	9
 u-ph,huumetutkimuksiin/u-huumeseulonta,kval.		N	35	31
@@ -20234,12 +20219,12 @@ u-ph-0		N	1719	429
 u-ph-huu		N	4021	2277
 u-ph-o	N	A	822	440
 u-ph-o	N	H	80	78
-u-ph-o	N	N	14283	4765
+u-ph-o	N	N	14284	4765
 u-ph-o	form	A	47	41
 u-ph-o	form	H	40	40
 u-ph-o	form	N	870	582
 u-ph-o		L	11	11
-u-ph-o		N	201	151
+u-ph-o		N	200	150
 u-ph.		N	6983	4047
 u-phhu		A	8	6
 u-phhu		N	14	8
@@ -20275,20 +20260,21 @@ u-prokre		A	56	25
 u-prokre		N	117	86
 u-prot	g/l	A	9513	2700
 u-prot	g/l	H	158	112
-u-prot	g/l	N	366	299
+u-prot	g/l	N	407	337
 u-prot	mg/l	A	2908	1073
 u-prot	mg/l	H	3089	1087
 u-prot	mg/l	HH	36	12
 u-prot	mg/l	N	4512	1638
 u-prot		A	85	40
-u-prot		N	4286	2140
+u-prot		N	4245	2119
 u-prot-0		N	167	116
 u-prot-fr		A	27	23
 u-prot-fr		N	283	269
 u-prot-hy		A	945	615
-u-prot-o	form	N	9839	2388
-u-prot-o		A	21775	9985
-u-prot-o		N	138169	55120
+u-prot-o	form	A	17800	7753
+u-prot-o	form	N	11197	2540
+u-prot-o		A	3982	2530
+u-prot-o		N	136811	54888
 u-prot-o.		N	6955	4034
 u-prot-op		A	7	6
 u-prot-ou		A	179	128
@@ -20367,13 +20353,13 @@ u-suhti	g/ml	L	533	458
 u-suhti	g/ml	N	7	7
 u-suhti	kg/l	A	51611	18820
 u-suhti	kg/l	H	29995	14374
-u-suhti	kg/l	L	24277	12052
+u-suhti	kg/l	L	24279	12054
 u-suhti	kg/l	N	30536	16889
 u-suhti	ratio	A	299	61
 u-suhti	ratio	N	12	12
 u-suhti		A	4861	3711
 u-suhti		H	1771	1389
-u-suhti		L	2278	2109
+u-suhti		L	2276	2107
 u-suhti		N	1743	1320
 u-suhti-o		A	12532	4875
 u-suhti-o		N	13507	4591
@@ -20398,7 +20384,7 @@ u-trisyklisetantidepressantit(kval)		N	19	15
 u-tryp2-o		N	12	11
 u-trypg2	ug/l	L	7	6
 u-trypg2o		A	11	9
-u-tub.ep	/sunf	N	127	96
+u-tub.ep	u/field	N	128	96
 u-tub.ep		N	2024	585
 u-tutk-1		A	87	79
 u-tutk-1		N	768	669
@@ -20424,10 +20410,10 @@ u-veri(kval)		A	58	49
 u-veri(kval)		N	119	102
 u-veri,osatutkperustutkimuksissa		A	9	9
 u-veri-0		A	24	18
-u-veri-o	form	A	20	17
-u-veri-o	form	N	2519	764
-u-veri-o		A	8061	3419
-u-veri-o		N	9766	3257
+u-veri-o	form	A	495	247
+u-veri-o	form	N	3856	938
+u-veri-o		A	7586	3244
+u-veri-o		N	8429	3082
 u-veri-ou		A	295	166
 u-virtsanhemoglobiini	form	N	6	6
 u-virtsanhemoglobiini		N	16	14
@@ -20445,7 +20431,7 @@ u-välimuotoisetepiteelisolut	u/field	N	6	6
 u-välimuotoisetepiteelisolut		N	14	9
 u-välimuotoisetepiteelit	u/field	N	75	63
 u-välimuotoisetepiteelit		N	20	20
-u-överg.ep	/sunf	N	124	93
+u-överg.ep	u/field	N	125	94
 u-överg.ep		N	2027	587
 ua-be	mmol/l	N	62	62
 ua-hb	g/l	N	51	51
@@ -20509,8 +20495,8 @@ ureaplasmaparvum,nukleiinihappo(kval.)		N	20	20
 ureaplasmaurealyticum		N	33	32
 ureaplasmaurealyticum,nukleiinihappo(kval)		A	7	7
 ureaplasmaurealyticum,nukleiinihappo(kval)		N	19	15
-ureavieri	mmol/	H	18	18
-ureavieri	mmol/	N	21	21
+ureavieri	mmol/l	H	18	18
+ureavieri	mmol/l	N	21	21
 urogenitaalialueennäytteenhistolog.tutkimus,laajaleikkau		A	8	8
 urogenitaalialueennäytteenhistologinentutkimus,laajaleikkauspreparaatti		A	46	45
 urpanho		A	21	18
