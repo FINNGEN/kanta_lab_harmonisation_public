@@ -10,8 +10,8 @@ From `DATA/1_Input/0_KantaAgregatedData/` (produced outside this repo by
 `summarizePreprocessKantaData`, each keyed by `TEST_NAME` + `MEASUREMENT_UNIT`):
 
 - `summaryTest.tsv` — `n_records` per pair.
-- `summaryUnitSource.tsv` — `n_records` per pair and `unit_source` (`Source` /
-  `PrimaryInjection` / `SecondaryCorrection`).
+- `summaryUnitSource.tsv` — `n_records` per pair and `unit_source` (`Source`;
+  `Extracted`, read from the free text; `PrimaryInjection`).
 - `summaryValuesSource.tsv` — `n_records` per pair and `value_source`
   (`Source` / `Extracted` / `QCOut`).
 - `summaryValues.tsv` — `decile_MEASUREMENT_VALUE` per pair and `decile`
@@ -19,8 +19,11 @@ From `DATA/1_Input/0_KantaAgregatedData/` (produced outside this repo by
 
 - `summaryReference.tsv` — `REFERENCE_RANGE_LOW_MEAN` and
   `REFERENCE_RANGE_HIGH_MEAN` per pair and `DEMOGRAPHICS_BIN`.
+- `summaryOutcomes.tsv` — `n_TEST_OUTCOME` per pair and `TEST_OUTCOME`.
 
-`summaryOutcomes.tsv` — `n_TEST_OUTCOME` per pair and `TEST_OUTCOME`.
+The last two are masked upstream against back-calculation: where the records left out of a pair would
+cover 1-5 people, its smallest category is dropped too. A pair can so have fewer categories, or none, and
+its categories' records can add up to less than its `n_records` in `summaryTest.tsv`.
 
 `DATA/settings.yaml` (section `1_Input`) — `n_records_no_value_threshold` and `n_subjects_no_value_threshold`, the numbers of values and of subjects from which a pair must have its deciles.
 
@@ -32,7 +35,7 @@ In `DATA/1_Input/1_BuildKantaAgregatedTable/`:
   - `TEST_NAME`, `MEASUREMENT_UNIT` (empty when no unit is recorded).
   - `n` — total records of the pair, repeated on every decile row.
   - `n_subjects` — subjects of the pair (`summaryTest.tsv`), repeated on every decile row.
-  - `unit_source_injection_correction_na_p` — `[source%,injection%,correction%,na%]`.
+  - `unit_source_extracted_injection_na_p` — `[source%,extracted%,injection%,na%]`.
   - `reference_range` — the reference range of each demographic bin,
     `<bin>[low,high]`, joined with `;` and sorted by bin (e.g.
     `AF[0,1.09];AM[0,1.09]`). Bins are abbreviated: `Adult-Female` AF,
@@ -55,8 +58,8 @@ In `DATA/1_Input/1_BuildKantaAgregatedTable/`:
     facts about a pair (has a name, has a recorded unit, has a value). Name is
     always `X`, because the step drops the pairs whose `TEST_NAME` is the text
     `NA`. A pair has a value when `value_missing_p` is under 100.
-  - `# Units` — one row per unit source (`Source`, `PrimaryInjection`,
-    `SecondaryCorrection`, and an empty source for the rest).
+  - `# Units` — one row per unit source (`Source`, `Extracted`,
+    `PrimaryInjection`, and an empty source for the rest).
   - `# Values` — one row per value source (`Source`, `Extracted`, `QCOut`, and an empty source for the rest).
   - `# Reference Ranges` — one row per combination of bins (`AF`, `AM`, `MF`,
     `MM`) present in `reference_range`; the row with no bin has no range.
@@ -78,7 +81,7 @@ any test is an ERROR.
 | Table | Tests |
 |---|---|
 | all six | The columns are the expected ones, in order; `TEST_NAME` has a value; the key (`TEST_NAME` + `MEASUREMENT_UNIT`, plus `unit_source`, `value_source`, `decile`, `DEMOGRAPHICS_BIN` or `TEST_OUTCOME`) is unique; the counts (`n_records`, `n_subjects`, `n_TEST_OUTCOME`) are whole numbers above 0; `n_subjects` is above 5 (small counts are removed upstream); `n_records` (or `n_TEST_OUTCOME`) is at least `n_subjects`; every pair is in `summaryTest.tsv` |
-| `summaryUnitSource.tsv` | `unit_source` is `Source` or `PrimaryInjection`; the `n_records` of a pair add up to no more than its `n_records` in `summaryTest.tsv` (rows with few subjects are removed, so they can add up to less) |
+| `summaryUnitSource.tsv` | `unit_source` is `Source`, `Extracted` or `PrimaryInjection`; the `n_records` of a pair add up to no more than its `n_records` in `summaryTest.tsv` (rows with few subjects are removed, so they can add up to less) |
 | `summaryValuesSource.tsv` | `value_source` is `Source`, `Extracted` or `QCOut`; the same sum test |
 | `summaryValues.tsv` | `decile_MEASUREMENT_VALUE` is a number; `decile` is 0.1 to 0.9; every pair has the 9 deciles; the deciles of a pair do not decrease; every pair with at least `n_records_no_value_threshold` values (the records of `summaryValuesSource.tsv`) and `n_subjects_no_value_threshold` subjects (`summaryTest.tsv`) has its deciles |
 | `summaryReference.tsv` | `REFERENCE_RANGE_LOW_MEAN` and `REFERENCE_RANGE_HIGH_MEAN` are numbers; `DEMOGRAPHICS_BIN` is `Adult-Female`, `Adult-Male`, `Minor-Female` or `Minor-Male`; WARNING if the low limit is above the high one |

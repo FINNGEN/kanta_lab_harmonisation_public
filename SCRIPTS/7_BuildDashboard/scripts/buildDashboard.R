@@ -68,7 +68,7 @@ evaluated <- readr::read_tsv(
     mapping_status = chr(), harmonisation_values_status = chr(), TEST_NAME = chr(), MEASUREMENT_UNIT = chr(), UNIT = chr(),
     n = readr::col_double(),
     n_subjects = readr::col_double(),
-    unit_source_injection_correction_na_p = chr(),
+    unit_source_extracted_injection_na_p = chr(),
     reference_range = chr(),
     test_outcome = chr(),
     value_missing_p = readr::col_double(),
@@ -270,7 +270,7 @@ sourceHtml <- function(column, labels) {
   )
   inputTable("source", tibble::tibble(source = labels), counts)
 }
-unitSourceHtml <- sourceHtml("unit_source_injection_correction_na_p", c("Source", "PrimaryInjection", "SecondaryCorrection", ""))
+unitSourceHtml <- sourceHtml("unit_source_extracted_injection_na_p", c("Source", "Extracted", "PrimaryInjection", ""))
 valueSourceHtml <- sourceHtml("value_source_extracted_qcout_na_p", c("Source", "Extracted", "QCOut", ""))
 # Reference ranges: one row per combination of demographic bins.
 bins <- c("AF", "AM", "MF", "MM")
@@ -578,7 +578,7 @@ table <- tibble::tibble(
   ),
   n = evaluated$n,
   value_source = evaluated$value_source_extracted_qcout_na_p,
-  unit_source = evaluated$unit_source_injection_correction_na_p,
+  unit_source = evaluated$unit_source_extracted_injection_na_p,
   deciles = evaluated$decile_value,
   ref_range = evaluated$reference_range,
   ks = evaluated$KS,

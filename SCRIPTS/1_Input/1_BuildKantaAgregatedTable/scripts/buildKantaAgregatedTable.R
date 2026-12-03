@@ -82,20 +82,20 @@ widenSourceCounts <- function(df, labelCol, expectedLabels) {
   wide
 }
 
-# unit_source: Source / PrimaryInjection / SecondaryCorrection, then "na" =
-# n minus every labeled record.
-unitSourceWide <- widenSourceCounts(summaryUnitSource, "unit_source", c("Source", "PrimaryInjection", "SecondaryCorrection"))
+# unit_source: Source / Extracted (read from the free text) / PrimaryInjection,
+# then "na" = n minus every labeled record.
+unitSourceWide <- widenSourceCounts(summaryUnitSource, "unit_source", c("Source", "Extracted", "PrimaryInjection"))
 unitSource <- total |>
   dplyr::left_join(unitSourceWide, by = c("TEST_NAME", "MEASUREMENT_UNIT")) |>
-  dplyr::mutate(dplyr::across(c(Source, PrimaryInjection, SecondaryCorrection), ~ tidyr::replace_na(.x, 0))) |>
+  dplyr::mutate(dplyr::across(c(Source, Extracted, PrimaryInjection), ~ tidyr::replace_na(.x, 0))) |>
   dplyr::transmute(
     TEST_NAME, MEASUREMENT_UNIT,
-    unit_na = n - (Source + PrimaryInjection + SecondaryCorrection),
-    unit_source_injection_correction_na_p = sprintf(
+    unit_na = n - (Source + Extracted + PrimaryInjection),
+    unit_source_extracted_injection_na_p = sprintf(
       "[%s,%s,%s,%s]%%",
       fmtNum(100 * Source / n),
+      fmtNum(100 * Extracted / n),
       fmtNum(100 * PrimaryInjection / n),
-      fmtNum(100 * SecondaryCorrection / n),
       fmtNum(100 * unit_na / n)
     )
   )
@@ -165,7 +165,7 @@ result <- total |>
   dplyr::arrange(TEST_NAME, MEASUREMENT_UNIT, decile) |>
   dplyr::select(
     TEST_NAME, MEASUREMENT_UNIT, n, n_subjects,
-    unit_source_injection_correction_na_p,
+    unit_source_extracted_injection_na_p,
     reference_range,
     test_outcome,
     value_missing_p,
