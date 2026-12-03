@@ -34,7 +34,7 @@ The step stops when a test is an ERROR.
 | summaryUnitSource.tsv | SUCCESS | n_subjects is above 5 (small counts are removed) |  |  |
 | summaryUnitSource.tsv | SUCCESS | n_records is at least n_subjects |  |  |
 | summaryUnitSource.tsv | SUCCESS | every TEST_NAME + MEASUREMENT_UNIT is in summaryTest.tsv |  |  |
-| summaryUnitSource.tsv | SUCCESS | unit_source is one of Source, PrimaryInjection |  |  |
+| summaryUnitSource.tsv | SUCCESS | unit_source is one of Source, Extracted, PrimaryInjection |  |  |
 | summaryUnitSource.tsv | SUCCESS | the n_records of a pair add up to no more than its n_records in summaryTest.tsv |  |  |
 | summaryValuesSource.tsv | SUCCESS | columns are TEST_NAME, MEASUREMENT_UNIT, value_source, n_records, n_subjects |  |  |
 | summaryValuesSource.tsv | SUCCESS | TEST_NAME has a value |  |  |

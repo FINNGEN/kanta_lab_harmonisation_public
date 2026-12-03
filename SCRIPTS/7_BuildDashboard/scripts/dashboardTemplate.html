@@ -136,7 +136,7 @@ table.data .sub { color: var(--muted); }
       <button id="clear">Clear filters</button>
     </div>
     <div class="tablewrap"><table class="data" id="grid"><thead></thead><tbody></tbody></table></div>
-    <p class="note">Click a header to sort. Filters: text matches anywhere (case insensitive); numeric columns take <code>&gt;0.5</code>, <code>&lt;=2</code>, <code>=0.3</code> or a range <code>0.2..0.5</code>. The bars are the share of records by source: blue Source, orange Extracted (value) or PrimaryInjection (unit), red QCOut or SecondaryCorrection, grey missing; hover a bar for the percentages and the (approximate) number of records. The reference range is one line per demographic bin, e.g. AF[117,155]. Under the harmonised deciles are the deciles of the reference, followed by the number of pairs they come from, e.g. (36). The reference of a pair is one of the LOINC Groups of its concept (the first with enough approved pairs); In reference = yes marks the pairs that make up the references. The harmonised unit is shown only when it is not the unit of the test.</p>
+    <p class="note">Click a header to sort. Filters: text matches anywhere (case insensitive); numeric columns take <code>&gt;0.5</code>, <code>&lt;=2</code>, <code>=0.3</code> or a range <code>0.2..0.5</code>. The bars are the share of records by source: blue Source, orange Extracted, red QCOut (value) or PrimaryInjection (unit), grey missing; hover a bar for the percentages and the (approximate) number of records. The reference range is one line per demographic bin, e.g. AF[117,155]. Under the harmonised deciles are the deciles of the reference, followed by the number of pairs they come from, e.g. (36). The reference of a pair is one of the LOINC Groups of its concept (the first with enough approved pairs); In reference = yes marks the pairs that make up the references. The harmonised unit is shown only when it is not the unit of the test.</p>
   </section>
 </main>
 
@@ -161,7 +161,7 @@ table.data .sub { color: var(--muted); }
 
   // ---- columns
   var VALUE_NAMES = ["Source", "Extracted", "QCOut", "Missing"];
-  var UNIT_NAMES = ["Source", "PrimaryInjection", "SecondaryCorrection", "Missing"];
+  var UNIT_NAMES = ["Source", "Extracted", "PrimaryInjection", "Missing"];
   // grey: the column has a grey background, to tell the groups of columns apart
   // split: a text column shown one part per line, split at this separator
   var COLS = [

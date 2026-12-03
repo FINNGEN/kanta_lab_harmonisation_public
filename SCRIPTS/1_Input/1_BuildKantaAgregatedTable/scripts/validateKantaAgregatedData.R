@@ -39,7 +39,7 @@ readSetting <- function(settingsFile, section, key) {
 }
 minValues <- readSetting(settingsFile, "1_Input", "n_records_no_value_threshold")
 minSubjects <- readSetting(settingsFile, "1_Input", "n_subjects_no_value_threshold")
-unitSources <- c("Source", "PrimaryInjection")
+unitSources <- c("Source", "Extracted", "PrimaryInjection")
 valueSources <- c("Source", "Extracted", "QCOut")
 demographicsBins <- c("Adult-Female", "Adult-Male", "Minor-Female", "Minor-Male")
 deciles <- c("0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "0.8", "0.9")

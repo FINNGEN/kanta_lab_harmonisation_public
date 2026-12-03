@@ -421,7 +421,9 @@ def candidates(concept: str, unit: str, test: str) -> list:
             merged.setdefault((round(math.log10(ab[0]), 6), round(ab[1], 6)), (ab, []))[1].append(u)
     out = []
     for ab, units in merged.values():
-        rep = next((u for u in sorted(units) if (test, u) in approvedUnits), sorted(units)[0])
+        # a real unit before "" (no unit): u-suhteellinentiheys[1] → kg/l, not "", when both are approved
+        ordered = sorted(units, key=lambda u: (u == "", u))
+        rep = next((u for u in ordered if (test, u) in approvedUnits), ordered[0])
         out.append({"unit": rep, "a": ab[0], "b": ab[1], "same": sorted(u for u in units if u != rep)})
     return sorted(out, key=lambda c: (c["a"], c["b"]))
 

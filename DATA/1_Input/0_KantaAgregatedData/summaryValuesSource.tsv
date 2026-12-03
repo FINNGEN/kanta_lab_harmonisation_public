@@ -480,7 +480,7 @@ NA	iu/ml	Source	43	41
 NA	mg	Source	17	17
 NA	mg/l	Source	1610	1148
 NA	mg/mmol	Source	148	148
-NA	ml/min/173m2	Source	19	19
+NA	ml/min	Source	19	19
 NA	mm/h	Source	359	335
 NA	mmol/l	Source	8634	2034
 NA	mmol/mol	Source	662	656
@@ -605,9 +605,9 @@ ab-krea-hy	umol/l	Source	47	42
 ab-laktaat	mmol/l	Source	5613	2540
 ab-laktaat		Extracted	36	33
 ab-laktaatti	mmol/l	Source	653	403
-ab-lämpö	aste	Source	1072	605
+ab-lämpö	°c	Source	1072	605
 ab-lämpöti	°c	Source	942	358
-ab-lämpötila(he-tase)	aste	Source	660	404
+ab-lämpötila(he-tase)	°c	Source	660	404
 ab-methemoglobiini	%	Source	5709	2666
 ab-methemoglobiini		Extracted	67	52
 ab-na	mmol/l	Source	1125	635
@@ -2716,7 +2716,14 @@ cp-gluk-hy	mmol/l	Source	6390	700
 cp-gluk-l		Extracted	12	11
 cp-gluk-lb	mmol/l	Source	10492	591
 cp-gluk-o		Extracted	88	27
+cp-gluk-o-120min		Extracted	19	13
+cp-gluk-o-180min		Extracted	8	6
+cp-gluk-o-60min		Extracted	20	12
+cp-gluk-o-90min		Extracted	10	10
 cp-gluk-oliuska		Extracted	93	47
+cp-gluk-oliuska-120min		Extracted	7	6
+cp-gluk-oliuska-60min		Extracted	15	14
+cp-gluk-oliuska-90min		Extracted	6	6
 cp-gluk-po	mmol/l	Extracted	1745	135
 cp-gluk-po	mmol/l	Source	783	115
 cp-glukoosi	1	Source	72	44
@@ -3073,8 +3080,7 @@ e-hemiglobiini,keskimassa,vieritutkimus	pg	Source	23	18
 e-hemoglobiini(massa)	pg	Source	115376	16506
 e-hemoglobiini(massakonsentraatio)	g/l	Source	45365	7875
 e-hemoglobiini,keskimassa	pg	Extracted	19054	13971
-e-hemoglobiini,keskimassa	pg	Source	88997	31480
-e-hemoglobiini,keskimassa	pg/u	Source	723	549
+e-hemoglobiini,keskimassa	pg	Source	89720	31590
 e-hemoglobiini,keskimassa,pikatesti	pg	Source	30	28
 e-hemoglobiini,keskimassa,poc-tutkimus	pg	Source	583	151
 e-hemoglobiini,keskimassa,vieritutkimus	pg	Source	10	7
@@ -3093,7 +3099,7 @@ e-mch	fl	Source	772	636
 e-mch	form	Source	34	34
 e-mch	g/l	Source	118	80
 e-mch	pg	Extracted	911347	148537
-e-mch	pg	Source	10861052	473105
+e-mch	pg	Source	10861053	473105
 e-mch	pg/cell	Source	21295	2115
 e-mch-vt	pg	Source	264	239
 e-mchc	%	Source	33	29
@@ -3758,7 +3764,7 @@ fs-ace		Extracted	350	325
 fs-alaniiniaminotransferaasi	u/l	Source	404	283
 fs-alkalinenfosfataasi	u/l	Source	114	59
 fs-angiotensiini-1-konvertaasi	u/l	Source	221	159
-fs-apob/a1	ratioluku	Source	64	37
+fs-apob/a1	ratio	Source	64	37
 fs-apob/a1		Extracted	26	25
 fs-apob/a1		Source	341	324
 fs-apob/a1-suhde		Extracted	23	22
@@ -4110,6 +4116,10 @@ glukoosi,vieritesti		Extracted	112	98
 glukoosi,vieritutkimus		Extracted	203	163
 glukoosi,vieritutkimus		Source	304	254
 glukoosi,vieritutkimus,plasmastapolab	1	Source	35	22
+glukoosi,vieritutkimus-0min		Extracted	42	41
+glukoosi-0min		Extracted	290	260
+glukoosi-120min		Extracted	290	260
+glukoosi-60min		Extracted	158	135
 glukoosi-koe,0h	mmol/l	Source	11	9
 glukoosi-koe,2h	mmol/l	Source	11	9
 glukoosi-koe,oraalinen,lyhyt(0h)	mmol/l	Source	8	8
@@ -4336,7 +4346,7 @@ hemoglobiini,hiilimonoksidi,veri	%	Source	7838	3950
 hemoglobiini,hiilimonoksidi,veri		Extracted	31	24
 hemoglobiini,kapillaariverestäotettu		Source	82	62
 hemoglobiini,keskimassa	pg	Source	1360	1054
-hemoglobiini,keskimassa(e-mch)	pg/u	Source	61	53
+hemoglobiini,keskimassa(e-mch)	pg	Source	61	53
 hemoglobiini,keskimassa,pvkosatutkimus	pg	Source	84	47
 hemoglobiini,keskimassakonsentraatio(e-mchc)	g/l	Source	61	53
 hemoglobiini,keskimassakonsentraatio,pvkosatutkimus	g/l	Source	84	47
@@ -5698,7 +5708,7 @@ lysiini	umol/l	Source	10	6
 lähetefysioterapeuttiseenkonsultaatioon		Source	13	6
 lähetetyöpsykologille		Source	6	6
 läheteyleislääkärille		Source	17	15
-lämpö	aste	Source	99	89
+lämpö	°c	Source	99	89
 lämpöt.	°c	Source	103	75
 lämpötila,arteriaverestä,osatutk	°c	Source	65	42
 lääkmää	mg/24h	Extracted	489	169
@@ -6218,6 +6228,10 @@ oma-p-crp		Source	7465	4012
 oma-p-gluk	mmol/l	Extracted	14	12
 oma-p-gluk		Extracted	1558	744
 oma-p-gluk		Source	3172	1071
+oma-p-gluk-120min		Extracted	43	29
+oma-p-gluk-180min		Extracted	24	18
+oma-p-gluk-240min		Extracted	9	8
+oma-p-gluk-60min		Extracted	23	21
 oma-p-tnt		Extracted	220	158
 oma-pco2(hiilidioksidiosapaine)epoc	1	Source	403	285
 oma-pco2(hiilidioksidiosapaine)epoc		Source	105	82
@@ -6462,11 +6476,13 @@ p-bnp	ng/ml	QCOut	11	11
 p-c-pept	nmol/l	Extracted	26	22
 p-c-pept	nmol/l	Source	1599	792
 p-c-pept		Extracted	387	339
+p-c-pept-120min		Extracted	128	121
 p-c-pepta	nmol/l	Source	2155	1603
 p-c-pepta		Extracted	75	71
 p-c-peptidi	nmol/l	Source	232	169
 p-c-peptidi		Extracted	32	32
 p-c-peptidi,proinsuliinin,aterianjälkeinen	nmol/l	Source	11	11
+p-c-peptidi-120min		Extracted	28	27
 p-c-reaktiininenproteiini,vieritutkimus	mg/l	Source	375	249
 p-c-reaktiivinenproteiini	mg/l	Extracted	30	24
 p-c-reaktiivinenproteiini	mg/l	Source	71881	13039
@@ -6777,7 +6793,7 @@ p-fxiii		Source	24	24
 p-fxiii.	%	Source	814	746
 p-fxiii.		Extracted	22	22
 p-gammagt	u/l	Source	60	43
-p-gfr-kre	ml/min/173m2	Source	23	23
+p-gfr-kre	ml/min	Source	23	23
 p-gfr-kre		Extracted	18	15
 p-gfr-kre		Source	112	55
 p-gfreepi	ml/min/173m2	Source	7583	1211
@@ -6802,16 +6818,27 @@ p-gluk,tk		Source	3391	1821
 p-gluk-0	mmol/l	Source	264	197
 p-gluk-0h	mmol/l	Source	761	548
 p-gluk-0h		Source	8	8
+p-gluk-0min	mmol/l	Extracted	19	15
+p-gluk-0min		Extracted	17457	11482
 p-gluk-1	mmol/l	Source	42	29
+p-gluk-120min	mmol/l	Extracted	22	18
+p-gluk-120min		Extracted	19838	13038
+p-gluk-180min		Extracted	13	10
 p-gluk-1h	mmol/l	Source	404	263
 p-gluk-1h		Source	155	86
 p-gluk-1t	mmol/l	Source	167	104
 p-gluk-2	mmol/l	Source	57	40
+p-gluk-240min		Extracted	6	6
 p-gluk-2h	mmol/l	Source	888	652
 p-gluk-2h		Extracted	54	47
 p-gluk-2h		Source	171	105
 p-gluk-2t	mmol/l	Source	462	316
 p-gluk-2t		Extracted	6	6
+p-gluk-300min		Extracted	7	7
+p-gluk-30min		Extracted	34	22
+p-gluk-60min	mmol/l	Extracted	13	10
+p-gluk-60min		Extracted	9049	5697
+p-gluk-90min		Extracted	12	9
 p-gluk-a2	mmol/l	Source	1643	1311
 p-gluk-a2		Extracted	267	211
 p-gluk-hoi		Extracted	26	21
@@ -6829,9 +6856,14 @@ p-gluk-sn	mmol/l	Source	1252	343
 p-gluk-vt	1	Extracted	1923	1036
 p-gluk-vt	1	Source	1455	586
 p-gluk-vt	mmol/l	Source	2048	1376
+p-gluk-vt-0min		Extracted	2452	1489
+p-gluk-vt-120min		Extracted	9	9
 p-gluk-vt/0m	mmol/l	Source	27	20
 p-gluk.	mmol/l	Source	752	269
 p-gluk.		Source	65	23
+p-gluk.-0min		Extracted	413	374
+p-gluk.-120min		Extracted	412	373
+p-gluk.-60min		Extracted	218	186
 p-gluk/120	mmol/l	Source	95	82
 p-gluk/120		Source	28	23
 p-gluk/1h	mmol/l	Source	60	48
@@ -6880,6 +6912,8 @@ p-glukoosi,laboratorio,poc	mmol/l	Source	32	27
 p-glukoosi,paikallisanalytiikka,kuivakemia	mmol/l	Source	212	193
 p-glukoosi,pikamittari		Source	6	6
 p-glukoosi,plasma	mmol/l	Source	32	18
+p-glukoosi,plasma-0min	mmol/l	Extracted	17	14
+p-glukoosi,plasma-120min	mmol/l	Extracted	26	22
 p-glukoosi,potilas	mmol/l	Source	14	14
 p-glukoosi,toimintakokeissa,1h	mmol/l	Source	202	143
 p-glukoosi,toimintakokeissa,2h	mmol/l	Source	374	290
@@ -6889,6 +6923,9 @@ p-glukoosi,vieritutkimus	mmol/l	Source	258	189
 p-glukoosi,vieritutkimus		Extracted	65	45
 p-glukoosi,vieritutkimus		Source	8	7
 p-glukoosi,vieritutkimus(cit1000)	mmol/l	Source	18	16
+p-glukoosi-0min	mmol/l	Extracted	23	22
+p-glukoosi-120min	mmol/l	Extracted	29	28
+p-glukoosi-120min		Extracted	9	9
 p-glukoosi120	mmol/l	Source	21	21
 p-glukoosi2h	mmol/l	Source	53	46
 p-glukoosipikahoitoyksiköt	mmol/l	Source	300	198
@@ -7153,6 +7190,9 @@ p-kors30m	nmol/l	Source	34	27
 p-kors60m	nmol/l	Source	26	20
 p-korsol	nmol/l	Extracted	2566	1962
 p-korsol	nmol/l	Source	56220	24177
+p-korsol-0min		Extracted	38	31
+p-korsol-30min		Extracted	32	27
+p-korsol-60min		Extracted	45	37
 p-korsol.	nmol/l	Source	102	94
 p-kortisoli	nmol/l	Source	518	426
 p-kortisoli(pi)	nmol/l	Source	16	15
@@ -8366,26 +8406,30 @@ pt-fvspido		Source	9	9
 pt-fvspiro		Extracted	289	245
 pt-galt1/2	min	Extracted	9	6
 pt-galt1/2	min	Source	175	152
-pt-gfr	ml/min/173m2	Extracted	55	43
+pt-gfr	ml/min	Extracted	39	33
+pt-gfr	ml/min/173m2	Extracted	16	16
 pt-gfr		Source	19	15
-pt-gfr-arv	ml/min/173m2	Source	1247	681
-pt-gfr-ccr	ml/min/173m2	Source	9	9
+pt-gfr-arv	ml/min	Source	1247	681
+pt-gfr-ccr	ml/min	Source	9	9
 pt-gfre	form	Source	4147	1592
-pt-gfre	ml/min/173m2	Extracted	1553808	138089
-pt-gfre	ml/min/173m2	Source	1289144	219889
+pt-gfre	ml/min	Source	8	8
+pt-gfre	ml/min/173m2	Extracted	1553807	138088
+pt-gfre	ml/min/173m2	Source	1289131	219885
 pt-gfre-3	ml/min/173m2	Source	1588	433
 pt-gfre-3		Extracted	413	318
-pt-gfre-cg	ml/min/173m2	Source	10081	4664
+pt-gfre-cg	ml/min	Source	596	505
+pt-gfre-cg	ml/min/173m2	Source	9485	4159
 pt-gfre-cg		Extracted	967	704
 pt-gfre-md	form	Source	16	15
 pt-gfre-md	ml/min/173m2	Extracted	1777	1158
-pt-gfre-md	ml/min/173m2	Source	28929	12377
+pt-gfre-md	ml/min/173m2	Source	28927	12375
 pt-gfre-md,p-krea		Extracted	11	10
 pt-gfreep	ml/min/173m2	Source	12678	2687
 pt-gfreep		Extracted	771	564
 pt-gfreepi	form	Source	17022	3023
-pt-gfreepi	ml/min/173m2	Extracted	544272	121572
-pt-gfreepi	ml/min/173m2	Source	2251812	256825
+pt-gfreepi	ml/min	Source	5568	1046
+pt-gfreepi	ml/min/173m2	Extracted	544271	121571
+pt-gfreepi	ml/min/173m2	Source	2246244	256648
 pt-gfreepinosatutkimus		Extracted	888	511
 pt-gfreepinosatutkimus		Source	166	78
 pt-gfreepio1	ml/min/173m2	Source	680	237
@@ -8400,7 +8444,7 @@ pt-gfrekre		Extracted	5167	4787
 pt-gfrekys	ml/min/173m2	Source	6944	2636
 pt-gfrekys		Extracted	921	727
 pt-gfreyhd	ml/min/173m2	Extracted	283	253
-pt-glom.filt.arviointi	ml/min/173m2	Source	9	9
+pt-glom.filt.arviointi	ml/min	Source	9	9
 pt-glomerolussuodosnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	Source	19	16
 pt-glomerolussuodosnopeus,estimoitu,ckd-epi-kaava		Source	31	17
 pt-glomerulussuodatusnopeus		Extracted	228	149
@@ -8409,7 +8453,8 @@ pt-glomerulussuodatusnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	Source	212	124
 pt-glomerulussuodosnopeus	ml/min/173m2	Extracted	43	40
 pt-glomerulussuodosnopeus		Extracted	331	255
 pt-glomerulussuodosnopeus,ckd-epi-kaava	form	Source	12	12
-pt-glomerulussuodosnopeus,ckd-epi-kaava	ml/min/173m2	Source	37931	6941
+pt-glomerulussuodosnopeus,ckd-epi-kaava	ml/min	Source	52	26
+pt-glomerulussuodosnopeus,ckd-epi-kaava	ml/min/173m2	Source	37879	6928
 pt-glomerulussuodosnopeus,estimoitu	ml/min/173m2	Extracted	2778	2074
 pt-glomerulussuodosnopeus,estimoitu	ml/min/173m2	Source	147258	32371
 pt-glomerulussuodosnopeus,estimoitu,ckd-ep	ml/min/173m2	Source	1487	1035
@@ -8438,8 +8483,9 @@ pt-glomerulussuodosnopeus,estimoitukystatiinic:stä	ml/min/173m2	Source	129	94
 pt-glomerulussuodosnopeus,pt-gfreepiestimoitu,ckd-epi-kaava	ml/min/173m2	Extracted	162	115
 pt-glomerulussuodosnopeus,pt-gfreepiestimoitu,ckd-epi-kaava	ml/min/173m2	Source	8824	4326
 pt-glomerulussuodusnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	Source	15418	4817
-pt-glomerulustensuodatusnopeudenmittau	ml/min/173m2	Source	57	46
-pt-glomerulustensuodatusnopeudenmittaus	ml/min/173m2	Source	254	189
+pt-glomerulustensuodatusnopeudenmittau	ml/min	Source	57	46
+pt-glomerulustensuodatusnopeudenmittaus	ml/min	Source	20	20
+pt-glomerulustensuodatusnopeudenmittaus	ml/min/173m2	Source	234	179
 pt-glomerulustensuodatusnopeus	ml/min/173m2	Source	32	27
 pt-glomerulustensuodatusnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	Source	54186	18482
 pt-glomerulustensuodatusnopeus,estimoitu,mdrd-kaava	ml/min/173m2	Source	39	27
@@ -8502,7 +8548,7 @@ pt-ikä(dd)	v	Source	27	25
 pt-kalsium,ionisoitunut	mmol/l	Source	978	590
 pt-kalsiumionisoitunutph7.4	mmol/l	Source	976	589
 pt-kelia-m,s-iga		Extracted	20	19
-pt-krea-cl	ml/min/173m2	Source	28	24
+pt-krea-cl	ml/min	Source	28	24
 pt-krea-cl	ml/s	Source	57	31
 pt-krea-cl	ml/s/173	Source	185	142
 pt-krea-cl	ml/s/173m2	Extracted	8	8
@@ -10629,6 +10675,9 @@ s-koriongonadotropiini-b-alayksikkö,vapaaxmom,down-seulassa	mom	Source	526	503
 s-kors/r	nmol/l	Source	1204	1030
 s-korsol	nmol/l	Extracted	1503	1243
 s-korsol	nmol/l	Source	47515	21412
+s-korsol-0min		Extracted	22	20
+s-korsol-30min		Extracted	20	18
+s-korsol-60min		Extracted	19	19
 s-kortisoli	nmol/l	Source	821	367
 s-kortisoli(ko)	nmol/l	Source	19	17
 s-kortisoli,toimintakokeissa0h	nmol/l	Source	13	13
@@ -13017,10 +13066,11 @@ u-eryt	u	Source	33	29
 u-eryt	u/field	Source	3747	1991
 u-eryt,tk		Extracted	80	74
 u-eryt-0		Source	13	12
-u-eryt-o	estimate	Extracted	100989	42506
-u-eryt-o	estimate	QCOut	1361	879
-u-eryt-o	estimate	Source	112328	40742
+u-eryt-o	estimate	Source	106128	39070
 u-eryt-o	form	Source	706	477
+u-eryt-o		Extracted	100989	42506
+u-eryt-o		QCOut	1361	879
+u-eryt-o		Source	6200	1956
 u-eryt-ov		Extracted	20	13
 u-eryt-pi		Extracted	139	108
 u-eryt-pika		Extracted	63	54
@@ -13081,9 +13131,8 @@ u-happamuusaste,vieritestihoitoyksikössä		Extracted	101	89
 u-happamuusaste,vieritestihoitoyksikössä		Source	418	310
 u-hb		Source	8	8
 u-hb-dec		Source	152	150
-u-hb-o	form	Source	66	49
-u-hb-o		Extracted	3525	2527
-u-hb-o		Source	277	195
+u-hb-o	form	Extracted	3528	2528
+u-hb-o	form	Source	343	244
 u-hb-o.		Source	10	10
 u-hcg	iu/l	Extracted	61	59
 u-hcg	iu/l	Source	39	36
@@ -13207,11 +13256,11 @@ u-keto,tk		Extracted	97	93
 u-keto-0		Extracted	48	41
 u-keto-0		Source	12	12
 u-keto-de		Source	153	150
-u-keto-o	estimate	Source	136999	44068
+u-keto-o	estimate	Extracted	57159	24545
+u-keto-o	estimate	QCOut	230	195
+u-keto-o	estimate	Source	142325	45421
 u-keto-o	form	Source	971	613
-u-keto-o	l	Extracted	57159	24545
-u-keto-o	l	QCOut	230	195
-u-keto-o	l	Source	11968	3156
+u-keto-o	l	Source	6642	1502
 u-keto-o.		Source	10	10
 u-keto-ov		Extracted	8	8
 u-keto-pi		Extracted	55	47
@@ -13263,11 +13312,12 @@ u-leuk-0		Source	67	58
 u-leuk-bv	e6/l	Extracted	1442	845
 u-leuk-bv	e6/l	Source	17864	5620
 u-leuk-de		Source	152	150
-u-leuk-o	estimate	Extracted	101619	41356
-u-leuk-o	estimate	QCOut	4160	1593
-u-leuk-o	estimate	Source	114672	41870
+u-leuk-o	estimate	Source	105479	39285
 u-leuk-o	form	Source	897	608
 u-leuk-o	u/field	Source	53	48
+u-leuk-o		Extracted	101619	41356
+u-leuk-o		QCOut	4160	1593
+u-leuk-o		Source	9193	2936
 u-leuk-o.		Source	10	10
 u-leuk-ov		Extracted	20	16
 u-leuk-pik		Extracted	154	115
@@ -13446,17 +13496,18 @@ u-pienetepiteelisolut,uf5000	e6/l	Source	11	10
 u-pikre		Source	18	10
 u-prokre	g/mol	Source	1074	237
 u-prokre	mg/mmol	Source	2295	652
-u-prot	g/l	Extracted	2154	1358
-u-prot	g/l	QCOut	40	37
-u-prot	g/l	Source	13564	3592
-u-prot	mg/l	Extracted	226	184
-u-prot	mg/l	Source	16007	4041
+u-prot	g/l	Source	13021	3441
+u-prot	mg/l	Extracted	2378	1538
+u-prot	mg/l	QCOut	44	37
+u-prot	mg/l	Source	16550	4222
 u-prot,tk		Extracted	77	72
 u-prot-0		Extracted	9	9
 u-prot-0		Source	42	39
 u-prot-de		Source	155	152
-u-prot-o	form	Extracted	24381	10956
-u-prot-o	form	Source	10590	2883
+u-prot-o	form	Source	936	575
+u-prot-o		Extracted	23091	10678
+u-prot-o		QCOut	1290	569
+u-prot-o		Source	9654	2662
 u-prot-o.		Source	10	10
 u-prot-ov		Extracted	16	14
 u-prot-pi		Extracted	102	82
