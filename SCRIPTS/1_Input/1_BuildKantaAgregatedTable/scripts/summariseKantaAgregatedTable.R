@@ -24,7 +24,7 @@ kantaAgregatedTable <- readr::read_tsv(
     TEST_NAME = readr::col_character(),
     MEASUREMENT_UNIT = readr::col_character(),
     n = readr::col_double(),
-    unit_source_injection_correction_na_p = readr::col_character(),
+    unit_source_extracted_injection_na_p = readr::col_character(),
     reference_range = readr::col_character(),
     test_outcome = readr::col_character(),
     value_missing_p = readr::col_double(),
@@ -45,7 +45,7 @@ ParallelLogger::logInfo("Read ", nrow(kantaAgregatedTable), " rows from ", kanta
 pairs <- kantaAgregatedTable |>
   dplyr::distinct(
     TEST_NAME, MEASUREMENT_UNIT, n, value_missing_p,
-    unit_source_injection_correction_na_p, reference_range, test_outcome,
+    unit_source_extracted_injection_na_p, reference_range, test_outcome,
     value_source_extracted_qcout_na_p
   )
 
@@ -137,7 +137,7 @@ sourceTable <- function(pctColumn, labels) {
 }
 
 unitSourceTable <- sourceTable(
-  "unit_source_injection_correction_na_p", c("Source", "PrimaryInjection", "SecondaryCorrection", "na")
+  "unit_source_extracted_injection_na_p", c("Source", "Extracted", "PrimaryInjection", "na")
 )
 valueSourceTable <- sourceTable(
   "value_source_extracted_qcout_na_p", c("Source", "Extracted", "QCOut", "na")
@@ -217,7 +217,7 @@ md <- c(
   "# Units",
   "",
   paste0(
-    "Where the unit of the records came from (`unit_source_injection_correction_na_p`). ",
+    "Where the unit of the records came from (`unit_source_extracted_injection_na_p`). ",
     "A pair counts in a source when some of its records come from it, so `% rows` does not add up to 100%. ",
     "`n records` is approximate (shares are rounded)."
   ),

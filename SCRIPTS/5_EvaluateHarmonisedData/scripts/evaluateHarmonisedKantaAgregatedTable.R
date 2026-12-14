@@ -50,7 +50,7 @@ harmonised <- readr::read_tsv(
     UNIT = readr::col_character(),
     n = readr::col_double(),
     n_subjects = readr::col_double(),
-    unit_source_injection_correction_na_p = readr::col_character(),
+    unit_source_extracted_injection_na_p = readr::col_character(),
     reference_range = readr::col_character(),
     test_outcome = readr::col_character(),
     value_missing_p = readr::col_double(),
