@@ -33,11 +33,10 @@ In `DATA/1_Input/1_BuildKantaAgregatedTable/`:
   - `n` — total records of the pair, repeated on every decile row.
   - `n_subjects` — subjects of the pair (`summaryTest.tsv`), repeated on every decile row.
   - `unit_source_extracted_injection_na_p` — `[source%,extracted%,injection%,na%]`.
-  - `reference_range` — the reference range of each demographic bin,
-    `<bin>[low,high]`, joined with `;` and sorted by bin (e.g.
-    `AF[0,1.09];AM[0,1.09]`). Bins are abbreviated: `Adult-Female` AF,
-    `Adult-Male` AM, `Minor-Female` MF, `Minor-Male` MM. An unknown bound is left
-    empty (`[,21]`); empty when the pair has no reference range.
+  - `reference_range_AF`, `reference_range_AM`, `reference_range_MF`, `reference_range_MM` — the
+    reference range of each demographic bin, one column per bin, as `[low,high]` (e.g. `[0,1.09]`). Bins
+    are abbreviated: `Adult-Female` AF, `Adult-Male` AM, `Minor-Female` MF, `Minor-Male` MM. An unknown
+    bound is left empty (`[,21]`); the column is empty when the pair has no reference range in the bin.
   - `test_outcome` — the number of records of each test outcome, `<outcome>[n]`, joined with `;` in the
     order `N`, `A`, `AA`, `L`, `LL`, `H`, `HH`, `POS`, `NEG`, `IND`, `I` and then any other outcome
     alphabetically (e.g. `N[94];A[37]`); empty when the pair has no test outcome.
@@ -59,7 +58,7 @@ In `DATA/1_Input/1_BuildKantaAgregatedTable/`:
     `PrimaryInjection`, and an empty source for the rest).
   - `# Values` — one row per value source (`Source`, `Extracted`, `QCOut`, and an empty source for the rest).
   - `# Reference Ranges` — one row per combination of bins (`AF`, `AM`, `MF`,
-    `MM`) present in `reference_range`; the row with no bin has no range.
+    `MM`) with a range (a non-empty `reference_range_<bin>`); the row with no bin has no range.
   - `# Test Outcomes` — one row per combination of the outcomes present in `test_outcome`, one column
     per outcome; the row with no outcome has no test outcome.
 
@@ -94,7 +93,7 @@ any test is an ERROR.
    from a table reads 100% `na`.
 4. Percentages are `100 * records / n`, rounded to 2 decimals without trailing
    zeros.
-5. Collapses `summaryReference.tsv` to one `reference_range` string per pair
+5. Widens `summaryReference.tsv` to one `reference_range_<bin>` column per demographic bin
    (bounds rounded like the percentages), and `summaryOutcomes.tsv` to one `test_outcome` string per
    pair.
 6. Left-joins the long `summaryValues.tsv` deciles. Pairs with no deciles keep

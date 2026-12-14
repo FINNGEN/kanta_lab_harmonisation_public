@@ -77,13 +77,16 @@ In `DATA/7_BuildDashboard/`:
       `TestCode[Unit]` (`TEST_NAME[UNIT]`, the unit after the fix; `TEST_NAME[MEASUREMENT_UNIT]` for a
       `MISSING` pair, which has no `UNIT`), `N records`, bars with the share of records by unit source and
       by value source (hover a bar for a small table with `pRecords` and the approximate `nRecords`), the
-      deciles of the measurement value and the `reference_range` (one demographic bin per line, e.g.
-      `AF[117,155]`).
+      deciles of the measurement value and the reference range (`reference_range_<bin>`, one demographic
+      bin per line, e.g. `AF[117,155]`).
     - The value unit harmonisation (the conversion factor, and below it the harmonised unit only when
       `HARMONISED_UNIT` is not the `UNIT`), the harmonised deciles with the deciles of the reference below
       them (followed by the number of pairs they come from, e.g. `(36)`), `KS` with `KS_mlp` in brackets
       (green under 0.5, yellow up to 0.8, red above) and `log10_D5` below it, in one column (the filter and
-      the sort of the column are those of `KS`).
+      the sort of the column are those of `KS`), then `Reference range harmonised`
+      (`reference_range_harmonised_<bin>`) and `Reference range group` (`reference_range_group_<bin>`,
+      followed by the number of pairs it comes from, `reference_range_group_n_<bin>`, e.g.
+      `AF[117,155](8)`), one demographic bin per line.
     - Grey: the warning messages and the Change Log (the commits that changed the pair, from
       `TestCodeUnitChanges.tsv`, each a link to the commit on GitHub, and `#<issue>` a link to the issue).
 

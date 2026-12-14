@@ -26,7 +26,8 @@ In `DATA/5_EvaluateHarmonisedData/`:
   `MEASUREMENT_UNIT`), `unit_fix_reasoning`, `ignore_mapping_reason`, `concept_id`, the concept columns
   (`concept_code`, `concept_name`, `vocabulary_id`, `is_panel`, `has_component`, `has_property`), the LOINC
   Groups, `HARMONISED_UNIT`, `CONVERSION` and `mapping_warning_messages`. The new column
-  `decile_value_harmonised` sits right after `decile_value`. A pair that is not in the harmonisation table
+  `decile_value_harmonised` sits right after `decile_value`, followed by `reference_range_harmonised_AF`,
+  `_AM`, `_MF`, `_MM`. A pair that is not in the harmonisation table
   keeps its rows with `mapping_status` `MISSING` and the other harmonisation columns empty.
 - The rows are sorted by `n` from largest to smallest (then `TEST_NAME`, `MEASUREMENT_UNIT` and
   `decile`, so the rows of a pair stay together).
@@ -40,6 +41,12 @@ In `DATA/5_EvaluateHarmonisedData/`:
     empty if the pair has no complete deciles).
   - `reference_decile_value_harmonised` — the deciles of the reference (see Action), in the
     same text format, right after `decile_value_harmonised`; empty if the pair is not tested.
+  - `reference_range_harmonised_AF`, `_AM`, `_MF`, `_MM` — the reference range of each demographic bin
+    (`reference_range_<bin>` of the input) with the `CONVERSION` applied to both bounds, `[low,high]` with
+    3 significant digits (an unknown bound left empty); empty without a `CONVERSION` or a range in the bin.
+  - `reference_range_group_AF`, `_AM`, `_MF`, `_MM` — the reference range of the reference of the pair
+    for each bin (see Action), in the same format, and `reference_range_group_n_AF`, `_AM`, `_MF`, `_MM`
+    the number of pairs of the reference with a range in that bin; empty if the pair is not tested.
   - `harmonisation_values_status` — second column, right after `mapping_status`: the row of the Harmonised
     Values table of the dashboard the pair falls in, the first that applies: `AGREE` (KS under 0.5),
     `WARNING` (0.5 to 0.8), `DISAGREE` (over 0.8), `Error: values with missing units` (no `UNIT` and no `CONVERSION`: a pair of a property whose values have no unit, e.g. pH, is converted with no `UNIT`, see `4_BuildHarmonisationTable`), `Not compared: only one pair per group`, `No value: value ignored, is qualitative or
@@ -78,6 +85,8 @@ In `DATA/5_EvaluateHarmonisedData/`:
    formula in `X` (e.g. `0.703*X+0`) is evaluated with `X` the value. Only numbers, `X` and `+ - * / ( )`
    are evaluated. Without a `CONVERSION`, or without a `decile_value`, it is empty. The log counts the
    decile values harmonised and those left without a `CONVERSION`.
+3. Sets `reference_range_harmonised_<bin>` to `reference_range_<bin>` with the same `CONVERSION` applied
+   to the low and the high bound.
 
 A pair is joined on the unit as it arrives, `MEASUREMENT_UNIT`, not on the fixed `UNIT`; a Kanta pair whose
 unit was already fixed upstream is not in the table by that key.
@@ -105,7 +114,11 @@ The evaluation reads `harmonisedKantaAgregatedTable.tsv`, written by the first s
    agree with itself. Only the approved pairs are tested, each against the other approved
    pairs; a pair that is not `APPROVED` (`NOT-APPROVED`, `ERROR:<reason>`, `IGNORE`, `MISSING`) is not
    tested. For each decile the reference is the
-   median of the harmonised deciles of those pairs, weighted by `sqrt(n values)`.
+   median of the harmonised deciles of those pairs, weighted by `sqrt(n values)`. The reference range
+   of each demographic bin (`reference_range_group_<bin>`) is, for the low and for the high bound, the
+   median of the harmonised bounds of the same pairs, with the same weights, over the pairs that have
+   a range in the bin (`reference_range_group_n_<bin>` of them); an unknown bound is left out. It is
+   shown, not tested.
 3. `KS`: each set of deciles is a step CDF (at a value, the highest decile level at or
    below it; 0 below the lowest decile). `KS` is the largest gap between the CDFs over
    the decile values of both, as in the earlier `labDataSummary.R`. As the levels stop
