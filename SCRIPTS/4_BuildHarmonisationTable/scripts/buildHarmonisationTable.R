@@ -17,6 +17,7 @@ unitHarmonisationFile <- args[3]
 targetTableFile <- args[4]
 unitOverwriteFile <- args[5]
 outDir <- args[6]
+settingsFile <- args[7]
 
 # The properties whose values have no unit, with their target unit: pH, INR, specific gravity. A pair of a
 # concept with one of these that arrives with no UNIT is converted x1 to the target unit. (Not every
@@ -36,6 +37,7 @@ ParallelLogger::logInfo("  unitHarmonisationFile = ", unitHarmonisationFile)
 ParallelLogger::logInfo("  targetTableFile = ", targetTableFile)
 ParallelLogger::logInfo("  unitOverwriteFile = ", unitOverwriteFile)
 ParallelLogger::logInfo("  outDir = ", outDir)
+ParallelLogger::logInfo("  settingsFile = ", settingsFile)
 ParallelLogger::logInfo(
   "  noUnitTargets = ", paste0(noUnitTargets$has_property, " [", noUnitTargets$HARMONISED_UNIT, "]", collapse = ", ")
 )
@@ -48,6 +50,12 @@ mapping <- readTable(mappingFile, tableSpecs$mapping)
 unitHarmonisation <- readTable(unitHarmonisationFile, tableSpecs$unitHarmonisation)
 targetTable <- readTable(targetTableFile, tableSpecs$targetTable)
 unitOverwrite <- readTable(unitOverwriteFile, tableSpecs$unitOverwrite)
+# The specimen of each TEST_NAME prefix: the has_system values its concepts can have (DATA/settings.yaml).
+specimenSystems <- yaml::read_yaml(settingsFile)[["4_BuildHarmonisationTable"]][["specimen_systems"]]
+if (!is.list(specimenSystems) || length(specimenSystems) == 0) {
+  stop("4_BuildHarmonisationTable: specimen_systems is missing in ", settingsFile)
+}
+ParallelLogger::logInfo("  specimen_systems for the prefixes ", paste(names(specimenSystems), collapse = ", "))
 
 #
 # --- Action -------------------------------------------------------------
@@ -152,6 +160,13 @@ isNoUnitTarget <- is.na(result$UNIT) & is.na(result$CONVERSION) &
     paste(noUnitTargets$has_property, noUnitTargets$HARMONISED_UNIT, sep = "\r")
 result$CONVERSION[isNoUnitTarget] <- "1"
 ParallelLogger::logInfo(sum(isNoUnitTarget), " pairs with no UNIT of a property with no unit are converted x1")
+
+# The specimen of each pair, for the specimen warning (5): the prefix of its TEST_NAME (the letters before
+# the first "-", in lower case) and the has_system of its concept.
+pairSpecimen <- result |>
+  dplyr::filter(is.na(ignore_mapping_reason), !is.na(concept_code)) |>
+  dplyr::distinct(TEST_NAME, UNIT, concept_id, has_system) |>
+  dplyr::mutate(prefix = tolower(stringr::str_match(TEST_NAME, "^([[:alpha:]]+)-")[, 2]))
 
 result <- result |>
   dplyr::select(
@@ -329,6 +344,34 @@ ParallelLogger::logWarn(
   nrow(loincGroupUnitMismatch), " TEST_NAME + UNIT in a LOINC Group with mixed units (", sum(loincGroupUnitMismatch$ignore), " ignored)"
 )
 
+# testname_specimen_mismatch_warning.tsv, one row per TEST_NAME + UNIT: the prefix of the TEST_NAME gives a
+# specimen (specimen_systems of DATA/settings.yaml, e.g. b- blood, p- plasma, u- urine) and the has_system of
+# the concept is not one of its systems, e.g. b-k mapped to a "Serum or Plasma" concept. A pair whose prefix is
+# not listed, or whose concept has no has_system (empty, XXX or ^Patient), is not checked. Ignored rows, and
+# concepts that are not in the target table, are not checked.
+noSystem <- c("XXX", "^Patient")
+specimenChecked <- pairSpecimen |>
+  dplyr::filter(prefix %in% names(specimenSystems), !is.na(has_system), !(has_system %in% noSystem))
+ParallelLogger::logInfo(
+  nrow(specimenChecked), " of ", nrow(pairSpecimen), " mapped TEST_NAME + UNIT checked for their specimen (",
+  sum(!(pairSpecimen$prefix %in% names(specimenSystems))), " with a prefix that is not listed, ",
+  sum(pairSpecimen$prefix %in% names(specimenSystems) & (is.na(pairSpecimen$has_system) | pairSpecimen$has_system %in% noSystem)),
+  " with no has_system)"
+)
+specimenMismatchFile <- file.path(outDir, "testname_specimen_mismatch_warning.tsv")
+specimenMismatch <- specimenChecked |>
+  dplyr::filter(!purrr::map2_lgl(prefix, has_system, \(p, s) s %in% unlist(specimenSystems[[p]]))) |>
+  dplyr::distinct(TEST_NAME, UNIT, prefix, concept_id, has_system) |>
+  dplyr::transmute(
+    TEST_NAME, UNIT,
+    message = paste0(
+      "the prefix '", prefix, "-' of the TEST_NAME is not a specimen of concept_id ", concept_id,
+      " (has_system '", has_system, "'); its systems are ", paste0("'", vapply(prefix, \(p) paste(unlist(specimenSystems[[p]]), collapse = "', '"), character(1)), "'")
+    )
+  ) |>
+  syncWarnings(specimenMismatchFile, tableSpecs$specimenMismatchWarning, c("TEST_NAME", "UNIT"))
+ParallelLogger::logWarn(nrow(specimenMismatch), " TEST_NAME + UNIT with a specimen mismatch (", sum(specimenMismatch$ignore), " ignored)")
+
 # 6. mapping_status, the first column, replaces APPROVED:
 #    IGNORE if there is an ignore_mapping_reason; ERROR:<reason> if the mapping is APPROVED and
 #    has an error; APPROVED if it is APPROVED; NOT-APPROVED otherwise. The reason is the first
@@ -339,10 +382,11 @@ ParallelLogger::logWarn(
 #    - MissingConversion: a context unit missing warning not marked `ignore` (the pair has a UNIT
 #      and the concept a target unit, but there is no CONVERSION; a pair with no UNIT is not
 #      converted, so it is no error);
-#    - LoincGroupUnitsMissmatch: a LOINC Group unit mismatch warning not marked `ignore`.
+#    - LoincGroupUnitsMissmatch: a LOINC Group unit mismatch warning not marked `ignore`;
+#    - SpecimenMismatch: a specimen mismatch warning not marked `ignore`.
 #    mapping_warning_messages, the last column, has every message of the warning tables that
 #    joins to the row (ignored or not), each starting with its type (WrongProperty:,
-#    SharedProperty:, MissingConversion:, LoincGroupUnitsMismatch:), separated by " | ".
+#    SharedProperty:, MissingConversion:, LoincGroupUnitsMismatch:, SpecimenMismatch:), separated by " | ".
 result <- result |>
   dplyr::left_join(
     propertyMismatch |>
@@ -364,16 +408,22 @@ result <- result |>
       dplyr::transmute(TEST_NAME, UNIT, groupMismatch = paste0("LoincGroupUnitsMismatch: ", message), groupMismatchIgnore = ignore),
     by = c("TEST_NAME", "UNIT"), relationship = "many-to-one"
   ) |>
+  dplyr::left_join(
+    specimenMismatch |>
+      dplyr::transmute(TEST_NAME, UNIT, specimen = paste0("SpecimenMismatch: ", message), specimenIgnore = ignore),
+    by = c("TEST_NAME", "UNIT"), relationship = "many-to-one"
+  ) |>
   dplyr::mutate(
     errorReason = dplyr::case_when(
       is.na(concept_code) ~ "MissingConceptId",
       !is.na(mismatch) & !mismatchIgnore ~ "PropertyUnitMismatch",
       !is.na(shared) & !sharedIgnore ~ "SharedProperty",
       !is.na(conversionMissing) & !conversionMissingIgnore ~ "MissingConversion",
-      !is.na(groupMismatch) & !groupMismatchIgnore ~ "LoincGroupUnitsMissmatch"
+      !is.na(groupMismatch) & !groupMismatchIgnore ~ "LoincGroupUnitsMissmatch",
+      !is.na(specimen) & !specimenIgnore ~ "SpecimenMismatch"
     ),
     mapping_warning_messages = purrr::pmap_chr(
-      list(mismatch, shared, conversionMissing, groupMismatch),
+      list(mismatch, shared, conversionMissing, groupMismatch, specimen),
       function(...) { m <- c(...); m <- m[!is.na(m)]; if (length(m) == 0) NA_character_ else paste(m, collapse = " | ") }
     ),
     mapping_status = dplyr::case_when(
@@ -384,7 +434,7 @@ result <- result |>
     )
   ) |>
   dplyr::select(-APPROVED, -mismatch, -mismatchIgnore, -shared, -sharedIgnore, -conversionMissing, -conversionMissingIgnore,
-    -groupMismatch, -groupMismatchIgnore, -errorReason) |>
+    -groupMismatch, -groupMismatchIgnore, -specimen, -specimenIgnore, -errorReason) |>
   dplyr::relocate(mapping_status) |>
   dplyr::relocate(mapping_warning_messages, .after = dplyr::last_col())
 ParallelLogger::logInfo(

@@ -55,8 +55,9 @@ KANTA_FILE="$DATA_DIR/1_Input/1_BuildKantaAgregatedTable/kantaAgregatedTable.tsv
 UNIT_HARMONISATION_FILE="$DATA_DIR/2_Harmonisation/unitHarmonisation.tsv"
 TARGET_TABLE_FILE="$DATA_DIR/3_Target/4_BuildTargetTable/targetTable.tsv"
 UNIT_OVERWRITE_FILE="$DATA_DIR/2_Harmonisation/harmonisedUnitOverwrite.tsv"
+SETTINGS_FILE="$DATA_DIR/settings.yaml"
 
-for f in "$UNIT_FIX_FILE" "$MAPPING_FILE" "$UNIT_HARMONISATION_FILE" "$TARGET_TABLE_FILE" "$UNIT_OVERWRITE_FILE" "$KANTA_FILE"; do
+for f in "$UNIT_FIX_FILE" "$MAPPING_FILE" "$UNIT_HARMONISATION_FILE" "$TARGET_TABLE_FILE" "$UNIT_OVERWRITE_FILE" "$KANTA_FILE" "$SETTINGS_FILE"; do
   if [[ ! -f "$f" ]]; then
     echo "Missing input file: $f" >&2
     exit 1
@@ -75,7 +76,7 @@ Rscript "$STEP_DIR/scripts/validateHarmonisationTable.R" \
   "$UNIT_FIX_FILE" "$MAPPING_FILE" "$UNIT_HARMONISATION_FILE" "$TARGET_TABLE_FILE" "$UNIT_OVERWRITE_FILE" "$KANTA_FILE" "$OUTDIR"
 
 Rscript "$STEP_DIR/scripts/buildHarmonisationTable.R" \
-  "$UNIT_FIX_FILE" "$MAPPING_FILE" "$UNIT_HARMONISATION_FILE" "$TARGET_TABLE_FILE" "$UNIT_OVERWRITE_FILE" "$OUTDIR"
+  "$UNIT_FIX_FILE" "$MAPPING_FILE" "$UNIT_HARMONISATION_FILE" "$TARGET_TABLE_FILE" "$UNIT_OVERWRITE_FILE" "$OUTDIR" "$SETTINGS_FILE"
 
 #
 # --- Output -------------------------------------------------------------
@@ -85,4 +86,5 @@ echo "Wrote $OUTDIR/testname_unit_property_missmatch_warning.tsv"
 echo "Wrote $OUTDIR/testname_property_shared_warning.tsv"
 echo "Wrote $OUTDIR/test_unit_context_unit_missing_warning.tsv"
 echo "Wrote $OUTDIR/test_unit_loinc_group_unit_mismatch_warning.tsv"
+echo "Wrote $OUTDIR/testname_specimen_mismatch_warning.tsv"
 echo "Wrote $OUTDIR/harmonisationTable.validation.md"

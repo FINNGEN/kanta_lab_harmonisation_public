@@ -127,13 +127,13 @@ table.data .sub { color: var(--muted); }
 
     <h2>Harmonised test+unit</h2>
     <div class="card">__EVENTS_TABLE__</div>
-    <p class="note">A pair is a <code>TEST_NAME</code> + <code>MEASUREMENT_UNIT</code>. Status is the <code>mapping_status</code> of its mapping; MISSING is a pair that is not in the harmonisation table, and ERROR counts every <code>ERROR:&lt;reason&gt;</code>. Warnings are the messages of the four warning tables of step 4 (a pair has at most one of each): the number not marked <code>ignore</code>, and in brackets the total.</p>
+    <p class="note">A pair is a <code>TEST_NAME</code> + <code>MEASUREMENT_UNIT</code>. Status is the <code>mapping_status</code> of its mapping; MISSING is a pair that is not in the harmonisation table, and ERROR counts every <code>ERROR:&lt;reason&gt;</code>. Warnings are the messages of the five warning tables of step 4 (a pair has at most one of each): the number not marked <code>ignore</code>, and in brackets the total.</p>
 
     __ERRORS_TABLE__
 
     <h2>Harmonised Values</h2>
     <div class="card">__VALUES_TABLE__</div>
-    <p class="note">The harmonised deciles of a pair are compared with a reference: the median, decile by decile, of the other approved pairs in the same LOINC Group, or of the other approved pairs with the same concept when the concept is in no LOINC Group (the pair is never part of its own reference). KS is the Kolmogorov-Smirnov distance between the two sets of deciles, from 0 (same) to 0.9 (no overlap). The range match is the share of the records of the pair with a reference range whose harmonised range sits on a typical range of the same reference; a failed range test makes the pair a WARNING, unless it is marked ignore in range_test_warning.tsv. Warnings(total) counts the rows of ks_test_warning.tsv and range_test_warning.tsv, the not ignored ones first.</p>
+    <p class="note">The harmonised deciles of a pair are compared with a reference: the median, decile by decile, of the other approved pairs in the same LOINC Group, or of the other approved pairs with the same concept when the concept is in no LOINC Group (the pair is never part of its own reference). KS is the Kolmogorov-Smirnov distance between the two sets of deciles, from 0 (same) to 0.9 (no overlap); log10 D5 is the log10 ratio of the medians of the pair and the reference, a WARNING from |log10 D5| &ge; 0.3 (a factor 2) when both are above 0. The range match is the share of the records of the pair with a reference range whose harmonised range of each bin is near the reference range of the same bin (on the high limit, else the low one); a failed range test makes the pair a WARNING, unless it is marked ignore in range_test_warning.tsv. Warnings(total) counts the rows of ks_test_warning.tsv and range_test_warning.tsv, the not ignored ones first.</p>
 
     <h2>Status per volume</h2>
     <div class="card">__VOLUME_PLOT__</div>
@@ -151,7 +151,7 @@ table.data .sub { color: var(--muted); }
       <button id="clear">Clear filters</button>
     </div>
     <div class="tablewrap"><table class="data" id="grid"><thead></thead><tbody></tbody></table></div>
-    <p class="note">Click a header to sort. Filters: text matches anywhere (case insensitive), <code>|</code> separates alternatives (<code>-neut|-mono</code>), <code>/.../</code> is a regular expression (<code>/^(-neut|-mono)\[/</code>); numeric columns take <code>&gt;0.5</code>, <code>&lt;=2</code>, <code>=0.3</code> or a range <code>0.2..0.5</code>. The bars are the share of records by source: blue Source, orange Extracted, red QCOut (value) or PrimaryInjection (unit), grey missing; hover a bar for the percentages and the (approximate) number of records. The reference range is one line per demographic bin, e.g. AF[117,155]. Under the harmonised deciles are the deciles of the reference, followed by the number of pairs they come from, e.g. (36). The harmonised reference range is the range converted like the values; the reference range of the group is, for each bin, the median of the low and of the high bounds of the reference pairs that have a range in that bin, followed by how many they are, e.g. AF[3.3,5.6](7). Range match is the share of the records of the pair with a reference range whose harmonised range is within the margin (range_match_margin of settings.yaml) of a typical range of the reference (green from the pass share on, red under it), with those records below it; it is only computed with enough records with a range. The reference of a pair is one of the LOINC Groups of its concept (the first with enough approved pairs); In reference = yes marks the pairs that make up the references. The harmonised unit is shown only when it is not the unit of the test.</p>
+    <p class="note">Click a header to sort. Filters: text matches anywhere (case insensitive), <code>|</code> separates alternatives (<code>-neut|-mono</code>), <code>/.../</code> is a regular expression (<code>/^(-neut|-mono)\[/</code>); numeric columns take <code>&gt;0.5</code>, <code>&lt;=2</code>, <code>=0.3</code> or a range <code>0.2..0.5</code>. The bars are the share of records by source: blue Source, orange Extracted, red QCOut (value) or PrimaryInjection (unit), grey missing; hover a bar for the percentages and the (approximate) number of records. The reference range is one line per demographic bin, e.g. AF[117,155]. Under the harmonised deciles are the deciles of the reference, followed by the number of pairs they come from, e.g. (36). The harmonised reference range is the range converted like the values; the reference range of the group is, for each bin, the median of the low and of the high bounds of the reference pairs that have a range in that bin, followed by how many they are, e.g. AF[3.3,5.6](7). Range match is the share of the records of the pair with a reference range whose harmonised range of each bin is within the margin (range_match_margin of settings.yaml) of the reference range of the same bin (on the high limit, else the low one) (green from the pass share on, red under it), with those records below it; it is only computed with enough records with a range. The reference of a pair is one of the LOINC Groups of its concept (the first with enough approved pairs); In reference = yes marks the pairs that make up the references. The harmonised unit is shown only when it is not the unit of the test.</p>
   </section>
 </main>
 
@@ -339,11 +339,12 @@ table.data .sub { color: var(--muted); }
       case "num":
         return '<td class="num">' + (v == null ? "" : (c.plain ? v : v.toLocaleString("en-US"))) + "</td>";
       case "ks":
-        var d5 = D.log10_d5[i] == null ? "" : '<div class="sub">' + D.log10_d5[i] + "</div>";
+        // log10_D5 below the KS, highlighted when the median is shifted (a WARNING)
+        var d5 = D.log10_d5[i] == null ? "" : '<div class="sub">' + (D.d5_warn[i] ? '<span class="ks warn">' + D.log10_d5[i] + "</span>" : D.log10_d5[i]) + "</div>";
         if (v == null && D.no_unit[i]) return '<td><span class="ks none">no unit</span>' + d5 + "</td>";
         return "<td>" + (v == null ? "" : '<span class="ks ' + ksClass(v) + '">' + v + " <small>(" + D.ks_mlp[i] + ")</small></span>") + d5 + "</td>";
       case "range":
-        // the share of the pair's records with a range that sit on a typical range of the reference, and below
+        // the share of the records of the compared bins whose range is near the reference range of the bin, and below
         // it the records with a range; green from CFG.rangePass on, red under it
         var nr = D.range_n[i] == null ? "" : '<div class="sub">' + D.range_n[i].toLocaleString("en-US") + "</div>";
         return "<td>" + (v == null ? "" : '<span class="ks ' + (v >= CFG.rangePass ? "agree" : "dis") + '">' + v + "</span>") + nr + "</td>";

@@ -52,6 +52,9 @@ tableSpecs <- list(
   ),
   loincGroupUnitMismatchWarning = readr::cols(
     TEST_NAME = chr(), UNIT = chr(), message = chr(), ignore = lgl()
+  ),
+  specimenMismatchWarning = readr::cols(
+    TEST_NAME = chr(), UNIT = chr(), message = chr(), ignore = lgl()
   )
 )
 

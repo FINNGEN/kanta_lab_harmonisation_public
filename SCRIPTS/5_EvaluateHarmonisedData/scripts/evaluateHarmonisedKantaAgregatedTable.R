@@ -27,13 +27,13 @@ minSubjects <- readSetting(settingsFile, "1_Input", "n_subjects_no_value_thresho
 # DISAGREE above.
 ksAgree <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "ks_agree_threshold")
 ksDisagree <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "ks_disagree_threshold")
-# The range test (see 2b): margin, pass share, the records with a range it needs, and the typical ranges.
+# The shift of the median: a KS WARNING when |log10_D5| is at least this (see 3).
+log10D5Warning <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "log10_d5_warning_threshold")
+# The range test (see 2b): margin, pass share, and the records with a range it needs.
 rangeMargin <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_match_margin")
 rangePass <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_match_pass")
 rangeMinRecords <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_min_records")
 rangeMinCoverage <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_min_coverage")
-rangeClusterMinShare <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_cluster_min_share")
-rangeMaxClusters <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_max_clusters")
 
 pathToEvaluatedTSV <- file.path(outDir, "evaluatedHarmonisedKantaAgregatedTable.tsv")
 pathToKsWarningTSV <- file.path(outDir, "ks_test_warning.tsv")
@@ -152,11 +152,13 @@ rangeN <- sapply(bins, function(bin) pairs[[paste0("reference_range_n_", bin)]])
 #    large pair does not take over. A pair with no HARMONISED_UNIT (a qualitative concept, a
 #    panel, or a concept with no target unit) is neither tested nor part of a reference. Only
 #    the APPROVED pairs are tested (NOT-APPROVED, ERROR, IGNORE and MISSING pairs are not).
+#    A pair that DISAGREEs (KS over ksDisagree) is left out of the references of the others, unless its
+#    row in ks_test_warning.tsv has `ignore` TRUE (see 3b).
 nValues <- pairs$n * (1 - dplyr::coalesce(pairs$value_missing_p, 0) / 100)
 hasDeciles <- complete.cases(decilesHarmonised) & nValues >= minValues & dplyr::coalesce(pairs$n_subjects, 0) >= minSubjects
 isApproved <- pairs$mapping_status %in% "APPROVED"
 hasUnit <- !is.na(pairs$HARMONISED_UNIT)
-isReference <- hasDeciles & isApproved & hasUnit
+canBeReference <- hasDeciles & isApproved & hasUnit
 
 referenceKeysOfPair <- purrr::map2(pairs$group_concept_id, pairs$concept_id, function(groups, conceptId) {
   if (!is.na(groups)) {
@@ -167,11 +169,6 @@ referenceKeysOfPair <- purrr::map2(pairs$group_concept_id, pairs$concept_id, fun
     character(0)
   }
 })
-referenceIndex <- which(isReference)
-referenceByKey <- split(
-  rep(referenceIndex, lengths(referenceKeysOfPair[referenceIndex])),
-  unlist(referenceKeysOfPair[referenceIndex])
-)
 
 weightedMedian <- function(x, w) {
   o <- order(x)
@@ -180,70 +177,40 @@ weightedMedian <- function(x, w) {
   x[which(cumulative >= cumulative[length(cumulative)] / 2)[1]]
 }
 
-# 2b. The range test: do the harmonised reference ranges of the pair sit on the typical ranges of its
-#     reference? A range is kept when it has records and a known bound above 0 (a bound at or below 0 is
-#     unknown) and its low is under its high. The distance between two ranges is the largest |log10| ratio
-#     of the bounds both know (none in common: no distance). The typical ranges of the reference are
-#     clusters of the ranges of its pairs (every bin of every pair), most records first: a range joins the
-#     first cluster whose first range is within log10(rangeMargin) of it, or starts a new one; a cluster's
-#     bounds are the medians of its bounds weighted by records; clusters with less than rangeClusterMinShare
-#     of the records are dropped and at most rangeMaxClusters are kept. range_match is the share of the
-#     pair's records with a range whose range is within log10(rangeMargin) of a typical range. It is only
-#     computed when the pair has at least rangeMinRecords records with a range, and they are at least
-#     rangeMinCoverage of its records, and the reference has a typical range.
-validRanges <- function(low, high, n) {
-  low[!is.finite(low) | low <= 0] <- NA
-  high[!is.finite(high) | high <= 0] <- NA
-  keep <- (!is.na(low) | !is.na(high)) & !is.na(n) & n > 0 & !(!is.na(low) & !is.na(high) & low >= high)
-  data.frame(low = low[keep], high = high[keep], n = n[keep])
-}
-rangeDistance <- function(low, high, otherLow, otherHigh) {
-  d <- c(
-    if (!is.na(low) && !is.na(otherLow)) abs(log10(low / otherLow)),
-    if (!is.na(high) && !is.na(otherHigh)) abs(log10(high / otherHigh))
-  )
-  if (length(d) == 0) NA_real_ else max(d)
-}
-rangeClusters <- function(ranges, tolerance) {
-  ranges <- ranges[order(-ranges$n), , drop = FALSE]
-  cluster <- integer(nrow(ranges))
-  seeds <- integer(0)
-  for (r in seq_len(nrow(ranges))) {
-    for (k in seq_along(seeds)) {
-      d <- rangeDistance(ranges$low[r], ranges$high[r], ranges$low[seeds[k]], ranges$high[seeds[k]])
-      if (!is.na(d) && d <= tolerance) {
-        cluster[r] <- k
-        break
-      }
-    }
-    if (cluster[r] == 0) {
-      seeds <- c(seeds, r)
-      cluster[r] <- length(seeds)
-    }
-  }
-  clusters <- lapply(seq_along(seeds), function(k) {
-    m <- ranges[cluster == k, , drop = FALSE]
-    bound <- function(x) if (any(!is.na(x))) weightedMedian(x[!is.na(x)], m$n[!is.na(x)]) else NA_real_
-    data.frame(low = bound(m$low), high = bound(m$high), share = sum(m$n) / sum(ranges$n))
-  })
-  clusters <- do.call(rbind, clusters)
-  clusters <- clusters[order(-clusters$share), , drop = FALSE]
-  utils::head(clusters[clusters$share >= rangeClusterMinShare, , drop = FALSE], rangeMaxClusters)
-}
-rangeTest <- function(i, others) {
-  own <- validRanges(rangeLow[i, ], rangeHigh[i, ], rangeN[i, ])
-  nRanged <- sum(own$n)
-  if (nRanged < rangeMinRecords || nRanged / pairs$n[i] < rangeMinCoverage) return(c(NA_real_, nRanged))
-  pool <- validRanges(c(rangeLow[others, ]), c(rangeHigh[others, ]), c(rangeN[others, ]))
-  if (nrow(pool) == 0) return(c(NA_real_, nRanged))
+# 2b. The range test: does each harmonised reference range of the pair sit on the reference range of the
+#     same demographic bin of its reference (reference_range_group_<bin>, see the loop below)? A bound at
+#     or below 0 is unknown, and a range of the pair is dropped when its low is not under its high. A bin
+#     is compared on its high bound when the pair and the reference both know it, otherwise on its low
+#     bound when both know it (the low limits are less reliable: means pulled toward 0 upstream), and not
+#     compared when neither bound is known on both sides. It matches when the bounds are within a factor
+#     rangeMargin. range_match is the share of the records of the compared bins (reference_range_n_<bin>)
+#     that are in a matching bin. It is only computed when the compared bins hold at least rangeMinRecords
+#     records and at least rangeMinCoverage of the pair's records.
+positiveOrNa <- function(x) ifelse(is.finite(x) & x > 0, x, NA_real_)
+rangeTest <- function(i, groupLow, groupHigh) {
   tolerance <- log10(rangeMargin)
-  clusters <- rangeClusters(pool, tolerance)
-  if (nrow(clusters) == 0) return(c(NA_real_, nRanged))
-  matched <- vapply(seq_len(nrow(own)), function(r) {
-    d <- mapply(function(cl, ch) rangeDistance(own$low[r], own$high[r], cl, ch), clusters$low, clusters$high)
-    any(!is.na(d) & d <= tolerance)
-  }, logical(1))
-  c(sum(own$n[matched]) / nRanged, nRanged)
+  matched <- 0
+  compared <- 0
+  for (bin in bins) {
+    low <- positiveOrNa(rangeLow[i, bin])
+    high <- positiveOrNa(rangeHigh[i, bin])
+    n <- rangeN[i, bin]
+    if (is.na(n) || n <= 0 || (is.na(low) && is.na(high)) || (!is.na(low) && !is.na(high) && low >= high)) next
+    gLow <- positiveOrNa(groupLow[bin])
+    gHigh <- positiveOrNa(groupHigh[bin])
+    distance <- if (!is.na(high) && !is.na(gHigh)) {
+      abs(log10(high / gHigh))
+    } else if (!is.na(low) && !is.na(gLow)) {
+      abs(log10(low / gLow))
+    } else {
+      NA_real_
+    }
+    if (is.na(distance)) next
+    compared <- compared + n
+    if (distance <= tolerance) matched <- matched + n
+  }
+  if (compared < rangeMinRecords || compared / pairs$n[i] < rangeMinCoverage) return(c(NA_real_, compared))
+  c(matched / compared, compared)
 }
 
 # 3. KS between the deciles of the pair and the reference. Each set of deciles is a step CDF
@@ -264,55 +231,109 @@ ksTest <- function(deciles1, deciles2, n1, n2) {
 }
 
 testable <- which(hasDeciles & hasUnit & isApproved & lengths(referenceKeysOfPair) > 0)
-ks <- rep(NA_real_, nrow(pairs))
-pValue <- rep(NA_real_, nrow(pairs))
-log10D5 <- rep(NA_real_, nrow(pairs))
-referenceGroup <- rep(NA_character_, nrow(pairs))
-referenceType <- rep(NA_character_, nrow(pairs))
-referenceDeciles <- matrix(NA_real_, nrow(pairs), 9)
-nReferencePairs <- rep(NA_integer_, nrow(pairs))
-rangeMatch <- rep(NA_real_, nrow(pairs))
-rangeRecords <- rep(NA_real_, nrow(pairs))
-referenceLow <- matrix(NA_real_, nrow(pairs), length(bins), dimnames = list(NULL, bins))
-referenceHigh <- referenceLow
-nReferenceRangePairs <- matrix(NA_integer_, nrow(pairs), length(bins), dimnames = list(NULL, bins))
 
-for (i in testable) {
-  for (key in referenceKeysOfPair[[i]]) {
-    others <- setdiff(referenceByKey[[key]], i)
-    others <- others[pairs$HARMONISED_UNIT[others] %in% pairs$HARMONISED_UNIT[i]]
-    if (length(others) < minReferencePairs) next
-    weights <- sqrt(nValues[others])
-    referenceDeciles[i, ] <- apply(decilesHarmonised[others, , drop = FALSE], 2, weightedMedian, w = weights)
-    result <- ksTest(decilesHarmonised[i, ], referenceDeciles[i, ], nValues[i], sum(nValues[others]))
-    ks[i] <- result[["KS"]]
-    pValue[i] <- result[["pValue"]]
-    if (decilesHarmonised[i, 5] > 0 && referenceDeciles[i, 5] > 0) {
-      log10D5[i] <- log10(decilesHarmonised[i, 5] / referenceDeciles[i, 5])
-    }
-    isGroup <- startsWith(key, "group:")
-    referenceType[i] <- if (isGroup) "LOINC Group" else "concept_id"
-    referenceGroup[i] <- if (isGroup) sub("^group:", "", key) else NA_character_
-    nReferencePairs[i] <- length(others)
-    rangeResult <- rangeTest(i, others)
-    rangeMatch[i] <- rangeResult[1]
-    rangeRecords[i] <- rangeResult[2]
-    # The reference range of each bin: the weighted median (same weights) of each bound over the pairs
-    # of the reference that have a range in the bin, and how many they are.
-    for (bin in bins) {
-      withRange <- others[!is.na(rangeLow[others, bin]) | !is.na(rangeHigh[others, bin])]
-      nReferenceRangePairs[i, bin] <- length(withRange)
-      for (bound in c("low", "high")) {
-        values <- if (bound == "low") rangeLow[withRange, bin] else rangeHigh[withRange, bin]
-        known <- !is.na(values)
-        if (!any(known)) next
-        boundMedian <- weightedMedian(values[known], sqrt(nValues[withRange][known]))
-        if (bound == "low") referenceLow[i, bin] <- boundMedian else referenceHigh[i, bin] <- boundMedian
+# Tests every testable pair against the references made of the pairs in isReference; returns the results.
+runTests <- function(isReference) {
+  referenceIndex <- which(isReference)
+  referenceByKey <- split(
+    rep(referenceIndex, lengths(referenceKeysOfPair[referenceIndex])),
+    unlist(referenceKeysOfPair[referenceIndex])
+  )
+  ks <- rep(NA_real_, nrow(pairs))
+  pValue <- rep(NA_real_, nrow(pairs))
+  log10D5 <- rep(NA_real_, nrow(pairs))
+  shiftTested <- rep(FALSE, nrow(pairs))
+  referenceGroup <- rep(NA_character_, nrow(pairs))
+  referenceType <- rep(NA_character_, nrow(pairs))
+  referenceDeciles <- matrix(NA_real_, nrow(pairs), 9)
+  nReferencePairs <- rep(NA_integer_, nrow(pairs))
+  rangeMatch <- rep(NA_real_, nrow(pairs))
+  rangeRecords <- rep(NA_real_, nrow(pairs))
+  referenceLow <- matrix(NA_real_, nrow(pairs), length(bins), dimnames = list(NULL, bins))
+  referenceHigh <- referenceLow
+  nReferenceRangePairs <- matrix(NA_integer_, nrow(pairs), length(bins), dimnames = list(NULL, bins))
+
+  for (i in testable) {
+    for (key in referenceKeysOfPair[[i]]) {
+      others <- setdiff(referenceByKey[[key]], i)
+      others <- others[pairs$HARMONISED_UNIT[others] %in% pairs$HARMONISED_UNIT[i]]
+      if (length(others) < minReferencePairs) next
+      weights <- sqrt(nValues[others])
+      referenceDeciles[i, ] <- apply(decilesHarmonised[others, , drop = FALSE], 2, weightedMedian, w = weights)
+      result <- ksTest(decilesHarmonised[i, ], referenceDeciles[i, ], nValues[i], sum(nValues[others]))
+      ks[i] <- result[["KS"]]
+      pValue[i] <- result[["pValue"]]
+      if (decilesHarmonised[i, 5] > 0 && referenceDeciles[i, 5] > 0) {
+        log10D5[i] <- log10(decilesHarmonised[i, 5] / referenceDeciles[i, 5])
       }
+      # The shift of the median is only judged when both distributions are above 0 (decile 1 > 0): near
+      # or below 0 (e.g. base excess) the ratio of the medians means nothing.
+      shiftTested[i] <- decilesHarmonised[i, 1] > 0 && referenceDeciles[i, 1] > 0
+      isGroup <- startsWith(key, "group:")
+      referenceType[i] <- if (isGroup) "LOINC Group" else "concept_id"
+      referenceGroup[i] <- if (isGroup) sub("^group:", "", key) else NA_character_
+      nReferencePairs[i] <- length(others)
+      # The reference range of each bin: the weighted median (same weights) of each bound over the pairs
+      # of the reference that have a range in the bin, and how many they are.
+      for (bin in bins) {
+        withRange <- others[!is.na(rangeLow[others, bin]) | !is.na(rangeHigh[others, bin])]
+        nReferenceRangePairs[i, bin] <- length(withRange)
+        for (bound in c("low", "high")) {
+          values <- if (bound == "low") rangeLow[withRange, bin] else rangeHigh[withRange, bin]
+          known <- !is.na(values)
+          if (!any(known)) next
+          boundMedian <- weightedMedian(values[known], sqrt(nValues[withRange][known]))
+          if (bound == "low") referenceLow[i, bin] <- boundMedian else referenceHigh[i, bin] <- boundMedian
+        }
+      }
+      rangeResult <- rangeTest(i, referenceLow[i, ], referenceHigh[i, ])
+      rangeMatch[i] <- rangeResult[1]
+      rangeRecords[i] <- rangeResult[2]
+      break
     }
+  }
+  list(
+    ks = ks, pValue = pValue, log10D5 = log10D5, shiftTested = shiftTested, referenceGroup = referenceGroup, referenceType = referenceType,
+    referenceDeciles = referenceDeciles, nReferencePairs = nReferencePairs, rangeMatch = rangeMatch,
+    rangeRecords = rangeRecords, referenceLow = referenceLow, referenceHigh = referenceHigh,
+    nReferenceRangePairs = nReferenceRangePairs
+  )
+}
+
+# 3b. The pairs that DISAGREE are left out of the references and every pair is tested again, until the
+#     pairs left out no longer change (at most maxReferencePasses passes). A pair left out is still tested
+#     (against the others), so it can come back when it no longer DISAGREEs. A DISAGREE accepted in
+#     ks_test_warning.tsv (`ignore` TRUE) stays in the references.
+maxReferencePasses <- 5
+ksIgnoredDisagree <- rep(FALSE, nrow(pairs))
+if (file.exists(pathToKsWarningTSV)) {
+  ignoredKs <- readr::read_tsv(
+    pathToKsWarningTSV,
+    col_types = readr::cols(.default = readr::col_character(), ignore = readr::col_logical()), na = ""
+  ) |>
+    dplyr::filter(harmonisation_values_status == "DISAGREE", ignore %in% TRUE)
+  ksIgnoredDisagree <- paste(pairs$TEST_NAME, pairs$MEASUREMENT_UNIT) %in% paste(ignoredKs$TEST_NAME, ignoredKs$MEASUREMENT_UNIT)
+}
+leftOut <- rep(FALSE, nrow(pairs))
+for (pass in seq_len(maxReferencePasses)) {
+  isReference <- canBeReference & !leftOut
+  results <- runTests(isReference)
+  disagrees <- !is.na(results$ks) & results$ks > ksDisagree & !ksIgnoredDisagree
+  ParallelLogger::logInfo("Reference pass ", pass, ": ", sum(leftOut), " pairs left out, ", sum(disagrees), " DISAGREE")
+  if (identical(disagrees, leftOut)) break
+  if (pass == maxReferencePasses) {
+    ParallelLogger::logWarn("The pairs left out of the references did not settle after ", maxReferencePasses, " passes")
     break
   }
+  leftOut <- disagrees
 }
+# The results of the last pass: ks, pValue, log10D5, shiftTested, referenceGroup, referenceType, referenceDeciles,
+# nReferencePairs, rangeMatch, rangeRecords, referenceLow, referenceHigh, nReferenceRangePairs.
+list2env(results, environment())
+ParallelLogger::logInfo(
+  sum(leftOut), " DISAGREE pairs left out of the references: ",
+  paste0(pairs$TEST_NAME[leftOut], "[", dplyr::coalesce(pairs$MEASUREMENT_UNIT[leftOut], ""), "]", collapse = ", ")
+)
 
 ParallelLogger::logInfo(
   nrow(pairs), " TEST_NAME + MEASUREMENT_UNIT pairs, ", sum(hasDeciles), " with harmonised deciles, ",
@@ -355,6 +376,7 @@ evaluated <- pairs |>
     KS = round(ks, 3),
     KS_mlp = round(-log10(pmax(pValue, 1e-300)), 2),
     log10_D5 = round(log10D5, 3),
+    log10_D5_warning = ifelse(shiftTested & !is.na(log10D5), abs(log10D5) >= log10D5Warning, NA),
     in_reference = isReference,
     reference_type = referenceType,
     reference_group_concept_id = referenceGroup,
@@ -383,8 +405,9 @@ evaluated <- evaluated |>
 
 # 5. harmonisation_values_status: the row of the Harmonised Values table of the dashboard each pair
 #    falls in, the first that applies. Only APPROVED pairs are compared. A compared pair is DISAGREE when
-#    its KS is over ksDisagree, WARNING when its KS is ksAgree to ksDisagree or its range test fails, and
-#    AGREE otherwise (KS under ksAgree, and the range test passes or is not done). A failed range test
+#    its KS is over ksDisagree, WARNING when its KS is ksAgree to ksDisagree, its median is shifted
+#    (log10_D5_warning: |log10_D5| at least log10D5Warning, judged only when both distributions are above
+#    0) or its range test fails, and AGREE otherwise. A failed range test
 #    whose row in range_test_warning.tsv has `ignore` TRUE counts as passing. A pair with fewer than
 #    minValues values or fewer than minSubjects subjects has no value whatever its status. An approved pair that is not compared has no
 #    UNIT and no CONVERSION (an error; a property with no unit, e.g. pH, is converted with no UNIT), has incomplete deciles, is
@@ -410,7 +433,7 @@ evaluated <- evaluated |>
       n * (1 - dplyr::coalesce(value_missing_p, 0) / 100) < minValues | dplyr::coalesce(n_subjects, 0) < minSubjects ~
         paste0("No value: fewer than ", minValues, " values or ", minSubjects, " subjects"),
       !is.na(KS) & KS > ksDisagree ~ "DISAGREE",
-      !is.na(KS) & (KS >= ksAgree | rangeFails) ~ "WARNING",
+      !is.na(KS) & (KS >= ksAgree | log10_D5_warning %in% TRUE | rangeFails) ~ "WARNING",
       !is.na(KS) ~ "AGREE",
       !isApprovedPair ~ "Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)",
       target_unit_source %in% c("isQualitative", "panel") ~ "No value: value ignored, is qualitative or panel",
@@ -433,8 +456,8 @@ if (nUnexpected > 0) {
   stop(nUnexpected, " pairs have an unexpected status (no CONVERSION, or no deciles); see harmonisation_values_status")
 }
 
-# 6. ks_test_warning.tsv: one row per pair whose KS alone is a WARNING (ksAgree to ksDisagree) or DISAGREE
-#    (over ksDisagree), in the column harmonisation_values_status (a pair that is a WARNING only for its
+# 6. ks_test_warning.tsv: one row per pair whose KS alone is a WARNING (KS ksAgree to ksDisagree, or the
+#    median shifted: log10_D5_warning) or DISAGREE (KS over ksDisagree), in the column harmonisation_values_status (a pair that is a WARNING only for its
 #    range test is in range_test_warning.tsv, not here), with
 #    an `ignore` flag set to TRUE by hand when the difference was reviewed and accepted. The file is
 #    brought up to date, not rewritten: a new warning is added (ignore FALSE), a warning that is gone is
@@ -442,7 +465,7 @@ if (nUnexpected > 0) {
 #    pair that goes from WARNING to DISAGREE (or back) is a new warning; its KS and log10_D5 are updated.
 ksWarnings <- evaluated |>
   dplyr::filter(
-    !startsWith(harmonisation_values_status, "No value"), !is.na(KS), KS >= ksAgree
+    !startsWith(harmonisation_values_status, "No value"), !is.na(KS), KS >= ksAgree | log10_D5_warning %in% TRUE
   ) |>
   dplyr::transmute(
     TEST_NAME, MEASUREMENT_UNIT,

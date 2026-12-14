@@ -20,6 +20,7 @@ ksWarningFile <- args[10]
 changesFile <- args[11]
 outDir <- args[12]
 rangeWarningFile <- args[13]
+specimenWarningFile <- args[14]
 
 # The scripts folder of this step, where the HTML template is.
 scriptDir <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1])))
@@ -40,6 +41,8 @@ ksAgree <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "ks_agree_thres
 ksDisagree <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "ks_disagree_threshold")
 # The range test passes from this range_match on (green), and fails under it (red).
 rangePass <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_match_pass")
+# A shift of the median of at least this |log10_D5| is a WARNING.
+log10D5Warning <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "log10_d5_warning_threshold")
 # The GitHub repository the Change Log column links to.
 githubUrl <- sub("/+$", "", yaml::read_yaml(settingsFile)[["7_BuildDashboard"]][["github_url"]])
 if (!is.character(githubUrl) || length(githubUrl) != 1) stop("7_BuildDashboard: github_url is missing in ", settingsFile)
@@ -84,6 +87,7 @@ evaluated <- readr::read_tsv(
     reference_range_group_n_AF = readr::col_integer(), reference_range_group_n_AM = readr::col_integer(),
     reference_range_group_n_MF = readr::col_integer(), reference_range_group_n_MM = readr::col_integer(),
     range_match = readr::col_double(), range_match_n_records = readr::col_double(),
+    log10_D5_warning = readr::col_logical(),
     unit_fix_reasoning = chr(), concept_id = readr::col_integer(), ignore_mapping_reason = chr(),
     concept_code = chr(), concept_name = chr(), vocabulary_id = chr(), is_panel = readr::col_logical(),
     has_component = chr(), has_property = chr(),
@@ -103,6 +107,7 @@ sharedWarnings <- readr::read_tsv(sharedWarningFile, col_types = readr::cols(.de
 contextUnitMissingWarnings <- readr::read_tsv(contextUnitMissingWarningFile, col_types = readr::cols(.default = chr(), ignore = readr::col_logical()), na = "")
 loincGroupUnitMismatchWarnings <- readr::read_tsv(loincGroupUnitMismatchWarningFile, col_types = readr::cols(.default = chr(), ignore = readr::col_logical()), na = "")
 ksWarnings <- readr::read_tsv(ksWarningFile, col_types = readr::cols(.default = chr(), ignore = readr::col_logical()), na = "")
+specimenWarnings <- readr::read_tsv(specimenWarningFile, col_types = readr::cols(.default = chr(), ignore = readr::col_logical()), na = "")
 rangeWarnings <- readr::read_tsv(rangeWarningFile, col_types = readr::cols(.default = chr(), ignore = readr::col_logical()), na = "")
 measurement <- readr::read_tsv(measurementFile, col_types = readr::cols(.default = chr()), na = "")
 targetTable <- readr::read_tsv(targetFile, col_types = readr::cols(.default = chr()), na = "")
@@ -143,7 +148,8 @@ errorReasons <- tibble::tribble(
   "MissingConversion", "Missing conversion",
   "PropertyUnitMismatch", "Property and unit mismatch",
   "SharedProperty", "Shared property",
-  "LoincGroupUnitsMissmatch", "LOINC Group units mismatch"
+  "LoincGroupUnitsMissmatch", "LOINC Group units mismatch",
+  "SpecimenMismatch", "Specimen mismatch"
 )
 # Each pair has at most one warning of each warning table; a warning is not ignored when its
 # `ignore` is FALSE. A pair that is not in the harmonisation table (MISSING) has none. An empty
@@ -160,7 +166,8 @@ warnings <- list(
   warningOf(mismatchWarnings, c(TEST_NAME = "TEST_NAME", UNIT = "UNIT")),
   warningOf(sharedWarnings, c(TEST_NAME = "TEST_NAME", has_property = "has_property")),
   warningOf(contextUnitMissingWarnings, c(TEST_NAME = "TEST_NAME", UNIT = "UNIT")),
-  warningOf(loincGroupUnitMismatchWarnings, c(TEST_NAME = "TEST_NAME", UNIT = "UNIT"))
+  warningOf(loincGroupUnitMismatchWarnings, c(TEST_NAME = "TEST_NAME", UNIT = "UNIT")),
+  warningOf(specimenWarnings, c(TEST_NAME = "TEST_NAME", UNIT = "UNIT"))
 )
 evaluated$n_warnings <- Reduce(`+`, lapply(warnings, `[[`, "total"))
 evaluated$n_warnings_not_ignored <- Reduce(`+`, lapply(warnings, `[[`, "notIgnored"))
@@ -465,8 +472,8 @@ noTargetUnit <- evaluated$mapping_status %in% "APPROVED" & is.na(evaluated$targe
 notCompared <- function(class) paste0("<span class=\"ks ", class, "\">Not compared</span>: ")
 valueRows <- tibble::tribble(
   ~valueClass, ~status, ~label, ~rowClass,
-  "AGREE", "AGREE", paste0("<span class=\"ks agree\">AGREE</span> KS &lt; ", ksAgree, " and range match &ge; ", rangePass, " (or not tested)"), "",
-  "WARNING", "WARNING", paste0("<span class=\"ks warn\">WARNING</span> ", ksAgree, " &le; KS &le; ", ksDisagree, " or range match &lt; ", rangePass), "",
+  "AGREE", "AGREE", paste0("<span class=\"ks agree\">AGREE</span> KS &lt; ", ksAgree, " and |log10 D5| &lt; ", log10D5Warning, " and range match &ge; ", rangePass, " (or not tested)"), "",
+  "WARNING", "WARNING", paste0("<span class=\"ks warn\">WARNING</span> ", ksAgree, " &le; KS &le; ", ksDisagree, " or range match &lt; ", rangePass, " or |log10 D5| &ge; ", log10D5Warning), "",
   "DISAGREE", "DISAGREE", paste0("<span class=\"ks dis\">DISAGREE</span> KS &gt; ", ksDisagree), "",
   "no_unit", "Error: values with missing units", "<span class=\"ks dis\">Error</span>: values with missing units", "",
   "no_reference", "Not compared: only one pair per group", "Not compared: only one pair per group", "row-grey",
@@ -692,6 +699,7 @@ table <- tibble::tibble(
     paste0(evaluated$reference_decile_value_harmonised, "(", evaluated$n_reference_pairs, ")")
   ),
   log10_d5 = evaluated$log10_D5,
+  d5_warn = evaluated$log10_D5_warning %in% TRUE,
   ref_range_h = binRanges("reference_range_harmonised_"),
   ref_range_group = binRanges("reference_range_group_", "reference_range_group_n_"),
   range_match = evaluated$range_match,
