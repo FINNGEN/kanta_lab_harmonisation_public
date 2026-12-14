@@ -14,6 +14,8 @@ TEST_NAME	MEASUREMENT_UNIT	changes
 -niskaturvotus	mm	129216a
 -nt		129216a
 -nt	mm	129216a
+-pes.jäl	e6/ml	e12fd1e
+-pyör.s.	e6/ml	e12fd1e
 -tffesat	%	8d4ce0c
 -trfe-sa	%	8d4ce0c
 -trfesat		8d4ce0c
@@ -47,6 +49,7 @@ cb-ph		746ec0e
 cb-phpika		746ec0e
 cb-tt-inr		746ec0e
 cb-tt-inrpika		746ec0e
+cd4	%/lymf	e12fd1e
 cenp-b-ab(ib)		544af15
 cenp-b-ib		544af15
 ckd-epi-yhtälö	ml/min/173m2	ecfc5df
@@ -301,18 +304,28 @@ tromboplastiiniaika,inr-tulos		746ec0e
 tromboplastiiniaika,inr-tulostus		746ec0e
 tromboplastiiniaika,inr-tulostus,plasma		746ec0e
 tromboplastiiniaika,inr-tulostus,plasmasta		746ec0e
+u-albumiini(kval)		e12fd1e
 u-cakre		b8dbfc6
 u-cl		b8dbfc6
 u-cl	mmol/l	b8dbfc6
+u-epitel	u/field	e12fd1e
+u-eryt-o		e12fd1e
+u-erytrosyytit(kval)		e12fd1e
+u-glukoosi(kval)		e12fd1e
+u-hb-o	form	e12fd1e
 u-iglck		b8dbfc6
 u-iglck	g/l	b8dbfc6
 u-iglcl		b8dbfc6
 u-iglcl	g/l	b8dbfc6
 u-k		b8dbfc6
 u-k	mmol/l	b8dbfc6
+u-kemseul,eryt		e12fd1e
+u-kemseul,leuk		e12fd1e
 u-kemseul,ph		746ec0e
 u-kemseul,u-ph		746ec0e
 u-kemseula,u-ph		746ec0e
+u-leuk-o		e12fd1e
+u-leukosyytit(kval)		e12fd1e
 u-na		b8dbfc6
 u-na	mmol/l	b8dbfc6
 u-ominp-h		31fc687,746ec0e
@@ -348,6 +361,9 @@ u-phv		746ec0e
 u-prot		b8dbfc6
 u-prot	g/l	b8dbfc6
 u-prot	mg/l	b8dbfc6
+u-prot-o		e12fd1e
+u-prot-o	form	e12fd1e
+u-proteiini(kval)		e12fd1e
 u-suhteellinentiheys		746ec0e
 u-suhteellinentiheys	kg/l	31fc687
 u-suhti		746ec0e
@@ -359,6 +375,7 @@ u-suhtih		746ec0e
 u-suhtih	kg/l	31fc687
 u-tutk-1,ph		b8dbfc6,746ec0e
 u-tutk-1,u-ph		746ec0e
+u-veri(kval)		e12fd1e
 ua-ph		746ec0e
 uv-ph		746ec0e
 vb-happamuusaste		746ec0e
