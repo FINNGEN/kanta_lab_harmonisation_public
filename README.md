@@ -15,10 +15,10 @@ Each `TEST_NAME [MEASUREMENT_UNIT]` pair of the Kanta lab data has to be mapped 
 
 ```mermaid
 flowchart LR
-    S["TEST_NAME<br>[MEASUREMENT_UNIT]<br>(value)"] -- process --> D["concept_id<br>[harmonised_unit]<br>f_conversion(value)<br>LOINCgroup"]
+    S["TEST_NAME<br>[MEASUREMENT_UNIT]<br>(value)"] -- pipeline --> D["concept_id<br>[harmonised_unit]<br>f_conversion(value)<br>LOINCgroup"]
 ```
 
-## Process
+## Pipeline
 
 `TEST_NAME` is mapped to `concept_id` with `mapping.tsv`, and the `UNIT` is converted to the
 `harmonised_unit`, when they differ, with `unitHarmonisation.tsv`:
@@ -36,7 +36,27 @@ However, the `MEASUREMENT_UNIT` on the left may be wrong, and so may the `harmon
 from the source data (OMOP, lab2clean) and never edited: every fix by hand is a table of `2_Harmonisation`,
 applied in `4_BuildHarmonisationTable`.
 
-## Errors along the process
+## Error detection and error fixing
+
+The work is split in two:
+
+- **Error detection is the job of the pipeline.** Each step checks its inputs and its result, and flags every
+  error it finds in the mapping and in the harmonised values: an input ERROR stops the step, and the
+  rest is written where it can be reviewed (`mapping_status` and the warning tables of
+  `4_BuildHarmonisationTable`, `harmonisation_values_status` and the warning tables of
+  `5_EvaluateHarmonisedData`, and the dashboard). The pipeline only detects and flags: it never changes a
+  mapping or a conversion to make an error go away.
+- **Error fixing is the job of the users, or of agents working for them** (the `fix-errors` skill). For each
+  type of error, the next section gives its Label (how it is flagged), Description, Source and the
+  possible Solutions. A fix is an edit of a table of `2_Harmonisation`, or an `ignore` flag of a warning table
+  that accepts a reviewed finding. Tools may suggest a fix, but the decision is the user's.
+
+An error is fixed when, after rerunning the pipeline (see [Rerunning after an edit](#rerunning-after-an-edit)),
+it is gone and no new error of another type has appeared, in the pair or in the other pairs of its concept or
+LOINC Group. A problem in the input data or in the code is not fixed in the mapping: it is reported (upstream,
+or as a change of the code).
+
+## Errors along the pipeline
 
 ### Input errors (stop the pipeline)
 
