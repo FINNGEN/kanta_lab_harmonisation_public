@@ -4,5 +4,11 @@
 5_EvaluateHarmonisedData:
   ks_agree_threshold: 0.5 # A pair whose KS with its reference is under this AGREEs
   ks_disagree_threshold: 0.8 # A pair whose KS is over this DISAGREEs; in between it is a WARNING
+  range_match_margin: 1.5 # A harmonised reference range matches a typical range of the reference when its known bounds are within this factor
+  range_match_pass: 0.8 # The range test passes when at least this share of the pair's records with a range match
+  range_min_records: 30 # The range test needs at least this many records of the pair with a range
+  range_min_coverage: 0.05 # ... and at least this share of the pair's records with a range
+  range_cluster_min_share: 0.05 # A typical range of the reference holds at least this share of its records with a range
+  range_max_clusters: 3 # The reference has at most this many typical ranges
 7_BuildDashboard:
   github_url: https://github.com/FINNGEN/kanta_lab_harmonisation_public # The commits and issues of the Change Log column link to this repository
