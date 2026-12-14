@@ -19,6 +19,7 @@ settingsFile <- args[9]
 ksWarningFile <- args[10]
 changesFile <- args[11]
 outDir <- args[12]
+rangeWarningFile <- args[13]
 
 # The scripts folder of this step, where the HTML template is.
 scriptDir <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1])))
@@ -37,6 +38,8 @@ minValues <- readSetting(settingsFile, "1_Input", "n_records_no_value_threshold"
 minSubjects <- readSetting(settingsFile, "1_Input", "n_subjects_no_value_threshold")
 ksAgree <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "ks_agree_threshold")
 ksDisagree <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "ks_disagree_threshold")
+# The range test passes from this range_match on (green), and fails under it (red).
+rangePass <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_match_pass")
 # The GitHub repository the Change Log column links to.
 githubUrl <- sub("/+$", "", yaml::read_yaml(settingsFile)[["7_BuildDashboard"]][["github_url"]])
 if (!is.character(githubUrl) || length(githubUrl) != 1) stop("7_BuildDashboard: github_url is missing in ", settingsFile)
@@ -80,6 +83,7 @@ evaluated <- readr::read_tsv(
     reference_range_group_MF = chr(), reference_range_group_MM = chr(),
     reference_range_group_n_AF = readr::col_integer(), reference_range_group_n_AM = readr::col_integer(),
     reference_range_group_n_MF = readr::col_integer(), reference_range_group_n_MM = readr::col_integer(),
+    range_match = readr::col_double(), range_match_n_records = readr::col_double(),
     unit_fix_reasoning = chr(), concept_id = readr::col_integer(), ignore_mapping_reason = chr(),
     concept_code = chr(), concept_name = chr(), vocabulary_id = chr(), is_panel = readr::col_logical(),
     has_component = chr(), has_property = chr(),
@@ -99,6 +103,7 @@ sharedWarnings <- readr::read_tsv(sharedWarningFile, col_types = readr::cols(.de
 contextUnitMissingWarnings <- readr::read_tsv(contextUnitMissingWarningFile, col_types = readr::cols(.default = chr(), ignore = readr::col_logical()), na = "")
 loincGroupUnitMismatchWarnings <- readr::read_tsv(loincGroupUnitMismatchWarningFile, col_types = readr::cols(.default = chr(), ignore = readr::col_logical()), na = "")
 ksWarnings <- readr::read_tsv(ksWarningFile, col_types = readr::cols(.default = chr(), ignore = readr::col_logical()), na = "")
+rangeWarnings <- readr::read_tsv(rangeWarningFile, col_types = readr::cols(.default = chr(), ignore = readr::col_logical()), na = "")
 measurement <- readr::read_tsv(measurementFile, col_types = readr::cols(.default = chr()), na = "")
 targetTable <- readr::read_tsv(targetFile, col_types = readr::cols(.default = chr()), na = "")
 changes <- readr::read_tsv(changesFile, col_types = readr::cols(.default = chr()), na = "")
@@ -460,8 +465,8 @@ noTargetUnit <- evaluated$mapping_status %in% "APPROVED" & is.na(evaluated$targe
 notCompared <- function(class) paste0("<span class=\"ks ", class, "\">Not compared</span>: ")
 valueRows <- tibble::tribble(
   ~valueClass, ~status, ~label, ~rowClass,
-  "AGREE", "AGREE", paste0("<span class=\"ks agree\">AGREE</span> KS &lt; ", ksAgree), "",
-  "WARNING", "WARNING", paste0("<span class=\"ks warn\">WARNING</span> ", ksAgree, " &le; KS &le; ", ksDisagree), "",
+  "AGREE", "AGREE", paste0("<span class=\"ks agree\">AGREE</span> KS &lt; ", ksAgree, " and range match &ge; ", rangePass, " (or not tested)"), "",
+  "WARNING", "WARNING", paste0("<span class=\"ks warn\">WARNING</span> ", ksAgree, " &le; KS &le; ", ksDisagree, " or range match &lt; ", rangePass), "",
   "DISAGREE", "DISAGREE", paste0("<span class=\"ks dis\">DISAGREE</span> KS &gt; ", ksDisagree), "",
   "no_unit", "Error: values with missing units", "<span class=\"ks dis\">Error</span>: values with missing units", "",
   "no_reference", "Not compared: only one pair per group", "Not compared: only one pair per group", "row-grey",
@@ -473,16 +478,24 @@ valueRows <- tibble::tribble(
 # the `status` of valueRows (the KS thresholds must match that step).
 pairValueClass <- valueRows$valueClass[match(evaluated$harmonisation_values_status, valueRows$status)]
 stopifnot(!anyNA(pairValueClass))
-# The KS warnings of 5_EvaluateHarmonisedData (ks_test_warning.tsv): a pair has one when it is a
-# WARNING or DISAGREE; it is not ignored when its `ignore` is FALSE.
+# The warnings of 5_EvaluateHarmonisedData: a pair has a KS warning (ks_test_warning.tsv) when its KS is a
+# WARNING or DISAGREE, and a range warning (range_test_warning.tsv) when its range test fails; a warning is
+# not ignored when its `ignore` is FALSE. A pair can have both.
 ksHit <- dplyr::left_join(
   dplyr::select(evaluated, TEST_NAME, MEASUREMENT_UNIT, harmonisation_values_status),
   dplyr::select(ksWarnings, TEST_NAME, MEASUREMENT_UNIT, harmonisation_values_status, ignore),
   by = c("TEST_NAME", "MEASUREMENT_UNIT", "harmonisation_values_status"), na_matches = "na"
 )
+rangeHit <- dplyr::left_join(
+  dplyr::select(evaluated, TEST_NAME, MEASUREMENT_UNIT),
+  dplyr::select(rangeWarnings, TEST_NAME, MEASUREMENT_UNIT, ignore),
+  by = c("TEST_NAME", "MEASUREMENT_UNIT"), na_matches = "na"
+)
+stopifnot(nrow(ksHit) == nrow(evaluated), nrow(rangeHit) == nrow(evaluated))
 valueClass <- tibble::tibble(
   valueClass = pairValueClass, n = evaluated$n,
-  ksWarning = !is.na(ksHit$ignore), ksWarningNotIgnored = ksHit$ignore %in% FALSE
+  ksWarning = (!is.na(ksHit$ignore)) + (!is.na(rangeHit$ignore)),
+  ksWarningNotIgnored = (ksHit$ignore %in% FALSE) + (rangeHit$ignore %in% FALSE)
 ) |>
   dplyr::summarise(
     pairs = dplyr::n(), records = sum(n),
@@ -524,6 +537,72 @@ valuesTable <- htmlTable(
   rowClasses = valueRows$rowClass
 )
 ParallelLogger::logInfo(paste0(valueRows$valueClass, " ", valueRows$pairs, collapse = ", "), " pairs")
+
+# 2b. Status per volume: for each stratum of records (n) a horizontal bar of its pairs by status: dark green
+#     approved and AGREE, light green approved but its values not tested (not compared, qualitative or
+#     panel, too few values), yellow approved and WARNING, red an ERROR mapping, DISAGREE or values with
+#     missing units, grey not approved or missing, and dark grey ignored (IGNORE), at the end of the bar. Pairs with 100 records or
+#     fewer are not shown. The bars share one scale, the largest stratum.
+volumeStrata <- tibble::tribble(
+  ~label, ~from, ~to,
+  "&gt;5k", 5000, Inf,
+  "&gt;1k", 1000, 5000,
+  "&gt;500", 500, 1000,
+  "&gt;100", 100, 500
+)
+volumeClasses <- tibble::tribble(
+  ~class, ~label, ~color, ~text,
+  "agree", "Approved, AGREE", "var(--agree-strong)", "var(--agree-strong-fg)",
+  "untested", "Approved, values not tested", "var(--agree-bg)", "inherit",
+  "warn", "Approved, WARNING", "var(--warn-bg)", "inherit",
+  "dis", "ERROR, DISAGREE or values with missing units", "var(--dis-bg)", "inherit",
+  "none", "Not approved or missing", "var(--none-bg)", "inherit",
+  "ignore", "Ignored", "var(--ignore-bg)", "var(--ignore-fg)"
+)
+pairVolumeClass <- dplyr::case_when(
+  startsWith(evaluated$mapping_status, "ERROR") |
+    evaluated$harmonisation_values_status %in% c("DISAGREE", "Error: values with missing units") ~ "dis",
+  evaluated$mapping_status == "APPROVED" & evaluated$harmonisation_values_status == "AGREE" ~ "agree",
+  evaluated$mapping_status == "APPROVED" & evaluated$harmonisation_values_status == "WARNING" ~ "warn",
+  evaluated$mapping_status == "APPROVED" ~ "untested",
+  evaluated$mapping_status == "IGNORE" ~ "ignore",
+  TRUE ~ "none"
+)
+volumeCounts <- lapply(seq_len(nrow(volumeStrata)), function(s) {
+  inStratum <- evaluated$n > volumeStrata$from[s] & evaluated$n <= volumeStrata$to[s]
+  vapply(volumeClasses$class, function(k) sum(inStratum & pairVolumeClass == k), numeric(1))
+})
+volumeMax <- max(vapply(volumeCounts, sum, numeric(1)), 1)
+volumeBars <- vapply(seq_len(nrow(volumeStrata)), function(s) {
+  counts <- volumeCounts[[s]]
+  segments <- paste0(vapply(seq_along(counts), function(k) {
+    if (counts[k] == 0) return("")
+    paste0(
+      "<span style=\"width:", round(100 * counts[k] / volumeMax, 3), "%;background:", volumeClasses$color[k], ";color:", volumeClasses$text[k],
+      "\" title=\"", volumeClasses$label[k], ": ", fmtInt(counts[k]), " pairs\">",
+      if (counts[k] / volumeMax >= 0.04) fmtInt(counts[k]) else "", "</span>"
+    )
+  }, character(1)), collapse = "")
+  paste0(
+    "<div class=\"vrow\"><div class=\"vlabel\">", volumeStrata$label[s], "</div><div class=\"vbar\">", segments,
+    "</div><div class=\"vtotal\">", fmtInt(sum(counts)), "</div></div>"
+  )
+}, character(1))
+volumeLegend <- paste0(
+  "<div class=\"vlegend\">",
+  paste0("<span><i style=\"background:", volumeClasses$color, "\"></i>", volumeClasses$label, "</span>", collapse = ""),
+  "</div>"
+)
+volumePlot <- paste0(
+  "<div class=\"vplot\"><div class=\"vaxis\">Records</div>", paste(volumeBars, collapse = ""),
+  "<div class=\"vrow vfoot\"><div class=\"vlabel\"></div><div class=\"vbar vnone\">Number of pairs</div><div class=\"vtotal\">Pairs</div></div>",
+  volumeLegend, "</div>"
+)
+ParallelLogger::logInfo(
+  "Status per volume: ",
+  paste0(gsub("&gt;", ">", volumeStrata$label), " ", vapply(volumeCounts, function(x) paste(x, collapse = "/"), character(1)), collapse = ", "),
+  " (agree/untested/warn/dis/none/ignore pairs)"
+)
 
 # 3. The table of the second tab, one row per pair, as columns of values (compact). Missing
 #    values are null. The reference is shown by the name of its LOINC Group, or as the same
@@ -615,6 +694,8 @@ table <- tibble::tibble(
   log10_d5 = evaluated$log10_D5,
   ref_range_h = binRanges("reference_range_harmonised_"),
   ref_range_group = binRanges("reference_range_group_", "reference_range_group_n_"),
+  range_match = evaluated$range_match,
+  range_n = evaluated$range_match_n_records,
   message = evaluated$mapping_warning_messages
 )
 # The Change Log of each pair: the commits (or #<issue>:<commit>) of TestCodeUnitChanges.tsv.
@@ -640,7 +721,7 @@ toJson <- function(x) {
 }
 dataJson <- toJson(as.list(table))
 configJson <- toJson(list(
-  ksAgree = ksAgree, ksDisagree = ksDisagree, githubUrl = githubUrl,
+  ksAgree = ksAgree, ksDisagree = ksDisagree, rangePass = rangePass, githubUrl = githubUrl,
   statusOrder = c(setdiff(statusOrder, "ERROR"), paste0("ERROR:", errorReasons$reason)),
   valueStatusOrder = valueStatus$short
 ))
@@ -658,6 +739,7 @@ html <- template |>
   fill("__EVENTS_TABLE__", eventsTable) |>
   fill("__ERRORS_TABLE__", errorsTable) |>
   fill("__VALUES_TABLE__", valuesTable) |>
+  fill("__VOLUME_PLOT__", volumePlot) |>
   fill("__CONFIG_JSON__", configJson) |>
   fill("__DATA_JSON__", dataJson)
 

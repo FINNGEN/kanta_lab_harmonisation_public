@@ -76,3 +76,4 @@ Rscript "$STEP_DIR/scripts/evaluateHarmonisedKantaAgregatedTable.R" "$OUTDIR/har
 echo "Wrote $OUTDIR/harmonisedKantaAgregatedTable.tsv"
 echo "Wrote $OUTDIR/evaluatedHarmonisedKantaAgregatedTable.tsv"
 echo "Wrote $OUTDIR/ks_test_warning.tsv"
+echo "Wrote $OUTDIR/range_test_warning.tsv"

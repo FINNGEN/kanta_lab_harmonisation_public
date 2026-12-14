@@ -27,9 +27,17 @@ minSubjects <- readSetting(settingsFile, "1_Input", "n_subjects_no_value_thresho
 # DISAGREE above.
 ksAgree <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "ks_agree_threshold")
 ksDisagree <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "ks_disagree_threshold")
+# The range test (see 2b): margin, pass share, the records with a range it needs, and the typical ranges.
+rangeMargin <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_match_margin")
+rangePass <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_match_pass")
+rangeMinRecords <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_min_records")
+rangeMinCoverage <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_min_coverage")
+rangeClusterMinShare <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_cluster_min_share")
+rangeMaxClusters <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_max_clusters")
 
 pathToEvaluatedTSV <- file.path(outDir, "evaluatedHarmonisedKantaAgregatedTable.tsv")
 pathToKsWarningTSV <- file.path(outDir, "ks_test_warning.tsv")
+pathToRangeWarningTSV <- file.path(outDir, "range_test_warning.tsv")
 pairKey <- c("TEST_NAME", "MEASUREMENT_UNIT")
 
 ParallelLogger::clearLoggers()
@@ -55,6 +63,10 @@ harmonised <- readr::read_tsv(
     reference_range_AM = readr::col_character(),
     reference_range_MF = readr::col_character(),
     reference_range_MM = readr::col_character(),
+    reference_range_n_AF = readr::col_double(),
+    reference_range_n_AM = readr::col_double(),
+    reference_range_n_MF = readr::col_double(),
+    reference_range_n_MM = readr::col_double(),
     test_outcome = readr::col_character(),
     value_missing_p = readr::col_double(),
     value_source_extracted_qcout_na_p = readr::col_character(),
@@ -126,6 +138,7 @@ rangeBound <- function(position) {
 }
 rangeLow <- rangeBound(1)
 rangeHigh <- rangeBound(2)
+rangeN <- sapply(bins, function(bin) pairs[[paste0("reference_range_n_", bin)]])
 
 # 2. The reference of a pair is the LOINC Group of its concept: all the approved pairs in
 #    the Group. A concept can be in several Groups, the most specific first (the order of
@@ -167,6 +180,72 @@ weightedMedian <- function(x, w) {
   x[which(cumulative >= cumulative[length(cumulative)] / 2)[1]]
 }
 
+# 2b. The range test: do the harmonised reference ranges of the pair sit on the typical ranges of its
+#     reference? A range is kept when it has records and a known bound above 0 (a bound at or below 0 is
+#     unknown) and its low is under its high. The distance between two ranges is the largest |log10| ratio
+#     of the bounds both know (none in common: no distance). The typical ranges of the reference are
+#     clusters of the ranges of its pairs (every bin of every pair), most records first: a range joins the
+#     first cluster whose first range is within log10(rangeMargin) of it, or starts a new one; a cluster's
+#     bounds are the medians of its bounds weighted by records; clusters with less than rangeClusterMinShare
+#     of the records are dropped and at most rangeMaxClusters are kept. range_match is the share of the
+#     pair's records with a range whose range is within log10(rangeMargin) of a typical range. It is only
+#     computed when the pair has at least rangeMinRecords records with a range, and they are at least
+#     rangeMinCoverage of its records, and the reference has a typical range.
+validRanges <- function(low, high, n) {
+  low[!is.finite(low) | low <= 0] <- NA
+  high[!is.finite(high) | high <= 0] <- NA
+  keep <- (!is.na(low) | !is.na(high)) & !is.na(n) & n > 0 & !(!is.na(low) & !is.na(high) & low >= high)
+  data.frame(low = low[keep], high = high[keep], n = n[keep])
+}
+rangeDistance <- function(low, high, otherLow, otherHigh) {
+  d <- c(
+    if (!is.na(low) && !is.na(otherLow)) abs(log10(low / otherLow)),
+    if (!is.na(high) && !is.na(otherHigh)) abs(log10(high / otherHigh))
+  )
+  if (length(d) == 0) NA_real_ else max(d)
+}
+rangeClusters <- function(ranges, tolerance) {
+  ranges <- ranges[order(-ranges$n), , drop = FALSE]
+  cluster <- integer(nrow(ranges))
+  seeds <- integer(0)
+  for (r in seq_len(nrow(ranges))) {
+    for (k in seq_along(seeds)) {
+      d <- rangeDistance(ranges$low[r], ranges$high[r], ranges$low[seeds[k]], ranges$high[seeds[k]])
+      if (!is.na(d) && d <= tolerance) {
+        cluster[r] <- k
+        break
+      }
+    }
+    if (cluster[r] == 0) {
+      seeds <- c(seeds, r)
+      cluster[r] <- length(seeds)
+    }
+  }
+  clusters <- lapply(seq_along(seeds), function(k) {
+    m <- ranges[cluster == k, , drop = FALSE]
+    bound <- function(x) if (any(!is.na(x))) weightedMedian(x[!is.na(x)], m$n[!is.na(x)]) else NA_real_
+    data.frame(low = bound(m$low), high = bound(m$high), share = sum(m$n) / sum(ranges$n))
+  })
+  clusters <- do.call(rbind, clusters)
+  clusters <- clusters[order(-clusters$share), , drop = FALSE]
+  utils::head(clusters[clusters$share >= rangeClusterMinShare, , drop = FALSE], rangeMaxClusters)
+}
+rangeTest <- function(i, others) {
+  own <- validRanges(rangeLow[i, ], rangeHigh[i, ], rangeN[i, ])
+  nRanged <- sum(own$n)
+  if (nRanged < rangeMinRecords || nRanged / pairs$n[i] < rangeMinCoverage) return(c(NA_real_, nRanged))
+  pool <- validRanges(c(rangeLow[others, ]), c(rangeHigh[others, ]), c(rangeN[others, ]))
+  if (nrow(pool) == 0) return(c(NA_real_, nRanged))
+  tolerance <- log10(rangeMargin)
+  clusters <- rangeClusters(pool, tolerance)
+  if (nrow(clusters) == 0) return(c(NA_real_, nRanged))
+  matched <- vapply(seq_len(nrow(own)), function(r) {
+    d <- mapply(function(cl, ch) rangeDistance(own$low[r], own$high[r], cl, ch), clusters$low, clusters$high)
+    any(!is.na(d) & d <= tolerance)
+  }, logical(1))
+  c(sum(own$n[matched]) / nRanged, nRanged)
+}
+
 # 3. KS between the deciles of the pair and the reference. Each set of deciles is a step CDF
 #    (the CDF at a value is the highest decile level at or below it, 0 below the lowest decile).
 #    KS is the largest gap between the two CDFs over the decile values of both. The p-value is
@@ -192,6 +271,8 @@ referenceGroup <- rep(NA_character_, nrow(pairs))
 referenceType <- rep(NA_character_, nrow(pairs))
 referenceDeciles <- matrix(NA_real_, nrow(pairs), 9)
 nReferencePairs <- rep(NA_integer_, nrow(pairs))
+rangeMatch <- rep(NA_real_, nrow(pairs))
+rangeRecords <- rep(NA_real_, nrow(pairs))
 referenceLow <- matrix(NA_real_, nrow(pairs), length(bins), dimnames = list(NULL, bins))
 referenceHigh <- referenceLow
 nReferenceRangePairs <- matrix(NA_integer_, nrow(pairs), length(bins), dimnames = list(NULL, bins))
@@ -213,6 +294,9 @@ for (i in testable) {
     referenceType[i] <- if (isGroup) "LOINC Group" else "concept_id"
     referenceGroup[i] <- if (isGroup) sub("^group:", "", key) else NA_character_
     nReferencePairs[i] <- length(others)
+    rangeResult <- rangeTest(i, others)
+    rangeMatch[i] <- rangeResult[1]
+    rangeRecords[i] <- rangeResult[2]
     # The reference range of each bin: the weighted median (same weights) of each bound over the pairs
     # of the reference that have a range in the bin, and how many they are.
     for (bin in bins) {
@@ -247,6 +331,10 @@ ParallelLogger::logInfo(
 ParallelLogger::logInfo(
   sum(rowSums(nReferenceRangePairs, na.rm = TRUE) > 0), " tested pairs with a reference range in their reference"
 )
+ParallelLogger::logInfo(
+  sum(!is.na(rangeMatch)), " pairs with a range test, ", sum(rangeMatch >= rangePass, na.rm = TRUE),
+  " pass (range_match >= ", rangePass, "), ", sum(rangeMatch < rangePass, na.rm = TRUE), " fail"
+)
 
 # 4. The deciles as text, e.g. [ 1.08, 1.11, 1.13, 1.14, 1.16, 1.17, 1.19, 1.2, 1.23 ] (3
 #    significant digits); empty when the pair has no complete deciles.
@@ -270,7 +358,9 @@ evaluated <- pairs |>
     in_reference = isReference,
     reference_type = referenceType,
     reference_group_concept_id = referenceGroup,
-    n_reference_pairs = nReferencePairs
+    n_reference_pairs = nReferencePairs,
+    range_match = round(rangeMatch, 2),
+    range_match_n_records = rangeRecords
   )
 # reference_range_group_AF, _AM, _MF, _MM: the reference range of the reference for each bin,
 # [low,high] (3 significant digits, an unknown bound left empty), and reference_range_group_n_AF, ...
@@ -292,20 +382,36 @@ evaluated <- evaluated |>
   dplyr::arrange(dplyr::desc(n), TEST_NAME, MEASUREMENT_UNIT, UNIT)
 
 # 5. harmonisation_values_status: the row of the Harmonised Values table of the dashboard each pair
-#    falls in, the first that applies. Only APPROVED pairs are compared. A pair with fewer than
+#    falls in, the first that applies. Only APPROVED pairs are compared. A compared pair is DISAGREE when
+#    its KS is over ksDisagree, WARNING when its KS is ksAgree to ksDisagree or its range test fails, and
+#    AGREE otherwise (KS under ksAgree, and the range test passes or is not done). A failed range test
+#    whose row in range_test_warning.tsv has `ignore` TRUE counts as passing. A pair with fewer than
 #    minValues values or fewer than minSubjects subjects has no value whatever its status. An approved pair that is not compared has no
 #    UNIT and no CONVERSION (an error; a property with no unit, e.g. pH, is converted with no UNIT), has incomplete deciles, is
 #    qualitative or a panel (target_unit_source), or has too few other approved pairs in its Group
 #    (or concept).
+previousRangeWarnings <- if (file.exists(pathToRangeWarningTSV)) {
+  readr::read_tsv(
+    pathToRangeWarningTSV,
+    col_types = readr::cols(.default = readr::col_character(), ignore = readr::col_logical()), na = ""
+  )
+} else {
+  tibble::tibble(TEST_NAME = character(), MEASUREMENT_UNIT = character(), ignore = logical())
+}
+rangeIgnored <- dplyr::left_join(
+  evaluated[pairKey], dplyr::select(previousRangeWarnings, dplyr::all_of(pairKey), ignore),
+  by = pairKey, na_matches = "na"
+)$ignore %in% TRUE
+rangeFails <- !is.na(evaluated$range_match) & evaluated$range_match < rangePass & !rangeIgnored
 isApprovedPair <- evaluated$mapping_status %in% "APPROVED"
 evaluated <- evaluated |>
   dplyr::mutate(
     harmonisation_values_status = dplyr::case_when(
       n * (1 - dplyr::coalesce(value_missing_p, 0) / 100) < minValues | dplyr::coalesce(n_subjects, 0) < minSubjects ~
         paste0("No value: fewer than ", minValues, " values or ", minSubjects, " subjects"),
-      !is.na(KS) & KS < ksAgree ~ "AGREE",
-      !is.na(KS) & KS <= ksDisagree ~ "WARNING",
-      !is.na(KS) ~ "DISAGREE",
+      !is.na(KS) & KS > ksDisagree ~ "DISAGREE",
+      !is.na(KS) & (KS >= ksAgree | rangeFails) ~ "WARNING",
+      !is.na(KS) ~ "AGREE",
       !isApprovedPair ~ "Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)",
       target_unit_source %in% c("isQualitative", "panel") ~ "No value: value ignored, is qualitative or panel",
       is.na(UNIT) & is.na(CONVERSION) ~ "Error: values with missing units",
@@ -327,15 +433,20 @@ if (nUnexpected > 0) {
   stop(nUnexpected, " pairs have an unexpected status (no CONVERSION, or no deciles); see harmonisation_values_status")
 }
 
-# 6. ks_test_warning.tsv: one row per pair whose values are a WARNING or DISAGREE with its reference, with
+# 6. ks_test_warning.tsv: one row per pair whose KS alone is a WARNING (ksAgree to ksDisagree) or DISAGREE
+#    (over ksDisagree), in the column harmonisation_values_status (a pair that is a WARNING only for its
+#    range test is in range_test_warning.tsv, not here), with
 #    an `ignore` flag set to TRUE by hand when the difference was reviewed and accepted. The file is
 #    brought up to date, not rewritten: a new warning is added (ignore FALSE), a warning that is gone is
 #    removed, and a warning already there keeps its `ignore`. A warning is the pair plus its status, so a
 #    pair that goes from WARNING to DISAGREE (or back) is a new warning; its KS and log10_D5 are updated.
 ksWarnings <- evaluated |>
-  dplyr::filter(harmonisation_values_status %in% c("WARNING", "DISAGREE")) |>
+  dplyr::filter(
+    !startsWith(harmonisation_values_status, "No value"), !is.na(KS), KS >= ksAgree
+  ) |>
   dplyr::transmute(
-    TEST_NAME, MEASUREMENT_UNIT, harmonisation_values_status, KS, log10_D5,
+    TEST_NAME, MEASUREMENT_UNIT,
+    harmonisation_values_status = dplyr::if_else(KS > ksDisagree, "DISAGREE", "WARNING"), KS, log10_D5,
     reference = dplyr::if_else(reference_type %in% "LOINC Group", reference_group_concept_id, "concept_id"),
     ignore = FALSE
   ) |>
@@ -356,6 +467,39 @@ if (file.exists(pathToKsWarningTSV)) {
 }
 ParallelLogger::logWarn(nrow(ksWarnings), " pairs with a KS WARNING or DISAGREE (", sum(ksWarnings$ignore), " ignored)")
 
+# 7. range_test_warning.tsv: one row per pair whose range test fails (range_match under rangePass), with an
+#    `ignore` flag set to TRUE by hand when the difference was reviewed and accepted. Brought up to date like
+#    ks_test_warning.tsv: a new warning is added (ignore FALSE), a warning that is gone is removed, and a
+#    warning already there (same pair) keeps its `ignore`; its range_match and ranges are updated.
+binText <- function(prefix) {
+  entries <- sapply(bins, function(b) ifelse(is.na(evaluated[[paste0(prefix, b)]]), NA_character_, paste0(b, evaluated[[paste0(prefix, b)]])))
+  entries <- matrix(entries, nrow = nrow(evaluated))
+  dplyr::na_if(apply(entries, 1, function(e) paste(e[!is.na(e)], collapse = ";")), "")
+}
+rangeWarnings <- evaluated |>
+  dplyr::mutate(
+    reference_range_harmonised = binText("reference_range_harmonised_"),
+    reference_range_group = binText("reference_range_group_")
+  ) |>
+  dplyr::filter(range_match < rangePass) |>
+  dplyr::transmute(
+    TEST_NAME, MEASUREMENT_UNIT, range_match, range_match_n_records, reference_range_harmonised, reference_range_group,
+    reference = dplyr::if_else(reference_type %in% "LOINC Group", reference_group_concept_id, "concept_id"),
+    ignore = FALSE
+  ) |>
+  dplyr::arrange(TEST_NAME, MEASUREMENT_UNIT)
+if (file.exists(pathToRangeWarningTSV)) {
+  previous <- previousRangeWarnings
+  rangeWarnings <- rangeWarnings |>
+    dplyr::left_join(dplyr::select(previous, dplyr::all_of(pairKey), previous_ignore = ignore), by = pairKey, na_matches = "na") |>
+    dplyr::mutate(ignore = dplyr::coalesce(previous_ignore, FALSE), previous_ignore = NULL)
+  ParallelLogger::logInfo(
+    nrow(dplyr::anti_join(rangeWarnings, previous, by = pairKey, na_matches = "na")), " range warnings added, ",
+    nrow(dplyr::anti_join(previous, rangeWarnings, by = pairKey, na_matches = "na")), " removed"
+  )
+}
+ParallelLogger::logWarn(nrow(rangeWarnings), " pairs whose range test fails (", sum(rangeWarnings$ignore), " ignored)")
+
 #
 # --- Output -------------------------------------------------------------
 #
@@ -363,3 +507,5 @@ readr::write_tsv(evaluated, pathToEvaluatedTSV, na = "")
 ParallelLogger::logInfo("Wrote ", nrow(evaluated), " rows to ", pathToEvaluatedTSV)
 readr::write_tsv(ksWarnings, pathToKsWarningTSV, na = "")
 ParallelLogger::logInfo("Wrote ", nrow(ksWarnings), " rows to ", pathToKsWarningTSV)
+readr::write_tsv(rangeWarnings, pathToRangeWarningTSV, na = "")
+ParallelLogger::logInfo("Wrote ", nrow(rangeWarnings), " rows to ", pathToRangeWarningTSV)

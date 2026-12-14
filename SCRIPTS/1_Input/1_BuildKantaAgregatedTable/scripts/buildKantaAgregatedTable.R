@@ -129,19 +129,21 @@ valueDeciles <- summaryValues |>
 
 # reference_range_AF, _AM, _MF, _MM: the reference range of each demographic bin (Adult-Female AF,
 # Adult-Male AM, Minor-Female MF, Minor-Male MM), one column per bin, as [low,high] (an unknown bound is
-# left empty). A pair with no range in a bin gets an empty string in its column.
+# left empty), and reference_range_n_AF, ... the number of records the range of the bin comes from. A pair
+# with no range in a bin gets empty columns for it.
 binAbbreviation <- c(
   "Adult-Female" = "AF", "Adult-Male" = "AM",
   "Minor-Female" = "MF", "Minor-Male" = "MM"
 )
-referenceRangeColumns <- paste0("reference_range_", binAbbreviation)
+referenceRangeColumns <- c(paste0("reference_range_", binAbbreviation), paste0("reference_range_n_", binAbbreviation))
 referenceRange <- summaryReference |>
   dplyr::transmute(
     TEST_NAME, MEASUREMENT_UNIT,
-    bin = paste0("reference_range_", binAbbreviation[DEMOGRAPHICS_BIN]),
-    range = paste0("[", fmtNum(REFERENCE_RANGE_LOW_MEAN), ",", fmtNum(REFERENCE_RANGE_HIGH_MEAN), "]")
+    bin = binAbbreviation[DEMOGRAPHICS_BIN],
+    range = paste0("[", fmtNum(REFERENCE_RANGE_LOW_MEAN), ",", fmtNum(REFERENCE_RANGE_HIGH_MEAN), "]"),
+    n = sprintf("%.0f", n_records)
   ) |>
-  tidyr::pivot_wider(names_from = bin, values_from = range)
+  tidyr::pivot_wider(names_from = bin, values_from = c(range, n), names_glue = "reference_range_{ifelse(.value == 'n', 'n_', '')}{bin}")
 for (column in setdiff(referenceRangeColumns, names(referenceRange))) referenceRange[[column]] <- NA_character_
 
 # test_outcome: one entry per TEST_OUTCOME, <outcome>[n_TEST_OUTCOME], joined with ";", in the order
