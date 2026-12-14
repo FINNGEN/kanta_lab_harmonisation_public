@@ -21,6 +21,8 @@ From `DATA/`:
   tell the rows of `mapping.tsv` and `unitFix.tsv` that no pair uses.
 - `3_Target/4_BuildTargetTable/targetTable.tsv` — the concept, its LOINC axes, its Groups and
   its harmonised unit (`harmonised_unit`), joined on the concept id.
+- `settings.yaml` — `specimen_systems` (section `4_BuildHarmonisationTable`): for each prefix of a
+  `TEST_NAME` (e.g. `b`, `p`, `u`), the `has_system` values of the concepts it can map to.
 
 ## Outputs
 
@@ -30,7 +32,7 @@ In `DATA/4_BuildHarmonisationTable/`:
 
 | Column | Type | Description | Comes from |
 |---|---|---|---|
-| **mapping_status** | Character | First column. `IGNORE` if there is an `ignore_mapping_reason`; `ERROR:<reason>` if the mapping is `APPROVED` and has an error, the first of `MissingConceptId` (the `concept_id` is not in `targetTable.tsv`), `PropertyUnitMismatch` and `SharedProperty` (a warning of that table not marked `ignore`), `MissingConversion` and `LoincGroupUnitsMissmatch` (a warning of `test_unit_context_unit_missing_warning.tsv` or `test_unit_loinc_group_unit_mismatch_warning.tsv` not marked `ignore`); `APPROVED` if `APPROVED` is `TRUE`; `NOT-APPROVED` if it is `FALSE` | `mapping.tsv` and the warning tables |
+| **mapping_status** | Character | First column. `IGNORE` if there is an `ignore_mapping_reason`; `ERROR:<reason>` if the mapping is `APPROVED` and has an error, the first of `MissingConceptId` (the `concept_id` is not in `targetTable.tsv`), `PropertyUnitMismatch` and `SharedProperty` (a warning of that table not marked `ignore`), `MissingConversion` and `LoincGroupUnitsMissmatch` (a warning of `test_unit_context_unit_missing_warning.tsv` or `test_unit_loinc_group_unit_mismatch_warning.tsv` not marked `ignore`), `SpecimenMismatch` (a warning of `testname_specimen_mismatch_warning.tsv` not marked `ignore`); `APPROVED` if `APPROVED` is `TRUE`; `NOT-APPROVED` if it is `FALSE` | `mapping.tsv` and the warning tables |
 | **TEST_NAME** | Character | Source lab test name (join key) | `mapping.tsv` |
 | MEASUREMENT_UNIT | Character | Unit as it arrives after preprocessing. The `UNIT` when the pair is not in `unitFix.tsv` | `unitFix.tsv` |
 | **UNIT** | Character | Unit after the fix (join key). Empty for qualitative tests | `mapping.tsv` |
@@ -43,7 +45,7 @@ In `DATA/4_BuildHarmonisationTable/`:
 | target_unit_source | Character | Where `target_unit` came from: the `note` of the overwrite, else `harmonised_unit_source` of `targetTable.tsv` (`lab2clean`, `isQualitative`, `panel`) | `harmonisedUnitOverwrite.tsv`, `targetTable.tsv` |
 | HARMONISED_UNIT | Character | Unit the value is converted to: `target_unit`, but empty when there is no `CONVERSION` | `target_unit` |
 | CONVERSION | Character | Factor, or a formula in `X`, so that `value_in_HARMONISED_UNIT = value_in_UNIT * CONVERSION` | `unitHarmonisation.tsv` |
-| mapping_warning_messages | Character | Last column. Every message of the four warning tables that joins to the row (ignored or not), each starting with its type, `WrongProperty:` (property mismatch), `SharedProperty:` (shared property), `MissingConversion:` (context unit missing) or `LoincGroupUnitsMismatch:` (LOINC Group unit mismatch), separated by ` \| `. Empty when there is none | the warning tables |
+| mapping_warning_messages | Character | Last column. Every message of the five warning tables that joins to the row (ignored or not), each starting with its type, `WrongProperty:` (property mismatch), `SharedProperty:` (shared property), `MissingConversion:` (context unit missing), `LoincGroupUnitsMismatch:` (LOINC Group unit mismatch) or `SpecimenMismatch:` (specimen mismatch), separated by ` \| `. Empty when there is none | the warning tables |
 
   Of the concept's six LOINC axes only `has_component` and `has_property` are in the table.
 
@@ -59,6 +61,11 @@ In `DATA/4_BuildHarmonisationTable/`:
 - `test_unit_loinc_group_unit_mismatch_warning.tsv` — one row per `TEST_NAME` + `UNIT` with a target unit in a
   LOINC Group whose approved pairs have more than one target unit; the message lists the Groups and their
   units. Joins on `TEST_NAME` + `UNIT`.
+- `testname_specimen_mismatch_warning.tsv` — one row per `TEST_NAME` + `UNIT` whose `TEST_NAME` prefix (the
+  letters before the first `-`) is in `specimen_systems` and whose concept's `has_system` is not one of the
+  systems of that prefix, e.g. `b-k` mapped to a "Serum or Plasma" concept. A pair whose prefix is not listed,
+  or whose concept has no `has_system` (empty, `XXX`, `^Patient`), is not checked; the log counts them.
+  Ignored rows are not checked. Joins on `TEST_NAME` + `UNIT`.
 
 | Column | Type | Description |
 |---|---|---|
@@ -114,7 +121,7 @@ Every table is read with `readr::read_tsv()` and an explicit `col_types` for eac
    `Specific gravity` to `1`) gets `CONVERSION` 1, and its `UNIT` stays empty: pH, INR and specific gravity
    need no `unitFix.tsv` row to be converted. Other concepts with target unit `1` (e.g. a Titer or an
    Arbitrary Concentration) are left out, as a missing unit there may be a lost one.
-5. Writes the four warning tables (see above) and sets `mapping_status` and `mapping_warning_messages`.
+5. Writes the five warning tables (see above) and sets `mapping_status` and `mapping_warning_messages`.
 
 A `HARMONISED_UNIT` without a `CONVERSION` cannot be applied, so it is set to empty. The step logs how
 many pairs had a `HARMONISED_UNIT` cleared for lack of a `CONVERSION` and how many pairs end with none.
@@ -126,7 +133,7 @@ The `HARMONISED_UNIT` of `targetTable.tsv` (lab2clean's notation, e.g. `g/L`) mu
 
 `scripts/validateHarmonisationTable.R` runs before the build and checks only the input tables (the tables of
 `2_Harmonisation` and `targetTable.tsv`). The problems of the mappings themselves (property mismatch, shared
-property, missing conversion, ...) are not part of it: they are in the four warning tables and in
+property, missing conversion, ...) are not part of it: they are in the five warning tables and in
 `mapping_status` (`ERROR:<reason>`).
 A failed test is an `ERROR` (or, for a finding that does not break the table, a `WARNING`) row in the report
 and a warning in the log. The step stops (and does not build the table) when any test is an `ERROR`. Tests,

@@ -78,7 +78,7 @@ summaries) and rerun. The WARNINGs of these reports do not stop the step (e.g. a
 An `APPROVED` mapping with an error gets `mapping_status` `ERROR:<reason>` in
 `DATA/4_BuildHarmonisationTable/harmonisationTable.tsv`, and the dashboard lists the errors by reason. The
 reason is the first that applies, in this order: `MissingConceptId`, `PropertyUnitMismatch`,
-`SharedProperty`, `MissingConversion`, `LoincGroupUnitsMissmatch`. A warning marked `ignore` in its warning table is not
+`SharedProperty`, `MissingConversion`, `LoincGroupUnitsMissmatch`, `SpecimenMismatch`. A warning marked `ignore` in its warning table is not
 an error.
 
 ### Mapping
@@ -117,6 +117,20 @@ an error.
   - Solution 1: one or more of the mappings is wrong; fix it in `mapping.tsv`.
   - Solution 2: one or more of the units is wrong; fix it in `unitFix.tsv`.
   - Solution 3: it is right; set `ignore` to `TRUE` in `testname_property_shared_warning.tsv`.
+- **Specimen mismatch**
+  - Label: `mapping_status` = `ERROR:SpecimenMismatch`.
+  - Description: the specimen given by the name of the test is not the specimen of the concept, e.g.
+    `b-k` (potassium in blood) mapped to "Potassium in Serum or Plasma". The values may agree, but the
+    concept says another specimen.
+  - Source: a row in `DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv` with `ignore` =
+    `FALSE`: the prefix of the `TEST_NAME` (the letters before the first `-`) is in `specimen_systems` of
+    `DATA/settings.yaml` (e.g. `b` blood, `p` plasma, `u` urine), and the `has_system` of the concept is not
+    one of its systems. A pair whose prefix is not listed, or whose concept has no `has_system` (empty,
+    `XXX`, `^Patient`), is not checked.
+  - Solution 1: the concept is of another specimen; map it to the concept of the right specimen in
+    `mapping.tsv`.
+  - Solution 2: it is right (e.g. a convention of LOINC, as INR "in Blood" for a plasma test); set `ignore`
+    to `TRUE` in `testname_specimen_mismatch_warning.tsv`.
 
 ### Unit
 
@@ -171,14 +185,16 @@ an error.
 ### Value
 
 - **Values mismatch**
-  - Label: `KS` over 0.8 (DISAGREE) or 0.5 to 0.8 (WARNING) in the dashboard (the thresholds are in
-    `DATA/settings.yaml`); `log10_D5` gives the shift; a row in
+  - Label: `KS` over 0.8 (DISAGREE) or 0.5 to 0.8 (WARNING) in the dashboard, or a shift of the median
+    |`log10_D5`| of at least 0.3, a factor 2 (WARNING; judged only when the values of the pair and of the
+    reference are above 0; highlighted under the KS); the thresholds are in `DATA/settings.yaml`; a row in
     `DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv`, counted in the Warnings(total) of the dashboard.
   - Description: after the conversion, the values of an approved test do not look like the values of the
     other approved tests of the same concept or Group.
   - Source: in `evaluatedHarmonisedKantaAgregatedTable.tsv`, `KS` between `decile_value_harmonised` of the
     `APPROVED` pair and `reference_decile_value_harmonised` (the median deciles of the other `APPROVED` pairs of its
-    LOINC Group, or concept, with the same `HARMONISED_UNIT`).
+    LOINC Group, or concept, with the same `HARMONISED_UNIT`; the pairs that DISAGREE are left out of it,
+    unless their DISAGREE is marked `ignore`).
   - Solution 1: the values are off by a factor (`log10_D5` near a whole number): the `UNIT` is wrong
     (`unitFix.tsv`) or the `CONVERSION` is wrong (`unitHarmonisation.tsv`).
   - Solution 2: the units convert but the test is another one (e.g. another specimen): fix the mapping in
@@ -196,9 +212,10 @@ an error.
     `WARNING` in `harmonisation_values_status` (unless `ignore` is `TRUE`), counted in the Warnings(total) of
     the dashboard.
   - Source: in `evaluatedHarmonisedKantaAgregatedTable.tsv`, `range_match`, the share of the pair's
-    records with a range whose `reference_range_harmonised_<bin>` is within `range_match_margin` of a
-    typical range of the reference (see `5_EvaluateHarmonisedData`). The ranges are means of the lab limits
-    upstream, so a low limit is often pulled toward 0 by labs reporting none.
+    records with a range whose `reference_range_harmonised_<bin>` is within `range_match_margin` of the
+    reference range of the same bin (`reference_range_group_<bin>`), on the high limit, else on the low one
+    (see `5_EvaluateHarmonisedData`). The ranges are means of the lab limits upstream, so a low limit is
+    often pulled toward 0 by labs reporting none.
   - Solution 1: the ranges are off by a factor (e.g. 100, 1000), usually with a values mismatch too: the
     `UNIT` is wrong (`unitFix.tsv`) or the `CONVERSION` is wrong (`unitHarmonisation.tsv`).
   - Solution 2: the test is another one (e.g. another specimen, a therapeutic range): fix the mapping in
@@ -209,8 +226,8 @@ an error.
 The `harmonisation_values_status` column of `DATA/5_EvaluateHarmonisedData/evaluatedHarmonisedKantaAgregatedTable.tsv`,
 and the Harmonised Values table of the dashboard, put each pair in the first row that applies: AGREE, WARNING,
 DISAGREE, then the rows below. Only `APPROVED` pairs are compared. A compared pair is DISAGREE when its KS is
-over 0.8 (**Values mismatch**), WARNING when its KS is 0.5 to 0.8 or its range test fails (**Reference ranges
-mismatch**, not ignored), and AGREE otherwise. (A pair with no values is counted under
+over 0.8 (**Values mismatch**), WARNING when its KS is 0.5 to 0.8 or its median is shifted (**Values
+mismatch**) or its range test fails (**Reference ranges mismatch**, not ignored), and AGREE otherwise. (A pair with no values is counted under
 **No value: fewer than 1000 values or 60 subjects** whatever its status.)
 
 - **Error: values with missing units** ("Error" in red)
@@ -241,7 +258,7 @@ Rerun the step that reads the edited file and every step after it (`6_TrackChang
 | Edited | Rerun from |
 |---|---|
 | `DATA/1_Input/0_KantaAgregatedData/` (new summaries) or the `1_Input` section of `DATA/settings.yaml` | `1_Input/1_BuildKantaAgregatedTable`, then `4_BuildHarmonisationTable`, 5 and 7 |
-| a table of `2_Harmonisation`, or an `ignore` flag of a `_warning.tsv` of step 4 | `4_BuildHarmonisationTable`, then 5 and 7 |
+| a table of `2_Harmonisation`, the `4_BuildHarmonisationTable` section of `DATA/settings.yaml`, or an `ignore` flag of a `_warning.tsv` of step 4 | `4_BuildHarmonisationTable`, then 5 and 7 |
 | the `5_EvaluateHarmonisedData` section of `DATA/settings.yaml`, or an `ignore` flag of `ks_test_warning.tsv` or `range_test_warning.tsv` | `5_EvaluateHarmonisedData`, then 7 |
 | a new OMOP vocabulary or lab2clean version | the steps of `3_Target` in order, then 4, 5 and 7 |
 | `DATA/6_TrackChanges/TestCodeUnitChanges.tsv` or the `7_BuildDashboard` section of `DATA/settings.yaml` | `7_BuildDashboard` |
@@ -262,7 +279,7 @@ the values.
 
 ## 2_Harmonisation
 
-Hand-edited tables, the only place where the mapping is decided (besides the `ignore` flags of the four warning
+Hand-edited tables, the only place where the mapping is decided (besides the `ignore` flags of the five warning
 tables of `4_BuildHarmonisationTable` and of `ks_test_warning.tsv` and `range_test_warning.tsv` of
 `5_EvaluateHarmonisedData`):
 

@@ -13,9 +13,9 @@ From `DATA/`:
   read as the `MEASUREMENT_UNIT` of the harmonisation table.
 - `4_BuildHarmonisationTable/harmonisationTable.tsv` — see `4_BuildHarmonisationTable`.
 - `settings.yaml` — the no-value thresholds (section `1_Input`), the KS thresholds `ks_agree_threshold` and
-  `ks_disagree_threshold`, and the thresholds of the range test `range_match_margin`, `range_match_pass`,
-  `range_min_records`, `range_min_coverage`, `range_cluster_min_share` and `range_max_clusters` (section
-  `5_EvaluateHarmonisedData`).
+  `ks_disagree_threshold`, the shift of the median `log10_d5_warning_threshold`, and the thresholds of the
+  range test `range_match_margin`, `range_match_pass`, `range_min_records` and `range_min_coverage`
+  (section `5_EvaluateHarmonisedData`).
 
 ## Outputs
 
@@ -50,13 +50,13 @@ In `DATA/5_EvaluateHarmonisedData/`:
     for each bin (see Action), in the same format, and `reference_range_group_n_AF`, `_AM`, `_MF`, `_MM`
     the number of pairs of the reference with a range in that bin; empty if the pair is not tested.
   - `range_match` — the range test (see Action): the share of the pair's records with a reference range
-    whose harmonised range sits on a typical range of its reference; `range_match_n_records` — the
-    pair's records with a range. Empty `range_match` when the pair is not tested or has too few records
+    whose harmonised range of each bin is near the reference range of the same bin of its reference;
+    `range_match_n_records` — the records of the bins compared. Empty `range_match` when the pair is not tested or has too few records
     with a range.
   - `harmonisation_values_status` — second column, right after `mapping_status`: the row of the Harmonised
     Values table of the dashboard the pair falls in, the first that applies: `DISAGREE` (KS over 0.8),
-    `WARNING` (KS 0.5 to 0.8, or the range test fails), `AGREE` (KS under 0.5, and the range test passes or
-    is not done; a failed range test marked `ignore` = `TRUE` in `range_test_warning.tsv` counts as passing), `Error: values with missing units` (no `UNIT` and no `CONVERSION`: a pair of a property whose values have no unit, e.g. pH, is converted with no `UNIT`, see `4_BuildHarmonisationTable`), `Not compared: only one pair per group`, `No value: value ignored, is qualitative or
+    `WARNING` (KS 0.5 to 0.8, or the median shifted, `log10_D5_warning`, or the range test fails), `AGREE`
+    (KS under 0.5, no shift of the median, and the range test passes or is not done; a failed range test marked `ignore` = `TRUE` in `range_test_warning.tsv` counts as passing), `Error: values with missing units` (no `UNIT` and no `CONVERSION`: a pair of a property whose values have no unit, e.g. pH, is converted with no `UNIT`, see `4_BuildHarmonisationTable`), `Not compared: only one pair per group`, `No value: value ignored, is qualitative or
     panel` (`target_unit_source` is `isQualitative` or `panel`), `No value: fewer than 1000
     values or 60 subjects` (checked first, whatever the status) and `Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)`
     (any pair that is not `APPROVED`). An approved pair with a `UNIT` always has a `CONVERSION` (otherwise step 4 makes it `ERROR:MissingConversion`); and a pair with enough values and subjects always has its deciles (`1_BuildKantaAgregatedTable` stops otherwise); the step stops if either does not. The errors and the not-compared rows apply to approved pairs only.
@@ -64,15 +64,19 @@ In `DATA/5_EvaluateHarmonisedData/`:
   - `KS_mlp` — `-log10` of the KS p-value (capped at 300).
   - `log10_D5` — `log10(decile 5 of the pair / decile 5 of the reference)`; positive
     when the pair is higher. Empty if either median is not above 0.
-  - `in_reference` — `TRUE` if the pair is approved and has harmonised deciles, so it is part
-    of the reference of the other pairs of its Groups (or concept) with the same
-    `HARMONISED_UNIT`.
+  - `log10_D5_warning` — `TRUE` when |`log10_D5`| is at least `log10_d5_warning_threshold` (0.3, a factor
+    2): a KS `WARNING` even when the KS is under 0.5. Judged only when decile 1 of the pair and of the
+    reference are above 0 (empty otherwise): near or below 0, e.g. base excess, the ratio of the medians
+    means nothing.
+  - `in_reference` — `TRUE` if the pair is approved, has harmonised deciles and does not DISAGREE (or
+    its DISAGREE is marked `ignore`), so it is part of the reference of the other pairs of its Groups (or
+    concept) with the same `HARMONISED_UNIT`.
   - `reference_type` (`LOINC Group` or `concept_id`), `reference_group_concept_id` (empty
     for `concept_id`) and `n_reference_pairs` — where the reference came from and how many
     pairs it has.
 - The rows are sorted by `n` from largest to smallest.
-- `ks_test_warning.tsv` — one row per pair whose KS alone is a `WARNING` (0.5 to 0.8) or `DISAGREE` (over
-  0.8), whatever its range test: `TEST_NAME`, `MEASUREMENT_UNIT`, `harmonisation_values_status` (that KS
+- `ks_test_warning.tsv` — one row per pair whose KS alone is a `WARNING` (0.5 to 0.8, or the median
+  shifted: `log10_D5_warning`) or `DISAGREE` (over 0.8), whatever its range test: `TEST_NAME`, `MEASUREMENT_UNIT`, `harmonisation_values_status` (that KS
   level), `KS`, `log10_D5`, `reference` (the
   `group_concept_id` of the reference, or `concept_id`) and `ignore`, set to `TRUE` by hand when the difference
   was reviewed and accepted. The file is brought up to date, not rewritten: a new warning is added with
@@ -125,7 +129,10 @@ The evaluation reads `harmonisedKantaAgregatedTable.tsv`, written by the first s
    is the concept: all the pairs with the same `concept_id`, with the same condition.
    Only the pairs with the same `HARMONISED_UNIT` as the tested pair are in the reference.
    The pair itself is never in its reference, so a large pair cannot
-   agree with itself. Only the approved pairs are tested, each against the other approved
+   agree with itself. A pair that DISAGREEs (KS over 0.8) is left out of the references of the others,
+   so a known wrong pair does not shift them; every pair is then tested again, until the pairs left out no
+   longer change (at most 5 passes, logged). A pair left out is still tested against the others, and a
+   DISAGREE marked `ignore` = `TRUE` in `ks_test_warning.tsv` stays in the references. Only the approved pairs are tested, each against the other approved
    pairs; a pair that is not `APPROVED` (`NOT-APPROVED`, `ERROR:<reason>`, `IGNORE`, `MISSING`) is not
    tested. For each decile the reference is the
    median of the harmonised deciles of those pairs, weighted by `sqrt(n values)`. The reference range
@@ -133,18 +140,15 @@ The evaluation reads `harmonisedKantaAgregatedTable.tsv`, written by the first s
    median of the harmonised bounds of the same pairs, with the same weights, over the pairs that have
    a range in the bin (`reference_range_group_n_<bin>` of them); an unknown bound is left out. It is
    shown, not tested.
-   The range test compares the harmonised ranges of the pair with the typical ranges of the same
-   reference (adapted from `suggestUnitFix.py` of the `unharm-skill` branch). A range (one per bin, with
-   its `reference_range_n_<bin>` records) is kept when a bound is known and above 0 (a bound at or below 0
-   is unknown) and its low is under its high. The distance between two ranges is the largest `|log10|`
-   ratio of the bounds both know. The typical ranges are clusters of the ranges of the reference pairs
-   (every bin), most records first: a range joins the first cluster whose first range is within
-   `log10(range_match_margin)` of it, or starts a new one; the bounds of a cluster are the medians of its
-   bounds weighted by records; clusters with less than `range_cluster_min_share` of the records are
-   dropped, and at most `range_max_clusters` are kept. `range_match` is the share of the pair's records
-   with a range whose range is within `log10(range_match_margin)` of a typical range; it passes from
-   `range_match_pass` on. It is computed only when the pair has at least `range_min_records` records with
-   a range, at least `range_min_coverage` of its records, and the reference has a typical range. A failed
+   The range test compares each harmonised range of the pair with the reference range of the same bin
+   (`reference_range_group_<bin>`). A bound at or below 0 is unknown, and a range of the pair is dropped
+   when its low is not under its high. A bin is compared on its high limit when the pair and the
+   reference both know it, otherwise on its low limit when both know it (the low limits are less
+   reliable), and not compared when neither is known on both sides; it matches when the limits are
+   within a factor `range_match_margin`. `range_match` is the share of the records of the compared bins
+   (`reference_range_n_<bin>`) that are in a matching bin; it passes from `range_match_pass` on. It is
+   computed only when the compared bins hold at least `range_min_records` records and at least
+   `range_min_coverage` of the pair's records. A failed
    range test makes a pair `WARNING` in `harmonisation_values_status` (unless its row in
    `range_test_warning.tsv` has `ignore` = `TRUE`).
 3. `KS`: each set of deciles is a step CDF (at a value, the highest decile level at or

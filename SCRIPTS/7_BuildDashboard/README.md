@@ -7,8 +7,9 @@ an interactive table with one row per pair.
 ## Inputs
 
 - `DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv`,
-  `testname_property_shared_warning.tsv`, `test_unit_context_unit_missing_warning.tsv` and
-  `test_unit_loinc_group_unit_mismatch_warning.tsv` — to tell the warnings that are marked `ignore`.
+  `testname_property_shared_warning.tsv`, `test_unit_context_unit_missing_warning.tsv`,
+  `test_unit_loinc_group_unit_mismatch_warning.tsv` and `testname_specimen_mismatch_warning.tsv` — to tell the
+  warnings that are marked `ignore`.
 - `DATA/2_Harmonisation/unitFix.tsv` — only to count the fixes (its rows).
 - `DATA/settings.yaml` — the no-value thresholds (section `1_Input`) and the KS thresholds (section
   `5_EvaluateHarmonisedData`), for the Harmonised Values table; `github_url` (section `7_BuildDashboard`),
@@ -39,7 +40,7 @@ In `DATA/7_BuildDashboard/`:
       `MEASUREMENT_UNIT` was changed to a different `UNIT` (of the mapped pairs), the number of
       records and the percentage of records.
     - *Harmonised test+unit* — by `mapping_status` (APPROVED, NOT-APPROVED, IGNORE, MISSING,
-      ERROR, which counts every `ERROR:<reason>`): the warnings not ignored and, in brackets, the total (from the four warning tables of
+      ERROR, which counts every `ERROR:<reason>`): the warnings not ignored and, in brackets, the total (from the five warning tables of
       `4_BuildHarmonisationTable`), the number of test+unit
       combinations (pairs), the number of records and the percentage of records, and a
       total row.
@@ -52,8 +53,8 @@ In `DATA/7_BuildDashboard/`:
       `evaluatedHarmonisedKantaAgregatedTable.tsv` (set by `5_EvaluateHarmonisedData`): the number of codes (pairs) and records, and the percentage of records,
       in this order (each pair in the first that applies, the rows add up to the total; only
       `APPROVED` pairs are compared):
-      AGREE with their LOINC Group (KS under 0.5, and the range match passes or is not tested);
-      WARNING (KS from 0.5 to 0.8, both included, or the range match fails); DISAGREE (KS over 0.8); error: values with missing units (no `UNIT` and no `CONVERSION`; "Error" in red);
+      AGREE with their LOINC Group (KS under 0.5, |`log10_D5`| under 0.3, and the range match passes or is not
+      tested); WARNING (KS from 0.5 to 0.8, both included, or the range match fails, or |`log10_D5`| from 0.3); DISAGREE (KS over 0.8); error: values with missing units (no `UNIT` and no `CONVERSION`; "Error" in red);
       not compared: only one pair
       per group (fewer than 2 other approved pairs in its LOINC Group or concept; grey row); no value: value ignored, is qualitative or panel (the concept's `harmonised_unit_source` is
       `isQualitative` or `panel`; grey row); no value (fewer than `n_records_no_value_threshold` values or `n_subjects_no_value_threshold` subjects; grey row);
@@ -88,7 +89,8 @@ In `DATA/7_BuildDashboard/`:
     - The value unit harmonisation (the conversion factor, and below it the harmonised unit only when
       `HARMONISED_UNIT` is not the `UNIT`), the harmonised deciles with the deciles of the reference below
       them (followed by the number of pairs they come from, e.g. `(36)`), `KS` with `KS_mlp` in brackets
-      (green under 0.5, yellow up to 0.8, red above) and `log10_D5` below it, in one column (the filter and
+      (green under 0.5, yellow up to 0.8, red above) and `log10_D5` below it (yellow when the median is
+      shifted, `log10_D5_warning`), in one column (the filter and
       the sort of the column are those of `KS`), then `Reference range harmonised`
       (`reference_range_harmonised_<bin>`) and `Reference range group` (`reference_range_group_<bin>`,
       followed by the number of pairs it comes from, `reference_range_group_n_<bin>`, e.g.
