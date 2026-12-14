@@ -9,7 +9,7 @@ anything, and ask when it is not clear:
 | Mode | What changes | Rules |
 |---|---|---|
 | **1. Development** | the code: `SCRIPTS/`, the READMEs, `development/` | `development/STRUCTURE.md`, `development/STYLE.md` |
-| **2. Data** | the mapping: the hand-edited tables of `DATA/2_Harmonisation/` and the `ignore` flags of the warning tables | `README.md` (Errors along the process, Rerunning after an edit) |
+| **2. Data** | the mapping: the hand-edited tables of `DATA/2_Harmonisation/` and the `ignore` flags of the warning tables | `README.md` (Error detection and error fixing, Errors along the pipeline, Rerunning after an edit) |
 
 Both modes end by rerunning the affected steps, so the files under `DATA/` always match the code and the
 tables that produced them.
@@ -33,9 +33,9 @@ Work on the steps of the pipeline: their scripts, `run.sh`, validations, reports
   `development/STYLE.md` (languages, script sections, logging, missing values written as `""`) before
   creating or changing a step.
 - The code is the source of truth. When the code of a step changes, its `README.md` must still describe
-  what the code does, and so must the main `README.md` when the change touches the process or the errors.
+  what the code does, and so must the main `README.md` when the change touches the pipeline or the errors.
 - An error the pipeline can meet must either stop it (a test of a `*.validation.md`) or be explained in
-  `README.md` under "Errors along the process", with Label, Description, Source and Solution.
+  `README.md` under "Errors along the pipeline", with Label, Description, Source and Solution.
 - Thresholds go in `DATA/settings.yaml`, not in the scripts.
 - After a change, rerun the changed step and every step after it, check that each one exits with no error,
   and report what changed in its outputs.
@@ -59,7 +59,7 @@ How to work:
    commit. If `DATA/` has uncommitted changes, ask the user to commit them and wait.
 2. Find the problem in `DATA/7_BuildDashboard/dashboard.html`, in a `*.validation.md`, or in
    `mapping_status` / `harmonisation_values_status` of the step 4 and 5 tables, and look it up in
-   `README.md` ("Errors along the process") to pick the Solution that fits.
+   `README.md` ("Errors along the pipeline") to pick the Solution that fits.
 3. Apply each option in its own git worktree (`.worktrees/<option>`), rerun from
    `4_BuildHarmonisationTable` there (see "Rerunning after an edit"), and evaluate the real effects against
    `HEAD`, side effects included; the chosen option is then copied to the main tree.

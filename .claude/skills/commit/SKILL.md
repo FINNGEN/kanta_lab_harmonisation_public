@@ -46,7 +46,7 @@ hand-edited tables of `DATA/2_Harmonisation/`, `DATA/settings.yaml`, the `ignore
 
 Before committing, check:
 
-- **Docs**: each `README.md` of a changed step, and `README.md` when the change touches the process, the
+- **Docs**: each `README.md` of a changed step, and `README.md` when the change touches the pipeline, the
   errors or the rerun order, still describes what the code does (see `AGENTS.md`). If not, make the
   **minimum** edits and commit them in the `Docs` commit.
 - **DATA**: when `SCRIPTS` or a hand-edited table changed, the outputs of the affected steps were

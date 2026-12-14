@@ -7,7 +7,7 @@ description: Use when the user asks to map Kanta tests or fix the errors the pip
 
 This skill is the **procedure** to fix an error of the mapping (mode 2 of `AGENTS.md`). What each error
 means, where it comes from and its possible solutions are defined only in `README.md`, "Errors along the
-process": look the error up there by its label (e.g. `ERROR:MissingConversion`, **Values mismatch**) and do
+pipeline": look the error up there by its label (e.g. `ERROR:MissingConversion`, **Values mismatch**) and do
 not copy the catalogue here.
 
 Every option is **applied and evaluated before it is presented**, each in its own git worktree
