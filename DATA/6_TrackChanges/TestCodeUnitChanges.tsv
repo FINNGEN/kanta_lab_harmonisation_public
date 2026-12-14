@@ -29,17 +29,32 @@ ab-o2sat	%	cf9102e
 ab-ph		746ec0e
 ab-ph(t)		746ec0e
 ab-to2c	ml/dl	5ae0267
+alaniiniaminotransferaasi	u/l	af2f41f
 ap-ph		746ec0e
+b-bas	e9/l	af2f41f
+b-basofiilisetleukosyytit	e9/l	af2f41f
+b-crp-o	mg/l	af2f41f
+b-crp-pik	mg/l	af2f41f
+b-crp-pika	mg/l	af2f41f
+b-crp-v	mg/l	af2f41f
+b-crpp	mg/l	af2f41f
+b-fidd	mg/l	af2f41f
 b-inr		746ec0e
 b-inr-pik		746ec0e
 b-inr-pt		746ec0e
 b-neutrofiilit	%	17a327c
 b-ph		746ec0e
+b-pvk+tkd,eo	e9/l	af2f41f
+b-pvk+tkd,mono	%	af2f41f
+baso	e9/l	af2f41f
+c-reaktiivinenproteiini	mg/l	af2f41f
+c-reaktiivinenproteiini-pika(crp-pika)	mg/l	af2f41f
 ca12-5antigeeni		2a13d1d
 ca12-5antigeeni	u/ml	2a13d1d
 ca15-3antigeeni	u/ml	2a13d1d
 ca19-9antigeeni		2a13d1d
 ca19-9antigeeni	u/ml	2a13d1d
+cb-crp(qr)	mg/l	af2f41f
 cb-hbo2sat		cf9102e
 cb-hbo2sat	%	cf9102e
 cb-inr-hoi		746ec0e
@@ -53,7 +68,14 @@ cd4	%/lymf	e12fd1e
 cenp-b-ab(ib)		544af15
 cenp-b-ib		544af15
 ckd-epi-yhtälö	ml/min/173m2	ecfc5df
+cp-crp	mg/l	af2f41f
+cp-gluk-hy	mmol/l	af2f41f
+cp-gluk-lb	mmol/l	af2f41f
 cp-ph		746ec0e
+crp,tk		af2f41f
+crp-p	mg/l	af2f41f
+crp-pika	mg/l	af2f41f
+crppika	mg/l	af2f41f
 cu-a1migl		b8dbfc6
 cu-a1migl	ug/min	b8dbfc6
 cu-a1miglo		b8dbfc6
@@ -97,6 +119,10 @@ du-tilavu		b8dbfc6
 du-tilavu	ml	b8dbfc6
 e-mch	pg/cell	c0f4ce7
 e-mchp	pg	c0f4ce7
+eos	e9/l	af2f41f
+eosinofiilit,absol.arvot	e9/l	af2f41f
+fp-kol	mmol/l	af2f41f
+fp-kol-hdl	mmol/l	af2f41f
 fp-ph		746ec0e
 fp-tffesat		8d4ce0c
 fp-tffesat	%	8d4ce0c
@@ -107,11 +133,16 @@ fp-trfe-sa		8d4ce0c
 fp-trfe-sa	%	8d4ce0c
 fp-trfesat		8d4ce0c
 fp-trfesat	%	8d4ce0c
+fs-folaat	nmol/l	af2f41f
+fs-kol	mmol/l	af2f41f
+fs-kol-hdl	mmol/l	af2f41f
+fs-kol-ldl	mmol/l	af2f41f
 fs-ph		746ec0e
 fs-tffesat	%	8d4ce0c
 fs-trfesat		8d4ce0c
 fs-trfesat	%	8d4ce0c
 fs-trfesat	osuus	8d4ce0c
+fs-trigly	mmol/l	af2f41f
 gfr-e-epi	ml/min/173m2	ecfc5df
 glom.suod.nopeusckd-epi	ml/min/173m2	ecfc5df
 glomerulussuodosnopeus,estimo	ml/min/173m2	ecfc5df
@@ -124,22 +155,33 @@ glomerulussuodosnopeus,estimoitu,ckd-epi-tutkimuksenkaava	ml/min/173m2	ecfc5df
 glomerulussuodosnopeus,estimoitu,kreatiniini-kystatiinic-kaava	ml/min/173m2	ecfc5df
 happamuusaste,virtsasta		b8dbfc6,746ec0e
 inr-pika		746ec0e
-inr-vieri		746ec0e
+inr-vieri		746ec0e,af2f41f
 inrpika		746ec0e
 inrvieri		746ec0e
 inrvieritesti		746ec0e
 kudostransglutaminaasi,igg-vasta-aineet		544af15
 kudostransglutaminaasi,iggvasta-aineet		544af15
+l-eos	e9/l	af2f41f
+l-monos-m	%	af2f41f
+l-monosyytit,mikroskopointi	%	af2f41f
+l-sauva	%	af2f41f
+l-sauvat	%	af2f41f
 li-neut+eo	%	17a327c
 multistix-,ph		b8dbfc6,746ec0e
 multistix-vieri,ph		b8dbfc6,746ec0e
 ntkmom		129216a
 nu-osmol		b8dbfc6
 nu-osmol	mosm/kgh2o	b8dbfc6
+oma-crp	mg/l	af2f41f
 osmolaliteetti(laskennallinen)	mosm/kgh2o	b8dbfc6
 osmolaliteetti,estimoitu	mosm/kgh2o	b8dbfc6
 osmolaliteetti,virtsa		b8dbfc6
 osmolaliteetti,virtsa	mosm/kgh2o	b8dbfc6
+p-alaniiniaminotransferaasi	u/l	af2f41f
+p-alat	u/l	af2f41f
+p-bil	umol/l	af2f41f
+p-bil-kj	umol/l	af2f41f
+p-c-reaktiivinenproteiini	mg/l	af2f41f
 p-ca12-5		2a13d1d
 p-ca12-5	u/ml	2a13d1d
 p-ca12-5antigeeni		2a13d1d
@@ -150,10 +192,24 @@ p-ca19-9		2a13d1d
 p-ca19-9	u/ml	2a13d1d
 p-ca19-9antigeeni		2a13d1d
 p-ca19-9antigeeni	u/ml	2a13d1d
+p-crp-hy	mg/l	af2f41f
+p-crp-o	mg/l	af2f41f
+p-crp-oma	mg/l	af2f41f
+p-crp-vt	mg/l	af2f41f
+p-crp/pik	mg/l	af2f41f
+p-d-25	nmol/l	af2f41f
 p-einr		746ec0e
+p-fidd	mg/l	af2f41f
+p-fsh	u/l	af2f41f
 p-gfr-kre	ml/min/173m2	ecfc5df
 p-gfreepi	ml/min/173m2	ecfc5df
+p-gluk,tk		af2f41f
+p-glutamyylitransferaasi	u/l	af2f41f
+p-gt	u/l	af2f41f
+p-hcg	u/l	af2f41f
+p-hstni	ng/l	af2f41f
 p-inr		746ec0e
+p-inr	inr	af2f41f
 p-inr(pikamittari)		746ec0e
 p-inr-hy		746ec0e
 p-inr-pi		746ec0e
@@ -166,19 +222,28 @@ p-kardabg	gpl	544af15
 p-kardabg	u/ml	544af15
 p-kardiolipiini,iggvasta-aineet		544af15
 p-kardiolipiini,iggvasta-aineet	u/ml	544af15
+p-kol	mmol/l	af2f41f
+p-kol-hdl	mmol/l	af2f41f
 p-krea	ml/min/173m2	ecfc5df
 p-krea+gfr,pt-gfre	ml/min/173m2	ecfc5df
 p-krea+gfr,pt-gfre-md	ml/min/173m2	ecfc5df
 p-krea+gfrviitasaar,pt-gfre	ml/min/173m2	ecfc5df
+p-pbnp-lb	ng/l	af2f41f
+p-pct	ng/ml	af2f41f
+p-pct	ug/l	af2f41f
 p-ph		746ec0e
+p-probnp	ng/l	af2f41f
+p-prostataspesifinenantigeeni,suhde	%	af2f41f
 p-tffesat		8d4ce0c
 p-tffesat	%	8d4ce0c
 p-transferriininrautakyllästeisyys	%	8d4ce0c
 p-tromboplastiiniaika,inr		746ec0e
 p-tromboplastiiniaika,inr,tt		746ec0e
 p-tromboplastiiniaika,inr-tulos		746ec0e
+p-tromboplastiiniaika,inr-tulos	inr	af2f41f
 p-tromboplastiiniaika,inr-tulostus		746ec0e
 p-tt-inr		746ec0e
+p-tt-inr	inr	af2f41f
 p-tt-inrp		746ec0e
 p-tt-inrqc		746ec0e
 p-ttinrsp		746ec0e
@@ -187,7 +252,10 @@ paastoseeruminph		746ec0e
 pf-ph		746ec0e
 ph		746ec0e
 ph,seerumista,osatutk		746ec0e
+pika-crp	mg/l	af2f41f
 pikau-stix,u-ph		746ec0e
+plasmanc-reaktiivinenproteiiniosoitus	mg/l	af2f41f
+prealb	g/l	af2f41f
 pt-gfr-arv	ml/min/173m2	ecfc5df
 pt-gfre	ml/min/173m2	ecfc5df
 pt-gfre-3	ml/min/173m2	ecfc5df
@@ -220,14 +288,21 @@ ribonukleoproteiini,nukleaarinen,vasta-aineet(s-rnpab)		544af15
 ribonukleoproteiini,nukleaarinen,vasta-aineet(s-rnpab)	u/ml	544af15
 rnpab		544af15
 s-afos	iu/l	80f14a9
+s-alaniiniaminotransferaasi	u/l	af2f41f
 s-alat	iu/l	80f14a9
+s-alat	u/l	af2f41f
+s-alfa-1	g/l	af2f41f
+s-alfa2	g/l	af2f41f
 s-asat	iu/l	80f14a9
+s-bil	umol/l	af2f41f
+s-bil-kj	umol/l	af2f41f
 s-borabgjt		544af15
 s-borabgv	au/ml	544af15
 s-borrabg		544af15
 s-borrabg	au/ml	544af15
 s-borrabg	u/ml	544af15
 s-borrigg	u/ml	544af15
+s-c-reaktiivinenproteiini,herkkä	mg/l	af2f41f
 s-ca12-5		2a13d1d
 s-ca12-5	u/ml	2a13d1d
 s-ca12-5antigeeni		2a13d1d
@@ -243,6 +318,8 @@ s-ca19-9v	u/ml	2a13d1d
 s-ca199ver	u/ml	2a13d1d
 s-clteab		544af15
 s-clteab	iu/ml	544af15
+s-crp	mg/l	af2f41f
+s-crp-o	mg/l	af2f41f
 s-ebnaab	u/ml	544af15
 s-ebvabg		544af15
 s-ebvabg	eiu	544af15
@@ -253,18 +330,28 @@ s-ebvnabg		544af15
 s-ebvnabg	u/ml	544af15
 s-enaabse		544af15
 s-gt	iu/l	80f14a9
+s-gt	u/l	af2f41f
+s-hbsab	miu/ml	af2f41f
+s-hcg	iu/l	af2f41f
+s-hcg	u/l	af2f41f
 s-hepyaba		544af15
 s-hepyaba	u/ml	544af15
 s-hepyabg		544af15
 s-hepyabg	u/ml	544af15
+s-hs-crp	mg/l	af2f41f
+s-hscrp	mg/l	af2f41f
 s-igd		544af15
 s-infaabg		544af15
 s-infaabg	u/ml	544af15
+s-klotsa	umol/l	af2f41f
 s-kudostransglutaminaasi,iggva(keliakia)		544af15
 s-kudostransglutaminaasi,iggvasta-aineet		544af15
 s-ld		80f14a9
 s-ld	u/l	80f14a9
+s-lh	iu/l	af2f41f
+s-lipob	g/l	af2f41f
 s-nt	mm	129216a
+s-pct	ug/l	af2f41f
 s-ph		746ec0e
 s-ph(akt)		746ec0e
 s-psolab	u/ml	544af15
@@ -281,6 +368,7 @@ s-sentbab		544af15
 s-sentbab	u/ml	544af15
 s-sentromeeri(cenp-b),vasta-aineet		544af15
 s-sentromeeri-b,vasta-aineet		544af15
+s-sldl	mmol/l	af2f41f
 s-ttgabg		544af15
 s-ttgabg	eliau/ml	544af15
 s-ttgabg	u/ml	544af15
@@ -301,8 +389,11 @@ transferriininrautakyllästeisyys(fp-trfesat)	%	8d4ce0c
 transferriininrautakyllästeisyys(trfesat)	%	8d4ce0c
 trfesat	%	8d4ce0c
 tromboplastiiniaika,inr-tulos		746ec0e
+tromboplastiiniaika,inr-tulos	inr	af2f41f
 tromboplastiiniaika,inr-tulostus		746ec0e
+tromboplastiiniaika,inr-tulostus	inr	af2f41f
 tromboplastiiniaika,inr-tulostus,plasma		746ec0e
+tromboplastiiniaika,inr-tulostus,plasma	inr	af2f41f
 tromboplastiiniaika,inr-tulostus,plasmasta		746ec0e
 u-albumiini(kval)		e12fd1e
 u-cakre		b8dbfc6
@@ -324,8 +415,13 @@ u-kemseul,leuk		e12fd1e
 u-kemseul,ph		746ec0e
 u-kemseul,u-ph		746ec0e
 u-kemseula,u-ph		746ec0e
+u-krea	mmol/l	af2f41f
+u-kreatiniini	mmol/l	af2f41f
 u-leuk-o		e12fd1e
 u-leukosyytit(kval)		e12fd1e
+u-lier	e6/l	af2f41f
+u-lieriöt	e6/l	af2f41f
+u-lierla	e6/l	af2f41f
 u-na		b8dbfc6
 u-na	mmol/l	b8dbfc6
 u-ominp-h		31fc687,746ec0e
@@ -382,6 +478,7 @@ vb-happamuusaste		746ec0e
 vb-hbo2sat		cf9102e
 vb-hbo2sat	%	cf9102e
 vb-he-tase,vb-ph		746ec0e
+vb-methemoglobiini	%	af2f41f
 vb-o2-sis		5ae0267
 vb-o2-sis	%	5ae0267
 vb-o2-vol		5ae0267
@@ -396,6 +493,7 @@ vertca15-3	u/ml	2a13d1d
 vertca19-9	u/ml	2a13d1d
 vieri-inr		746ec0e
 virtsamäärä	ml	b8dbfc6
+vp-gluk	mmol/l	af2f41f
 vp-happamuusaste		746ec0e
 vp-ph		746ec0e
 zb-hbo2sat	%	cf9102e
