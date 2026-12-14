@@ -81,7 +81,7 @@ Run `showPairs.py` on the `TEST_NAME` stems and the concepts of the case. Look a
 | the other units of the same `TEST_NAME` | all the rows of the `TEST_NAME` in the evaluated table, and in `unitFix.tsv` |
 | the concept and its LOINC axes | `targetTable.tsv`: `concept_name`, `has_component`, `has_property`, `has_system`, `has_scale_type`, `harmonised_unit`, `harmonised_unit_source`, the Groups |
 | the other pairs of the concept or Group | the evaluated table, same `concept_id` or `group_concept_id`: their units and deciles |
-| the warning that holds the error | the `message` of its row in the `_warning.tsv` of step 4 or in `ks_test_warning.tsv` |
+| the warning that holds the error | the `message` of its row in the `_warning.tsv` of step 4, or its row in `ks_test_warning.tsv` or `range_test_warning.tsv` |
 | where the target unit comes from, when it is in question | `target_unit_source`, and the target units of the other concepts of the same property (end of `showPairs.py`): a unit few concepts of the property have points to a lab2clean error, not a missing rule |
 
 The `TEST_NAME` prefix gives the specimen; check it against `has_system` of the concept. As the approved

@@ -50,7 +50,8 @@ Map Kanta codes and fix the errors the pipeline reports, by editing only these t
 - `DATA/2_Harmonisation/unitHarmonisation.tsv` — the conversion from a `UNIT` to the target unit;
 - `DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv` — the target unit of a concept;
 - the `ignore` column of the `_warning.tsv` tables of `DATA/4_BuildHarmonisationTable/` and of
-  `DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv`, to accept a reviewed finding.
+  `DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv` and `range_test_warning.tsv`, to accept a reviewed
+  finding.
 
 How to work:
 
