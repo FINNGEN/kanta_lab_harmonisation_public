@@ -136,7 +136,7 @@ table.data .sub { color: var(--muted); }
       <button id="clear">Clear filters</button>
     </div>
     <div class="tablewrap"><table class="data" id="grid"><thead></thead><tbody></tbody></table></div>
-    <p class="note">Click a header to sort. Filters: text matches anywhere (case insensitive), <code>|</code> separates alternatives (<code>-neut|-mono</code>), <code>/.../</code> is a regular expression (<code>/^(-neut|-mono)\[/</code>); numeric columns take <code>&gt;0.5</code>, <code>&lt;=2</code>, <code>=0.3</code> or a range <code>0.2..0.5</code>. The bars are the share of records by source: blue Source, orange Extracted, red QCOut (value) or PrimaryInjection (unit), grey missing; hover a bar for the percentages and the (approximate) number of records. The reference range is one line per demographic bin, e.g. AF[117,155]. Under the harmonised deciles are the deciles of the reference, followed by the number of pairs they come from, e.g. (36). The reference of a pair is one of the LOINC Groups of its concept (the first with enough approved pairs); In reference = yes marks the pairs that make up the references. The harmonised unit is shown only when it is not the unit of the test.</p>
+    <p class="note">Click a header to sort. Filters: text matches anywhere (case insensitive), <code>|</code> separates alternatives (<code>-neut|-mono</code>), <code>/.../</code> is a regular expression (<code>/^(-neut|-mono)\[/</code>); numeric columns take <code>&gt;0.5</code>, <code>&lt;=2</code>, <code>=0.3</code> or a range <code>0.2..0.5</code>. The bars are the share of records by source: blue Source, orange Extracted, red QCOut (value) or PrimaryInjection (unit), grey missing; hover a bar for the percentages and the (approximate) number of records. The reference range is one line per demographic bin, e.g. AF[117,155]. Under the harmonised deciles are the deciles of the reference, followed by the number of pairs they come from, e.g. (36). The harmonised reference range is the range converted like the values; the reference range of the group is, for each bin, the median of the low and of the high bounds of the reference pairs that have a range in that bin, followed by how many they are, e.g. AF[3.3,5.6](7). The reference of a pair is one of the LOINC Groups of its concept (the first with enough approved pairs); In reference = yes marks the pairs that make up the references. The harmonised unit is shown only when it is not the unit of the test.</p>
   </section>
 </main>
 
@@ -182,6 +182,8 @@ table.data .sub { color: var(--muted); }
     { key: "conversion", keys: ["conversion", "conversion_unit"], label: "Value unit harmonisation", type: "conv", w: 84 },
     { key: "deciles_h", keys: ["deciles_h", "ref_deciles"], label: "Decile of harmonised value (top) and reference (below)", type: "stack", cls: "dec", w: 130 },
     { key: "ks", label: "KS (-log10 p)<br>log10 D5", html: true, type: "ks", w: 78 },
+    { key: "ref_range_h", label: "Reference range harmonised", type: "text", cls: "dec", split: ";", w: 100 },
+    { key: "ref_range_group", label: "Reference range group", type: "text", cls: "dec", split: ";", w: 100 },
     { key: "message", label: "Warnings", type: "text", cls: "msg", grey: true, w: 170 },
     { key: "changes", label: "Change Log", type: "changes", grey: true, w: 90 }
   ];

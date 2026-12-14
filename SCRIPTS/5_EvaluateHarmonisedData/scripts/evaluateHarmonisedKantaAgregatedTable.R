@@ -51,13 +51,20 @@ harmonised <- readr::read_tsv(
     n = readr::col_double(),
     n_subjects = readr::col_double(),
     unit_source_extracted_injection_na_p = readr::col_character(),
-    reference_range = readr::col_character(),
+    reference_range_AF = readr::col_character(),
+    reference_range_AM = readr::col_character(),
+    reference_range_MF = readr::col_character(),
+    reference_range_MM = readr::col_character(),
     test_outcome = readr::col_character(),
     value_missing_p = readr::col_double(),
     value_source_extracted_qcout_na_p = readr::col_character(),
     decile = readr::col_double(),
     decile_value = readr::col_double(),
     decile_value_harmonised = readr::col_double(),
+    reference_range_harmonised_AF = readr::col_character(),
+    reference_range_harmonised_AM = readr::col_character(),
+    reference_range_harmonised_MF = readr::col_character(),
+    reference_range_harmonised_MM = readr::col_character(),
     unit_fix_reasoning = readr::col_character(),
     concept_id = readr::col_integer(),
     ignore_mapping_reason = readr::col_character(),
@@ -107,6 +114,18 @@ decileMatrix <- function(valueColumn) {
 }
 deciles <- decileMatrix("decile_value")
 decilesHarmonised <- decileMatrix("decile_value_harmonised")
+
+# The harmonised reference range of each pair and demographic bin, as two matrices (pair x bin) of
+# the low and the high bound; missing when the pair has no range in the bin or the bound is unknown.
+bins <- c("AF", "AM", "MF", "MM")
+rangeBound <- function(position) {
+  sapply(bins, function(bin) {
+    bounds <- stringr::str_match(pairs[[paste0("reference_range_harmonised_", bin)]], "^\\[([^,]*),([^\\]]*)\\]$")
+    suppressWarnings(as.numeric(bounds[, position + 1]))
+  })
+}
+rangeLow <- rangeBound(1)
+rangeHigh <- rangeBound(2)
 
 # 2. The reference of a pair is the LOINC Group of its concept: all the approved pairs in
 #    the Group. A concept can be in several Groups, the most specific first (the order of
@@ -173,6 +192,9 @@ referenceGroup <- rep(NA_character_, nrow(pairs))
 referenceType <- rep(NA_character_, nrow(pairs))
 referenceDeciles <- matrix(NA_real_, nrow(pairs), 9)
 nReferencePairs <- rep(NA_integer_, nrow(pairs))
+referenceLow <- matrix(NA_real_, nrow(pairs), length(bins), dimnames = list(NULL, bins))
+referenceHigh <- referenceLow
+nReferenceRangePairs <- matrix(NA_integer_, nrow(pairs), length(bins), dimnames = list(NULL, bins))
 
 for (i in testable) {
   for (key in referenceKeysOfPair[[i]]) {
@@ -191,6 +213,19 @@ for (i in testable) {
     referenceType[i] <- if (isGroup) "LOINC Group" else "concept_id"
     referenceGroup[i] <- if (isGroup) sub("^group:", "", key) else NA_character_
     nReferencePairs[i] <- length(others)
+    # The reference range of each bin: the weighted median (same weights) of each bound over the pairs
+    # of the reference that have a range in the bin, and how many they are.
+    for (bin in bins) {
+      withRange <- others[!is.na(rangeLow[others, bin]) | !is.na(rangeHigh[others, bin])]
+      nReferenceRangePairs[i, bin] <- length(withRange)
+      for (bound in c("low", "high")) {
+        values <- if (bound == "low") rangeLow[withRange, bin] else rangeHigh[withRange, bin]
+        known <- !is.na(values)
+        if (!any(known)) next
+        boundMedian <- weightedMedian(values[known], sqrt(nValues[withRange][known]))
+        if (bound == "low") referenceLow[i, bin] <- boundMedian else referenceHigh[i, bin] <- boundMedian
+      }
+    }
     break
   }
 }
@@ -207,6 +242,10 @@ ParallelLogger::logInfo(
 ParallelLogger::logInfo(
   sum(referenceType %in% "LOINC Group"), " pairs with the LOINC Group as reference, ",
   sum(referenceType %in% "concept_id"), " with the concept_id (the concept is in no LOINC Group)"
+)
+
+ParallelLogger::logInfo(
+  sum(rowSums(nReferenceRangePairs, na.rm = TRUE) > 0), " tested pairs with a reference range in their reference"
 )
 
 # 4. The deciles as text, e.g. [ 1.08, 1.11, 1.13, 1.14, 1.16, 1.17, 1.19, 1.2, 1.23 ] (3
@@ -232,6 +271,23 @@ evaluated <- pairs |>
     reference_type = referenceType,
     reference_group_concept_id = referenceGroup,
     n_reference_pairs = nReferencePairs
+  )
+# reference_range_group_AF, _AM, _MF, _MM: the reference range of the reference for each bin,
+# [low,high] (3 significant digits, an unknown bound left empty), and reference_range_group_n_AF, ...
+# the number of pairs of the reference it comes from; empty when the pair is not tested.
+for (bin in bins) {
+  low <- referenceLow[, bin]
+  high <- referenceHigh[, bin]
+  bound <- function(x) ifelse(is.na(x), "", as.character(signif(x, 3)))
+  evaluated[[paste0("reference_range_group_", bin)]] <- ifelse(
+    is.na(low) & is.na(high), NA_character_, paste0("[", bound(low), ",", bound(high), "]")
+  )
+  evaluated[[paste0("reference_range_group_n_", bin)]] <- nReferenceRangePairs[, bin]
+}
+evaluated <- evaluated |>
+  dplyr::relocate(
+    dplyr::all_of(c(paste0("reference_range_group_", bins), paste0("reference_range_group_n_", bins))),
+    .after = reference_range_harmonised_MM
   ) |>
   dplyr::arrange(dplyr::desc(n), TEST_NAME, MEASUREMENT_UNIT, UNIT)
 

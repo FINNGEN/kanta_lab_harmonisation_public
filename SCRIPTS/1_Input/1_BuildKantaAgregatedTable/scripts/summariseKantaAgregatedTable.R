@@ -25,7 +25,10 @@ kantaAgregatedTable <- readr::read_tsv(
     MEASUREMENT_UNIT = readr::col_character(),
     n = readr::col_double(),
     unit_source_extracted_injection_na_p = readr::col_character(),
-    reference_range = readr::col_character(),
+    reference_range_AF = readr::col_character(),
+    reference_range_AM = readr::col_character(),
+    reference_range_MF = readr::col_character(),
+    reference_range_MM = readr::col_character(),
     test_outcome = readr::col_character(),
     value_missing_p = readr::col_double(),
     value_source_extracted_qcout_na_p = readr::col_character(),
@@ -45,7 +48,8 @@ ParallelLogger::logInfo("Read ", nrow(kantaAgregatedTable), " rows from ", kanta
 pairs <- kantaAgregatedTable |>
   dplyr::distinct(
     TEST_NAME, MEASUREMENT_UNIT, n, value_missing_p,
-    unit_source_extracted_injection_na_p, reference_range, test_outcome,
+    unit_source_extracted_injection_na_p, reference_range_AF, reference_range_AM, reference_range_MF,
+    reference_range_MM, test_outcome,
     value_source_extracted_qcout_na_p
   )
 
@@ -143,19 +147,18 @@ valueSourceTable <- sourceTable(
   "value_source_extracted_qcout_na_p", c("Source", "Extracted", "QCOut", "na")
 )
 
-# Reference ranges: one row per combination of demographic bins present in a
-# pair's reference_range (AF, AM, MF, MM), most frequent first. The row with no
-# bin is the pairs with no reference range.
+# Reference ranges: one row per combination of demographic bins with a range (a non-empty
+# reference_range_AF, _AM, _MF, _MM), most frequent first. The row with no bin is the pairs with no
+# reference range.
 bins <- c("AF", "AM", "MF", "MM")
 refRange <- pairs |>
   dplyr::transmute(
-    AF = stringr::str_detect(reference_range, "AF\\["),
-    AM = stringr::str_detect(reference_range, "AM\\["),
-    MF = stringr::str_detect(reference_range, "MF\\["),
-    MM = stringr::str_detect(reference_range, "MM\\["),
+    AF = !is.na(reference_range_AF),
+    AM = !is.na(reference_range_AM),
+    MF = !is.na(reference_range_MF),
+    MM = !is.na(reference_range_MM),
     n
-  ) |>
-  tidyr::replace_na(list(AF = FALSE, AM = FALSE, MF = FALSE, MM = FALSE))
+  )
 refRangeTable <- refRange |>
   dplyr::group_by(AF, AM, MF, MM) |>
   dplyr::summarise(n_rows = dplyr::n(), n_records = sum(n), .groups = "drop") |>
@@ -236,7 +239,7 @@ md <- c(
   "# Reference Ranges",
   "",
   paste0(
-    "Combinations of demographic bins with a reference range (`reference_range`): ",
+    "Combinations of demographic bins with a reference range (`reference_range_AF`, `_AM`, `_MF`, `_MM`): ",
     "`AF` adult female, `AM` adult male, `MF` minor female, `MM` minor male. ",
     "An `X` means the pair has a range for that bin; the row with no `X` has no reference range."
   ),

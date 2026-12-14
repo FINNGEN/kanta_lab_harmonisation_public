@@ -30,7 +30,10 @@ kantaAgregatedTable <- readr::read_tsv(
     n = readr::col_double(),
     n_subjects = readr::col_double(),
     unit_source_extracted_injection_na_p = readr::col_character(),
-    reference_range = readr::col_character(),
+    reference_range_AF = readr::col_character(),
+    reference_range_AM = readr::col_character(),
+    reference_range_MF = readr::col_character(),
+    reference_range_MM = readr::col_character(),
     test_outcome = readr::col_character(),
     value_missing_p = readr::col_double(),
     value_source_extracted_qcout_na_p = readr::col_character(),
@@ -129,7 +132,36 @@ ParallelLogger::logInfo(
   " harmonised (", sum(withValue & is.na(harmonised$CONVERSION)), " without a CONVERSION)"
 )
 
-# 3. Sorted by n from largest to smallest; the rows of a pair stay together and in decile order.
+# 3. reference_range_harmonised_AF, _AM, _MF, _MM = CONVERSION applied to both bounds of the
+#    reference range of the bin ([low,high], 3 significant digits; an unknown bound stays empty).
+#    Without a CONVERSION, or a range in the bin, it is empty.
+bins <- c("AF", "AM", "MF", "MM")
+parseRange <- function(range) {
+  bounds <- stringr::str_match(range, "^\\[([^,]*),([^\\]]*)\\]$")
+  list(
+    low = suppressWarnings(as.numeric(bounds[, 2])),
+    high = suppressWarnings(as.numeric(bounds[, 3]))
+  )
+}
+formatRange <- function(low, high) {
+  bound <- function(x) ifelse(is.na(x), "", as.character(signif(x, 3)))
+  ifelse(is.na(low) & is.na(high), NA_character_, paste0("[", bound(low), ",", bound(high), "]"))
+}
+for (bin in bins) {
+  range <- parseRange(harmonised[[paste0("reference_range_", bin)]])
+  harmonised[[paste0("reference_range_harmonised_", bin)]] <- formatRange(
+    applyConversion(harmonised$CONVERSION, range$low),
+    applyConversion(harmonised$CONVERSION, range$high)
+  )
+}
+harmonised <- harmonised |>
+  dplyr::relocate(dplyr::all_of(paste0("reference_range_harmonised_", bins)), .after = decile_value_harmonised)
+ParallelLogger::logInfo(
+  sum(!is.na(harmonised$reference_range_harmonised_AF[!duplicated(harmonised[c("TEST_NAME", "MEASUREMENT_UNIT")])])),
+  " pairs with a harmonised reference range for AF"
+)
+
+# 4. Sorted by n from largest to smallest; the rows of a pair stay together and in decile order.
 harmonised <- harmonised |>
   dplyr::arrange(dplyr::desc(n), TEST_NAME, MEASUREMENT_UNIT, decile)
 

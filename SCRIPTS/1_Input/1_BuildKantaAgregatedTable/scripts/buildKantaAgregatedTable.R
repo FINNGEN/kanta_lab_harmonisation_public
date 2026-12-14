@@ -127,24 +127,22 @@ valueDeciles <- summaryValues |>
     decile_value = decile_MEASUREMENT_VALUE
   )
 
-# reference_range: one entry per demographic bin, <bin>[low,high] with the bin
-# abbreviated (Adult-Female AF, Adult-Male AM, Minor-Female MF, Minor-Male MM),
-# joined with ";" (an unknown bound is left empty). Pairs with no reference range get an empty string.
+# reference_range_AF, _AM, _MF, _MM: the reference range of each demographic bin (Adult-Female AF,
+# Adult-Male AM, Minor-Female MF, Minor-Male MM), one column per bin, as [low,high] (an unknown bound is
+# left empty). A pair with no range in a bin gets an empty string in its column.
 binAbbreviation <- c(
   "Adult-Female" = "AF", "Adult-Male" = "AM",
   "Minor-Female" = "MF", "Minor-Male" = "MM"
 )
+referenceRangeColumns <- paste0("reference_range_", binAbbreviation)
 referenceRange <- summaryReference |>
-  dplyr::arrange(TEST_NAME, MEASUREMENT_UNIT, DEMOGRAPHICS_BIN) |>
-  dplyr::group_by(TEST_NAME, MEASUREMENT_UNIT) |>
-  dplyr::summarise(
-    reference_range = paste0(
-      binAbbreviation[DEMOGRAPHICS_BIN], "[",
-      fmtNum(REFERENCE_RANGE_LOW_MEAN), ",", fmtNum(REFERENCE_RANGE_HIGH_MEAN), "]",
-      collapse = ";"
-    ),
-    .groups = "drop"
-  )
+  dplyr::transmute(
+    TEST_NAME, MEASUREMENT_UNIT,
+    bin = paste0("reference_range_", binAbbreviation[DEMOGRAPHICS_BIN]),
+    range = paste0("[", fmtNum(REFERENCE_RANGE_LOW_MEAN), ",", fmtNum(REFERENCE_RANGE_HIGH_MEAN), "]")
+  ) |>
+  tidyr::pivot_wider(names_from = bin, values_from = range)
+for (column in setdiff(referenceRangeColumns, names(referenceRange))) referenceRange[[column]] <- NA_character_
 
 # test_outcome: one entry per TEST_OUTCOME, <outcome>[n_TEST_OUTCOME], joined with ";", in the order
 # N, A, AA, L, LL, H, HH, POS, NEG, IND, I and then any other outcome alphabetically. Pairs with no
@@ -166,7 +164,7 @@ result <- total |>
   dplyr::select(
     TEST_NAME, MEASUREMENT_UNIT, n, n_subjects,
     unit_source_extracted_injection_na_p,
-    reference_range,
+    dplyr::all_of(referenceRangeColumns),
     test_outcome,
     value_missing_p,
     value_source_extracted_qcout_na_p,

@@ -69,11 +69,17 @@ evaluated <- readr::read_tsv(
     n = readr::col_double(),
     n_subjects = readr::col_double(),
     unit_source_extracted_injection_na_p = chr(),
-    reference_range = chr(),
+    reference_range_AF = chr(), reference_range_AM = chr(), reference_range_MF = chr(), reference_range_MM = chr(),
     test_outcome = chr(),
     value_missing_p = readr::col_double(),
     value_source_extracted_qcout_na_p = chr(),
     decile_value = chr(), decile_value_harmonised = chr(), reference_decile_value_harmonised = chr(),
+    reference_range_harmonised_AF = chr(), reference_range_harmonised_AM = chr(),
+    reference_range_harmonised_MF = chr(), reference_range_harmonised_MM = chr(),
+    reference_range_group_AF = chr(), reference_range_group_AM = chr(),
+    reference_range_group_MF = chr(), reference_range_group_MM = chr(),
+    reference_range_group_n_AF = readr::col_integer(), reference_range_group_n_AM = readr::col_integer(),
+    reference_range_group_n_MF = readr::col_integer(), reference_range_group_n_MM = readr::col_integer(),
     unit_fix_reasoning = chr(), concept_id = readr::col_integer(), ignore_mapping_reason = chr(),
     concept_code = chr(), concept_name = chr(), vocabulary_id = chr(), is_panel = readr::col_logical(),
     has_component = chr(), has_property = chr(),
@@ -272,10 +278,23 @@ sourceHtml <- function(column, labels) {
 }
 unitSourceHtml <- sourceHtml("unit_source_extracted_injection_na_p", c("Source", "Extracted", "PrimaryInjection", ""))
 valueSourceHtml <- sourceHtml("value_source_extracted_qcout_na_p", c("Source", "Extracted", "QCOut", ""))
+# The reference ranges of a pair in one text, one demographic bin per entry joined with ";", e.g.
+# AF[3.3,5.6];AM[3.3,5.6], from the columns <prefix>AF, <prefix>AM, ...; with nPrefix, each entry is
+# followed by the number of pairs it comes from, e.g. AF[3.3,5.6](7). Empty when no bin has a range.
+binRanges <- function(prefix, nPrefix = NULL) {
+  entries <- sapply(c("AF", "AM", "MF", "MM"), function(b) {
+    range <- evaluated[[paste0(prefix, b)]]
+    n <- if (is.null(nPrefix)) "" else paste0("(", evaluated[[paste0(nPrefix, b)]], ")")
+    ifelse(is.na(range), NA_character_, paste0(b, range, n))
+  })
+  entries <- matrix(entries, nrow = nrow(evaluated))
+  out <- apply(entries, 1, function(e) paste(e[!is.na(e)], collapse = ";"))
+  dplyr::na_if(out, "")
+}
 # Reference ranges: one row per combination of demographic bins.
 bins <- c("AF", "AM", "MF", "MM")
 refRanges <- evaluated
-for (b in bins) refRanges[[b]] <- stringr::str_detect(tidyr::replace_na(evaluated$reference_range, ""), paste0(b, "\\["))
+for (b in bins) refRanges[[b]] <- !is.na(evaluated[[paste0("reference_range_", b)]])
 refRanges <- refRanges |>
   dplyr::summarise(n_rows = dplyr::n(), n_records = sum(n), .by = dplyr::all_of(bins)) |>
   dplyr::arrange(dplyr::desc(n_rows))
@@ -580,7 +599,7 @@ table <- tibble::tibble(
   value_source = evaluated$value_source_extracted_qcout_na_p,
   unit_source = evaluated$unit_source_extracted_injection_na_p,
   deciles = evaluated$decile_value,
-  ref_range = evaluated$reference_range,
+  ref_range = binRanges("reference_range_"),
   ks = evaluated$KS,
   ks_mlp = evaluated$KS_mlp,
   no_unit = noTargetUnit,
@@ -594,6 +613,8 @@ table <- tibble::tibble(
     paste0(evaluated$reference_decile_value_harmonised, "(", evaluated$n_reference_pairs, ")")
   ),
   log10_d5 = evaluated$log10_D5,
+  ref_range_h = binRanges("reference_range_harmonised_"),
+  ref_range_group = binRanges("reference_range_group_", "reference_range_group_n_"),
   message = evaluated$mapping_warning_messages
 )
 # The Change Log of each pair: the commits (or #<issue>:<commit>) of TestCodeUnitChanges.tsv.
