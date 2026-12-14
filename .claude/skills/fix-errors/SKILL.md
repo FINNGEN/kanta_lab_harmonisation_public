@@ -62,7 +62,7 @@ When the user does not name a pair, pick the next case and say why in **Source o
 - By `mapping_status` in `DATA/4_BuildHarmonisationTable/harmonisationTable.tsv`, then
   `harmonisation_values_status` in `DATA/5_EvaluateHarmonisedData/evaluatedHarmonisedKantaAgregatedTable.tsv`.
 - Errors upstream first: `MissingConceptId` and the mapping errors, then `PropertyUnitMismatch`,
-  `MissingConversion`, then `LoincGroupUnitsMissmatch`, then the values (`Error: values with missing units`,
+  `MissingConversion`, then `LoincGroupUnitsMissmatch` and `SpecimenMismatch`, then the values (`Error: values with missing units`,
   `DISAGREE`, `WARNING`). A unit or mapping fix often changes the values status, and a wrong pair in a Group
   can make the others disagree.
 - Largest first: sort by the records of the pair (`n`) or of the `TEST_NAME` across its units.
