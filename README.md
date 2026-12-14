@@ -11,7 +11,7 @@ Each `TEST_NAME [MEASUREMENT_UNIT]` pair of the Kanta lab data has to be mapped 
   system, ...);
 - the `UNIT` is compatible with the `harmonised_unit`, so the values can be converted;
 - the Kanta values, once converted, are in the same distribution as the other values of the
-  `concept_id [harmonised_unit]` (and of its LOINC Group).
+  `concept_id [harmonised_unit]` (and of its LOINC Group), and so are their reference ranges.
 
 ```mermaid
 flowchart LR
@@ -243,7 +243,8 @@ the values.
 ## 2_Harmonisation
 
 Hand-edited tables, the only place where the mapping is decided (besides the `ignore` flags of the four warning
-tables of `4_BuildHarmonisationTable`):
+tables of `4_BuildHarmonisationTable` and of `ks_test_warning.tsv` and `range_test_warning.tsv` of
+`5_EvaluateHarmonisedData`):
 
 - `unitFix.tsv` — the `MEASUREMENT_UNIT` may be wrong or missing; this table gives the corrected `UNIT`
   of a `TEST_NAME [MEASUREMENT_UNIT]` pair.
@@ -273,8 +274,9 @@ and the warnings of each pair.
 
 ## 5_EvaluateHarmonisedData
 
-Applies the conversion to the Kanta deciles and compares each pair with the other pairs of its LOINC
-Group (or concept) in the same unit (Kolmogorov-Smirnov, ratio of medians).
+Applies the conversion to the Kanta deciles and reference ranges, and compares each pair with the other
+pairs of its LOINC Group (or concept) in the same unit: the deciles (Kolmogorov-Smirnov, ratio of medians)
+and the reference ranges (range test), combined in `harmonisation_values_status`.
 
 ## 6_TrackChanges
 

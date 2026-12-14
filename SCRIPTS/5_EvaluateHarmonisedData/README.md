@@ -2,7 +2,7 @@
 
 Harmonises the Kanta aggregated table, then tests whether the harmonised values of each
 `TEST_NAME` + `MEASUREMENT_UNIT` pair agree with the other pairs of the same LOINC Group, comparing
-their deciles. Two scripts, run one after the other: first the harmonisation, then the evaluation.
+their deciles (KS) and their reference ranges (range test). Two scripts, run one after the other: first the harmonisation, then the evaluation.
 
 ## Inputs
 
