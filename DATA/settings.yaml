@@ -1,14 +1,42 @@
 1_Input:
   n_records_no_value_threshold: 1000 # Pairs with fewer non-missing values than this are considered as having no values
   n_subjects_no_value_threshold: 60 # Pairs with fewer subjects than this are considered as having no values
+4_BuildHarmonisationTable:
+  # The specimen of a TEST_NAME prefix (the letters before the first "-") and the has_system values of the concepts it
+  # can map to; a mapped pair whose concept has another has_system gets a SpecimenMismatch warning. A pair whose prefix
+  # is not listed, or whose concept has no has_system (empty, XXX or ^Patient), is not checked.
+  specimen_systems:
+    b: ["Blood", "Blood venous", "Blood arterial", "Blood capillary", "Blood mixed venous", "Blood central venous", "Blood cord", "Blood cord arterial", "Blood cord venous", "Red Blood Cells", "Reticulocytes", "Leukocytes", "Platelets", "Blood or Tissue", "Serum, Plasma or Blood"] # blood
+    fb: ["Blood", "Blood venous", "Blood arterial", "Blood capillary", "Blood mixed venous", "Blood central venous", "Blood cord", "Blood cord arterial", "Blood cord venous", "Red Blood Cells", "Reticulocytes", "Leukocytes", "Platelets", "Blood or Tissue", "Serum, Plasma or Blood"] # fasting blood
+    l: ["Blood", "Blood venous", "Blood arterial", "Blood capillary", "Blood mixed venous", "Blood central venous", "Blood cord", "Blood cord arterial", "Blood cord venous", "Red Blood Cells", "Reticulocytes", "Leukocytes", "Platelets", "Blood or Tissue", "Serum, Plasma or Blood"] # leukocytes (differential count in blood)
+    e: ["Blood", "Blood venous", "Blood arterial", "Blood capillary", "Blood mixed venous", "Blood central venous", "Blood cord", "Blood cord arterial", "Blood cord venous", "Red Blood Cells", "Reticulocytes", "Leukocytes", "Platelets", "Blood or Tissue", "Serum, Plasma or Blood"] # erythrocytes
+    vb: ["Blood", "Blood venous", "Blood mixed venous", "Blood central venous"] # venous blood
+    ab: ["Blood", "Blood arterial", "Blood cord arterial"] # arterial blood
+    cb: ["Blood", "Blood capillary"] # capillary blood
+    p: ["Serum or Plasma", "Serum", "Plasma", "Platelet poor plasma", "Serum, Plasma or Blood", "Serum or Plasma and CSF"] # plasma
+    s: ["Serum or Plasma", "Serum", "Plasma", "Platelet poor plasma", "Serum, Plasma or Blood", "Serum or Plasma and CSF"] # serum
+    fp: ["Serum or Plasma", "Serum", "Plasma", "Platelet poor plasma", "Serum, Plasma or Blood", "Serum or Plasma and CSF"] # fasting plasma
+    fs: ["Serum or Plasma", "Serum", "Plasma", "Platelet poor plasma", "Serum, Plasma or Blood", "Serum or Plasma and CSF"] # fasting serum
+    vp: ["Serum or Plasma", "Serum", "Plasma", "Platelet poor plasma", "Serum, Plasma or Blood", "Serum or Plasma and CSF"] # venous plasma
+    ap: ["Serum or Plasma", "Serum", "Plasma", "Platelet poor plasma", "Serum, Plasma or Blood", "Serum or Plasma and CSF"] # arterial plasma
+    cp: ["Serum or Plasma", "Serum", "Plasma", "Platelet poor plasma", "Serum, Plasma or Blood", "Serum or Plasma and CSF"] # capillary plasma
+    u: ["Urine", "Urine sediment"] # urine
+    du: ["Urine", "Urine sediment"] # 24 h urine
+    cu: ["Urine", "Urine sediment"] # collected urine
+    li: ["Cerebral spinal fluid", "Serum or Plasma and CSF"] # cerebrospinal fluid
+    f: ["Stool"] # faeces
+    pf: ["Pleural fluid", "Pleura", "Body fluid"] # pleural fluid
+    sy: ["Synovial fluid", "Body fluid"] # synovial fluid
+    as: ["Peritoneal fluid", "Body fluid"] # ascites
+    pd: ["Dialysis fluid peritoneal", "Peritoneal fluid", "Body fluid"] # peritoneal dialysis fluid
+    bm: ["Bone marrow"] # bone marrow
 5_EvaluateHarmonisedData:
   ks_agree_threshold: 0.5 # A pair whose KS with its reference is under this AGREEs
   ks_disagree_threshold: 0.8 # A pair whose KS is over this DISAGREEs; in between it is a WARNING
-  range_match_margin: 1.5 # A harmonised reference range matches a typical range of the reference when its known bounds are within this factor
+  log10_d5_warning_threshold: 0.3 # A pair whose median is shifted by at least this |log10| (a factor 2) from its reference is a WARNING (only when both distributions are above 0)
+  range_match_margin: 1.5 # A harmonised reference range of a bin matches the reference range of the same bin of the reference when its high bound (else its low bound) is within this factor
   range_match_pass: 0.8 # The range test passes when at least this share of the pair's records with a range match
   range_min_records: 30 # The range test needs at least this many records of the pair with a range
   range_min_coverage: 0.05 # ... and at least this share of the pair's records with a range
-  range_cluster_min_share: 0.05 # A typical range of the reference holds at least this share of its records with a range
-  range_max_clusters: 3 # The reference has at most this many typical ranges
 7_BuildDashboard:
   github_url: https://github.com/FINNGEN/kanta_lab_harmonisation_public # The commits and issues of the Change Log column link to this repository
