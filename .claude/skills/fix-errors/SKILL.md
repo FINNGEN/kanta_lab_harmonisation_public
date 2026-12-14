@@ -77,7 +77,7 @@ Run `showPairs.py` on the `TEST_NAME` stems and the concepts of the case. Look a
 | records, subjects, unit and value sources | `n`, `n_subjects`, `unit_source_…`, `value_source_…` |
 | the deciles, and the reference deciles | `decile_value`, `decile_value_harmonised`, `reference_decile_value_harmonised` |
 | the shift and the distance | `log10_D5` (a whole number, e.g. -2 or 3, is a factor of 100 or 1000: a unit problem), `KS` |
-| the reference ranges and test outcomes | `reference_range` (e.g. `AF[3.5,5]`), `test_outcome` (e.g. `N[94];A[37]`): a range of the wrong size points to the unit; only N/A/POS/NEG points to a qualitative test |
+| the reference ranges and test outcomes | `reference_range_<bin>` (e.g. `AF[3.5,5]`; harmonised and of the group in `reference_range_harmonised_<bin>` and `reference_range_group_<bin>`), `test_outcome` (e.g. `N[94];A[37]`): a range of the wrong size points to the unit; only N/A/POS/NEG points to a qualitative test |
 | the other units of the same `TEST_NAME` | all the rows of the `TEST_NAME` in the evaluated table, and in `unitFix.tsv` |
 | the concept and its LOINC axes | `targetTable.tsv`: `concept_name`, `has_component`, `has_property`, `has_system`, `has_scale_type`, `harmonised_unit`, `harmonised_unit_source`, the Groups |
 | the other pairs of the concept or Group | the evaluated table, same `concept_id` or `group_concept_id`: their units and deciles |

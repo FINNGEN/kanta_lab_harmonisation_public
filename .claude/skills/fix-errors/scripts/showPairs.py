@@ -102,7 +102,7 @@ for r in pairs:
                 r["CONVERSION"],
                 r["KS"],
                 r["log10_D5"],
-                r["reference_range"][:40],
+                ";".join(b + r[f"reference_range_{b}"] for b in ("AF", "AM", "MF", "MM") if r[f"reference_range_{b}"])[:40],
                 r["test_outcome"][:30],
                 r["decile_value"],
             ]
