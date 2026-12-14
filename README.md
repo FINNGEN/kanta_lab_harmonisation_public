@@ -151,7 +151,7 @@ an error.
 ### Value
 
 - **Values mismatch**
-  - Label: `KS` over 0.8 (disagree) or 0.5 to 0.8 (warning) in the dashboard (the thresholds are in
+  - Label: `KS` over 0.8 (DISAGREE) or 0.5 to 0.8 (WARNING) in the dashboard (the thresholds are in
     `DATA/settings.yaml`); `log10_D5` gives the shift; a row in
     `DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv`, counted in the Warnings(total) of the dashboard.
   - Description: after the conversion, the values of an approved test do not look like the values of the
@@ -167,10 +167,30 @@ an error.
     wrong (`harmonisedUnitOverwrite.tsv`).
   - Solution 4: the difference is real and was reviewed (e.g. another population); set `ignore` to `TRUE` in
     `ks_test_warning.tsv`.
+- **Reference ranges mismatch**
+  - Label: `Range match` red in the dashboard (`range_match` under `range_match_pass` of
+    `DATA/settings.yaml`); a row in `DATA/5_EvaluateHarmonisedData/range_test_warning.tsv` with `ignore` =
+    `FALSE`.
+  - Description: after the conversion, the reference ranges of an approved test do not sit on the typical
+    reference ranges of the other approved tests of the same concept or Group. It makes the pair a
+    `WARNING` in `harmonisation_values_status` (unless `ignore` is `TRUE`), counted in the Warnings(total) of
+    the dashboard.
+  - Source: in `evaluatedHarmonisedKantaAgregatedTable.tsv`, `range_match`, the share of the pair's
+    records with a range whose `reference_range_harmonised_<bin>` is within `range_match_margin` of a
+    typical range of the reference (see `5_EvaluateHarmonisedData`). The ranges are means of the lab limits
+    upstream, so a low limit is often pulled toward 0 by labs reporting none.
+  - Solution 1: the ranges are off by a factor (e.g. 100, 1000), usually with a values mismatch too: the
+    `UNIT` is wrong (`unitFix.tsv`) or the `CONVERSION` is wrong (`unitHarmonisation.tsv`).
+  - Solution 2: the test is another one (e.g. another specimen, a therapeutic range): fix the mapping in
+    `mapping.tsv`.
+  - Solution 3: the difference is in the ranges only (a low limit near 0, a one-sided range, other labs'
+    limits) and was reviewed; set `ignore` to `TRUE` in `range_test_warning.tsv`.
 
 The `harmonisation_values_status` column of `DATA/5_EvaluateHarmonisedData/evaluatedHarmonisedKantaAgregatedTable.tsv`,
 and the Harmonised Values table of the dashboard, put each pair in the first row that applies: AGREE, WARNING,
-DISAGREE, then the rows below. Only `APPROVED` pairs are compared. (A pair with no values is counted under
+DISAGREE, then the rows below. Only `APPROVED` pairs are compared. A compared pair is DISAGREE when its KS is
+over 0.8 (**Values mismatch**), WARNING when its KS is 0.5 to 0.8 or its range test fails (**Reference ranges
+mismatch**, not ignored), and AGREE otherwise. (A pair with no values is counted under
 **No value: fewer than 1000 values or 60 subjects** whatever its status.)
 
 - **Error: values with missing units** ("Error" in red)
@@ -202,7 +222,7 @@ Rerun the step that reads the edited file and every step after it (`6_TrackChang
 |---|---|
 | `DATA/1_Input/0_KantaAgregatedData/` (new summaries) or the `1_Input` section of `DATA/settings.yaml` | `1_Input/1_BuildKantaAgregatedTable`, then `4_BuildHarmonisationTable`, 5 and 7 |
 | a table of `2_Harmonisation`, or an `ignore` flag of a `_warning.tsv` of step 4 | `4_BuildHarmonisationTable`, then 5 and 7 |
-| the `5_EvaluateHarmonisedData` section of `DATA/settings.yaml`, or an `ignore` flag of `ks_test_warning.tsv` | `5_EvaluateHarmonisedData`, then 7 |
+| the `5_EvaluateHarmonisedData` section of `DATA/settings.yaml`, or an `ignore` flag of `ks_test_warning.tsv` or `range_test_warning.tsv` | `5_EvaluateHarmonisedData`, then 7 |
 | a new OMOP vocabulary or lab2clean version | the steps of `3_Target` in order, then 4, 5 and 7 |
 | `DATA/6_TrackChanges/TestCodeUnitChanges.tsv` or the `7_BuildDashboard` section of `DATA/settings.yaml` | `7_BuildDashboard` |
 

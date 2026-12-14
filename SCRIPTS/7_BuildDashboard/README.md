@@ -15,8 +15,8 @@ an interactive table with one row per pair.
   the repository the Change Log column links to.
 - `DATA/6_TrackChanges/TestCodeUnitChanges.tsv` — the commits that changed each pair, for the Change Log
   column. The step stops if a `TEST_NAME` + `MEASUREMENT_UNIT` is repeated in it.
-- `DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv` — the KS warnings, for the `Warnings(total)` of the
-  Harmonised Values table.
+- `DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv` and `range_test_warning.tsv` — the KS and range
+  warnings, for the `Warnings(total)` of the Harmonised Values table.
 - `DATA/3_Target/4_BuildTargetTable/targetTable.tsv`, `DATA/3_Target/1_GetMeasurementOmopData/measurementOmopData.tsv`
   and `DATA/3_Target/2_GetHarmonisedUnitFromLab2Clean/loincSiConventionalConversion.tsv` — for the Target Data tab.
 
@@ -47,19 +47,25 @@ In `DATA/7_BuildDashboard/`:
       `ERROR:PropertyUnitMismatch`, `ERROR:SharedProperty`, `ERROR:MissingConversion`,
       `ERROR:LoincGroupUnitsMissmatch`, those that occur), with the number of pairs and records, the percentage of
       all the records, and a total row.
-    - *Harmonised Values* — the KS warnings not ignored and, in brackets, the total
-      (`ks_test_warning.tsv`), and one row per `harmonisation_values_status` of
+    - *Harmonised Values* — the KS and range warnings not ignored and, in brackets, the total
+      (`ks_test_warning.tsv` and `range_test_warning.tsv`; a pair can have both), and one row per `harmonisation_values_status` of
       `evaluatedHarmonisedKantaAgregatedTable.tsv` (set by `5_EvaluateHarmonisedData`): the number of codes (pairs) and records, and the percentage of records,
       in this order (each pair in the first that applies, the rows add up to the total; only
       `APPROVED` pairs are compared):
-      AGREE with their LOINC Group (KS under 0.5); WARNING (KS from 0.5 to 0.8, both included);
-      DISAGREE (KS over 0.8); error: values with missing units (no `UNIT` and no `CONVERSION`; "Error" in red);
+      AGREE with their LOINC Group (KS under 0.5, and the range match passes or is not tested);
+      WARNING (KS from 0.5 to 0.8, both included, or the range match fails); DISAGREE (KS over 0.8); error: values with missing units (no `UNIT` and no `CONVERSION`; "Error" in red);
       not compared: only one pair
       per group (fewer than 2 other approved pairs in its LOINC Group or concept; grey row); no value: value ignored, is qualitative or panel (the concept's `harmonised_unit_source` is
       `isQualitative` or `panel`; grey row); no value (fewer than `n_records_no_value_threshold` values or `n_subjects_no_value_threshold` subjects; grey row);
       not mapped (`NOT-APPROVED`, `IGNORE`, `MISSING` or `ERROR`; grey row). A pair with no values is
       counted there first, whatever its status. In the KS column of the Mapping Table an approved pair
       whose concept has no target unit shows `no unit` in grey.
+    - *Status per volume* — a horizontal bar per stratum of records (`n` over 5,000, 1,000 to 5,000, 500
+      to 1,000, 100 to 500; pairs with 100 records or fewer are not shown), with the number of pairs of
+      each status on one shared scale: dark green `APPROVED` and AGREE, light green `APPROVED` but its
+      values not tested (not compared, qualitative or panel, or too few values), yellow `APPROVED` and
+      WARNING, red an `ERROR:<reason>` mapping, DISAGREE or values with missing units, grey `NOT-APPROVED`
+      or `MISSING`, and dark grey `IGNORE`, at the end of the bar.
   - **Mapping Table**: one row per pair, in this order. Columns in a grey background are grouped:
     - `Status`: `mapping_status` and, below it in the same cell, the harmonised values status of the pair
       (its row of the *Harmonised Values* table, with the same colour; a second filter under the header
@@ -86,7 +92,9 @@ In `DATA/7_BuildDashboard/`:
       the sort of the column are those of `KS`), then `Reference range harmonised`
       (`reference_range_harmonised_<bin>`) and `Reference range group` (`reference_range_group_<bin>`,
       followed by the number of pairs it comes from, `reference_range_group_n_<bin>`, e.g.
-      `AF[117,155](8)`), one demographic bin per line.
+      `AF[117,155](8)`), one demographic bin per line, and `Range match` (`range_match`, green from
+      `range_match_pass` of `settings.yaml` on, red under it, with `range_match_n_records` below it; the
+      filter and the sort are those of `range_match`).
     - Grey: the warning messages and the Change Log (the commits that changed the pair, from
       `TestCodeUnitChanges.tsv`, each a link to the commit on GitHub, and `#<issue>` a link to the issue).
 

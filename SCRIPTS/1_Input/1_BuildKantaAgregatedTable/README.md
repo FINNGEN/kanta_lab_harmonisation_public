@@ -37,6 +37,8 @@ In `DATA/1_Input/1_BuildKantaAgregatedTable/`:
     reference range of each demographic bin, one column per bin, as `[low,high]` (e.g. `[0,1.09]`). Bins
     are abbreviated: `Adult-Female` AF, `Adult-Male` AM, `Minor-Female` MF, `Minor-Male` MM. An unknown
     bound is left empty (`[,21]`); the column is empty when the pair has no reference range in the bin.
+  - `reference_range_n_AF`, `reference_range_n_AM`, `reference_range_n_MF`, `reference_range_n_MM` — the
+    number of records the range of the bin comes from (`n_records` of `summaryReference.tsv`).
   - `test_outcome` — the number of records of each test outcome, `<outcome>[n]`, joined with `;` in the
     order `N`, `A`, `AA`, `L`, `LL`, `H`, `HH`, `POS`, `NEG`, `IND`, `I` and then any other outcome
     alphabetically (e.g. `N[94];A[37]`); empty when the pair has no test outcome.
