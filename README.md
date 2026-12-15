@@ -2,6 +2,16 @@
 
 # Overview
 
+This repo builds the files needed to map Finnish lab tests, each a `TEST_NAME [MEASUREMENT_UNIT]` pair of the
+Kanta lab data, to OMOP concepts, and to convert their numerical values when the unit of the test and the unit of
+the concept differ.
+
+- **Correct mappings and conversions.** The repo checks that every mapping and conversion it provides is correct,
+  against a list of rules and against real summary data of the FinnGen Kanta register (the distributions and
+  reference ranges of the values).
+- **A dashboard** to evaluate the status of the mappings, as a summary and pair by pair.
+- **Skills for agents** to fix errors and add mappings so they pass the checks of the pipeline.
+
 ## Problem
 
 Each `TEST_NAME [MEASUREMENT_UNIT]` pair of the Kanta lab data has to be mapped to an existing
@@ -36,9 +46,10 @@ However, the `MEASUREMENT_UNIT` on the left may be wrong, and so may the `harmon
 from the source data (OMOP, lab2clean) and never edited: every fix by hand is a table of `2_Harmonisation`,
 applied in `4_BuildHarmonisationTable`.
 
-## Error detection and error fixing
+## Working mode
 
-The work is split in two:
+The work is split in two: the **pipeline detects** the errors, and **people or agents fix** them by editing the
+hand-edited tables (with the skills, for agents).
 
 - **Error detection is the job of the pipeline.** Each step checks its inputs and its result, and flags every
   error it finds in the mapping and in the harmonised values: an input ERROR stops the step, and the
@@ -46,19 +57,49 @@ The work is split in two:
   `4_BuildHarmonisationTable`, `harmonisation_values_status` and the warning tables of
   `5_EvaluateHarmonisedData`, and the dashboard). The pipeline only detects and flags: it never changes a
   mapping or a conversion to make an error go away.
-- **Error fixing is the job of the users, or of agents working for them** (the `fix-errors` skill). For each
-  type of error, the next section gives its Label (how it is flagged), Description, Source and the
-  possible Solutions. A fix is an edit of a table of `2_Harmonisation`, or an `ignore` flag of a warning table
-  that accepts a reviewed finding. Tools may suggest a fix, but the decision is the user's.
+- **Error fixing is the job of the users, or of agents working for them.** A fix is an edit of a table of
+  `2_Harmonisation`, or an `ignore` flag of a warning table that accepts a reviewed finding. Tools may suggest a
+  fix, but the decision is the user's.
 
-An error is fixed when, after rerunning the pipeline (see [Rerunning after an edit](#rerunning-after-an-edit)),
-it is gone and no new error of another type has appeared, in the pair or in the other pairs of its concept or
-LOINC Group. A problem in the input data or in the code is not fixed in the mapping: it is reported (upstream,
-or as a change of the code).
+### Error detection pipeline
 
-## Errors along the pipeline
+The steps of the pipeline, and what each one does, are described in [`SCRIPTS/README.md`](SCRIPTS/README.md).
 
-### Input errors (stop the pipeline)
+The repository is split in `SCRIPTS/` (the code, one folder per step, each with a `README.md` that describes its
+inputs, outputs, checks and how to run it) and
+`DATA/` (the result of each step, in a folder of the same name). The thresholds used across steps are in `DATA/settings.yaml`, one section per block or step. Every step runs as
+`./SCRIPTS/<step>/run.sh <PATH_TO_DATA> --env <ENV_NAME>`, where `<step>` includes its block for the steps
+of `1_Input` and `3_Target` (e.g. `3_Target/4_BuildTargetTable`). `1_Input/0_KantaAgregatedData`,
+and `2_Harmonisation` are data and hand-edited tables, with no `run.sh`.
+
+### Error fixing
+
+Fixes can be made directly by people editing the tables, or by agents using the skills. Either way the workflow is
+the same:
+
+1. **Pick** an error to fix, or a pair to map.
+2. **Gather** the information: the pair, its values and ranges, its warnings, the candidate concepts, what the lab
+   test is.
+3. **Decide** the mapping or conversion, and add it to the hand-edited tables of `DATA/2_Harmonisation/` (or set an
+   `ignore` flag).
+4. **Run** the pipeline with the change (see [Rerunning after an edit](#rerunning-after-an-edit)).
+5. **Evaluate** whether it passes the checks: if it does, accept it; if not, edit the tables again.
+
+An error is fixed when, after rerunning the pipeline, it is gone and no new error of another type has appeared, in
+the pair or in the other pairs of its concept or LOINC Group. A problem in the input data or in the code is not
+fixed in the mapping: it is reported (upstream, or as a change of the code).
+
+- **Agents:** use the skills in `.claude/skills/`: `next-errors` (pick), `fix-errors` (gather, decide, run and
+  evaluate each option in its own git worktree, and present ranked suggestions), `accept-fix` (accept the chosen
+  one) and `commit`.
+- **People:** follow the guide below: look the error up in [Errors and suggested fixes](#errors-and-suggested-fixes)
+  for its Solutions, then rerun as in [Rerunning after an edit](#rerunning-after-an-edit).
+
+#### Errors and suggested fixes
+
+For each type of error: its Label (how it is flagged), Description, Source and the possible Solutions.
+
+##### Input errors (stop the pipeline)
 
 Each block validates its input tables first and stops when a test is an ERROR, so nothing downstream runs on
 broken input. The report says which test failed, with examples:
@@ -73,7 +114,7 @@ Solution: fix the table the failing test names (for `1_Input`, report it upstrea
 summaries) and rerun. The WARNINGs of these reports do not stop the step (e.g. a row of `mapping.tsv` or
 `unitFix.tsv` that no Kanta pair uses); review them when convenient.
 
-### Errors of the mappings
+##### Errors of the mappings
 
 An `APPROVED` mapping with an error gets `mapping_status` `ERROR:<reason>` in
 `DATA/4_BuildHarmonisationTable/harmonisationTable.tsv`, and the dashboard lists the errors by reason. The
@@ -81,7 +122,7 @@ reason is the first that applies, in this order: `MissingConceptId`, `PropertyUn
 `SharedProperty`, `MissingConversion`, `LoincGroupUnitsMissmatch`, `SpecimenMismatch`. A warning marked `ignore` in its warning table is not
 an error.
 
-### Mapping
+##### Mapping
 
 - **Mapping missing**
   - Label: `mapping_status` = `MISSING`.
@@ -132,7 +173,7 @@ an error.
   - Solution 2: it is right (e.g. a convention of LOINC, as INR "in Blood" for a plasma test); set `ignore`
     to `TRUE` in `testname_specimen_mismatch_warning.tsv`.
 
-### Unit
+##### Unit
 
 - **Missing conversion**
   - Label: `mapping_status` = `ERROR:MissingConversion`.
@@ -160,7 +201,7 @@ an error.
   - Solution 3: the unit is right for the property but has no rule; add it to `unitHarmonisation.tsv`.
   - Solution 4: it is known and accepted; set `ignore` to `TRUE` in `testname_unit_property_missmatch_warning.tsv`.
 
-### LOINC Group
+##### LOINC Group
 
 - **Mixed units in a Group**
   - Label: `mapping_status` = `ERROR:LoincGroupUnitsMissmatch`; also a WARNING in
@@ -182,7 +223,7 @@ an error.
   - Solution 3: the Group mixes quantities on purpose; set `ignore` to `TRUE` in
     `test_unit_loinc_group_unit_mismatch_warning.tsv`.
 
-### Value
+##### Value
 
 - **Values mismatch**
   - Label: `KS` over 0.8 (DISAGREE) or 0.5 to 0.8 (WARNING) in the dashboard, or a shift of the median
@@ -237,7 +278,7 @@ mismatch**) or its range test fails (**Reference ranges mismatch**, not ignored)
     property whose values have no unit (pH, INR, specific gravity) is not an error: `4_BuildHarmonisationTable`
     converts it x1 to the target unit.
   - Solution: add a row to `unitFix.tsv` giving it the unit its values show.
-### Informative only
+##### Informative only
 
 These rows of the dashboard are not errors. They count the pairs whose values are not compared, and
 nothing needs to be done about them here (an unmapped test is handled by the **Mapping** entries above).
@@ -251,7 +292,7 @@ nothing needs to be done about them here (an unmapped test is handled by the **M
 
 - Solution: none; this is only informative.
 
-## Rerunning after an edit
+#### Rerunning after an edit
 
 Rerun the step that reads the edited file and every step after it (`6_TrackChanges` has nothing to run):
 
@@ -262,67 +303,3 @@ Rerun the step that reads the edited file and every step after it (`6_TrackChang
 | the `5_EvaluateHarmonisedData` section of `DATA/settings.yaml`, or an `ignore` flag of `ks_test_warning.tsv` or `range_test_warning.tsv` | `5_EvaluateHarmonisedData`, then 7 |
 | a new OMOP vocabulary or lab2clean version | the steps of `3_Target` in order, then 4, 5 and 7 |
 | `DATA/6_TrackChanges/TestCodeUnitChanges.tsv` or the `7_BuildDashboard` section of `DATA/settings.yaml` | `7_BuildDashboard` |
-
-# Repo
-
-The repository is split in `SCRIPTS/` (the code, one folder per step, each with a README) and
-`DATA/` (the result of each step, in a folder of the same name). The thresholds used across steps are in `DATA/settings.yaml`, one section per block or step. Every step runs as
-`./SCRIPTS/<step>/run.sh <PATH_TO_DATA> --env <ENV_NAME>`, where `<step>` includes its block for the steps
-of `1_Input` and `3_Target` (e.g. `3_Target/4_BuildTargetTable`). `1_Input/0_KantaAgregatedData`,
-and `2_Harmonisation` are data and hand-edited tables, with no `run.sh`.
-
-## 1_Input
-
-The source values to map: one row per `TEST_NAME [MEASUREMENT_UNIT]` pair of Kanta, with the number of
-records, where the unit and the value came from, the reference ranges, the test outcomes and the deciles of
-the values.
-
-## 2_Harmonisation
-
-Hand-edited tables, the only place where the mapping is decided (besides the `ignore` flags of the five warning
-tables of `4_BuildHarmonisationTable` and of `ks_test_warning.tsv` and `range_test_warning.tsv` of
-`5_EvaluateHarmonisedData`):
-
-- `unitFix.tsv` — the `MEASUREMENT_UNIT` may be wrong or missing; this table gives the corrected `UNIT`
-  of a `TEST_NAME [MEASUREMENT_UNIT]` pair.
-- `mapping.tsv` — maps each `TEST_NAME [UNIT]` to a `concept_id`, with `APPROVED` and, for a pair that is
-  not mapped on purpose, an `ignore_mapping_reason`.
-- `unitHarmonisation.tsv` — how a `UNIT` converts to the `harmonised_unit` (`CONVERSION`, a factor or a
-  formula in `X`). A rule holds for a LOINC property (`context` = `has_property`) or for one concept
-  (`context` = `concept_id`, which wins).
-- `harmonisedUnitOverwrite.tsv` — the target unit of a concept, where the one of `3_Target` is missing, wrong
-  or not wanted; it wins over it.
-- `specimenSystems.tsv` — the `has_system` values of the concepts a prefix of a `TEST_NAME` (`b`, `p`, `u`, ...) can
-  map to; it feeds the specimen check of step 4.
-
-## 3_Target
-
-`concept_id [harmonised_unit]`: every standard OMOP `Measurement` concept with its LOINC axes, its LOINC
-Groups and the unit its values are harmonised to. It is built only from the source data, and never edited:
-
-- the OMOP vocabulary (concepts, LOINC axes, LOINC Groups);
-- lab2clean (the reference unit of each LOINC code and the LOINC Group it assigns; both sides of a mass-molar
-  pair, e.g. IgA in `mg/L` and in `umol/L`, are targets, and the mapping decides);
-- our rules: a panel and a `Presence or Threshold` (qualitative) concept have no unit.
-
-## 4_BuildHarmonisationTable
-
-Validates the `2_Harmonisation` tables against the target and joins them into one table, one row per
-`TEST_NAME [MEASUREMENT_UNIT]`, with a `mapping_status` (`APPROVED`, `NOT-APPROVED`, `IGNORE`, `ERROR:<reason>`)
-and the warnings of each pair.
-
-## 5_EvaluateHarmonisedData
-
-Applies the conversion to the Kanta deciles and reference ranges, and compares each pair with the other
-pairs of its LOINC Group (or concept) in the same unit: the deciles (Kolmogorov-Smirnov, ratio of medians)
-and the reference ranges (range test), combined in `harmonisation_values_status`.
-
-## 6_TrackChanges
-
-`TestCodeUnitChanges.tsv`: for every `TEST_NAME[MEASUREMENT_UNIT]` pair, the commits that changed its
-harmonisation (`#<issue>:<commit>` when made for a GitHub issue). The details of each change are in the body
-of its commit. It has nothing to run: the table is updated when committing (`.claude/skills/commit`).
-
-## 7_BuildDashboard
-
-Shows the result as an HTML page to review the pairs, with the Change Log of each pair linked to GitHub.
