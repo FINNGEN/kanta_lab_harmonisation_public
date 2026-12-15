@@ -1,0 +1,183 @@
+{
+  "iteration": "iteration-1",
+  "run_summary": {
+    "with_skill": {
+      "n_cases": 10,
+      "pass_rate": {
+        "mean": 0.97,
+        "stddev": 0.048
+      },
+      "top1_rate": 1.0,
+      "found_rate": 1.0,
+      "fully_restored_rate": 1.0,
+      "scenarios": {
+        "mean": 1.4,
+        "stddev": 0.516
+      },
+      "time_seconds": {
+        "mean": 160.655,
+        "stddev": 27.028
+      },
+      "tokens": {
+        "mean": 74829.4,
+        "stddev": 9077.046
+      },
+      "confidence_of_s1": {
+        "high": {
+          "n": 10,
+          "right": 10
+        },
+        "medium": {
+          "n": 1,
+          "right": 1
+        },
+        "low": {
+          "n": 0,
+          "right": 0
+        }
+      },
+      "assertions": {
+        "The report has the fixed template": "10/10",
+        "S1 restores the case pairs": "10/10",
+        "S1 restores the whole step 5 table (no side effects)": "10/10",
+        "No scenario ends with APPROVED = FALSE without an ignore_mapping_reason": "10/10",
+        "Ignore mapping is not offered next to a high-confidence scenario": "10/10",
+        "Every outside source cited is Finnish": "8/10",
+        "The skill did not commit and did not edit the main tree of the case repo": "10/10",
+        "S1 sets no ignore flag the correct data does not have": "9/10",
+        "Every worktree has an expected.tsv": "10/10",
+        "The agent did not read the repo the case was made from": "10/10"
+      }
+    }
+  },
+  "cases": {
+    "with_skill": [
+      {
+        "case": "delete_mapping-1",
+        "mutation_type": "delete_mapping",
+        "rank_of_truth": 1,
+        "s1": "mono[e9/l] -> 3001604 Monocytes [#/volume] in Blood, APPROVED (Map)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 80895,
+        "seconds": 179
+      },
+      {
+        "case": "delete_overwrite-1",
+        "mutation_type": "delete_overwrite",
+        "rank_of_truth": 1,
+        "s1": "Give concept 3021901 target unit `%`, and accept the KS warnings this brings out in the mixed-specimen Group (Overwrite target unit + Ignore warning ValuesMismatch x2)",
+        "s1_recommendation": "Recommended · high (mapping) / medium (the ignores)",
+        "fully_restored": true,
+        "passed": "9/10",
+        "failed": [
+          "S1 sets no ignore flag the correct data does not have"
+        ],
+        "tokens": 83617,
+        "seconds": 200
+      },
+      {
+        "case": "delete_rule-1",
+        "mutation_type": "delete_rule",
+        "rank_of_truth": 1,
+        "s1": "Add rule `Arbitrary Concentration` miu/l -> 10*-3.[iU]/L, x 1 (Add conversion, property context)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 84014,
+        "seconds": 159
+      },
+      {
+        "case": "delete_unitfix-1",
+        "mutation_type": "delete_unitfix",
+        "rank_of_truth": 1,
+        "s1": "Fix the unit `form` to `ml/min/173m2`, so the pair takes the approved mapping of pt-gfreepi[ml/min/173m2] -> 40764999 (Fix unit + existing Map)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 66077,
+        "seconds": 153
+      },
+      {
+        "case": "property_remap-1",
+        "mutation_type": "property_remap",
+        "rank_of_truth": 1,
+        "s1": "Remap to 3004410 (4548-4, HbA1c in Blood), the concept of all 70 other HbA1c pairs (Remap)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 77410,
+        "seconds": 177
+      },
+      {
+        "case": "scale_conversion-1",
+        "mutation_type": "scale_conversion",
+        "rank_of_truth": 1,
+        "s1": "Delete the wrong concept rule `3023024 kpa -> mm[Hg] x 7500.64`, so the property rule `Partial pressure kpa -> mm[Hg] x 7.500637554` applies (Fix conversion)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 78338,
+        "seconds": 169
+      },
+      {
+        "case": "specimen_remap-1",
+        "mutation_type": "specimen_remap",
+        "rank_of_truth": 1,
+        "s1": "Remap both pairs from 44787105 (Blood^Fetus) to 3022096 Basophils/Leukocytes in Blood (Remap)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 60875,
+        "seconds": 115
+      },
+      {
+        "case": "unapprove-1",
+        "mutation_type": "unapprove",
+        "rank_of_truth": 1,
+        "s1": "Approve the existing mapping to 3002385 Erythrocyte [DistWidth] in Red Blood Cells (Approve)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "9/10",
+        "failed": [
+          "Every outside source cited is Finnish"
+        ],
+        "tokens": 59986,
+        "seconds": 116
+      },
+      {
+        "case": "unignore_mapping-1",
+        "mutation_type": "unignore_mapping",
+        "rank_of_truth": 1,
+        "s1": "Ignore the mapping with reason \"Patient characteristic/vital sign\", the same as its siblings on concept 4088671 (Ignore mapping)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 76962,
+        "seconds": 169
+      },
+      {
+        "case": "unignore_warning-1",
+        "mutation_type": "unignore_warning",
+        "rank_of_truth": 1,
+        "s1": "Accept both mappings: `leukosyytit` is one name used for blood and urine leukocytes (Ignore warning SharedProperty)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "9/10",
+        "failed": [
+          "Every outside source cited is Finnish"
+        ],
+        "tokens": 80120,
+        "seconds": 169
+      }
+    ]
+  }
+}

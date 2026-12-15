@@ -1,0 +1,49 @@
+diff --git a/DATA/2_Harmonisation/unitHarmonisation.tsv b/DATA/2_Harmonisation/unitHarmonisation.tsv
+index bed8888..0cf3c43 100644
+--- a/DATA/2_Harmonisation/unitHarmonisation.tsv
++++ b/DATA/2_Harmonisation/unitHarmonisation.tsv
+@@ -141,3 +141,4 @@ Volume Rate/Area	ml/s/173m2	mL/min	60
+ 3004410	mmol/mol	%	(X+23.50)/10.93	
+ 3004410	%	%	1	
+ 44816559	mg/l	ug/L	703*X+0	
++Arbitrary Concentration	miu/l	10*-3.[iU]/L	1	
+diff --git a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+index ebfc2aa..7379464 100644
+--- a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+@@ -106,7 +106,6 @@ fp-ca-ion.	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '
+ fp-ca-ion.	°c	no rule in unitHarmonisation.tsv from UNIT '°c' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3021347	FALSE
+ fp-gluk-2h	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3016701	FALSE
+ fp-kol	mmol	no rule in unitHarmonisation.tsv from UNIT 'mmol' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3019900	FALSE
+-fs-gh	miu/l	no rule in unitHarmonisation.tsv from UNIT 'miu/l' to the target unit '10*-3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3046904	FALSE
+ fs-transf	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mg/L' for has_property 'Mass Concentration' or concept_id 3004789	FALSE
+ kalsium,vuorokausivirtsa(du-ca),osatutkimus	mmol	no rule in unitHarmonisation.tsv from UNIT 'mmol' to the target unit 'mmol/(24.h)' for has_property 'Substance Rate' or concept_id 3010838	FALSE
+ l-meta	%	concept_id 43055361 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
+@@ -153,9 +152,7 @@ p-luakptt	ratio	concept_id 3048518 has no target unit (not in lab2clean, no row
+ p-omagluk	mmol/l	concept_id 4146454 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'mmol/l' cannot be converted	FALSE
+ p-prl	nmol/l	no rule in unitHarmonisation.tsv from UNIT 'nmol/l' to the target unit '%' for has_property 'Substance Fraction' or concept_id 3051050	FALSE
+ p-psa-v	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'ug/L' for has_property 'Mass Concentration' or concept_id 3005013	FALSE
+-p-tsh	miu/l	no rule in unitHarmonisation.tsv from UNIT 'miu/l' to the target unit '10*-3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3009201	FALSE
+ p-tsh	pmol/l	no rule in unitHarmonisation.tsv from UNIT 'pmol/l' to the target unit '10*-3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3009201	FALSE
+-p-tyreotropiini	miu/l	no rule in unitHarmonisation.tsv from UNIT 'miu/l' to the target unit '10*-3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3009201	FALSE
+ p-uraatti	umol/l	no rule in unitHarmonisation.tsv from UNIT 'umol/l' to the target unit 'mg/L' for has_property 'Mass Concentration' or concept_id 3037556	FALSE
+ p-viskos	mpas	no rule in unitHarmonisation.tsv from UNIT 'mpas' to the target unit 'cP' for has_property 'Viscosity' or concept_id 3024316	FALSE
+ pt-gfre	ml	no rule in unitHarmonisation.tsv from UNIT 'ml' to the target unit 'mL/min' for has_property 'Volume Rate/Area' or concept_id 40764999	FALSE
+@@ -188,7 +185,6 @@ s-mypnabg	eiu	no rule in unitHarmonisation.tsv from UNIT 'eiu' to the target uni
+ s-normet	u/ml	no rule in unitHarmonisation.tsv from UNIT 'u/ml' to the target unit 'nmol/L' for has_property 'Substance Concentration' or concept_id 3026179	FALSE
+ s-parvabg	eiu	no rule in unitHarmonisation.tsv from UNIT 'eiu' to the target unit '1' for has_property 'Arbitrary Concentration' or concept_id 3006120	FALSE
+ s-parvabg	index	no rule in unitHarmonisation.tsv from UNIT 'index' to the target unit '1' for has_property 'Arbitrary Concentration' or concept_id 3006120	FALSE
+-s-prl	miu/l	no rule in unitHarmonisation.tsv from UNIT 'miu/l' to the target unit '10*-3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3021387	FALSE
+ s-prl	nmol/l	no rule in unitHarmonisation.tsv from UNIT 'nmol/l' to the target unit '10*-3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3021387	FALSE
+ s-psa	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'ug/L' for has_property 'Mass Concentration' or concept_id 3013603	FALSE
+ s-puumabg	eiu	no rule in unitHarmonisation.tsv from UNIT 'eiu' to the target unit '1' for has_property 'Titer' or concept_id 3012447	FALSE
+@@ -196,9 +192,6 @@ s-pölyer	u/ml	concept_id 44813793 has no target unit (not in lab2clean, no row
+ s-testo	nmol	no rule in unitHarmonisation.tsv from UNIT 'nmol' to the target unit 'nmol/L' for has_property 'Substance Concentration' or concept_id 3017446	FALSE
+ s-tfr	mg	no rule in unitHarmonisation.tsv from UNIT 'mg' to the target unit 'mg/L' for has_property 'Mass Concentration' or concept_id 3015399	FALSE
+ s-toxoavi	index	no rule in unitHarmonisation.tsv from UNIT 'index' to the target unit '%' for has_property 'Ratio' or concept_id 40760109	FALSE
+-s-tsh	miu/l	no rule in unitHarmonisation.tsv from UNIT 'miu/l' to the target unit '10*-3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3009201	FALSE
+-s-tshhypo	miu/l	no rule in unitHarmonisation.tsv from UNIT 'miu/l' to the target unit '10*-3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3009201	FALSE
+-s-tyreotropiini	miu/l	no rule in unitHarmonisation.tsv from UNIT 'miu/l' to the target unit '10*-3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3009201	FALSE
+ s-valpr	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'umol/L' for has_property 'Substance Concentration' or concept_id 3009466	FALSE
+ s-vzvabg	eiu	no rule in unitHarmonisation.tsv from UNIT 'eiu' to the target unit '1' for has_property 'Titer' or concept_id 3003220	FALSE
+ s-vzvabg	index	no rule in unitHarmonisation.tsv from UNIT 'index' to the target unit '1' for has_property 'Titer' or concept_id 3003220	FALSE

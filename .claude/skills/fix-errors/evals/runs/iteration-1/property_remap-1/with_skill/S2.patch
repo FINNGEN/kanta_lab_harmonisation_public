@@ -1,0 +1,42 @@
+diff --git a/DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv b/DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv
+index 8d70c25..65dee67 100644
+--- a/DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv
++++ b/DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv
+@@ -34,3 +34,4 @@ concept_id	harmonised_unit	note
+ 3005033	mm	lab2clean gives no unit; fetal nuchal translucency is measured in mm
+ 3048559	1	lab2clean gives no unit; a multiple of the median has no unit
+ 3016436	U/L	lab2clean gives no unit; LD is reported in U/L like the other enzymes
++40762352	mmol/mol	Substance fraction HbA1c by IFCC (LOINC 59261-8) is reported in mmol/mol, not %
+diff --git a/DATA/2_Harmonisation/unitHarmonisation.tsv b/DATA/2_Harmonisation/unitHarmonisation.tsv
+index 23b23d5..38ac930 100644
+--- a/DATA/2_Harmonisation/unitHarmonisation.tsv
++++ b/DATA/2_Harmonisation/unitHarmonisation.tsv
+@@ -142,3 +142,4 @@ Volume Rate/Area	ml/s/173m2	mL/min	60
+ 3004410	mmol/mol	%	(X+23.50)/10.93	
+ 3004410	%	%	1	
+ 44816559	mg/l	ug/L	703*X+0	
++40762352	mmol/mol	mmol/mol	1	
+diff --git a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+index e48d83e..7379464 100644
+--- a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+@@ -42,7 +42,6 @@ b-hb-a1c	mmol/l	no rule in unitHarmonisation.tsv from UNIT 'mmol/l' to the targe
+ b-hba1c	g/l	no rule in unitHarmonisation.tsv from UNIT 'g/l' to the target unit '%' for has_property 'Mass fraction' or concept_id 3004410	FALSE
+ b-hba1c	mmol	no rule in unitHarmonisation.tsv from UNIT 'mmol' to the target unit '%' for has_property 'Mass fraction' or concept_id 3004410	FALSE
+ b-hba1c	mmol/l	no rule in unitHarmonisation.tsv from UNIT 'mmol/l' to the target unit '%' for has_property 'Mass fraction' or concept_id 3004410	FALSE
+-b-hemoglobiini-a1c	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
+ b-hkr	e9/l	no rule in unitHarmonisation.tsv from UNIT 'e9/l' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3009542	FALSE
+ b-hkr	fl	no rule in unitHarmonisation.tsv from UNIT 'fl' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3009542	FALSE
+ b-hkr	pg	no rule in unitHarmonisation.tsv from UNIT 'pg' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3009542	FALSE
+diff --git a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+index 00d2deb..8378f90 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+@@ -48,7 +48,6 @@ b-hb-a1c	mmol/l	has_property 'Mass fraction' and UNIT 'mmol/l' are not in unitHa
+ b-hba1c	g/l	has_property 'Mass fraction' and UNIT 'g/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hba1c	mmol	has_property 'Mass fraction' and UNIT 'mmol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hba1c	mmol/l	has_property 'Mass fraction' and UNIT 'mmol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+-b-hemoglobiini-a1c	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hhv6nh	u/ml	has_property 'Presence or Threshold' and UNIT 'u/ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hkr	e9/l	has_property 'Volume Fraction' and UNIT 'e9/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hkr	fl	has_property 'Volume Fraction' and UNIT 'fl' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE

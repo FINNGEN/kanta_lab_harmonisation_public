@@ -1,0 +1,41 @@
+diff --git a/DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv b/DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv
+index a6d18a0..04dc628 100644
+--- a/DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv
++++ b/DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv
+@@ -33,3 +33,4 @@ concept_id	harmonised_unit	note
+ 3005033	mm	lab2clean gives no unit; fetal nuchal translucency is measured in mm
+ 3048559	1	lab2clean gives no unit; a multiple of the median has no unit
+ 3016436	U/L	lab2clean gives no unit; LD is reported in U/L like the other enzymes
++3021901	%	lab2clean gives no unit; the Oxygen saturation Group (40654168) is in %
+diff --git a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+index 9a59733..7379464 100644
+--- a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+@@ -52,7 +52,6 @@ b-leuk-vt	ng/l	no rule in unitHarmonisation.tsv from UNIT 'ng/l' to the target u
+ b-pvk+tmd	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '10*9/L' for has_property 'Number Concentration' or concept_id 3007461	FALSE
+ b-retik	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '10*9/L' for has_property 'Number Concentration' or concept_id 3023520	FALSE
+ b-trom	g/l	no rule in unitHarmonisation.tsv from UNIT 'g/l' to the target unit '10*9/L' for has_property 'Number Concentration' or concept_id 3007461	FALSE
+-cb-hbo2sat	%	concept_id 3021901 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
+ cb-he-tase,cb-pco2	kpa	no rule in unitHarmonisation.tsv from UNIT 'kpa' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3015235	FALSE
+ cb-he-tase,cb-po2	kpa	no rule in unitHarmonisation.tsv from UNIT 'kpa' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3015235	FALSE
+ cbhbo2satp	%	concept_id 42869593 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
+diff --git a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+index b3a1a75..3ce3e8d 100644
+--- a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+@@ -4,6 +4,7 @@ TEST_NAME	MEASUREMENT_UNIT	harmonisation_values_status	KS	log10_D5	reference	ign
+ -lymph	%	DISAGREE	0.9	-1.973	concept_id	FALSE
+ ab-chb	g/l	WARNING	0.5	0.077	concept_id	FALSE
+ ab-hbo2	%	WARNING	0.8	0.135	40653482	FALSE
++ab-o2sat	%	WARNING	0.6	0.024	40654168	TRUE
+ alfa1-glob	g/l	WARNING	0.6	-0.207	1094403	FALSE
+ b-ghba1cp	%	WARNING	0.6	0.093	1621295	FALSE
+ b-hb-co.	%	WARNING	0.5	0.237	40652768	FALSE
+@@ -18,6 +19,7 @@ basof	%	WARNING	0.5	-0.301	concept_id	FALSE
+ beta2-glob	g/l	WARNING	0.5	-0.157	concept_id	FALSE
+ c-reaktiivinenproteiini-pika(crp-pika)	mg/l	WARNING	0.3	-0.322	40652733	FALSE
+ cb-ca-ion	mmol/l	DISAGREE	0.9	-0.296	40652746	FALSE
++cb-hbo2sat	%	WARNING	0.6	-0.024	40654168	TRUE
+ cb-inrpika		WARNING	0.5	-0.322	concept_id	FALSE
+ cb-o2hb	%	WARNING	0.5	-0.02	40653482	FALSE
+ crp(vo:nyhteydessäotettu),tth	mg/l	WARNING	0.3	-0.419	40652733	FALSE

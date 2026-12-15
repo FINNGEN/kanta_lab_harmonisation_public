@@ -1,0 +1,13 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index c019c8c..2e1fba7 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -3575,7 +3575,7 @@ p-pc-ag	%	3002022		TRUE
+ p-ps-ag	%	3037201		TRUE
+ p-at3-ag	%	3003771		TRUE
+ u-suhtivi	kg/l	3019150		TRUE
+-e-punasolujenkokojakauma	%	3002385		FALSE
++e-punasolujenkokojakauma	%	3002385		TRUE
+ punasolujenkokojakauma	%	3002385		TRUE
+ erytrosyytit,tilavuusosuus	ratio	3009542		TRUE
+ punasolujenkokojakautuma	%	3002385		TRUE

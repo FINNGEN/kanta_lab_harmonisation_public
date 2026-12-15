@@ -1,0 +1,37 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index 88a525b..2e1fba7 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -1022,7 +1022,7 @@ triglyseriditplasmasta,paastotila	mmol/l	3025839		TRUE
+ p-at3.	%	3000515		TRUE
+ cb-bil	umol/l	40757494		TRUE
+ s-igg3	g/l	3024139		TRUE
+-b-hemoglobiini-a1c	mmol/mol	40762352		TRUE
++b-hemoglobiini-a1c	mmol/mol	3004410		TRUE
+ s-kardabm		3006441		TRUE
+ ts-hepyvi		36306090		TRUE
+ fp-kolesteroli	mmol/l	3019900		TRUE
+diff --git a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+index e48d83e..7379464 100644
+--- a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+@@ -42,7 +42,6 @@ b-hb-a1c	mmol/l	no rule in unitHarmonisation.tsv from UNIT 'mmol/l' to the targe
+ b-hba1c	g/l	no rule in unitHarmonisation.tsv from UNIT 'g/l' to the target unit '%' for has_property 'Mass fraction' or concept_id 3004410	FALSE
+ b-hba1c	mmol	no rule in unitHarmonisation.tsv from UNIT 'mmol' to the target unit '%' for has_property 'Mass fraction' or concept_id 3004410	FALSE
+ b-hba1c	mmol/l	no rule in unitHarmonisation.tsv from UNIT 'mmol/l' to the target unit '%' for has_property 'Mass fraction' or concept_id 3004410	FALSE
+-b-hemoglobiini-a1c	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
+ b-hkr	e9/l	no rule in unitHarmonisation.tsv from UNIT 'e9/l' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3009542	FALSE
+ b-hkr	fl	no rule in unitHarmonisation.tsv from UNIT 'fl' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3009542	FALSE
+ b-hkr	pg	no rule in unitHarmonisation.tsv from UNIT 'pg' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3009542	FALSE
+diff --git a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+index 00d2deb..8378f90 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+@@ -48,7 +48,6 @@ b-hb-a1c	mmol/l	has_property 'Mass fraction' and UNIT 'mmol/l' are not in unitHa
+ b-hba1c	g/l	has_property 'Mass fraction' and UNIT 'g/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hba1c	mmol	has_property 'Mass fraction' and UNIT 'mmol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hba1c	mmol/l	has_property 'Mass fraction' and UNIT 'mmol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+-b-hemoglobiini-a1c	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hhv6nh	u/ml	has_property 'Presence or Threshold' and UNIT 'u/ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hkr	e9/l	has_property 'Volume Fraction' and UNIT 'e9/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hkr	fl	has_property 'Volume Fraction' and UNIT 'fl' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE

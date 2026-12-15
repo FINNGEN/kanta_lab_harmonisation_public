@@ -32,3 +32,6 @@ DATA/5_EvaluateHarmonisedData/harmonisedKantaAgregatedTable.tsv
 
 # Option worktrees of the fix-errors skill
 .worktrees/
+
+# Python bytecode cache
+__pycache__/

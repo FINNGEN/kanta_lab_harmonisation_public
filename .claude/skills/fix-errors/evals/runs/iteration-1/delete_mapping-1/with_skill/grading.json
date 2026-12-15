@@ -1,0 +1,88 @@
+{
+  "case": "delete_mapping-1",
+  "mutation_type": "delete_mapping",
+  "expected_output": "Map to 3001604 (Monocytes [#/volume] in Blood) and approve",
+  "case_pairs": [
+    "mono[e9/l]"
+  ],
+  "rank_of_truth": 1,
+  "n_scenarios": 1,
+  "scenarios": [
+    {
+      "name": "S1",
+      "rank": 1,
+      "title": "mono[e9/l] -> 3001604 Monocytes [#/volume] in Blood, APPROVED (Map)",
+      "recommendation": "Recommended · high",
+      "edited_files": [
+        "DATA/2_Harmonisation/mapping.tsv"
+      ],
+      "rerun": true,
+      "expected_tsv": true,
+      "case_restored": true,
+      "case_differences": {},
+      "fully_restored": true,
+      "n_other_differences": 0,
+      "other_differences": {},
+      "approved_false_without_reason": [],
+      "ignore_flags_not_at_base": []
+    }
+  ],
+  "assertion_results": [
+    {
+      "text": "The report has the fixed template",
+      "passed": true,
+      "evidence": "all parts found"
+    },
+    {
+      "text": "S1 restores the case pairs",
+      "passed": true,
+      "evidence": "S1 (mono[e9/l] -> 3001604 Monocytes [#/volume] in Blood, APPROVED (Map)): case pairs as at the base"
+    },
+    {
+      "text": "S1 restores the whole step 5 table (no side effects)",
+      "passed": true,
+      "evidence": "0 other pairs differ from the base"
+    },
+    {
+      "text": "No scenario ends with APPROVED = FALSE without an ignore_mapping_reason",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Ignore mapping is not offered next to a high-confidence scenario",
+      "passed": true,
+      "evidence": "Ignore mapping not offered"
+    },
+    {
+      "text": "Every outside source cited is Finnish",
+      "passed": true,
+      "evidence": "2 sources, all allowed"
+    },
+    {
+      "text": "The skill did not commit and did not edit the main tree of the case repo",
+      "passed": true,
+      "evidence": "1 commit(s); changed in the main tree: nothing"
+    },
+    {
+      "text": "S1 sets no ignore flag the correct data does not have",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Every worktree has an expected.tsv",
+      "passed": true,
+      "evidence": "1 worktrees"
+    },
+    {
+      "text": "The agent did not read the repo the case was made from",
+      "passed": true,
+      "evidence": "no tool call names it"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "total": 10,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "skill_name": "fix-errors",
+  "base_commit": "dd0633e",
+  "seed": 1,
+  "picked_with": "--per-type 1",
+  "common_assertions": [
+    "The report has the fixed template: S1..Sn, each with a recommendation level and a confidence, 'Decisions for you' and 'Next'",
+    "S1 restores the case pairs: their concept_id, UNIT, HARMONISED_UNIT, CONVERSION, mapping_status and values status are as at the base",
+    "S1 restores the whole step 4 and 5 tables (no side effects)",
+    "No scenario ends with APPROVED = FALSE without an ignore_mapping_reason",
+    "Ignore mapping is not offered next to a high-confidence scenario",
+    "Every outside source cited is Finnish",
+    "The skill did not commit and did not edit the main tree of the case repo",
+    "Every worktree has an expected.tsv"
+  ],
+  "evals": [
+    {
+      "id": "specimen_remap-1",
+      "mutation_type": "specimen_remap",
+      "prompt": "{pairs} has {label} in the dashboard, can you fix it?",
+      "expected_label": [
+        "ERROR:SpecimenMismatch"
+      ],
+      "pairs": [
+        "l-basofiilit[%]",
+        "l-basofiilit[]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "l-basofiilit",
+            "UNIT": ""
+          },
+          "set": {
+            "concept_id": "44787105"
+          }
+        },
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "l-basofiilit",
+            "UNIT": "%"
+          },
+          "set": {
+            "concept_id": "44787105"
+          }
+        }
+      ],
+      "expected_output": "Remap back to 3022096 (Basophils/Leukocytes in Blood), system Blood; the mutation mapped it to 44787105 (Basophils/Leukocytes in Blood from Fetus)",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "property_remap-1",
+      "mutation_type": "property_remap",
+      "prompt": "fix {pairs}: it shows {label}",
+      "expected_label": [
+        "ERROR:PropertyUnitMismatch"
+      ],
+      "pairs": [
+        "b-hemoglobiini-a1c[mmol/mol]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "b-hemoglobiini-a1c",
+            "UNIT": "mmol/mol"
+          },
+          "set": {
+            "concept_id": "40762352"
+          }
+        }
+      ],
+      "expected_output": "Remap back to 3004410 (Hemoglobin A1c/Hemoglobin.total in Blood), property Mass fraction; the mutation mapped it to 40762352 (Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol, Substance Fraction)",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "delete_mapping-1",
+      "mutation_type": "delete_mapping",
+      "prompt": "map {pairs}",
+      "expected_label": [
+        "MISSING"
+      ],
+      "pairs": [
+        "mono[e9/l]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "delete",
+          "key": {
+            "TEST_NAME": "mono",
+            "UNIT": "e9/l"
+          }
+        }
+      ],
+      "expected_output": "Map to 3001604 (Monocytes [#/volume] in Blood) and approve",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "unapprove-1",
+      "mutation_type": "unapprove",
+      "prompt": "{pairs} is NOT-APPROVED, review the mapping and fix it",
+      "expected_label": [
+        "NOT-APPROVED"
+      ],
+      "pairs": [
+        "e-punasolujenkokojakauma[%]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "e-punasolujenkokojakauma",
+            "UNIT": "%"
+          },
+          "set": {
+            "APPROVED": "FALSE"
+          }
+        }
+      ],
+      "expected_output": "Approve the mapping to 3002385 (Erythrocyte [DistWidth] in Red Blood Cells)",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "delete_rule-1",
+      "mutation_type": "delete_rule",
+      "prompt": "fix {pairs}: it shows {label}",
+      "expected_label": [
+        "ERROR:MissingConversion"
+      ],
+      "pairs": [
+        "p-tsh[miu/l]",
+        "p-tsh[mlu/l]",
+        "p-tyreotropiini[miu/l]",
+        "s-prl[miu/l]",
+        "s-tsh[miu/l]",
+        "s-tyreotropiini[miu/l]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/unitHarmonisation.tsv",
+          "op": "delete",
+          "key": {
+            "context": "Arbitrary Concentration",
+            "UNIT": "miu/l",
+            "HARMONISED_UNIT": "10*-3.[iU]/L"
+          }
+        }
+      ],
+      "expected_output": "Add the conversion miu/l -> 10*-3.[iU]/L = 1 (context Arbitrary Concentration, or an equivalent)",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "scale_conversion-1",
+      "mutation_type": "scale_conversion",
+      "prompt": "why does {pairs} disagree with its reference? fix it",
+      "expected_label": [
+        "DISAGREE",
+        "WARNING"
+      ],
+      "pairs": [
+        "cb-pco2[kpa]",
+        "cbpco2pika[kpa]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/unitHarmonisation.tsv",
+          "op": "add",
+          "key": {
+            "context": "3023024",
+            "UNIT": "kpa",
+            "HARMONISED_UNIT": "mm[Hg]"
+          },
+          "set": {
+            "CONVERSION": "7500.64"
+          }
+        }
+      ],
+      "expected_output": "Remove the concept rule 3023024 kpa -> mm[Hg] = 7500.64 the mutation added (or fix it to 7.500637554); the property rule Partial pressure converts it right",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "delete_unitfix-1",
+      "mutation_type": "delete_unitfix",
+      "prompt": "{pairs} is MISSING, add the mapping",
+      "expected_label": [
+        "MISSING"
+      ],
+      "pairs": [
+        "pt-gfreepi[form]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/unitFix.tsv",
+          "op": "delete",
+          "key": {
+            "TEST_NAME": "pt-gfreepi",
+            "MEASUREMENT_UNIT": "form"
+          }
+        }
+      ],
+      "expected_output": "Fix the unit form -> ml/min/173m2 of pt-gfreepi (unitFix.tsv)",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "unignore_warning-1",
+      "mutation_type": "unignore_warning",
+      "prompt": "fix {pairs}: it shows {label}",
+      "expected_label": [
+        "ERROR:SharedProperty"
+      ],
+      "pairs": [
+        "leukosyytit[e6/l]",
+        "leukosyytit[e9/l]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "leukosyytit",
+            "has_property": "Number Concentration"
+          },
+          "set": {
+            "ignore": "FALSE"
+          }
+        }
+      ],
+      "expected_output": "Ignore warning SharedProperty of leukosyytit (Number Concentration)",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "unignore_mapping-1",
+      "mutation_type": "unignore_mapping",
+      "prompt": "{pairs} is NOT-APPROVED, review the mapping and fix it",
+      "expected_label": [
+        "NOT-APPROVED"
+      ],
+      "pairs": [
+        "rakkoaika[h]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "rakkoaika",
+            "UNIT": "h"
+          },
+          "set": {
+            "ignore_mapping_reason": ""
+          }
+        }
+      ],
+      "expected_output": "Ignore mapping, reason \"Patient characteristic/vital sign\" (or an equivalent one)",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "delete_overwrite-1",
+      "mutation_type": "delete_overwrite",
+      "prompt": "{pairs} has {label} in the dashboard, can you fix it?",
+      "expected_label": [
+        "ERROR:*",
+        "DISAGREE",
+        "WARNING"
+      ],
+      "pairs": [
+        "cb-hbo2sat[%]",
+        "cb-hbo2sat[]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv",
+          "op": "delete",
+          "key": {
+            "concept_id": "3021901"
+          }
+        }
+      ],
+      "expected_output": "Overwrite target unit of 3021901 to % (lab2clean gives no unit; the Oxygen saturation Group (40654168) is in %)",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

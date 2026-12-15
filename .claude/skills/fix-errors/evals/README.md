@@ -1,0 +1,27 @@
+# Evals of the fix-errors skill
+
+Correct pairs of a base commit are broken on purpose (a mutation of a hand-edited table), the error is given to the
+skill in an isolated repo, and its scenarios are graded by whether they give the step outputs of the base back. The
+plan and the reasons are in `.scratchpad/fixErrorsEvalPlan.md`.
+
+| File | What |
+|---|---|
+| `evals.json` | the cases: base commit, seed, mutation, expected error, prompt (written by `pickCases.py`) |
+| `scripts/pickCases.py` | picks the pairs and mutations from the base, with a seed |
+| `scripts/makeCase.py` | builds each case repo (no history, mutated, steps 4-5 rerun, one commit) and its meta |
+| `scripts/grade.py` | grades one run: scenarios against the base, the rules of the skill -> `grading.json` |
+| `runPrompt.md` | the prompts of a run and of the two retro rounds |
+| `runs/iteration-N/<case-id>/with_skill/` | `report.md`, `S<n>.patch`, `grading.json`, `timing.json`, `retro.md` |
+
+```
+python3 .claude/skills/fix-errors/evals/scripts/pickCases.py --per-type 1 --seed 1
+python3 .claude/skills/fix-errors/evals/scripts/makeCase.py --all --out <scratch>/evalcases
+# one subagent per case with runPrompt.md, then the retro round 1
+python3 .claude/skills/fix-errors/evals/scripts/grade.py <case-id> --cases <scratch>/evalcases \
+    --run .claude/skills/fix-errors/evals/runs/iteration-N/<case-id>/with_skill \
+    --transcript <subagent output> --tokens N --duration-ms N
+# the retro round 2, with the grade
+```
+
+The case repos (~81 MB each) are rebuilt in seconds and never kept. `old_skill` runs use
+`makeCase.py --skill-from <commit>`.
