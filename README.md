@@ -124,21 +124,30 @@ an error.
 
 ##### Mapping
 
+The three statuses of a mapping that is not `APPROVED` say what work is left:
+
+- `MISSING`: the abbreviation has no suggested `concept_id` yet.
+- `NOT-APPROVED`: there is a candidate `concept_id`, but it has not been tested in the pipeline. The first step is
+  to test it (approve it and rerun) and see what happens; then fix the errors it shows, if any.
+- `IGNORE`: all possibilities were tried, and no correct `concept_id` can be concluded.
+
 - **Mapping missing**
   - Label: `mapping_status` = `MISSING`.
-  - Description: nobody has mapped this Kanta test yet, so it is not linked to any OMOP concept.
+  - Description: the abbreviation has no suggested concept yet, so it is not linked to any OMOP concept.
   - Source: the `TEST_NAME [MEASUREMENT_UNIT]` of `kantaAgregatedTable.tsv` is not in `mapping.tsv` (as
     `TEST_NAME [UNIT]`), nor fixed by `unitFix.tsv` to a `TEST_NAME [UNIT]` of `mapping.tsv`.
   - Solution: add a row to `mapping.tsv` for it. If `unitFix.tsv` already fixes it (a WARNING "TEST_NAME + UNIT
     is used downstream" in `harmonisationTable.validation.md`), add the row for the fixed `UNIT`.
 - **Mapping not approved**
   - Label: `mapping_status` = `NOT-APPROVED`.
-  - Description: the test has a suggested concept, but nobody has confirmed it is right.
+  - Description: the test has a candidate concept that has not been tested in the pipeline yet.
   - Source: `mapping.tsv` has the `TEST_NAME [UNIT]` with `APPROVED` = `FALSE`.
-  - Solution: none needed; review it and set `APPROVED` to `TRUE` when it is right.
+  - Solution: test it first: set `APPROVED` to `TRUE`, rerun, and see what the pipeline shows; then fix the
+    errors it brings out, if any.
 - **Mapping ignored**
   - Label: `mapping_status` = `IGNORE`.
-  - Description: the test was looked at and left out on purpose, because no OMOP concept fits it.
+  - Description: all possibilities were tried, and no correct OMOP concept can be concluded, so the test is left
+    out on purpose.
   - Source: `mapping.tsv` has the `TEST_NAME [UNIT]` with a value in `ignore_mapping_reason`.
   - Solution: none needed.
 - **Concept not in the target**
