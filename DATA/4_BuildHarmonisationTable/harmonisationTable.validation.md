@@ -10,8 +10,9 @@ Validation of the input tables of `4_BuildHarmonisationTable`: the tables of `2_
 | mapping.tsv | 6 | 1 | 0 |
 | unitHarmonisation.tsv | 4 | 0 | 0 |
 | harmonisedUnitOverwrite.tsv | 6 | 0 | 0 |
+| specimenSystems.tsv | 3 | 0 | 0 |
 | targetTable.tsv | 3 | 0 | 0 |
-| ALL | 25 | 2 | 0 |
+| ALL | 28 | 2 | 0 |
 
 ## Tests
 
@@ -38,6 +39,9 @@ Validation of the input tables of `4_BuildHarmonisationTable`: the tables of `2_
 | harmonisedUnitOverwrite.tsv | SUCCESS | columns match their declared types |  |  |
 | harmonisedUnitOverwrite.tsv | SUCCESS | concept_id, harmonised_unit, note must have a value |  |  |
 | harmonisedUnitOverwrite.tsv | SUCCESS | concept_id are unique |  |  |
+| specimenSystems.tsv | SUCCESS | columns match their declared types |  |  |
+| specimenSystems.tsv | SUCCESS | prefix, specimen, has_system must have a value |  |  |
+| specimenSystems.tsv | SUCCESS | prefix + has_system are unique |  |  |
 | harmonisedUnitOverwrite.tsv | SUCCESS | concept_id is in targetTable.tsv |  |  |
 | harmonisedUnitOverwrite.tsv | SUCCESS | harmonised_unit differs from the harmonised_unit of the concept in targetTable.tsv |  |  |
 | harmonisedUnitOverwrite.tsv | SUCCESS | harmonised_unit has a rule in unitHarmonisation.tsv (for the has_property or the concept_id) |  |  |

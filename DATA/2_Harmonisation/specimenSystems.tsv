@@ -1,0 +1,132 @@
+prefix	specimen	has_system
+b	blood	Blood
+b	blood	Blood venous
+b	blood	Blood arterial
+b	blood	Blood capillary
+b	blood	Blood mixed venous
+b	blood	Blood central venous
+b	blood	Blood cord
+b	blood	Blood cord arterial
+b	blood	Blood cord venous
+b	blood	Red Blood Cells
+b	blood	Reticulocytes
+b	blood	Leukocytes
+b	blood	Platelets
+b	blood	Blood or Tissue
+b	blood	Serum, Plasma or Blood
+fb	fasting blood	Blood
+fb	fasting blood	Blood venous
+fb	fasting blood	Blood arterial
+fb	fasting blood	Blood capillary
+fb	fasting blood	Blood mixed venous
+fb	fasting blood	Blood central venous
+fb	fasting blood	Blood cord
+fb	fasting blood	Blood cord arterial
+fb	fasting blood	Blood cord venous
+fb	fasting blood	Red Blood Cells
+fb	fasting blood	Reticulocytes
+fb	fasting blood	Leukocytes
+fb	fasting blood	Platelets
+fb	fasting blood	Blood or Tissue
+fb	fasting blood	Serum, Plasma or Blood
+l	leukocytes (differential count in blood)	Blood
+l	leukocytes (differential count in blood)	Blood venous
+l	leukocytes (differential count in blood)	Blood arterial
+l	leukocytes (differential count in blood)	Blood capillary
+l	leukocytes (differential count in blood)	Blood mixed venous
+l	leukocytes (differential count in blood)	Blood central venous
+l	leukocytes (differential count in blood)	Blood cord
+l	leukocytes (differential count in blood)	Blood cord arterial
+l	leukocytes (differential count in blood)	Blood cord venous
+l	leukocytes (differential count in blood)	Red Blood Cells
+l	leukocytes (differential count in blood)	Reticulocytes
+l	leukocytes (differential count in blood)	Leukocytes
+l	leukocytes (differential count in blood)	Platelets
+l	leukocytes (differential count in blood)	Blood or Tissue
+l	leukocytes (differential count in blood)	Serum, Plasma or Blood
+e	erythrocytes	Blood
+e	erythrocytes	Blood venous
+e	erythrocytes	Blood arterial
+e	erythrocytes	Blood capillary
+e	erythrocytes	Blood mixed venous
+e	erythrocytes	Blood central venous
+e	erythrocytes	Blood cord
+e	erythrocytes	Blood cord arterial
+e	erythrocytes	Blood cord venous
+e	erythrocytes	Red Blood Cells
+e	erythrocytes	Reticulocytes
+e	erythrocytes	Leukocytes
+e	erythrocytes	Platelets
+e	erythrocytes	Blood or Tissue
+e	erythrocytes	Serum, Plasma or Blood
+vb	venous blood	Blood
+vb	venous blood	Blood venous
+vb	venous blood	Blood mixed venous
+vb	venous blood	Blood central venous
+ab	arterial blood	Blood
+ab	arterial blood	Blood arterial
+ab	arterial blood	Blood cord arterial
+cb	capillary blood	Blood
+cb	capillary blood	Blood capillary
+p	plasma	Serum or Plasma
+p	plasma	Serum
+p	plasma	Plasma
+p	plasma	Platelet poor plasma
+p	plasma	Serum, Plasma or Blood
+p	plasma	Serum or Plasma and CSF
+s	serum	Serum or Plasma
+s	serum	Serum
+s	serum	Plasma
+s	serum	Platelet poor plasma
+s	serum	Serum, Plasma or Blood
+s	serum	Serum or Plasma and CSF
+fp	fasting plasma	Serum or Plasma
+fp	fasting plasma	Serum
+fp	fasting plasma	Plasma
+fp	fasting plasma	Platelet poor plasma
+fp	fasting plasma	Serum, Plasma or Blood
+fp	fasting plasma	Serum or Plasma and CSF
+fs	fasting serum	Serum or Plasma
+fs	fasting serum	Serum
+fs	fasting serum	Plasma
+fs	fasting serum	Platelet poor plasma
+fs	fasting serum	Serum, Plasma or Blood
+fs	fasting serum	Serum or Plasma and CSF
+vp	venous plasma	Serum or Plasma
+vp	venous plasma	Serum
+vp	venous plasma	Plasma
+vp	venous plasma	Platelet poor plasma
+vp	venous plasma	Serum, Plasma or Blood
+vp	venous plasma	Serum or Plasma and CSF
+ap	arterial plasma	Serum or Plasma
+ap	arterial plasma	Serum
+ap	arterial plasma	Plasma
+ap	arterial plasma	Platelet poor plasma
+ap	arterial plasma	Serum, Plasma or Blood
+ap	arterial plasma	Serum or Plasma and CSF
+cp	capillary plasma	Serum or Plasma
+cp	capillary plasma	Serum
+cp	capillary plasma	Plasma
+cp	capillary plasma	Platelet poor plasma
+cp	capillary plasma	Serum, Plasma or Blood
+cp	capillary plasma	Serum or Plasma and CSF
+u	urine	Urine
+u	urine	Urine sediment
+du	24 h urine	Urine
+du	24 h urine	Urine sediment
+cu	collected urine	Urine
+cu	collected urine	Urine sediment
+li	cerebrospinal fluid	Cerebral spinal fluid
+li	cerebrospinal fluid	Serum or Plasma and CSF
+f	faeces	Stool
+pf	pleural fluid	Pleural fluid
+pf	pleural fluid	Pleura
+pf	pleural fluid	Body fluid
+sy	synovial fluid	Synovial fluid
+sy	synovial fluid	Body fluid
+as	ascites	Peritoneal fluid
+as	ascites	Body fluid
+pd	peritoneal dialysis fluid	Dialysis fluid peritoneal
+pd	peritoneal dialysis fluid	Peritoneal fluid
+pd	peritoneal dialysis fluid	Body fluid
+bm	bone marrow	Bone marrow
