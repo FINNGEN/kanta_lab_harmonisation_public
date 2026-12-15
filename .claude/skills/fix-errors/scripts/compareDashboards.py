@@ -1,11 +1,11 @@
 #
 # Writes .worktrees/compare.html, one page with a frame per dashboard, every frame with the same URL filters:
-# the current dashboard (the main working tree, at HEAD) and the dashboard of each option worktree
-# (.worktrees/<option>/DATA/7_BuildDashboard/dashboard.html). Opens it in the default browser.
+# the current dashboard (the main working tree, at HEAD) and the dashboard of each scenario worktree
+# (.worktrees/<scenario>/DATA/7_BuildDashboard/dashboard.html). Opens it in the default browser.
 #
-# Usage: python3 .claude/skills/fix-errors/scripts/compareDashboards.py "<query>" <option> [<option> ...]
+# Usage: python3 .claude/skills/fix-errors/scripts/compareDashboards.py "<query>" <scenario> [<scenario> ...]
 #   e.g. python3 .claude/skills/fix-errors/scripts/compareDashboards.py \
-#          "tab=mappingtable&testcodeunit=-neut" A B
+#          "tab=mappingtable&testcodeunit=-neut" S1 S2
 #
 # <query> is the part of the dashboard URL after "?" (see SCRIPTS/7_BuildDashboard/README.md, "URL parameters").
 #
@@ -25,16 +25,16 @@ repo = subprocess.run(
     ["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, check=True
 ).stdout.strip()
 query = sys.argv[1]
-options = sys.argv[2:]
+scenarios = sys.argv[2:]
 DASHBOARD = "DATA/7_BuildDashboard/dashboard.html"
 outFile = os.path.join(repo, ".worktrees", "compare.html")
-print(f"Configuration: repo = {repo}, query = {query}, options = {options}")
+print(f"Configuration: repo = {repo}, query = {query}, scenarios = {scenarios}")
 
 #
 # --- Input -------------------------------------------------------------
 #
 frames = [("Current dashboard (HEAD)", os.path.join(repo, DASHBOARD))]
-frames += [(f"Option {o}", os.path.join(repo, ".worktrees", o, DASHBOARD)) for o in options]
+frames += [(f"Scenario {o}", os.path.join(repo, ".worktrees", o, DASHBOARD)) for o in scenarios]
 for title, path in frames:
     if not os.path.exists(path):
         sys.exit(f"{path} does not exist: run 7_BuildDashboard in it first")

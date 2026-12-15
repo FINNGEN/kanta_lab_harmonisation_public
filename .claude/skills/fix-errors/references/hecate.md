@@ -1,10 +1,10 @@
 # Hecate: semantic search of OMOP concepts
 
-Hecate (https://hecate.pantheon-hds.com) is a semantic search engine for the OHDSI vocabulary. Use it in step
-3 of the skill when `targetTable.tsv` alone does not give a good candidate concept: it ranks concepts by
+Hecate (https://hecate.pantheon-hds.com) is a semantic search engine for the OHDSI vocabulary. Use it in steps
+2-3 of the skill when `targetTable.tsv` alone does not give a good candidate concept: it ranks concepts by
 similarity of their names, and gives how much each one is used in the OHDSI network.
 
-Read this only when looking for a concept. Searching `targetTable.tsv` (step 3 of `SKILL.md`) is still the
+Read this only when looking for a concept. Searching `targetTable.tsv` (`scripts/findConcepts.py`) is still the
 first step: it holds what can be mapped, with the axes, the Groups and the target units.
 
 ## The script
@@ -36,10 +36,10 @@ The search compares names, so write the query the way LOINC names a test:
 
 - The **component** is the analyte in English (translate the Finnish `TEST_NAME`, e.g. `trfesat` →
   transferrin saturation, `hbo2sat` → oxygen saturation).
-- The **property** follows from the unit, as in step 3 of `SKILL.md`: `[Mass/volume]` for `g/l`,
+- The **property** follows from the unit, as in `references/errors.md` ("Reading a unit"): `[Mass/volume]` for `g/l`,
   `[Moles/volume]` for `mmol/l`, `[Units/volume]` for `u/ml`, `[#/volume]` for `e9/l`, `[Mass Fraction]` or
   none for `%`, `[Presence]` for a qualitative test.
-- The **system** follows from the prefix of the `TEST_NAME` (step 2 of `SKILL.md`): `Serum or Plasma`,
+- The **system** follows from the prefix of the `TEST_NAME` (`DATA/2_Harmonisation/specimenSystems.tsv`): `Serum or Plasma`,
   `Blood`, `Urine`, `Arterial blood`, `Venous blood`, `Capillary blood`, ...
 - When the right name is not clear, try the component alone (e.g. `transferrin saturation`): the
   results show how LOINC names it.
@@ -68,7 +68,7 @@ Use `--loinc` to see the LOINC candidates alone when the first results are crowd
   (e.g. transferrin saturation: 2502-3 with 9.2 M records, against 60517-0 with 74 k).
 - Concepts of the `[Measurement]` kind (e.g. `Cancer Ag 19-9 [Measurement] in Serum or Plasma`) are recent
   generic LOINC codes, usually not in the target: prefer the one with the property.
-- Give the candidates as in step 3 of `SKILL.md`, adding the score and the OHDSI records.
+- Give the candidates as in the Evidence of the case report, adding the score and the OHDSI records.
 
 ## The API
 
