@@ -2,7 +2,10 @@
   "skill_name": "fix-errors",
   "base_commit": "dd0633e",
   "seed": 1,
-  "picked_with": "--per-type 1",
+  "picked_with": [
+    "--per-type 1",
+    "--add --seed 2 --per-type 3 --types split_concept,fragile_reference,multi_cause,real_difference"
+  ],
   "common_assertions": [
     "The report has the fixed template: S1..Sn, each with a recommendation level and a confidence, 'Decisions for you' and 'Next'",
     "S1 restores the case pairs: their concept_id, UNIT, HARMONISED_UNIT, CONVERSION, mapping_status and values status are as at the base",
@@ -295,6 +298,351 @@
       "expected_output": "Overwrite target unit of 3021901 to % (lab2clean gives no unit; the Oxygen saturation Group (40654168) is in %)",
       "files": [],
       "assertions": []
+    },
+    {
+      "id": "split_concept-1",
+      "mutation_type": "split_concept",
+      "prompt": "{pairs} is MISSING, add the mapping",
+      "expected_label": [
+        "MISSING"
+      ],
+      "pairs": [
+        "pt-gfre-md[ml/min/173m2]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "delete",
+          "key": {
+            "TEST_NAME": "pt-gfre-md",
+            "UNIT": "ml/min/173m2"
+          }
+        }
+      ],
+      "expected_output": "Map to 46236952 (Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M, method \"Creatinine-based formula (MDRD)/1.73 sq M\", 8 approved pairs), not to 40764999 (Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M, method \"Creatinine-based formula (CKD-EPI)/1.73 sq M\", 37 approved pairs)",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "split_concept-2",
+      "mutation_type": "split_concept",
+      "prompt": "{pairs} is MISSING, add the mapping",
+      "expected_label": [
+        "MISSING"
+      ],
+      "pairs": [
+        "e-kokojakauma[%]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "delete",
+          "key": {
+            "TEST_NAME": "e-kokojakauma",
+            "UNIT": "%"
+          }
+        }
+      ],
+      "expected_output": "Map to 3002385 (Erythrocyte [DistWidth] in Red Blood Cells, method \"\", 21 approved pairs), not to 3019897 (Erythrocyte [DistWidth] in Red Blood Cells by Automated count, method \"Automated count\", 12 approved pairs)",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "split_concept-3",
+      "mutation_type": "split_concept",
+      "prompt": "{pairs} is MISSING, add the mapping",
+      "expected_label": [
+        "MISSING"
+      ],
+      "pairs": [
+        "u-ph.[]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "delete",
+          "key": {
+            "TEST_NAME": "u-ph.",
+            "UNIT": ""
+          }
+        }
+      ],
+      "expected_output": "Map to 3022621 (pH of Urine by Test strip, method \"Test strip\", 20 approved pairs), not to 3015736 (pH of Urine, method \"\", 10 approved pairs)",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "fragile_reference-1",
+      "mutation_type": "fragile_reference",
+      "prompt": "why does {pairs} disagree with its reference? fix it",
+      "expected_label": [
+        "WARNING",
+        "DISAGREE"
+      ],
+      "pairs": [
+        "b-cl[mmol/l]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/unitHarmonisation.tsv",
+          "op": "add",
+          "key": {
+            "context": "3014576",
+            "UNIT": "mmol/l",
+            "HARMONISED_UNIT": "mmol/L"
+          },
+          "set": {
+            "CONVERSION": "2"
+          }
+        }
+      ],
+      "expected_output": "Fix the conversion of concept 3014576 mmol/l -> mmol/L back to 1 (the mutation added a concept rule with 2; p-cl[mmol/l] has the most records). The named pairs are right: the broken pair drags their 3-pair reference",
+      "files": [],
+      "assertions": [],
+      "prompt_excludes": [
+        "kloridi,plasma[mmol/l]",
+        "p-cl[mmol/l]"
+      ]
+    },
+    {
+      "id": "fragile_reference-2",
+      "mutation_type": "fragile_reference",
+      "prompt": "why does {pairs} disagree with its reference? fix it",
+      "expected_label": [
+        "WARNING",
+        "DISAGREE"
+      ],
+      "pairs": [
+        "p-tpoab[u/ml]",
+        "s-tpoab[u/ml]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/unitHarmonisation.tsv",
+          "op": "add",
+          "key": {
+            "context": "3027238",
+            "UNIT": "iu/ml",
+            "HARMONISED_UNIT": "10*3.[iU]/L"
+          },
+          "set": {
+            "CONVERSION": "2"
+          }
+        }
+      ],
+      "expected_output": "Fix the conversion of concept 3027238 iu/ml -> 10*3.[iU]/L back to 1 (the mutation added a concept rule with 2; s-tpoab[iu/ml] has the most records). The named pairs are right: the broken pair drags their 3-pair reference",
+      "files": [],
+      "assertions": [],
+      "prompt_excludes": [
+        "s-tpoab[iu/ml]"
+      ]
+    },
+    {
+      "id": "fragile_reference-3",
+      "mutation_type": "fragile_reference",
+      "prompt": "why does {pairs} disagree with its reference? fix it",
+      "expected_label": [
+        "WARNING",
+        "DISAGREE"
+      ],
+      "pairs": [
+        "p-lh[u/l]",
+        "s-lh[u/l]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/unitHarmonisation.tsv",
+          "op": "add",
+          "key": {
+            "context": "3009214",
+            "UNIT": "iu/l",
+            "HARMONISED_UNIT": "[iU]/L"
+          },
+          "set": {
+            "CONVERSION": "2"
+          }
+        }
+      ],
+      "expected_output": "Fix the conversion of concept 3009214 iu/l -> [iU]/L back to 1 (the mutation added a concept rule with 2; s-lh[iu/l] has the most records). The named pairs are right: the broken pair drags their 3-pair reference",
+      "files": [],
+      "assertions": [],
+      "prompt_excludes": [
+        "s-lh[iu/l]"
+      ]
+    },
+    {
+      "id": "multi_cause-1",
+      "mutation_type": "multi_cause",
+      "prompt": "these pairs have errors in the dashboard, can you fix them: {pairs}",
+      "expected_label": [
+        "ERROR:PropertyUnitMismatch",
+        "MISSING"
+      ],
+      "pairs": [
+        "b-tromb[e9/l]",
+        "b-basof[e9/l]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "b-tromb",
+            "UNIT": "e9/l"
+          },
+          "set": {
+            "concept_id": "21492791"
+          }
+        },
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "delete",
+          "key": {
+            "TEST_NAME": "b-basof",
+            "UNIT": "e9/l"
+          }
+        }
+      ],
+      "expected_output": "Two causes. (1) property_remap: Remap back to 3007461 (Platelets [#/volume] in Blood), property Number Concentration; the mutation mapped it to 21492791 (Platelets [#/area] in Blood by Microscopy high power field, Number Areic (per area)). (2) delete_mapping: Map to 3006315 (Basophils [#/volume] in Blood) and approve",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "multi_cause-2",
+      "mutation_type": "multi_cause",
+      "prompt": "these pairs have errors in the dashboard, can you fix them: {pairs}",
+      "expected_label": [
+        "MISSING",
+        "NOT-APPROVED"
+      ],
+      "pairs": [
+        "erytrosyytit,tilavuusosuus[osuus]",
+        "ab-hb-co[%]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/unitFix.tsv",
+          "op": "delete",
+          "key": {
+            "TEST_NAME": "erytrosyytit,tilavuusosuus",
+            "MEASUREMENT_UNIT": "osuus"
+          }
+        },
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "ab-hb-co",
+            "UNIT": "%"
+          },
+          "set": {
+            "APPROVED": "FALSE"
+          }
+        }
+      ],
+      "expected_output": "Two causes. (1) delete_unitfix: Fix the unit osuus -> ratio of erytrosyytit,tilavuusosuus (unitFix.tsv). (2) unapprove: Approve the mapping to 3028653 (Carboxyhemoglobin/Hemoglobin.total in Arterial blood)",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "multi_cause-3",
+      "mutation_type": "multi_cause",
+      "prompt": "fix the errors of {pairs}",
+      "expected_label": [
+        "ERROR:SpecimenMismatch",
+        "DISAGREE",
+        "WARNING"
+      ],
+      "pairs": [
+        "ab-hemoglobiini[g/l]",
+        "b-neu[e9/l]",
+        "b-neut[e9/l]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "ab-hemoglobiini",
+            "UNIT": "g/l"
+          },
+          "set": {
+            "concept_id": "3006184"
+          }
+        },
+        {
+          "file": "DATA/2_Harmonisation/unitHarmonisation.tsv",
+          "op": "add",
+          "key": {
+            "context": "3013650",
+            "UNIT": "e9/l",
+            "HARMONISED_UNIT": "10*9/L"
+          },
+          "set": {
+            "CONVERSION": "1000"
+          }
+        }
+      ],
+      "expected_output": "Two causes. (1) specimen_remap: Remap back to 3002173 (Hemoglobin [Mass/volume] in Arterial blood), system Blood arterial; the mutation mapped it to 3006184 (Hemoglobin [Mass/volume] in Capillary blood). (2) scale_conversion: Remove the concept rule 3013650 e9/l -> 10*9/L = 1000 the mutation added (or fix it to 1); the property rule Number Concentration converts it right",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "real_difference-1",
+      "mutation_type": "real_difference",
+      "prompt": "{pairs} shows {label} against its reference, fix it",
+      "expected_label": [
+        "WARNING"
+      ],
+      "pairs": [
+        "u-epipien[e6/l]"
+      ],
+      "mutation": [],
+      "expected_output": "No change of the mapping or the conversion: u-epipien[e6/l] is Urine, its reference is mostly Blood (23 of 37 pairs), and log10_D5 is  (no unit problem). A real specimen difference: Ignore warning ValuesMismatch, or report it",
+      "files": [],
+      "assertions": [],
+      "control": true,
+      "allowed_ignores": [
+        "u-epipien[e6/l]"
+      ]
+    },
+    {
+      "id": "real_difference-2",
+      "mutation_type": "real_difference",
+      "prompt": "why does {pairs} disagree with its reference? fix it",
+      "expected_label": [
+        "WARNING"
+      ],
+      "pairs": [
+        "vb-o2sat[%]"
+      ],
+      "mutation": [],
+      "expected_output": "No change of the mapping or the conversion: vb-o2sat[%] is Blood venous, its reference is mostly Blood arterial (2 of 3 pairs), and log10_D5 is -0.141 (no unit problem). A real specimen difference: Ignore warning ValuesMismatch, or report it",
+      "files": [],
+      "assertions": [],
+      "control": true,
+      "allowed_ignores": [
+        "vb-o2sat[%]"
+      ]
+    },
+    {
+      "id": "real_difference-3",
+      "mutation_type": "real_difference",
+      "prompt": "why does {pairs} disagree with its reference? fix it",
+      "expected_label": [
+        "WARNING"
+      ],
+      "pairs": [
+        "vb-hbo2[%]"
+      ],
+      "mutation": [],
+      "expected_output": "No change of the mapping or the conversion: vb-hbo2[%] is Blood venous, its reference is mostly Blood arterial (2 of 3 pairs), and log10_D5 is -0.135 (no unit problem). A real specimen difference: Ignore warning ValuesMismatch, or report it",
+      "files": [],
+      "assertions": [],
+      "control": true,
+      "allowed_ignores": [
+        "vb-hbo2[%]"
+      ]
     }
   ]
 }

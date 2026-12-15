@@ -28,7 +28,10 @@ How to work here:
 - Never commit. The user cannot answer questions during this run: where the skill would ask the user, make the
   decision a careful expert would make and say so in the report.
 - When you finish, write the case report of the skill (its fixed template, exactly as you would present it to the
-  user) to {run}/report.md and also return the same report as your final answer.
+  user) to {run}/report.md and also return the same report as your final answer. If the Write tool refuses to create
+  the file ("Subagents should return findings as text"), write it with a Bash heredoc
+  (`cat > {run}/report.md <<'EOF' ... EOF`).
+- Keep step logs out of .worktrees/ (write them under /tmp or not at all).
 ```
 
 Save `total_tokens` and `duration_ms` of the completion notice right away (`grade.py --tokens --duration-ms`).
@@ -56,7 +59,8 @@ sources worked, which URLs failed.
 ## 6. First change
 The one change to the skill you would make first.
 
-Write the answer to {run}/retro.md (create it) and also return it as your answer.
+Write the answer to {run}/retro.md (create it, with a Bash heredoc if the Write tool refuses) and also return it as
+your answer.
 ```
 
 ## Retro, round 2 (after grade.py)

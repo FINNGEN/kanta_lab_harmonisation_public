@@ -12,9 +12,10 @@
 # --- Imports -------------------------------------------------------------
 #
 import argparse
+import sys
 import os
 
-from _common import WARNING_FILES, cell, readTable
+from _common import WARNING_FILES, cell, readTable, Selection, parseOptions
 
 #
 # --- Configuration -------------------------------------------------------------
@@ -22,9 +23,9 @@ from _common import WARNING_FILES, cell, readTable
 parser = argparse.ArgumentParser()
 parser.add_argument("patterns", nargs="+")
 parser.add_argument("--open", action="store_true")
-args = parser.parse_args()
-patterns = [p.lower() for p in args.patterns]
-print(f"Configuration: patterns = {patterns}, open = {args.open}")
+args = parseOptions(parser, sys.argv[1:])
+selection = Selection(args.patterns)
+print(f"Configuration: terms = {args.patterns}, open = {args.open}")
 
 #
 # --- Input -------------------------------------------------------------
@@ -34,16 +35,19 @@ tables = {label: readTable(path) for label, path in WARNING_FILES.items() if os.
 #
 # --- Action and output -------------------------------------------------------------
 #
+shown = 0
 for label, rows in tables.items():
     found = [
         r for r in rows
-        if any(p in r["TEST_NAME"].lower() for p in patterns) and not (args.open and r["ignore"] == "TRUE")
+        if selection.matches(r) and not (args.open and r["ignore"] == "TRUE")
     ]
     if not found:
         continue
+    shown += len(found)
     columns = list(found[0].keys())
     print(f"\n## {label}: {WARNING_FILES[label]} ({len(found)})\n")
     print("| " + " | ".join(columns) + " |")
     print("|" + "---|" * len(columns))
     for r in found:
         print("| " + " | ".join(cell(r[c])[:200] for c in columns) + " |")
+selection.warnIfEmpty([None] * shown)

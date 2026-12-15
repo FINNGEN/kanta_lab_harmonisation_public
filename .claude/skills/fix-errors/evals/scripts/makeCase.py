@@ -4,6 +4,9 @@
 # committed as the only commit of a new git repo, so HEAD is the mutated state and nothing in it points to the
 # truth. The case is kept only when its pairs show the expected error.
 #
+# A case with "control" has no mutation: its pairs must already show the error. The pairs of "prompt_excludes" (the
+# broken pair of a fragile_reference case) are never named in the prompt.
+#
 # Usage: python3 .claude/skills/fix-errors/evals/scripts/makeCase.py <case-id ...> | --all --out <dir>
 #            [--evals .claude/skills/fix-errors/evals/evals.json] [--skill-from worktree|<commit>] [--env build]
 #
@@ -105,6 +108,9 @@ def makeCase(repo: str, base: str, case: dict, out: str, skillFrom: str, env: st
     after = {c.pairKey(r): c.problem(r) for r in c.readFile(os.path.join(caseRepo, c.EVALUATED_FILE))}
     changed = {p: {"base": before.get(p, ""), "case": a} for p, a in after.items() if a != before.get(p, "")}
     broken = sorted(p for p, v in changed.items() if v["case"] and c.labelMatches(v["case"], case["expected_label"]))
+    if case.get("control"):  # no mutation: the case pairs already show the error at the base
+        broken = sorted(p for p in case["pairs"] if c.labelMatches(after.get(p, ""), case["expected_label"]))
+    broken = [p for p in broken if p not in case.get("prompt_excludes", [])]  # the prompt does not name them
     meta["changed"] = changed
     meta["not_broken"] = [p for p in case["pairs"] if p not in broken]
     if not set(broken) & set(case["pairs"]):
@@ -112,7 +118,7 @@ def makeCase(repo: str, base: str, case: dict, out: str, skillFrom: str, env: st
                          ", ".join(f'{p}: {after.get(p, "not in the table") or "no problem"}' for p in case["pairs"])
         meta["seconds"]["total"] = round(time.time() - start, 1)
         return meta
-    label = Counter(changed[p]["case"] for p in broken).most_common(1)[0][0]
+    label = Counter(after[p] for p in broken).most_common(1)[0][0]
     meta.update(ok=True, label=label, pairs=broken,
                 other_changes={p: v for p, v in changed.items() if p not in broken},
                 prompt=case["prompt"].format(pairs=", ".join(broken), label=label))

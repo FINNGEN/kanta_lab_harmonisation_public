@@ -12,23 +12,24 @@
 # --- Imports -------------------------------------------------------------
 #
 import argparse
+import sys
 import subprocess
 
-from _common import CHANGES_FILE, readTable
+from _common import CHANGES_FILE, readTable, Selection, parseOptions
 
 #
 # --- Configuration -------------------------------------------------------------
 #
 parser = argparse.ArgumentParser()
 parser.add_argument("patterns", nargs="+")
-args = parser.parse_args()
-patterns = [p.lower() for p in args.patterns]
-print(f"Configuration: patterns = {patterns}")
+args = parseOptions(parser, sys.argv[1:])
+selection = Selection(args.patterns)
+print(f"Configuration: terms = {args.patterns}")
 
 #
 # --- Input -------------------------------------------------------------
 #
-changes = [r for r in readTable(CHANGES_FILE) if any(p in r["TEST_NAME"].lower() for p in patterns)]
+changes = [r for r in readTable(CHANGES_FILE) if selection.matches(r)]
 
 #
 # --- Action -------------------------------------------------------------
@@ -48,9 +49,11 @@ def subject(commit: str) -> str:
 #
 # --- Output -------------------------------------------------------------
 #
+selection.warnIfEmpty(changes)
 print(f"\n## Pairs and their commits ({len(changes)})\n")
 for r in changes:
     print(f'{r["TEST_NAME"]}[{r["MEASUREMENT_UNIT"]}]\t{r["changes"]}')
 print(f"\n## Commits ({len(hashes)})\n")
 for commit, pairs in hashes.items():
     print(f"- {subject(commit)} — {len(pairs)} pairs of these")
+print("\nA deleted row has no entry here: check the table history, e.g. git log -S 'TEST_NAME<TAB>UNIT' -- DATA/2_Harmonisation/mapping.tsv")

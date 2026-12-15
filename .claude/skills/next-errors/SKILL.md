@@ -28,7 +28,8 @@ When the user names no label or pair:
   its first error.
 - **Then the values**: `Error: values with missing units`, `DISAGREE`, `WARNING`. A wrong pair in a reference can
   make the others disagree: a `DISAGREE` before the `WARNING`s of its Group.
-- **Then the pairs to approve or map**: `NOT-APPROVED`, then `MISSING`.
+- **Then the pairs to test or map**: `NOT-APPROVED` (a candidate concept not yet tested: fix-errors tests it first),
+  then `MISSING` (no suggested concept yet).
 - **Largest first** within each label: the records of the group.
 
 The user may ask for another order (e.g. by records only, or one label).

@@ -16,7 +16,9 @@
 #
 import argparse
 
-from _common import EVALUATED_FILE, cell, groupIds, matchesPair, number, pairLabel, ranges, readTable, splitTerms
+import sys
+
+from _common import EVALUATED_FILE, Selection, cell, groupIds, number, pairLabel, parseOptions, ranges, readTable
 
 #
 # --- Configuration -------------------------------------------------------------
@@ -24,10 +26,10 @@ from _common import EVALUATED_FILE, cell, groupIds, matchesPair, number, pairLab
 parser = argparse.ArgumentParser()
 parser.add_argument("terms", nargs="+")
 parser.add_argument("--min-n", type=float, default=0)
-args = parser.parse_args()
-ids, patterns = splitTerms(args.terms)
+args = parseOptions(parser, sys.argv[1:])
+selection = Selection(args.terms)
 FRAGILE_MAX = 3
-print(f"Configuration: ids = {sorted(ids)}, patterns = {patterns}, min_n = {args.min_n}")
+print(f"Configuration: terms = {args.terms}, min_n = {args.min_n}")
 
 #
 # --- Input -------------------------------------------------------------
@@ -38,9 +40,10 @@ evaluated = readTable(EVALUATED_FILE)
 # --- Action -------------------------------------------------------------
 #
 pairs = sorted(
-    (r for r in evaluated if matchesPair(r, ids, patterns) and r["n_reference_pairs"] and number(r["n"]) >= args.min_n),
+    (r for r in evaluated if selection.matches(r) and r["n_reference_pairs"] and number(r["n"]) >= args.min_n),
     key=lambda r: -number(r["n"]),
 )
+selection.warnIfEmpty(pairs)
 pool = [r for r in evaluated if r["in_reference"] == "TRUE"]
 
 

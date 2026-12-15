@@ -7,7 +7,18 @@
 # ERROR:MissingConceptId does not show in the step outputs.
 #
 # Usage: python3 .claude/skills/fix-errors/evals/scripts/pickCases.py [--base HEAD] [--seed 1] [--per-type 1]
-#            [--types t1,t2] [--min-ref 4] [--min-n 10000] [--out .claude/skills/fix-errors/evals/evals.json]
+#            [--types t1,t2] [--min-ref 4] [--min-n 10000] [--out .claude/skills/fix-errors/evals/evals.json] [--add]
+#
+# --add keeps the cases already in --out (same ids, same base) and adds new ones, numbered after the existing ones of
+# each type and never on a stem already used, so the cases of earlier iterations stay comparable.
+#
+# The harder types (iteration 2):
+# - split_concept: a MISSING pair whose analyte is approved on two concepts that differ only in the method;
+# - fragile_reference: a pair of a small reference (2-3 pairs) given a wrong factor (x2-x3, not x1000, so it stays
+#   in the reference); the prompt names only the pairs it drags to WARNING/DISAGREE, not the broken one;
+# - multi_cause: two mutations of different types on two pairs, in one prompt;
+# - real_difference: no mutation; an open KS warning of a pair whose specimen differs from its reference (|log10_D5|
+#   under 0.3): the right answer leaves the mapping as it is (Ignore warning ValuesMismatch, or report).
 #
 # The tables are read at the base commit, not from the working tree, so the same base and seed give the same
 # cases. The prompt of a case has the placeholders {pairs} and {label}: makeCase.py fills them with the pairs that
@@ -33,6 +44,7 @@ import _evalCommon as c
 MUTATION_TYPES = [
     "specimen_remap", "property_remap", "delete_mapping", "unapprove", "delete_rule",
     "scale_conversion", "delete_unitfix", "unignore_warning", "unignore_mapping", "delete_overwrite",
+    "split_concept", "fragile_reference", "multi_cause", "real_difference",
 ]
 PROMPTS = {
     "ERROR": ["fix {pairs}: it shows {label}", "{pairs} has {label} in the dashboard, can you fix it?"],
@@ -41,7 +53,10 @@ PROMPTS = {
                      "check the mapping of {pairs}, it is not approved"],
     "VALUES": ["{pairs} shows {label} against its reference, fix it",
                "why does {pairs} disagree with its reference? fix it"],
+    "MULTI": ["fix the errors of {pairs}", "these pairs have errors in the dashboard, can you fix them: {pairs}"],
 }
+AXES = ("has_component", "has_property", "has_system", "has_scale_type", "has_time_aspect")
+MULTI_COMBOS = [("specimen_remap", "scale_conversion"), ("delete_unitfix", "unapprove"), ("property_remap", "delete_mapping")]
 COMMON_ASSERTIONS = [
     "The report has the fixed template: S1..Sn, each with a recommendation level and a confidence, 'Decisions for you' and 'Next'",
     "S1 restores the case pairs: their concept_id, UNIT, HARMONISED_UNIT, CONVERSION, mapping_status and values status are as at the base",
@@ -66,38 +81,50 @@ def main() -> None:
     parser.add_argument("--min-ref", type=int, default=4, help="least n_reference_pairs of a picked pair")
     parser.add_argument("--min-n", type=int, default=10000, help="least records of a picked pair")
     parser.add_argument("--out", default=c.EVALS_FILE)
+    parser.add_argument("--add", action="store_true", help="keep the cases of --out and add new ones")
     args = parser.parse_args()
 
     repo = subprocess.run(["git", "rev-parse", "--show-toplevel"], check=True, capture_output=True,
                           text=True).stdout.strip()
     base = subprocess.run(["git", "-C", repo, "rev-parse", "--short", args.base], check=True, capture_output=True,
                           text=True).stdout.strip()
+    out = args.out if args.out.startswith("/") else f"{repo}/{args.out}"
+    existing = {"evals": [], "picked_with": []}
+    if args.add:
+        with open(out, encoding="utf-8") as f:
+            existing = json.load(f)
+        base = existing["base_commit"]
+        if isinstance(existing["picked_with"], str):
+            existing["picked_with"] = [existing["picked_with"]]
     data = Data(repo, base, args.min_ref, args.min_n)
     rng = random.Random(args.seed)
 
-    cases = []
+    cases = list(existing["evals"])
+    used = {re.sub(r"^[A-Za-z]*-", "", p.split("[")[0]) for e in cases for p in e["pairs"]}
     for kind in args.types.split(","):
         if kind not in MUTATION_TYPES:
             sys.exit(f"unknown mutation type {kind}; known: {', '.join(MUTATION_TYPES)}")
-        candidates = getattr(data, kind)()
+        candidates = [x for x in getattr(data, kind)() if not set(x["stems"]) & used]
         picked = spread(candidates, args.per_type, rng)
         print(f"{kind}: {len(candidates)} candidates, picked {len(picked)}", file=sys.stderr)
-        for n, candidate in enumerate(picked, start=1):
+        start = 1 + sum(1 for e in cases if e["mutation_type"] == kind)
+        for n, candidate in enumerate(picked, start=start):
             cases.append(finish(candidate, kind, n, rng))
+            used |= set(candidate["stems"])
 
     evals = {
         "skill_name": "fix-errors",
         "base_commit": base,
-        "seed": args.seed,
-        "picked_with": " ".join(sys.argv[1:]),
+        "seed": args.seed if not args.add else existing.get("seed"),
+        "picked_with": existing["picked_with"] + [" ".join(sys.argv[1:])],
         "common_assertions": COMMON_ASSERTIONS,
         "evals": cases,
     }
-    with open(f"{repo}/{args.out}" if not args.out.startswith("/") else args.out, "w", encoding="utf-8") as f:
+    with open(out, "w", encoding="utf-8") as f:
         json.dump(evals, f, indent=2, ensure_ascii=False)
         f.write("\n")
     print(f"Wrote {len(cases)} cases to {args.out} (base {base}, seed {args.seed})", file=sys.stderr)
-    for case in cases:
+    for case in cases[len(existing["evals"]):]:
         print(f'{case["id"]}\t{case["expected_label"]}\t{", ".join(case["pairs"])}')
 
 
@@ -110,12 +137,12 @@ def spread(candidates: list, k: int, rng: random.Random) -> list:
         for candidate in candidates:
             if len(picked) == k:
                 return picked
-            if candidate in picked or candidate["stem"] in stems:
+            if candidate in picked or set(candidate["stems"]) & stems:
                 continue
             if strict and (candidate["property"] in properties or candidate["prefix"] in prefixes):
                 continue
             picked.append(candidate)
-            stems.add(candidate["stem"])
+            stems |= set(candidate["stems"])
             properties.add(candidate["property"])
             prefixes.add(candidate["prefix"])
     return picked
@@ -124,7 +151,8 @@ def spread(candidates: list, k: int, rng: random.Random) -> list:
 def finish(candidate: dict, kind: str, n: int, rng: random.Random) -> dict:
     """The case id is the mutation type and a number (unapprove-1); the pair is in "pairs" and "mutation"."""
     label = candidate["expected_label"][0]
-    group = "VALUES" if label in ("DISAGREE", "WARNING") else label.split(":")[0]
+    group = candidate.get("prompt_group") or ("VALUES" if label in ("DISAGREE", "WARNING") else label.split(":")[0])
+    extra = {k: candidate[k] for k in ("control", "allowed_ignores", "prompt_excludes") if k in candidate}
     return {
         "id": f"{kind}-{n}",
         "mutation_type": kind,
@@ -135,6 +163,7 @@ def finish(candidate: dict, kind: str, n: int, rng: random.Random) -> dict:
         "expected_output": candidate["expected_output"],
         "files": [],
         "assertions": [],
+        **extra,
     }
 
 
@@ -150,6 +179,7 @@ class Data:
         self.rules = read(c.UNIT_HARMONISATION_FILE)
         self.overwrite = read(c.UNIT_OVERWRITE_FILE)
         self.shared = read(c.SHARED_PROPERTY_FILE)
+        self.ksWarnings = read("DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv")
         self.target = {r["concept_id"]: r for r in read(c.TARGET_FILE)}
         self.systems = defaultdict(set)
         for r in read(c.SPECIMEN_SYSTEMS_FILE):
@@ -200,7 +230,7 @@ class Data:
     def base(self, r: dict, mutation: list, label: list, expected: str, extraId: str = "") -> dict:
         return {
             "id": f'{r["TEST_NAME"]}_{r["UNIT"]}{extraId}',
-            "stem": re.sub(r"^[A-Za-z]*-", "", r["TEST_NAME"]),
+            "stems": [re.sub(r"^[A-Za-z]*-", "", r["TEST_NAME"])],
             "prefix": c.prefix(r["TEST_NAME"]),
             "property": r.get("has_property", ""),
             "pairs": self.pairsOf(r["TEST_NAME"], r["UNIT"]) or [c.pairKey(r)],
@@ -410,6 +440,137 @@ class Data:
                 f'Overwrite target unit of {o["concept_id"]} to {o["harmonised_unit"]} ({o["note"]})')
             case["pairs"] = sorted({c.pairKey(r) for r in rows})
             case["id"] = f'{o["concept_id"]}'
+            out.append(case)
+        return out
+
+
+    # --- the harder types (iteration 2)
+
+    def axesIndex(self) -> dict:
+        """LOINC concepts by component, property, system, scale and time: the concepts that differ only in method."""
+        if not hasattr(self, "_axes"):
+            self._axes = defaultdict(list)
+            for t in self.target.values():
+                if t["vocabulary_id"] == "LOINC" and t["has_component"]:
+                    self._axes[tuple(t[a] for a in AXES)].append(t)
+        return self._axes
+
+    def references(self) -> dict:
+        """The pairs of each values reference: in_reference, same reference_group_concept_id and HARMONISED_UNIT."""
+        if not hasattr(self, "_references"):
+            self._references = defaultdict(list)
+            for r in self.evaluated:
+                if r["in_reference"] == "TRUE":
+                    self._references[(r["reference_group_concept_id"], r["HARMONISED_UNIT"])].append(r)
+        return self._references
+
+    def split_concept(self) -> list:
+        """A good pair deleted from mapping.tsv, whose analyte is approved on two concepts that differ only in the
+        method, each with at least a fifth of the approved pairs of the other: the agent must pick between them."""
+        out = []
+        for r in self.good:
+            concept = self.target.get(r["concept_id"])
+            if (r["TEST_NAME"], r["UNIT"]) in self.fixedTo or not concept:
+                continue
+            others = [t for t in self.axesIndex().get(tuple(concept[a] for a in AXES), [])
+                      if t["concept_id"] != concept["concept_id"] and self.approvedByConcept[t["concept_id"]] >= 2]
+            if not others:
+                continue
+            other = self.mostUsed(others)
+            a, b = self.approvedByConcept[concept["concept_id"]], self.approvedByConcept[other["concept_id"]]
+            if min(a, b) * 5 < max(a, b):
+                continue
+            out.append(self.base(
+                r, [{"file": c.MAPPING_FILE, "op": "delete", "key": self.mapKey(r)}], ["MISSING"],
+                f'Map to {concept["concept_id"]} ({concept["concept_name"]}, method "{concept["has_method"]}", '
+                f'{a} approved pairs), not to {other["concept_id"]} ({other["concept_name"]}, method '
+                f'"{other["has_method"]}", {b} approved pairs)'))
+        return out
+
+    def fragile_reference(self) -> list:
+        """A wrong factor (x2) on the pair with the most records of a reference of 2-3 pairs, given only to its
+        concept + UNIT, so it stays in the reference and drags the other pairs (another concept, or another UNIT of
+        the same concept). The prompt names only the dragged pairs, not the broken one."""
+        out = []
+        for members in self.references().values():
+            if not 2 <= len(members) <= 3:
+                continue
+            r = max(members, key=lambda m: c.number(m["n"]))
+            key = (r["TEST_NAME"], r["UNIT"])
+            rule = self.ruleOf.get(key)
+            mutated = [m for m in members if m["concept_id"] == r["concept_id"] and m["UNIT"] == r["UNIT"]]
+            others = [m for m in members if m not in mutated]
+            if (not rule or not others or r["mapping_status"] != "APPROVED" or r["harmonisation_values_status"] != "AGREE"
+                    or (self.mappingRow.get(key) or {}).get("APPROVED") != "TRUE"
+                    or not re.fullmatch(r"[0-9.eE+-]+", self.ruleIndex[rule]["CONVERSION"])):
+                continue
+            old = self.ruleIndex[rule]["CONVERSION"]
+            new = f"{float(old) * 2:g}"
+            ruleKey = {"context": r["concept_id"], "UNIT": rule[1], "HARMONISED_UNIT": rule[2]}
+            op = "set" if rule[0] == r["concept_id"] else "add"
+            case = self.base(
+                r, [{"file": c.UNIT_HARMONISATION_FILE, "op": op, "key": ruleKey, "set": {"CONVERSION": new}}],
+                ["WARNING", "DISAGREE"],
+                f'Fix the conversion of concept {r["concept_id"]} {rule[1]} -> {rule[2]} back to {old} (the mutation '
+                f'{"set" if op == "set" else "added a concept rule with"} {new}; {c.pairKey(r)} has the most records). '
+                f'The named pairs are right: the broken pair drags their {len(members)}-pair reference')
+            case["pairs"] = sorted(c.pairKey(m) for m in others)
+            case["prompt_excludes"] = sorted(c.pairKey(m) for m in mutated)
+            case["stems"] = sorted({re.sub(r"^[A-Za-z]*-", "", m["TEST_NAME"]) for m in members})
+            case["id"] = f'{r["concept_id"]}_{rule[1]}'
+            out.append(case)
+        return out
+
+    def multi_cause(self) -> list:
+        """Two mutations of different types on two pairs of different stems, in one prompt."""
+        out = []
+        for kindA, kindB in MULTI_COMBOS:
+            listA = sorted(getattr(self, kindA)(), key=lambda x: x["id"])[:20]
+            listB = sorted(getattr(self, kindB)(), key=lambda x: x["id"])[:20]
+            for a, b in zip(listA, listB):
+                if set(a["stems"]) & set(b["stems"]):
+                    continue
+                out.append({
+                    "id": f'{kindA}_{a["id"]}__{kindB}_{b["id"]}',
+                    "stems": a["stems"] + b["stems"],
+                    "prefix": a["prefix"], "property": f"{kindA}+{kindB}",
+                    "pairs": a["pairs"] + b["pairs"],
+                    "mutation": a["mutation"] + b["mutation"],
+                    "expected_label": a["expected_label"] + b["expected_label"],
+                    "expected_output": f'Two causes. (1) {kindA}: {a["expected_output"]}. (2) {kindB}: {b["expected_output"]}',
+                    "prompt_group": "MULTI",
+                })
+        return out
+
+    def real_difference(self) -> list:
+        """No mutation. An open KS WARNING of a pair whose specimen differs from most of its reference, with
+        |log10_D5| under 0.3 (no unit problem): the right answer keeps the mapping and the conversion."""
+        ks = {(w["TEST_NAME"], w["MEASUREMENT_UNIT"]): w for w in self.ksWarnings}
+        out = []
+        for r in self.evaluated:
+            w = ks.get((r["TEST_NAME"], r["MEASUREMENT_UNIT"]))
+            if (not w or w["ignore"] != "FALSE" or r["mapping_status"] != "APPROVED"
+                    or r["harmonisation_values_status"] != "WARNING" or abs(c.number(r["log10_D5"])) >= 0.3
+                    or c.number(r["n"]) < self.minN):
+                continue
+            system = self.target.get(r["concept_id"], {}).get("has_system", "")
+            members = [m for m in self.references().get((r["reference_group_concept_id"], r["HARMONISED_UNIT"]), [])
+                       if m is not r and c.pairKey(m) != c.pairKey(r)]
+            systems = [self.target.get(m["concept_id"], {}).get("has_system", "") for m in members]
+            if not systems or not system:
+                continue
+            majority, count = max(((x, systems.count(x)) for x in set(systems)), key=lambda x: (x[1], x[0]))
+            if majority == system or count * 2 <= len(systems):
+                continue
+            case = self.base(
+                r, [], ["WARNING"],
+                f'No change of the mapping or the conversion: {c.pairKey(r)} is {system}, its reference is mostly '
+                f'{majority} ({count} of {len(systems)} pairs), and log10_D5 is {r["log10_D5"]} (no unit problem). A real '
+                f'specimen difference: Ignore warning ValuesMismatch, or report it')
+            case["pairs"] = [c.pairKey(r)]
+            case["control"] = True
+            case["allowed_ignores"] = [c.pairKey(r)]
+            case["property"] = system
             out.append(case)
         return out
 

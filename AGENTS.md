@@ -60,6 +60,11 @@ Map Kanta codes and fix the errors the pipeline reports, by editing only these t
   `DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv` and `range_test_warning.tsv`, to accept a reviewed
   finding.
 
+The statuses of an unapproved mapping say what is left to do: `MISSING`, the abbreviation has no suggested
+`concept_id` yet; `NOT-APPROVED`, there is a candidate `concept_id` not yet tested in the pipeline (test it first,
+then fix the errors it shows); `IGNORE`, all possibilities were tried and no correct `concept_id` can be concluded
+(`README.md`, "Mapping").
+
 How to work:
 
 1. Start with everything under `DATA/` committed: every case is evaluated against `HEAD` and becomes one

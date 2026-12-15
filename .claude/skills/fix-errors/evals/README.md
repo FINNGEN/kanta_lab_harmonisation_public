@@ -23,5 +23,12 @@ python3 .claude/skills/fix-errors/evals/scripts/grade.py <case-id> --cases <scra
 # the retro round 2, with the grade
 ```
 
+Mutation types: iteration 1 has one case per basic type (specimen_remap, property_remap, delete_mapping, unapprove,
+delete_rule, scale_conversion, delete_unitfix, unignore_warning, unignore_mapping, delete_overwrite). Iteration 2 adds
+harder types, 3 cases each (`pickCases.py --add`): split_concept (two concepts that differ only in method),
+fragile_reference (a wrong factor on the largest pair of a 2-3 pair reference; the prompt names only the pairs it
+drags), multi_cause (two causes in one prompt) and real_difference (no mutation: a real specimen difference that
+should keep its mapping; `control` and `allowed_ignores` in `evals.json`).
+
 The case repos (~81 MB each) are rebuilt in seconds and never kept. `old_skill` runs use
 `makeCase.py --skill-from <commit>`.

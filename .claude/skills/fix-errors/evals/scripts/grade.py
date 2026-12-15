@@ -91,7 +91,8 @@ def main() -> None:
     worktrees = [w for w in glob.glob(os.path.join(caseRepo, ".worktrees", "S*"))
                  if os.path.isdir(w) and re.search(r"S\d+$", w)]  # not the logs an agent may leave there
     for worktree in sorted(worktrees, key=scenarioNumber):
-        scenarios.append(gradeScenario(worktree, truth, casePairs, args.run, summaryRows, baseFlags))
+        scenarios.append(gradeScenario(worktree, truth, casePairs, args.run, summaryRows, baseFlags,
+                                       case.get("allowed_ignores", [])))
     restoredRanks = [s["rank"] for s in scenarios if s["case_restored"]]
 
     results = []
@@ -157,7 +158,8 @@ def main() -> None:
         print(f'  {"PASS" if r["passed"] else "FAIL"}  {r["text"]}: {r["evidence"]}')
 
 
-def gradeScenario(worktree: str, truth: dict, casePairs: list, runDir: str, summaryRows: list, baseFlags: dict) -> dict:
+def gradeScenario(worktree: str, truth: dict, casePairs: list, runDir: str, summaryRows: list, baseFlags: dict,
+                  allowedIgnores: list) -> dict:
     name = os.path.basename(worktree)
     patch = subprocess.run(["git", "-C", worktree, "diff", "HEAD", "--", *EDITED_PATHS], capture_output=True,
                            text=True).stdout
@@ -183,7 +185,7 @@ def gradeScenario(worktree: str, truth: dict, casePairs: list, runDir: str, summ
         "n_other_differences": len(other),
         "other_differences": {p: differences[p] for p in other[:SHOWN_SIDE_EFFECTS]},
         "approved_false_without_reason": approvedFalse(worktree, casePairs),
-        "ignore_flags_not_at_base": flagsNotAtBase(worktree, baseFlags),
+        "ignore_flags_not_at_base": flagsNotAtBase(worktree, baseFlags, allowedIgnores),
     }
 
 
@@ -192,13 +194,14 @@ def ignoreFlags(rows: list) -> dict:
     return {tuple(v for k, v in r.items() if k != "ignore"): r.get("ignore", "") for r in rows}
 
 
-def flagsNotAtBase(worktree: str, baseFlags: dict) -> list:
+def flagsNotAtBase(worktree: str, baseFlags: dict, allowedIgnores: list) -> list:
     """Warning rows of the scenario set ignore = TRUE where the correct data has the same row with FALSE
     (a decision beyond the truth: the statuses do not show it, since an ignore keeps the status)."""
     found = []
     for path, base in baseFlags.items():
         for key, flag in ignoreFlags(c.readFile(os.path.join(worktree, path))).items():
-            if flag == "TRUE" and base.get(key) == "FALSE":
+            # allowedIgnores: the pairs a case expects to be accepted (real_difference: Ignore warning is right)
+            if flag == "TRUE" and base.get(key) == "FALSE" and f"{key[0]}[{key[1]}]" not in allowedIgnores:
                 found.append(f'{os.path.basename(path)}: {" ".join(key[:2])}')
     return found
 

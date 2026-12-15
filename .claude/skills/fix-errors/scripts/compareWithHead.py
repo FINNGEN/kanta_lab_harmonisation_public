@@ -4,7 +4,12 @@
 #   - Expected: each pair of expected.tsv against its result (when the file exists);
 #   - Fixed: the rule of README.md: the problem of every pair of the case is gone, and no new problem appeared in
 #     the pairs of the case or in the other pairs of their concepts or LOINC Groups;
-#   - the changed pairs of the case, and the other pairs changed (side effects, each to be explained);
+#   - the changed pairs of the case; the other pairs changed, split into side effects (their mapping or conversion
+#     changed, or they have a new problem: each to be explained) and reference changes only (same mapping and
+#     conversion, only KS / log10_D5 / range_match moved because the case pairs joined or left their reference: a
+#     return to the state before the error, not a side effect);
+#   - the rows added to or removed from the warning tables (also of mapped rows with no Kanta records, which are
+#     not in the evaluated table) and the ERROR / WARNING lines of the step 4 validation that are new;
 #   - the records newly approved and the change of the counts of mapping_status and harmonisation_values_status.
 #
 # Usage: python3 ../../.claude/skills/fix-errors/scripts/compareWithHead.py [<commit>] [--expected FILE]
@@ -13,15 +18,17 @@
 #
 # The problem of a pair is its mapping_status when it is ERROR:<reason>, MISSING or NOT-APPROVED, else, for an
 # APPROVED pair, its values status when it is WARNING, DISAGREE or Error. IGNORE and the informative values
-# statuses (Not compared, No value) are no problem. The case pairs are the exact pairs (TEST_NAME[MEASUREMENT_UNIT])
-# and the pairs whose TEST_NAME contains a pattern; a concept_id or group_concept_id adds its pairs to the ones
-# checked for new problems (and is the case only when no pair or pattern is given). The concepts and Groups of the
-# case pairs, before and after, are always checked.
+# statuses (Not compared, No value) are no problem. A values WARNING or DISAGREE whose row of ks_test_warning.tsv
+# has ignore = TRUE is accepted: shown as "<status> (ignored)", and no problem. The case terms are those of
+# _common.py (exact pairs in any unitFix form, /regex/, parts of TEST_NAME); a concept_id or group_concept_id adds
+# its pairs to the ones checked for new problems (and is the case only when no other term is given). The concepts
+# and Groups of the case pairs, before and after, are always checked.
 #
 # expected.tsv (default: expected.tsv in the current directory, the root of the worktree), tab separated:
 #   pair	mapping_status	values_status
 #   p-inr[inr]	APPROVED	AGREE
-# pair is TEST_NAME[MEASUREMENT_UNIT]; a status matches when the result starts with it; empty = any.
+# pair is TEST_NAME[UNIT] in any unitFix form (p-tsh[mlu/l], p-tsh[mlu/l->miu/l]); a status matches when the result
+# starts with it (a prefix: "No value" matches "No value: fewer than ..."); empty = any.
 #
 
 #
@@ -36,7 +43,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import EVALUATED_FILE, groupIds, number  # noqa: E402
+from _common import EVALUATED_FILE, WARNING_FILES, Selection, groupIds, number, readTable, validationLines  # noqa: E402
 
 #
 # --- Configuration -------------------------------------------------------------
@@ -49,9 +56,9 @@ parser.add_argument("revision", nargs="?", default="HEAD")
 parser.add_argument("--expected", default="expected.tsv")
 args = parser.parse_args(argv)
 revision = args.revision
-casePairs = {t for t in caseTerms if "[" in t}
-caseIds = {t for t in caseTerms if t.isdigit()}
-casePatterns = [t.lower() for t in caseTerms if not t.isdigit() and "[" not in t]
+selection = Selection(caseTerms)
+caseIds = selection.ids
+hasPairTerms = bool(selection.pairs or selection.regexes or selection.patterns)
 COMPARED_COLUMNS = [
     "mapping_status", "harmonisation_values_status", "UNIT", "concept_id", "target_unit", "HARMONISED_UNIT",
     "CONVERSION", "KS", "log10_D5", "range_match",
@@ -87,8 +94,18 @@ def label(key: tuple) -> str:
     return f"{key[0]}[{key[1]}]"
 
 
-def problem(r: dict) -> str:
-    """The open problem of a pair, or "" when it has none."""
+def ignoredKs(text: str) -> set:
+    rows = csv.DictReader(io.StringIO(text), delimiter="\t")
+    return {(r["TEST_NAME"], r["MEASUREMENT_UNIT"], r["harmonisation_values_status"]) for r in rows if r.get("ignore") == "TRUE"}
+
+
+KS_FILE = WARNING_FILES["ValuesMismatch"]
+ignoredAfter = ignoredKs(open(KS_FILE, encoding="utf-8").read()) if os.path.exists(KS_FILE) else set()
+ignoredBefore = ignoredKs(subprocess.run(["git", "show", f"{revision}:{KS_FILE}"], capture_output=True, text=True).stdout)
+
+
+def problem(r: dict, ignored: set = None) -> str:
+    """The open problem of a pair, or "" when it has none (an ignored values warning is accepted)."""
     if not r:
         return ""
     status = r["mapping_status"]
@@ -96,8 +113,18 @@ def problem(r: dict) -> str:
         return status
     values = r["harmonisation_values_status"].split(":")[0]
     if status == "APPROVED" and values.startswith(VALUES_PROBLEMS):
+        if ignored is not None and (r["TEST_NAME"], r["MEASUREMENT_UNIT"], values) in ignored:
+            return ""
         return values
     return ""
+
+
+def problemAfter(key: tuple) -> str:
+    return problem(after.get(key), ignoredAfter)
+
+
+def problemBefore(key: tuple) -> str:
+    return problem(before.get(key), ignoredBefore)
 
 
 changed = [k for k in after if k not in before or any(before[k][c] != after[k][c] for c in COMPARED_COLUMNS)]
@@ -108,18 +135,28 @@ newlyApproved = [
 
 
 def inCase(key: tuple) -> bool:
-    """An exact pair or a pattern of TEST_NAME; the ids only when the case has no pair or pattern."""
-    if label(key) in casePairs or any(p in key[0].lower() for p in casePatterns):
-        return True
-    if casePairs or casePatterns:
-        return False
+    """An exact pair, a regex or a part of TEST_NAME; the ids only when the case has no other term."""
     rows = [r for r in (after.get(key), before.get(key)) if r]
+    if hasPairTerms:
+        noIds = Selection([t for t in caseTerms if not t.isdigit()])
+        return any(noIds.matches(r) for r in rows)
     return any(r["concept_id"] in caseIds or bool(groupIds(r) & caseIds) for r in rows)
 
 
 caseKeys = [k for k in after if caseTerms and inCase(k)]
 caseChanged = [k for k in changed if not caseTerms or inCase(k)]
 otherChanged = [k for k in changed if caseTerms and not inCase(k)]
+MAPPING_COLUMNS = ["mapping_status", "UNIT", "concept_id", "target_unit", "HARMONISED_UNIT", "CONVERSION"]
+
+
+def referenceOnly(key: tuple) -> bool:
+    """Same mapping and conversion, no new problem: only the values tests moved with the reference."""
+    a, b = after[key], before.get(key)
+    return bool(b) and all(a[c] == b[c] for c in MAPPING_COLUMNS) and (not problemAfter(key) or problemAfter(key) == problemBefore(key))
+
+
+referenceChanged = [k for k in otherChanged if referenceOnly(k)]
+otherChanged = [k for k in otherChanged if not referenceOnly(k)]
 
 # Fixed: the problems of the case pairs are gone, and no pair of the case or of their concepts / Groups has a new
 # problem (a problem after that it did not have before).
@@ -137,8 +174,8 @@ neighbours = [
     or groupIds(after[k]) & neighbourGroups
     or (k in before and (before[k]["concept_id"] in neighbourConcepts or groupIds(before[k]) & neighbourGroups))
 ]
-stillOpen = [k for k in caseKeys if problem(after[k])]
-newProblems = [k for k in neighbours if problem(after[k]) and problem(after[k]) != problem(before.get(k, {}))]
+stillOpen = [k for k in caseKeys if problemAfter(k)]
+newProblems = [k for k in neighbours if problemAfter(k) and problemAfter(k) != problemBefore(k)]
 newProblems = [k for k in newProblems if k not in stillOpen]
 
 
@@ -157,8 +194,11 @@ def printPairs(title: str, keys: list) -> None:
         a, b = after[key], before.get(key, {})
 
         def show(column: str) -> str:
-            old = b.get(column, "")
-            return a[column] if old == a[column] else f"{old or '(none)'} -> {a[column] or '(none)'}"
+            old, new = b.get(column, ""), a[column]
+            if column == "harmonisation_values_status":
+                old = old + (" (ignored)" if b and (b["TEST_NAME"], b["MEASUREMENT_UNIT"], old.split(":")[0]) in ignoredBefore else "")
+                new = new + (" (ignored)" if (a["TEST_NAME"], a["MEASUREMENT_UNIT"], new.split(":")[0]) in ignoredAfter else "")
+            return new if old == new else f"{old or '(none)'} -> {new or '(none)'}"
 
         unit = a["MEASUREMENT_UNIT"] if a["MEASUREMENT_UNIT"] == a["UNIT"] else f'{a["MEASUREMENT_UNIT"]}->{a["UNIT"]}'
         print(
@@ -171,7 +211,8 @@ def printPairs(title: str, keys: list) -> None:
 if expected:
     print(f"\n## Expected -> result ({len(expected)})\n")
     for e in expected:
-        key = next((k for k in after if label(k) == e["pair"]), None)
+        wanted = Selection([e["pair"]])  # any unitFix form of the pair
+        key = next((k for k in after if wanted.matches(after[k])), None)
         if key is None:
             print(f'- {e["pair"]}: NOT FOUND in the evaluated table')
             continue
@@ -186,14 +227,32 @@ if expected:
 
 if caseTerms:
     fixed = not stillOpen and not newProblems
-    reasons = [f"{label(k)} still {problem(after[k])}" for k in stillOpen]
-    reasons += [f"new {problem(after[k])} in {label(k)} (was {problem(before.get(k, {})) or 'no problem'})" for k in newProblems]
+    reasons = [f"{label(k)} still {problemAfter(k)}" for k in stillOpen]
+    reasons += [f"new {problemAfter(k)} in {label(k)} (was {problemBefore(k) or 'no problem'})" for k in newProblems]
     print(f"\nFixed: {'yes' if fixed else 'no (' + '; '.join(reasons[:10]) + (' ...' if len(reasons) > 10 else '') + ')'}")
     print(f"  ({len(caseKeys)} case pairs; {len(neighbours)} pairs checked in their concepts and Groups)")
     printPairs("Changed pairs of the case", caseChanged)
     printPairs("Other pairs changed: side effects, explain each one", otherChanged)
+    printPairs("Reference changes only: same mapping and conversion, the reference moved (not a side effect)", referenceChanged)
 else:
     printPairs("Changed pairs", changed)
+
+# The warning tables: rows added or removed (also of mapped rows with no Kanta records, not in the evaluated table).
+print("\n## Warning rows added or removed\n")
+anyRow = False
+for name, path in WARNING_FILES.items():
+    keyOf = lambda r: tuple(v for k, v in r.items() if k not in ("message", "ignore"))[:2]
+    old = subprocess.run(["git", "show", f"{revision}:{path}"], capture_output=True, text=True).stdout
+    oldKeys = {keyOf(r) for r in csv.DictReader(io.StringIO(old), delimiter="\t")}
+    newKeys = {keyOf(r) for r in readTable(path)} if os.path.exists(path) else set()
+    for verb, keys in (("removed", oldKeys - newKeys), ("added", newKeys - oldKeys)):
+        if keys:
+            anyRow = True
+            print(f"- {name} {verb} ({len(keys)}): " + ", ".join(f"{k[0]}[{k[1]}]" for k in sorted(keys)[:15]) + (" ..." if len(keys) > 15 else ""))
+print("" if anyRow else "none")
+
+newValidation = sorted(validationLines() - validationLines(revision))
+print("\nValidation (step 4): " + ("no new ERROR or WARNING" if not newValidation else "NEW lines:\n  " + "\n  ".join(newValidation)))
 
 print(f'\nNewly APPROVED: {len(newlyApproved)} pairs, {sum(int(number(after[k]["n"])) for k in newlyApproved):,} records')
 for column in ["mapping_status", "harmonisation_values_status"]:
