@@ -21,8 +21,8 @@ From `DATA/`:
   tell the rows of `mapping.tsv` and `unitFix.tsv` that no pair uses.
 - `3_Target/4_BuildTargetTable/targetTable.tsv` — the concept, its LOINC axes, its Groups and
   its harmonised unit (`harmonised_unit`), joined on the concept id.
-- `settings.yaml` — `specimen_systems` (section `4_BuildHarmonisationTable`): for each prefix of a
-  `TEST_NAME` (e.g. `b`, `p`, `u`), the `has_system` values of the concepts it can map to.
+- `2_Harmonisation/specimenSystems.tsv` — `prefix`, `specimen`, `has_system`. One row for each `has_system` of the
+  concepts a prefix of a `TEST_NAME` (e.g. `b`, `p`, `u`) can map to.
 
 ## Outputs
 
@@ -62,7 +62,7 @@ In `DATA/4_BuildHarmonisationTable/`:
   LOINC Group whose approved pairs have more than one target unit; the message lists the Groups and their
   units. Joins on `TEST_NAME` + `UNIT`.
 - `testname_specimen_mismatch_warning.tsv` — one row per `TEST_NAME` + `UNIT` whose `TEST_NAME` prefix (the
-  letters before the first `-`) is in `specimen_systems` and whose concept's `has_system` is not one of the
+  letters before the first `-`) is in `specimenSystems.tsv` and whose concept's `has_system` is not one of the
   systems of that prefix, e.g. `b-k` mapped to a "Serum or Plasma" concept. A pair whose prefix is not listed,
   or whose concept has no `has_system` (empty, `XXX`, `^Patient`), is not checked; the log counts them.
   Ignored rows are not checked. Joins on `TEST_NAME` + `UNIT`.
@@ -146,6 +146,7 @@ per table:
 | `mapping.tsv` | `TEST_NAME` and `concept_id` have a value; `TEST_NAME` + `UNIT` are unique; `APPROVED` is `TRUE` or `FALSE`; `concept_id` is not 0, unless there is an `ignore_mapping_reason`; `concept_id` is in `targetTable.tsv`, unless there is an `ignore_mapping_reason`; WARNING if a `TEST_NAME` + `UNIT` is not in the Kanta data, neither directly nor through a fix of `unitFix.tsv` (a test that no longer comes in, or an old unit) |
 | `unitHarmonisation.tsv` | Only checks of the table itself, with no input or target data: `context`, `UNIT` and `CONVERSION` have a value (an empty `HARMONISED_UNIT` is a unit that maps to no unit, e.g. `estimate`); `context` + `UNIT` + `HARMONISED_UNIT` are unique; `CONVERSION` is a number or a formula in `X` |
 | `harmonisedUnitOverwrite.tsv` | `concept_id`, `harmonised_unit` and `note` have a value; `concept_id` is unique; `concept_id` is in `targetTable.tsv`; WARNING if `harmonised_unit` is the one the concept already has in `targetTable.tsv` (the row is not needed); WARNING if `harmonised_unit` has no rule in `unitHarmonisation.tsv` for the `has_property` or the `concept_id` (nothing converts to it) |
+| `specimenSystems.tsv` | `prefix`, `specimen` and `has_system` have a value; `prefix` + `has_system` are unique |
 | `targetTable.tsv` | `concept_id`, `concept_code`, `concept_name`, `vocabulary_id` and `is_panel` have a value; `concept_id` + `group_concept_id` are unique |
 
 The earlier version also checked that a unit is a valid unit of `UNITSfi.tsv`; that table is not in this

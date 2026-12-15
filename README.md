@@ -123,8 +123,8 @@ an error.
     `b-k` (potassium in blood) mapped to "Potassium in Serum or Plasma". The values may agree, but the
     concept says another specimen.
   - Source: a row in `DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv` with `ignore` =
-    `FALSE`: the prefix of the `TEST_NAME` (the letters before the first `-`) is in `specimen_systems` of
-    `DATA/settings.yaml` (e.g. `b` blood, `p` plasma, `u` urine), and the `has_system` of the concept is not
+    `FALSE`: the prefix of the `TEST_NAME` (the letters before the first `-`) is in `specimenSystems.tsv` of
+    `DATA/2_Harmonisation/` (e.g. `b` blood, `p` plasma, `u` urine), and the `has_system` of the concept is not
     one of its systems. A pair whose prefix is not listed, or whose concept has no `has_system` (empty,
     `XXX`, `^Patient`), is not checked.
   - Solution 1: the concept is of another specimen; map it to the concept of the right specimen in
@@ -258,7 +258,7 @@ Rerun the step that reads the edited file and every step after it (`6_TrackChang
 | Edited | Rerun from |
 |---|---|
 | `DATA/1_Input/0_KantaAgregatedData/` (new summaries) or the `1_Input` section of `DATA/settings.yaml` | `1_Input/1_BuildKantaAgregatedTable`, then `4_BuildHarmonisationTable`, 5 and 7 |
-| a table of `2_Harmonisation`, the `4_BuildHarmonisationTable` section of `DATA/settings.yaml`, or an `ignore` flag of a `_warning.tsv` of step 4 | `4_BuildHarmonisationTable`, then 5 and 7 |
+| a table of `2_Harmonisation`, or an `ignore` flag of a `_warning.tsv` of step 4 | `4_BuildHarmonisationTable`, then 5 and 7 |
 | the `5_EvaluateHarmonisedData` section of `DATA/settings.yaml`, or an `ignore` flag of `ks_test_warning.tsv` or `range_test_warning.tsv` | `5_EvaluateHarmonisedData`, then 7 |
 | a new OMOP vocabulary or lab2clean version | the steps of `3_Target` in order, then 4, 5 and 7 |
 | `DATA/6_TrackChanges/TestCodeUnitChanges.tsv` or the `7_BuildDashboard` section of `DATA/settings.yaml` | `7_BuildDashboard` |
@@ -292,6 +292,8 @@ tables of `4_BuildHarmonisationTable` and of `ks_test_warning.tsv` and `range_te
   (`context` = `concept_id`, which wins).
 - `harmonisedUnitOverwrite.tsv` — the target unit of a concept, where the one of `3_Target` is missing, wrong
   or not wanted; it wins over it.
+- `specimenSystems.tsv` — the `has_system` values of the concepts a prefix of a `TEST_NAME` (`b`, `p`, `u`, ...) can
+  map to; it feeds the specimen check of step 4.
 
 ## 3_Target
 

@@ -16,6 +16,7 @@ The step `4_BuildHarmonisationTable` (in `SCRIPTS/`, next to the blocks) validat
 | `mapping.tsv` | The mapping of each test name and unit to an OMOP `concept_id`. |
 | `unitHarmonisation.tsv` | The conversion of each source unit to the harmonised unit, per LOINC property or concept. |
 | `harmonisedUnitOverwrite.tsv` | The target unit of a concept, where the one of `3_Target` is missing or wrong. |
+| `specimenSystems.tsv` | The `has_system` values of the concepts each prefix of a test name (`b`, `p`, `u`, ...) can map to. |
 
 ## unitFix.tsv
 
@@ -79,6 +80,19 @@ The table was rebuilt for lab2clean's units. Its rows are the conversions from e
 A source unit that cannot be converted to the target of its concept has no row: a different dimension (e.g. `%` to a concentration), an
 arbitrary unit to a unit that is not (e.g. `u/ml` to `1`), or a unit lab2clean does not read (`index`, `eiu`, `ml/min/173m2`). The
 validation of `4_BuildHarmonisationTable` lists them.
+
+## specimenSystems.tsv
+
+`DATA/2_Harmonisation/specimenSystems.tsv` gives the specimen of a `TEST_NAME` prefix (the letters before the first
+`-`) and the `has_system` values of the concepts it can map to. `4_BuildHarmonisationTable` warns
+(`SpecimenMismatch`) when a mapped pair has a concept with another `has_system`. A prefix that is not listed, or a
+concept with no `has_system` (empty, `XXX`, `^Patient`), is not checked.
+
+| Column | Description |
+|---|---|
+| prefix | The letters of the `TEST_NAME` before the first `-` (e.g. `b`, `p`, `u`) |
+| specimen | The specimen the prefix names (e.g. blood, plasma), for the reader |
+| has_system | A `has_system` of the target table the prefix can map to; one row for each |
 
 ## harmonisedUnitOverwrite.tsv
 
