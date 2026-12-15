@@ -17,7 +17,8 @@ unitHarmonisationFile <- args[3]
 targetTableFile <- args[4]
 unitOverwriteFile <- args[5]
 kantaFile <- args[6]
-outDir <- args[7]
+specimenSystemsFile <- args[7]
+outDir <- args[8]
 
 ParallelLogger::clearLoggers()
 ParallelLogger::logInfo("Configuration:")
@@ -27,6 +28,7 @@ ParallelLogger::logInfo("  unitHarmonisationFile = ", unitHarmonisationFile)
 ParallelLogger::logInfo("  targetTableFile = ", targetTableFile)
 ParallelLogger::logInfo("  unitOverwriteFile = ", unitOverwriteFile)
 ParallelLogger::logInfo("  kantaFile = ", kantaFile)
+ParallelLogger::logInfo("  specimenSystemsFile = ", specimenSystemsFile)
 ParallelLogger::logInfo("  outDir = ", outDir)
 
 #
@@ -37,6 +39,7 @@ mapping <- readTable(mappingFile, tableSpecs$mapping)
 unitHarmonisation <- readTable(unitHarmonisationFile, tableSpecs$unitHarmonisation)
 targetTable <- readTable(targetTableFile, tableSpecs$targetTable)
 unitOverwrite <- readTable(unitOverwriteFile, tableSpecs$unitOverwrite)
+specimenSystems <- readTable(specimenSystemsFile, tableSpecs$specimenSystems)
 # The pairs of the Kanta data, only to tell the rows of mapping.tsv and unitFix.tsv that no pair uses.
 kantaPairs <- readr::read_tsv(
   kantaFile, col_types = readr::cols(.default = readr::col_character()), na = "",
@@ -234,6 +237,10 @@ record(
 checkTypes("harmonisedUnitOverwrite.tsv", unitOverwrite)
 checkHaveValue("harmonisedUnitOverwrite.tsv", unitOverwrite, c("concept_id", "harmonised_unit", "note"))
 checkUnique("harmonisedUnitOverwrite.tsv", unitOverwrite, c("concept_id"))
+# specimenSystems.tsv: the has_system values each TEST_NAME prefix can map to.
+checkTypes("specimenSystems.tsv", specimenSystems)
+checkHaveValue("specimenSystems.tsv", specimenSystems, c("prefix", "specimen", "has_system"))
+checkUnique("specimenSystems.tsv", specimenSystems, c("prefix", "has_system"))
 record(
   "harmonisedUnitOverwrite.tsv", "concept_id is in targetTable.tsv",
   bad = !(unitOverwrite$concept_id %in% conceptIds),

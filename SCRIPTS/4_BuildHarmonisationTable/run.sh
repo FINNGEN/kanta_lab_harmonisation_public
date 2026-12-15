@@ -55,9 +55,9 @@ KANTA_FILE="$DATA_DIR/1_Input/1_BuildKantaAgregatedTable/kantaAgregatedTable.tsv
 UNIT_HARMONISATION_FILE="$DATA_DIR/2_Harmonisation/unitHarmonisation.tsv"
 TARGET_TABLE_FILE="$DATA_DIR/3_Target/4_BuildTargetTable/targetTable.tsv"
 UNIT_OVERWRITE_FILE="$DATA_DIR/2_Harmonisation/harmonisedUnitOverwrite.tsv"
-SETTINGS_FILE="$DATA_DIR/settings.yaml"
+SPECIMEN_SYSTEMS_FILE="$DATA_DIR/2_Harmonisation/specimenSystems.tsv"
 
-for f in "$UNIT_FIX_FILE" "$MAPPING_FILE" "$UNIT_HARMONISATION_FILE" "$TARGET_TABLE_FILE" "$UNIT_OVERWRITE_FILE" "$KANTA_FILE" "$SETTINGS_FILE"; do
+for f in "$UNIT_FIX_FILE" "$MAPPING_FILE" "$UNIT_HARMONISATION_FILE" "$TARGET_TABLE_FILE" "$UNIT_OVERWRITE_FILE" "$KANTA_FILE" "$SPECIMEN_SYSTEMS_FILE"; do
   if [[ ! -f "$f" ]]; then
     echo "Missing input file: $f" >&2
     exit 1
@@ -73,10 +73,10 @@ fi
 #
 # The input tables are validated first; the step stops if a test is an ERROR.
 Rscript "$STEP_DIR/scripts/validateHarmonisationTable.R" \
-  "$UNIT_FIX_FILE" "$MAPPING_FILE" "$UNIT_HARMONISATION_FILE" "$TARGET_TABLE_FILE" "$UNIT_OVERWRITE_FILE" "$KANTA_FILE" "$OUTDIR"
+  "$UNIT_FIX_FILE" "$MAPPING_FILE" "$UNIT_HARMONISATION_FILE" "$TARGET_TABLE_FILE" "$UNIT_OVERWRITE_FILE" "$KANTA_FILE" "$SPECIMEN_SYSTEMS_FILE" "$OUTDIR"
 
 Rscript "$STEP_DIR/scripts/buildHarmonisationTable.R" \
-  "$UNIT_FIX_FILE" "$MAPPING_FILE" "$UNIT_HARMONISATION_FILE" "$TARGET_TABLE_FILE" "$UNIT_OVERWRITE_FILE" "$OUTDIR" "$SETTINGS_FILE"
+  "$UNIT_FIX_FILE" "$MAPPING_FILE" "$UNIT_HARMONISATION_FILE" "$TARGET_TABLE_FILE" "$UNIT_OVERWRITE_FILE" "$SPECIMEN_SYSTEMS_FILE" "$OUTDIR"
 
 #
 # --- Output -------------------------------------------------------------

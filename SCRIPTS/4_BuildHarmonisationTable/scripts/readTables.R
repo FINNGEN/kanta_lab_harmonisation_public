@@ -41,6 +41,9 @@ tableSpecs <- list(
   unitOverwrite = readr::cols(
     concept_id = int(), harmonised_unit = chr(), note = chr()
   ),
+  specimenSystems = readr::cols(
+    prefix = chr(), specimen = chr(), has_system = chr()
+  ),
   propertyMismatchWarning = readr::cols(
     TEST_NAME = chr(), UNIT = chr(), message = chr(), ignore = lgl()
   ),

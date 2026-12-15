@@ -16,8 +16,8 @@ mappingFile <- args[2]
 unitHarmonisationFile <- args[3]
 targetTableFile <- args[4]
 unitOverwriteFile <- args[5]
-outDir <- args[6]
-settingsFile <- args[7]
+specimenSystemsFile <- args[6]
+outDir <- args[7]
 
 # The properties whose values have no unit, with their target unit: pH, INR, specific gravity. A pair of a
 # concept with one of these that arrives with no UNIT is converted x1 to the target unit. (Not every
@@ -37,7 +37,7 @@ ParallelLogger::logInfo("  unitHarmonisationFile = ", unitHarmonisationFile)
 ParallelLogger::logInfo("  targetTableFile = ", targetTableFile)
 ParallelLogger::logInfo("  unitOverwriteFile = ", unitOverwriteFile)
 ParallelLogger::logInfo("  outDir = ", outDir)
-ParallelLogger::logInfo("  settingsFile = ", settingsFile)
+ParallelLogger::logInfo("  specimenSystemsFile = ", specimenSystemsFile)
 ParallelLogger::logInfo(
   "  noUnitTargets = ", paste0(noUnitTargets$has_property, " [", noUnitTargets$HARMONISED_UNIT, "]", collapse = ", ")
 )
@@ -50,12 +50,14 @@ mapping <- readTable(mappingFile, tableSpecs$mapping)
 unitHarmonisation <- readTable(unitHarmonisationFile, tableSpecs$unitHarmonisation)
 targetTable <- readTable(targetTableFile, tableSpecs$targetTable)
 unitOverwrite <- readTable(unitOverwriteFile, tableSpecs$unitOverwrite)
-# The specimen of each TEST_NAME prefix: the has_system values its concepts can have (DATA/settings.yaml).
-specimenSystems <- yaml::read_yaml(settingsFile)[["4_BuildHarmonisationTable"]][["specimen_systems"]]
-if (!is.list(specimenSystems) || length(specimenSystems) == 0) {
-  stop("4_BuildHarmonisationTable: specimen_systems is missing in ", settingsFile)
+# The specimen of each TEST_NAME prefix: the has_system values its concepts can have (specimenSystems.tsv),
+# as a list named by prefix.
+specimenSystemsTable <- readTable(specimenSystemsFile, tableSpecs$specimenSystems)
+specimenSystems <- split(specimenSystemsTable$has_system, specimenSystemsTable$prefix)
+if (length(specimenSystems) == 0) {
+  stop("4_BuildHarmonisationTable: ", specimenSystemsFile, " has no rows")
 }
-ParallelLogger::logInfo("  specimen_systems for the prefixes ", paste(names(specimenSystems), collapse = ", "))
+ParallelLogger::logInfo("  specimenSystems for the prefixes ", paste(names(specimenSystems), collapse = ", "))
 
 #
 # --- Action -------------------------------------------------------------
@@ -345,7 +347,7 @@ ParallelLogger::logWarn(
 )
 
 # testname_specimen_mismatch_warning.tsv, one row per TEST_NAME + UNIT: the prefix of the TEST_NAME gives a
-# specimen (specimen_systems of DATA/settings.yaml, e.g. b- blood, p- plasma, u- urine) and the has_system of
+# specimen (specimenSystems.tsv, e.g. b- blood, p- plasma, u- urine) and the has_system of
 # the concept is not one of its systems, e.g. b-k mapped to a "Serum or Plasma" concept. A pair whose prefix is
 # not listed, or whose concept has no has_system (empty, XXX or ^Patient), is not checked. Ignored rows, and
 # concepts that are not in the target table, are not checked.
