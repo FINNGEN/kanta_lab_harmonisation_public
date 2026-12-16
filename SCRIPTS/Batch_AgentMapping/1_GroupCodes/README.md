@@ -7,12 +7,12 @@ truncated or run-together name).
 ## Inputs
 
 - `DATA/Batch_AgentMapping/settings.yaml` — `codes: file` (the codes file, in the same folder), `codes:
-  n_codes` (take only the first n pairs; empty for all) and `1_GroupCodes: group_size`.
+  n_codes` (take only the first n pairs; empty for all), `1_GroupCodes: group_size` and `n_groups` (empty for all).
 - `DATA/Batch_AgentMapping/codesToMap.tsv` — the pairs to map, `TEST_NAME` and `MEASUREMENT_UNIT`, in
   priority order.
 - `DATA/1_Input/1_BuildKantaAgregatedTable/kantaAgregatedTable.tsv` — the Kanta summary of each pair.
 - `DATA/2_Harmonisation/unitFix.tsv` — the corrected `UNIT` of a pair whose `MEASUREMENT_UNIT` is wrong.
-- `DATA/Batch_AgentMapping/0_SourceLabelingData/` — `lab_codes_kodistopalvely.tsv`, `code_prefixes.tsv`,
+- `SCRIPTS/Batch_AgentMapping/1_GroupCodes/sourceLabelingData/` (data the step reads, not an output) — `lab_codes_kodistopalvely.tsv`, `code_prefixes.tsv`,
   `code_suffixes.tsv`.
 
 ## Outputs
@@ -49,6 +49,9 @@ truncated or run-together name).
    at most `group_size` names and splitting it otherwise. `group_path` is the path of child choices from the
    root (`1.2.1`: first child, then second, then first); `group_id` numbers the groups in `group_path` order.
    The pairs of a `TEST_NAME` are always in the same group.
+4. With `n_groups`, keeps only that many groups, evenly spaced over the `group_id`s (a test on part of the pairs).
+   The kept groups keep their `group_id` and `row_id`, so their prompts, and their cached answers, are those of
+   the full run.
 
 ## How to run
 

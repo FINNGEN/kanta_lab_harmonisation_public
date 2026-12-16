@@ -10,12 +10,15 @@ the fix-errors skill (`.claude/skills/fix-errors/evals/`).
 | `evals.json` | the eval sets: base commit, source table, selection |
 | `settingsTemplate.yaml` | the settings of a run; `runEval.sh` fills the set, provider and model |
 | `scripts/makeEvalSet.R` | builds `sets/<set-id>/codesToMap.tsv` from the source table at the base commit (`git show`) |
-| `scripts/runEval.sh` | one run: writes `settings.yaml`, runs the 3 steps with `--block-dir`, writes `timing.json`, grades |
+| `scripts/runEval.sh` | one run: writes `settings.yaml` (`--workers`, `--n-groups` for a run on part of the groups), runs the 3 steps with `--block-dir`, writes `timing.json`, grades |
 | `scripts/grade.R` | grades one run -> `grading.tsv`, `grading.json`, `review.md` |
-| `scripts/aggregate.R` | the runs of one iteration -> `benchmark.json`, `suggestions.md` |
+| `scripts/aggregate.R` | the runs of one iteration -> `benchmark.json` (each run, and all the runs on the pairs they have in common: `common_pairs`), `suggestions.md` |
 | `sets/<set-id>/codesToMap.tsv` | the pairs (`TEST_NAME`, `MEASUREMENT_UNIT`; the steps read only these) and the expected answer (`expected_concept_id`, `expected_concept_name`), with `UNIT`, `n` and `harmonisation_values_status` |
 | `runs/iteration-N/<run>/` | `settings.yaml`, `timing.json`, `grading.tsv`, `grading.json`, `review.md`; the step folders are not committed |
 | `runs/iteration-N/` | `benchmark.json`, `suggestions.md` |
+
+A run with `--n-groups N` sends only N groups, evenly spaced over all of them; its groups, `group_id` and `row_id`
+are those of a full run, so it is graded on the pairs it sent and compared with the other runs on the same pairs.
 
 An iteration is one version of the prompts and code of the steps; its runs are the models (`sonnet`, `opus`,
 `gemini-2.5-pro`, ...), all on the same set.
@@ -23,6 +26,7 @@ An iteration is one version of the prompts and code of the steps; its runs are t
 ```
 Rscript SCRIPTS/Batch_AgentMapping/evals/scripts/makeEvalSet.R SCRIPTS/Batch_AgentMapping/evals mapped-1
 ./SCRIPTS/Batch_AgentMapping/evals/scripts/runEval.sh DATA mapped-1 iteration-1 sonnet --provider claude_code --model sonnet --env build
+./SCRIPTS/Batch_AgentMapping/evals/scripts/runEval.sh DATA mapped-1 iteration-1 gemini-2.5-pro --provider google_vertex --model gemini-2.5-pro --workers 10 --n-groups 50 --env build
 Rscript SCRIPTS/Batch_AgentMapping/evals/scripts/aggregate.R SCRIPTS/Batch_AgentMapping/evals/runs/iteration-1
 ```
 
@@ -52,3 +56,9 @@ their logs) and the time of each step.
 
 - `mapped-1`: every `MAPPED` pair of `DATA/5_EvaluateHarmonisedData/evaluatedHarmonisedKantaAgregatedTable.tsv` at
   `7be172d` (5647 pairs, 3694 `TEST_NAME`s). Taken from the step 5 table, so every pair is in the Kanta summary.
+
+## Runs
+
+- `iteration-1/sonnet`: all 198 groups of `mapped-1`. Step 3 ran twice: 139 groups failed on a `claude` CLI limit
+  the first time and were sent again (cost and time of both passes in `grading.json` and `timing.json`).
+- `iteration-1/gemini-2.5-pro`: 50 groups (1423 pairs), 10 workers.

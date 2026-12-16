@@ -22,17 +22,21 @@ Everything is under `DATA/Batch_AgentMapping/`:
 
 - `settings.yaml` — the settings of the three steps: the codes file and how many of its pairs to take, the
   LLM (`provider`: `claude_code` for the `claude` CLI, `google_vertex` for Gemini on Vertex AI, ...; `model`;
-  `workers`), the group size, and the Hecate search.
+  `workers`), the group size and how many groups to send (`n_groups`, for a test on part of the pairs), and the
+  Hecate search.
 - `codesToMap.tsv` — the pairs to map (`TEST_NAME`, `MEASUREMENT_UNIT`), in priority order.
-- `0_SourceLabelingData/` — data from outside the repo: the national lab code list
-  (`lab_codes_kodistopalvely.tsv`, Kodistopalvelu), the meanings of the prefixes and suffixes of the codes
-  (`code_prefixes.tsv`, `code_suffixes.tsv`). Copied from the previous version of the project (commit `1912eb6`,
-  `DATA_v4/SourceLabelingData`).
 - `1_GroupCodes/`, `2_GuessLoincName/`, `3_FindConceptId/` — the results of each step, with its `log.txt`.
 
 Eval runs are under `SCRIPTS/Batch_AgentMapping/evals/` (see its [README](evals/README.md)).
 
 The current mappings are never shown to the LLM: each pair is decided from its own evidence.
+
+## Data of the scripts
+
+`1_GroupCodes/sourceLabelingData/` holds data from outside the repo that step 1 reads (it is part of the method, not
+of the mapping, so it is under `SCRIPTS/`): the national lab code list (`lab_codes_kodistopalvely.tsv`,
+Kodistopalvelu), the meanings of the prefixes and suffixes of the codes (`code_prefixes.tsv`, `code_suffixes.tsv`).
+Copied from the previous version of the project (commit `1912eb6`, `DATA_v4/SourceLabelingData`).
 
 ## Shared code
 
@@ -63,8 +67,6 @@ The current mappings are never shown to the LLM: each pair is decided from its o
 ```
 ./SCRIPTS/Batch_AgentMapping/1_GroupCodes/run.sh DATA --env build --block-dir SCRIPTS/Batch_AgentMapping/evals/runs/iteration-1/sonnet
 ```
-
-The source labeling data is always read from `DATA/Batch_AgentMapping/0_SourceLabelingData/`.
 
 `--env` loads `ENVIRONMENTS/<ENV_NAME>.env`, which holds the Google credentials `google_vertex` needs;
 `claude_code` needs none, only the `claude` CLI on `PATH`.
