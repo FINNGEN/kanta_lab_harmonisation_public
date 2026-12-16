@@ -174,9 +174,17 @@ together with **test**.
 
 ## Action: map
 
-The `concept_id` of a `TEST_NAME [UNIT]` is found either by a person or by an agent (or subagent).
+The `concept_id` of a `TEST_NAME [UNIT]` is found either by a person or by an agent (or subagent). To map the
+pairs that are not mapped yet we use **Batch_AgentMapping**
+([`SCRIPTS/Batch_AgentMapping`](SCRIPTS/Batch_AgentMapping/README.md)). There are two ways:
 
-(To be done.)
+- **Batch mapping**, for many pairs that are not mapped yet, with
+  [Batch_AgentMapping](SCRIPTS/Batch_AgentMapping/README.md). It takes a list of pairs
+  (`DATA/Batch_AgentMapping/codesToMap.tsv`) and gives each one a `concept_id`, the reason and a confidence,
+  in three steps: it groups similar codes, has an LLM guess the LOINC name of each pair, searches that name in
+  Hecate, and has the LLM choose among the concepts found. A concept that is right but not in the target is
+  reported as a gap of the target. Its result is a table of proposals; it does not edit `mapping.tsv`.
+- **Alternative mappings** for one pair with an error, found by **fix-errors** (to be done).
 
 
 

@@ -60,3 +60,10 @@ of its commit. It has nothing to run: the table is updated when committing (`.cl
 ## 7_BuildDashboard
 
 Shows the result as an HTML page to review the pairs, with the Change Log of each pair linked to GitHub.
+
+## Batch_AgentMapping
+
+Maps many pairs at once, as a first suggestion (the **map** action in bulk): groups similar codes, has an LLM guess
+the LOINC name of each pair, searches it in Hecate and has the LLM choose a concept, with the reason and a
+confidence. Not part of the run order of the pipeline: its result is a table of proposals under
+`DATA/Batch_AgentMapping/`. See [`Batch_AgentMapping/README.md`](Batch_AgentMapping/README.md).
