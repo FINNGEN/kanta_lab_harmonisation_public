@@ -60,7 +60,7 @@ harmonisationTable <- readr::read_tsv(
     UNIT = readr::col_character(),
     unit_fix_reasoning = readr::col_character(),
     concept_id = readr::col_integer(),
-    ignore_mapping_reason = readr::col_character(),
+    ignore_undecided_reason = readr::col_character(),
     mapping_status = readr::col_character(),
     concept_code = readr::col_character(),
     concept_name = readr::col_character(),

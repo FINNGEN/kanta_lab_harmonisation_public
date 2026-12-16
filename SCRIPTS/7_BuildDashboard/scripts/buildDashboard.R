@@ -88,7 +88,7 @@ evaluated <- readr::read_tsv(
     reference_range_group_n_MF = readr::col_integer(), reference_range_group_n_MM = readr::col_integer(),
     range_match = readr::col_double(), range_match_n_records = readr::col_double(),
     log10_D5_warning = readr::col_logical(),
-    unit_fix_reasoning = chr(), concept_id = readr::col_integer(), ignore_mapping_reason = chr(),
+    unit_fix_reasoning = chr(), concept_id = readr::col_integer(), ignore_undecided_reason = chr(),
     concept_code = chr(), concept_name = chr(), vocabulary_id = chr(), is_panel = readr::col_logical(),
     has_component = chr(), has_property = chr(),
     group_concept_id = chr(), group_concept_code = chr(), group_concept_name = chr(),
@@ -141,7 +141,7 @@ statusSpan <- function(status) paste0("<span class=\"st st-", sub(":.*", "", sta
 # 1. Harmonised events: the pairs (TEST_NAME + MEASUREMENT_UNIT), their records, and the pairs
 #    with a warning message, by mapping_status.
 # An ERROR carries its reason (ERROR:<reason>); this table counts them all as ERROR, the next one by reason.
-statusOrder <- c("APPROVED", "NOT-APPROVED", "IGNORE", "MISSING", "ERROR")
+statusOrder <- c("MAPPED", "ERROR", "NOT-MAPPED", "MISSING", "UNDECIDED", "IGNORE")
 errorReasons <- tibble::tribble(
   ~reason, ~label,
   "MissingConceptId", "Missing concept_id",
@@ -154,13 +154,13 @@ errorReasons <- tibble::tribble(
 # Each pair has at most one warning of each warning table; a warning is not ignored when its
 # `ignore` is FALSE. A pair that is not in the harmonisation table (MISSING) has none. An empty
 # UNIT matches an empty UNIT, as in 4_BuildHarmonisationTable.
-isMapped <- evaluated$mapping_status != "MISSING"
+isInTable <- evaluated$mapping_status != "MISSING"
 warningOf <- function(table, by) {
   hit <- dplyr::left_join(
     dplyr::select(evaluated, dplyr::all_of(names(by))), dplyr::select(table, dplyr::all_of(unname(by)), ignore),
     by = by, na_matches = "na"
   )
-  list(total = isMapped & !is.na(hit$ignore), notIgnored = isMapped & hit$ignore %in% FALSE)
+  list(total = isInTable & !is.na(hit$ignore), notIgnored = isInTable & hit$ignore %in% FALSE)
 }
 warnings <- list(
   warningOf(mismatchWarnings, c(TEST_NAME = "TEST_NAME", UNIT = "UNIT")),
@@ -227,11 +227,11 @@ errorsTable <- if (nrow(errors) == 0) "" else {
       ),
       numericFrom = 3
     ),
-    "</div><p class=\"note\">The approved pairs with an error, by reason (the first that applies, in this order): ",
+    "</div><p class=\"note\">The pairs with a concept_id and an error, by reason (the first that applies, in this order): ",
     "the concept_id is not in the target table; the property of the concept does not agree with the unit, or the TEST_NAME ",
     "shares a property with another concept (a warning not marked <code>ignore</code>); the pair has a UNIT but no CONVERSION ",
     "from it to the target unit (a pair with no UNIT is not converted, so it is no error); a LOINC Group of ",
-    "the concept has approved pairs with different target units. The percentage is of all the records.</p>"
+    "the concept has mapped pairs with different target units. The percentage is of all the records.</p>"
   )
 }
 ParallelLogger::logInfo(nrow(errors), " error reasons, ", sum(errors$pairs), " ERROR pairs")
@@ -417,7 +417,7 @@ validations <- tibble::tribble(
   "all concepts of a Group (lab2clean or LOINC) have the same harmonised_unit",
   paste0(fmtInt(nrow(groupUnits)), " of ", fmtInt(nGroups), " Groups have more than one unit")
 )
-validationClass <- c(SUCCESS = "st-APPROVED", WARNING = "st-NOT-APPROVED", ERROR = "st-ERROR")
+validationClass <- c(SUCCESS = "st-MAPPED", WARNING = "st-NOT-MAPPED", ERROR = "st-ERROR")
 validationsHtml <- htmlTable(
   c("result", "test", "message"),
   dplyr::mutate(validations, result = paste0("<span class=\"st ", validationClass[result], "\">", result, "</span>")),
@@ -464,9 +464,9 @@ fixedTable <- htmlTable(
 )
 ParallelLogger::logInfo(fixedPairs, " pairs with a fixed unit, ", fmtInt(fixedRecords), " records")
 
-# An approved pair whose concept has no target unit (a qualitative concept, a panel, or a concept with no
+# A MAPPED pair whose concept has no target unit (a qualitative concept, a panel, or a concept with no
 # unit) is not compared: shown grey.
-noTargetUnit <- evaluated$mapping_status %in% "APPROVED" & is.na(evaluated$target_unit)
+noTargetUnit <- evaluated$mapping_status %in% "MAPPED" & is.na(evaluated$target_unit)
 
 # 2. Harmonised values: one row per harmonisation_values_status, in this order, with its label and style.
 notCompared <- function(class) paste0("<span class=\"ks ", class, "\">Not compared</span>: ")
@@ -479,7 +479,7 @@ valueRows <- tibble::tribble(
   "no_reference", "Not compared: only one pair per group", "Not compared: only one pair per group", "row-grey",
   "qualitative_panel", "No value: value ignored, is qualitative or panel", "No value: value ignored, is qualitative or panel", "row-grey",
   "no_values", paste0("No value: fewer than ", minValues, " values or ", minSubjects, " subjects"), paste0("No value: fewer than ", minValues, " values or ", minSubjects, " subjects"), "row-grey",
-  "not_approved", "Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)", "Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)", "row-grey"
+  "not_mapped", "Not mapped (MISSING, NOT-MAPPED, ERROR, UNDECIDED or IGNORE)", "Not mapped (MISSING, NOT-MAPPED, ERROR, UNDECIDED or IGNORE)", "row-grey"
 )
 # The status of each pair is its harmonisation_values_status, set by 5_EvaluateHarmonisedData: one of
 # the `status` of valueRows (the KS thresholds must match that step).
@@ -524,7 +524,7 @@ valueStatus <- tibble::tribble(
   "no_reference", "Not compared: one pair per group", "vs-grey",
   "qualitative_panel", "No value: qualitative or panel", "vs-grey",
   "no_values", "No value: too few values", "vs-grey",
-  "not_approved", "Not mapped", "vs-grey"
+  "not_mapped", "Not mapped", "vs-grey"
 )
 stopifnot(all(pairValueClass %in% valueStatus$valueClass))
 valuesTable <- htmlTable(
@@ -546,9 +546,9 @@ valuesTable <- htmlTable(
 ParallelLogger::logInfo(paste0(valueRows$valueClass, " ", valueRows$pairs, collapse = ", "), " pairs")
 
 # 2b. Status per volume: for each stratum of records (n) a horizontal bar of its pairs by status: dark green
-#     approved and AGREE, light green approved but its values not tested (not compared, qualitative or
-#     panel, too few values), yellow approved and WARNING, red an ERROR mapping, DISAGREE or values with
-#     missing units, grey not approved or missing, and dark grey ignored (IGNORE), at the end of the bar. Pairs with 100 records or
+#     MAPPED and AGREE, light green MAPPED but its values not tested (not compared, qualitative or
+#     panel, too few values), yellow MAPPED and WARNING, red an ERROR mapping, DISAGREE or values with
+#     missing units, grey NOT-MAPPED, MISSING or UNDECIDED, and dark grey IGNORE, at the end of the bar. Pairs with 100 records or
 #     fewer are not shown. The bars share one scale, the largest stratum.
 volumeStrata <- tibble::tribble(
   ~label, ~from, ~to,
@@ -559,19 +559,19 @@ volumeStrata <- tibble::tribble(
 )
 volumeClasses <- tibble::tribble(
   ~class, ~label, ~color, ~text,
-  "agree", "Approved, AGREE", "var(--agree-strong)", "var(--agree-strong-fg)",
-  "untested", "Approved, values not tested", "var(--agree-bg)", "inherit",
-  "warn", "Approved, WARNING", "var(--warn-bg)", "inherit",
+  "agree", "Mapped, AGREE", "var(--agree-strong)", "var(--agree-strong-fg)",
+  "untested", "Mapped, values not tested", "var(--agree-bg)", "inherit",
+  "warn", "Mapped, WARNING", "var(--warn-bg)", "inherit",
   "dis", "ERROR, DISAGREE or values with missing units", "var(--dis-bg)", "inherit",
-  "none", "Not approved or missing", "var(--none-bg)", "inherit",
+  "none", "Not mapped, missing or undecided", "var(--none-bg)", "inherit",
   "ignore", "Ignored", "var(--ignore-bg)", "var(--ignore-fg)"
 )
 pairVolumeClass <- dplyr::case_when(
   startsWith(evaluated$mapping_status, "ERROR") |
     evaluated$harmonisation_values_status %in% c("DISAGREE", "Error: values with missing units") ~ "dis",
-  evaluated$mapping_status == "APPROVED" & evaluated$harmonisation_values_status == "AGREE" ~ "agree",
-  evaluated$mapping_status == "APPROVED" & evaluated$harmonisation_values_status == "WARNING" ~ "warn",
-  evaluated$mapping_status == "APPROVED" ~ "untested",
+  evaluated$mapping_status == "MAPPED" & evaluated$harmonisation_values_status == "AGREE" ~ "agree",
+  evaluated$mapping_status == "MAPPED" & evaluated$harmonisation_values_status == "WARNING" ~ "warn",
+  evaluated$mapping_status == "MAPPED" ~ "untested",
   evaluated$mapping_status == "IGNORE" ~ "ignore",
   TRUE ~ "none"
 )
@@ -627,12 +627,12 @@ pairGroup <- purrr::pmap(
 )
 groupId <- vapply(pairGroup, \(g) g$id, character(1))
 groupName <- vapply(pairGroup, \(g) g$name, character(1))
-# Only the approved pairs are counted. Group Concept ID: "(<number of concepts of the Group with an approved
-# pair>/<index of the concept>)", the concepts sorted by concept id. Concept: "(<number of approved pairs
+# Only the MAPPED pairs are counted. Group Concept ID: "(<number of concepts of the Group with a MAPPED
+# pair>/<index of the concept>)", the concepts sorted by concept id. Concept: "(<number of MAPPED pairs
 # mapped to it>/<index of the pair>)", in the order of the table (largest N records first). A pair that is not
-# approved has no position.
-approved <- evaluated$mapping_status == "APPROVED"
-groupConcepts <- tibble::tibble(group_concept_id = groupId, concept_id = evaluated$concept_id)[approved & !is.na(groupId), ] |>
+# MAPPED has no position.
+isMappedPair <- evaluated$mapping_status == "MAPPED"
+groupConcepts <- tibble::tibble(group_concept_id = groupId, concept_id = evaluated$concept_id)[isMappedPair & !is.na(groupId), ] |>
   dplyr::distinct() |>
   dplyr::arrange(group_concept_id, concept_id) |>
   dplyr::mutate(index = dplyr::row_number(), n = dplyr::n(), .by = group_concept_id)
@@ -640,10 +640,10 @@ groupConceptPos <- tibble::tibble(group_concept_id = groupId, concept_id = evalu
   dplyr::left_join(groupConcepts, by = c("group_concept_id", "concept_id"), na_matches = "never")
 stopifnot(nrow(groupConceptPos) == nrow(evaluated))
 groupPos <- dplyr::if_else(
-  !approved | is.na(groupConceptPos$index), NA_character_, paste0("(", groupConceptPos$n, "/", groupConceptPos$index, ")")
+  !isMappedPair | is.na(groupConceptPos$index), NA_character_, paste0("(", groupConceptPos$n, "/", groupConceptPos$index, ")")
 )
 positionIn <- function(key) {
-  key[!approved] <- NA
+  key[!isMappedPair] <- NA
   position <- stats::ave(seq_along(key), key, FUN = seq_along)
   total <- stats::ave(seq_along(key), key, FUN = length)
   dplyr::if_else(is.na(key), NA_character_, paste0("(", total, "/", position, ")"))

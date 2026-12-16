@@ -15,7 +15,7 @@ tableSpecs <- list(
     unit_fix_reasoning = chr(), INJECTION_NOTES = chr()
   ),
   mapping = readr::cols(
-    TEST_NAME = chr(), UNIT = chr(), concept_id = int(), ignore_mapping_reason = chr(), APPROVED = lgl()
+    TEST_NAME = chr(), UNIT = chr(), concept_id = int(), ignore_undecided = chr(), ignore_undecided_reason = chr()
   ),
   unitHarmonisation = readr::cols(
     context = chr(), UNIT = chr(), HARMONISED_UNIT = chr(), CONVERSION = chr(), VALIDATION_MESSAGES = chr()
@@ -29,7 +29,7 @@ tableSpecs <- list(
   ),
   harmonisationTable = readr::cols(
     mapping_status = chr(), TEST_NAME = chr(), MEASUREMENT_UNIT = chr(), UNIT = chr(), unit_fix_reasoning = chr(),
-    concept_id = int(), ignore_mapping_reason = chr(), concept_code = chr(), concept_name = chr(),
+    concept_id = int(), ignore_undecided_reason = chr(), concept_code = chr(), concept_name = chr(),
     vocabulary_id = chr(), is_panel = lgl(), has_component = chr(), has_property = chr(),
     group_concept_id = chr(), group_concept_code = chr(), group_concept_name = chr(),
     target_unit = chr(), target_unit_source = chr(),

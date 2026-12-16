@@ -163,17 +163,22 @@ isNoUnitTarget <- is.na(result$UNIT) & is.na(result$CONVERSION) &
 result$CONVERSION[isNoUnitTarget] <- "1"
 ParallelLogger::logInfo(sum(isNoUnitTarget), " pairs with no UNIT of a property with no unit are converted x1")
 
+# The pairs that are checked for errors: the ones mapped to a concept (concept_id not 0) and not flagged
+# IGNORE or UNDECIDED in ignore_undecided. The warnings below only look at these.
+result <- result |>
+  dplyr::mutate(isChecked = concept_id != 0L & is.na(ignore_undecided))
+
 # The specimen of each pair, for the specimen warning (5): the prefix of its TEST_NAME (the letters before
 # the first "-", in lower case) and the has_system of its concept.
 pairSpecimen <- result |>
-  dplyr::filter(is.na(ignore_mapping_reason), !is.na(concept_code)) |>
+  dplyr::filter(isChecked, !is.na(concept_code)) |>
   dplyr::distinct(TEST_NAME, UNIT, concept_id, has_system) |>
   dplyr::mutate(prefix = tolower(stringr::str_match(TEST_NAME, "^([[:alpha:]]+)-")[, 2]))
 
 result <- result |>
   dplyr::select(
     TEST_NAME, MEASUREMENT_UNIT, UNIT, unit_fix_reasoning,
-    concept_id, ignore_mapping_reason, APPROVED,
+    concept_id, ignore_undecided, ignore_undecided_reason, isChecked,
     concept_code, concept_name, vocabulary_id, is_panel,
     has_component, has_property,
     group_concept_id, group_concept_code, group_concept_name,
@@ -189,8 +194,8 @@ result <- result |>
 #      concept does not agree with the unit.
 #    - testname_property_shared_warning.tsv, one row per TEST_NAME + has_property: the
 #      TEST_NAME maps to more than one concept_id with the same has_property (e.g. the
-#      same analyte in blood and in urine). Ignored rows and rows without a concept
-#      are not checked.
+#      same analyte in blood and in urine).
+#    Only the checked pairs (mapped, not IGNORE or UNDECIDED) are looked at.
 # Brings a warning table up to date and writes it only if something changed: a warning that
 # is not in the file yet is added (ignore FALSE), a warning that is gone is removed, and a
 # warning already in the file is left as it is. A warning is the key plus its message, so a
@@ -232,7 +237,7 @@ knownConceptUnit <- paste(conversionConcept$concept_id, conversionConcept$UNIT, 
 propertyMismatchFile <- file.path(outDir, "testname_unit_property_missmatch_warning.tsv")
 propertyMismatch <- result |>
   dplyr::filter(
-    !is.na(has_property), !is.na(UNIT),
+    isChecked, !is.na(has_property), !is.na(UNIT),
     !(paste(has_property, UNIT, sep = "\r") %in% knownPropertyUnit),
     !(paste(concept_id, UNIT, sep = "\r") %in% knownConceptUnit)
   ) |>
@@ -248,7 +253,7 @@ propertyMismatch <- result |>
 
 propertySharedFile <- file.path(outDir, "testname_property_shared_warning.tsv")
 propertyShared <- result |>
-  dplyr::filter(is.na(ignore_mapping_reason), !is.na(concept_name)) |>
+  dplyr::filter(isChecked, !is.na(concept_name)) |>
   dplyr::distinct(TEST_NAME, has_property, concept_id, concept_name) |>
   dplyr::arrange(TEST_NAME, has_property, concept_id) |>
   dplyr::summarise(
@@ -271,20 +276,20 @@ ParallelLogger::logWarn(
   nrow(propertyShared), " TEST_NAME + has_property shared by several concept_ids (", sum(propertyShared$ignore), " ignored)"
 )
 
-# The LOINC Groups whose approved pairs have more than one target unit (HARMONISED_UNIT, before it is
+# The LOINC Groups whose checked pairs have more than one target unit (HARMONISED_UNIT, before it is
 # cleared below). A pair with a target unit is in a mismatched Group when any of its Groups is; a pair
 # with no target unit (e.g. a qualitative concept) is not.
 groupUnits <- result |>
-  dplyr::filter(APPROVED %in% TRUE, is.na(ignore_mapping_reason), !is.na(group_concept_id), !is.na(HARMONISED_UNIT)) |>
+  dplyr::filter(isChecked, !is.na(group_concept_id), !is.na(HARMONISED_UNIT)) |>
   dplyr::distinct(group_concept_id, HARMONISED_UNIT) |>
   tidyr::separate_longer_delim(group_concept_id, ";") |>
   dplyr::distinct(group_concept_id, HARMONISED_UNIT) |>
   dplyr::count(group_concept_id, name = "n_units")
 mismatchedGroups <- groupUnits$group_concept_id[groupUnits$n_units > 1]
-ParallelLogger::logInfo(length(mismatchedGroups), " LOINC Groups with approved pairs of more than one target unit")
+ParallelLogger::logInfo(length(mismatchedGroups), " LOINC Groups with checked pairs of more than one target unit")
 # The units of each mismatched Group, for the message.
 mismatchedGroupUnits <- result |>
-  dplyr::filter(APPROVED %in% TRUE, is.na(ignore_mapping_reason), !is.na(group_concept_id), !is.na(HARMONISED_UNIT)) |>
+  dplyr::filter(isChecked, !is.na(group_concept_id), !is.na(HARMONISED_UNIT)) |>
   dplyr::select(group_concept_id, group_concept_code, HARMONISED_UNIT) |>
   tidyr::separate_longer_delim(c(group_concept_id, group_concept_code), ";") |>
   dplyr::filter(group_concept_id %in% mismatchedGroups) |>
@@ -296,12 +301,12 @@ mismatchedGroupUnits <- result |>
 # test_unit_context_unit_missing_warning.tsv, one row per TEST_NAME + UNIT: the pair has a UNIT but its values
 # cannot be converted, because its concept has no target unit (it is not qualitative or a panel, but lab2clean
 # has no unit for it and harmonisedUnitOverwrite.tsv has no row), or because unitHarmonisation.tsv has no rule
-# (for the has_property or the concept_id) from that UNIT to the target unit. Ignored rows, and concepts that
-# are not in the target table (MissingConceptId), are not checked.
+# (for the has_property or the concept_id) from that UNIT to the target unit. Only the checked pairs, and not
+# the concepts that are not in the target table (MissingConceptId), are looked at.
 contextUnitMissingFile <- file.path(outDir, "test_unit_context_unit_missing_warning.tsv")
 contextUnitMissing <- result |>
   dplyr::filter(
-    is.na(ignore_mapping_reason), !is.na(UNIT), !is.na(concept_code), is.na(CONVERSION),
+    isChecked, !is.na(UNIT), !is.na(concept_code), is.na(CONVERSION),
     !is.na(HARMONISED_UNIT) | !(target_unit_source %in% c("isQualitative", "panel"))
   ) |>
   dplyr::distinct(TEST_NAME, UNIT, concept_id, has_property, HARMONISED_UNIT) |>
@@ -322,11 +327,11 @@ contextUnitMissing <- result |>
   syncWarnings(contextUnitMissingFile, tableSpecs$contextUnitMissingWarning, c("TEST_NAME", "UNIT"))
 
 # test_unit_loinc_group_unit_mismatch_warning.tsv, one row per TEST_NAME + UNIT: the pair has a target unit
-# and a LOINC Group of its concept has approved pairs with different target units, so its values cannot be
-# compared with the Group. Ignored rows are not checked.
+# and a LOINC Group of its concept has checked pairs with different target units, so its values cannot be
+# compared with the Group. Only the checked pairs are looked at.
 loincGroupUnitMismatchFile <- file.path(outDir, "test_unit_loinc_group_unit_mismatch_warning.tsv")
 pairGroups <- result |>
-  dplyr::filter(is.na(ignore_mapping_reason), !is.na(HARMONISED_UNIT), !is.na(group_concept_id)) |>
+  dplyr::filter(isChecked, !is.na(HARMONISED_UNIT), !is.na(group_concept_id)) |>
   dplyr::distinct(TEST_NAME, UNIT, group_concept_id, group_concept_code) |>
   tidyr::separate_longer_delim(c(group_concept_id, group_concept_code), ";") |>
   dplyr::inner_join(dplyr::select(mismatchedGroupUnits, group_concept_id, units), by = "group_concept_id")
@@ -338,7 +343,7 @@ loincGroupUnitMismatch <- pairGroups |>
   ) |>
   dplyr::transmute(
     TEST_NAME, UNIT,
-    message = paste0("LOINC Group with approved pairs in more than one target unit: ", groups)
+    message = paste0("LOINC Group with mapped pairs in more than one target unit: ", groups)
   ) |>
   syncWarnings(loincGroupUnitMismatchFile, tableSpecs$loincGroupUnitMismatchWarning, c("TEST_NAME", "UNIT"))
 ParallelLogger::logWarn(
@@ -349,8 +354,8 @@ ParallelLogger::logWarn(
 # testname_specimen_mismatch_warning.tsv, one row per TEST_NAME + UNIT: the prefix of the TEST_NAME gives a
 # specimen (specimenSystems.tsv, e.g. b- blood, p- plasma, u- urine) and the has_system of
 # the concept is not one of its systems, e.g. b-k mapped to a "Serum or Plasma" concept. A pair whose prefix is
-# not listed, or whose concept has no has_system (empty, XXX or ^Patient), is not checked. Ignored rows, and
-# concepts that are not in the target table, are not checked.
+# not listed, or whose concept has no has_system (empty, XXX or ^Patient), is not checked. Only the checked
+# pairs, and not the concepts that are not in the target table, are looked at.
 noSystem <- c("XXX", "^Patient")
 specimenChecked <- pairSpecimen |>
   dplyr::filter(prefix %in% names(specimenSystems), !is.na(has_system), !(has_system %in% noSystem))
@@ -374,11 +379,15 @@ specimenMismatch <- specimenChecked |>
   syncWarnings(specimenMismatchFile, tableSpecs$specimenMismatchWarning, c("TEST_NAME", "UNIT"))
 ParallelLogger::logWarn(nrow(specimenMismatch), " TEST_NAME + UNIT with a specimen mismatch (", sum(specimenMismatch$ignore), " ignored)")
 
-# 6. mapping_status, the first column, replaces APPROVED:
-#    IGNORE if there is an ignore_mapping_reason; ERROR:<reason> if the mapping is APPROVED and
-#    has an error; APPROVED if it is APPROVED; NOT-APPROVED otherwise. The reason is the first
-#    of (in this order):
-#    - MissingConceptId: the concept_id is not in the target table;
+# 6. mapping_status, the first column, the first that applies:
+#    - IGNORE or UNDECIDED: the flag of ignore_undecided in mapping.tsv, set by hand (with an
+#      ignore_undecided_reason), whatever errors the pair has;
+#    - NOT-MAPPED: concept_id is 0, no concept found yet;
+#    - ERROR:<reason>: the pair has a concept_id and an error;
+#    - MAPPED: the pair has a concept_id and no error.
+#    (MISSING, a Kanta pair that is not in this table, is set in 5_EvaluateHarmonisedData.)
+#    The reason of an ERROR is the first of (in this order):
+#    - MissingConceptId: the concept_id is not 0 and not in the target table;
 #    - PropertyUnitMismatch: a property mismatch warning not marked `ignore`;
 #    - SharedProperty: a shared property warning not marked `ignore`;
 #    - MissingConversion: a context unit missing warning not marked `ignore` (the pair has a UNIT
@@ -417,7 +426,7 @@ result <- result |>
   ) |>
   dplyr::mutate(
     errorReason = dplyr::case_when(
-      is.na(concept_code) ~ "MissingConceptId",
+      concept_id != 0L & is.na(concept_code) ~ "MissingConceptId",
       !is.na(mismatch) & !mismatchIgnore ~ "PropertyUnitMismatch",
       !is.na(shared) & !sharedIgnore ~ "SharedProperty",
       !is.na(conversionMissing) & !conversionMissingIgnore ~ "MissingConversion",
@@ -429,13 +438,13 @@ result <- result |>
       function(...) { m <- c(...); m <- m[!is.na(m)]; if (length(m) == 0) NA_character_ else paste(m, collapse = " | ") }
     ),
     mapping_status = dplyr::case_when(
-      !is.na(ignore_mapping_reason) ~ "IGNORE",
-      APPROVED %in% TRUE & !is.na(errorReason) ~ paste0("ERROR:", errorReason),
-      APPROVED %in% TRUE ~ "APPROVED",
-      TRUE ~ "NOT-APPROVED"
+      !is.na(ignore_undecided) ~ ignore_undecided,
+      concept_id == 0L ~ "NOT-MAPPED",
+      !is.na(errorReason) ~ paste0("ERROR:", errorReason),
+      TRUE ~ "MAPPED"
     )
   ) |>
-  dplyr::select(-APPROVED, -mismatch, -mismatchIgnore, -shared, -sharedIgnore, -conversionMissing, -conversionMissingIgnore,
+  dplyr::select(-ignore_undecided, -isChecked, -mismatch, -mismatchIgnore, -shared, -sharedIgnore, -conversionMissing, -conversionMissingIgnore,
     -groupMismatch, -groupMismatchIgnore, -specimen, -specimenIgnore, -errorReason) |>
   dplyr::relocate(mapping_status) |>
   dplyr::relocate(mapping_warning_messages, .after = dplyr::last_col())
@@ -445,9 +454,10 @@ ParallelLogger::logInfo(
 
 nPairs <- nrow(dplyr::distinct(result, TEST_NAME, MEASUREMENT_UNIT, UNIT))
 ParallelLogger::logInfo(nPairs, " TEST_NAME/MEASUREMENT_UNIT/UNIT pairs in ", nrow(result), " rows")
+notInTarget <- result$concept_id != 0L & is.na(result$concept_code)
 ParallelLogger::logInfo(
-  dplyr::n_distinct(result$TEST_NAME[is.na(result$concept_code)], result$MEASUREMENT_UNIT[is.na(result$concept_code)], result$UNIT[is.na(result$concept_code)]),
-  " pairs whose concept_id is not in the target table"
+  dplyr::n_distinct(result$TEST_NAME[notInTarget], result$MEASUREMENT_UNIT[notInTarget], result$UNIT[notInTarget]),
+  " pairs whose concept_id is not 0 and not in the target table"
 )
 # A HARMONISED_UNIT without a CONVERSION cannot be applied, so it is set to missing.
 nNoConversion <- nrow(dplyr::distinct(result |> dplyr::filter(!is.na(HARMONISED_UNIT), is.na(CONVERSION)), TEST_NAME, MEASUREMENT_UNIT, UNIT))

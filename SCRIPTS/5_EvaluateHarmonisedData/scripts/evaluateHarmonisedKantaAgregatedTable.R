@@ -79,7 +79,7 @@ harmonised <- readr::read_tsv(
     reference_range_harmonised_MM = readr::col_character(),
     unit_fix_reasoning = readr::col_character(),
     concept_id = readr::col_integer(),
-    ignore_mapping_reason = readr::col_character(),
+    ignore_undecided_reason = readr::col_character(),
     mapping_status = readr::col_character(),
     concept_code = readr::col_character(),
     concept_name = readr::col_character(),
@@ -140,25 +140,25 @@ rangeLow <- rangeBound(1)
 rangeHigh <- rangeBound(2)
 rangeN <- sapply(bins, function(bin) pairs[[paste0("reference_range_n_", bin)]])
 
-# 2. The reference of a pair is the LOINC Group of its concept: all the approved pairs in
+# 2. The reference of a pair is the LOINC Group of its concept: all the MAPPED pairs in
 #    the Group. A concept can be in several Groups, the most specific first (the order of
-#    group_concept_id): the first one that has at least minReferencePairs OTHER approved
+#    group_concept_id): the first one that has at least minReferencePairs OTHER mapped
 #    pairs gives the reference. If the concept is in no LOINC Group, the reference is the
-#    concept: all the approved pairs with the same concept_id. Only the pairs with the same
+#    concept: all the MAPPED pairs with the same concept_id. Only the pairs with the same
 #    HARMONISED_UNIT as the tested pair count, as the values of other units are not on the
-#    same scale. The pair itself is never part of its reference. A pair is approved when its mapping_status is APPROVED (not
-#    ERROR, IGNORE or NOT-APPROVED). The reference deciles are, for each decile, the median
+#    same scale. The pair itself is never part of its reference. A pair counts when its mapping_status is MAPPED (not
+#    ERROR, NOT-MAPPED, UNDECIDED or IGNORE). The reference deciles are, for each decile, the median
 #    of the harmonised deciles of those pairs, each weighted by sqrt(n values), so a very
 #    large pair does not take over. A pair with no HARMONISED_UNIT (a qualitative concept, a
 #    panel, or a concept with no target unit) is neither tested nor part of a reference. Only
-#    the APPROVED pairs are tested (NOT-APPROVED, ERROR, IGNORE and MISSING pairs are not).
+#    the MAPPED pairs are tested (MISSING, NOT-MAPPED, ERROR, UNDECIDED and IGNORE pairs are not).
 #    A pair that DISAGREEs (KS over ksDisagree) is left out of the references of the others, unless its
 #    row in ks_test_warning.tsv has `ignore` TRUE (see 3b).
 nValues <- pairs$n * (1 - dplyr::coalesce(pairs$value_missing_p, 0) / 100)
 hasDeciles <- complete.cases(decilesHarmonised) & nValues >= minValues & dplyr::coalesce(pairs$n_subjects, 0) >= minSubjects
-isApproved <- pairs$mapping_status %in% "APPROVED"
+isMapped <- pairs$mapping_status %in% "MAPPED"
 hasUnit <- !is.na(pairs$HARMONISED_UNIT)
-canBeReference <- hasDeciles & isApproved & hasUnit
+canBeReference <- hasDeciles & isMapped & hasUnit
 
 referenceKeysOfPair <- purrr::map2(pairs$group_concept_id, pairs$concept_id, function(groups, conceptId) {
   if (!is.na(groups)) {
@@ -230,7 +230,7 @@ ksTest <- function(deciles1, deciles2, n1, n2) {
   c(KS = D, pValue = max(min(pValue, 1), 0))
 }
 
-testable <- which(hasDeciles & hasUnit & isApproved & lengths(referenceKeysOfPair) > 0)
+testable <- which(hasDeciles & hasUnit & isMapped & lengths(referenceKeysOfPair) > 0)
 
 # Tests every testable pair against the references made of the pairs in isReference; returns the results.
 runTests <- function(isReference) {
@@ -337,12 +337,12 @@ ParallelLogger::logInfo(
 
 ParallelLogger::logInfo(
   nrow(pairs), " TEST_NAME + MEASUREMENT_UNIT pairs, ", sum(hasDeciles), " with harmonised deciles, ",
-  sum(isReference), " approved reference pairs"
+  sum(isReference), " mapped reference pairs"
 )
 ParallelLogger::logInfo(
   sum(!is.na(ks)), " pairs tested, ", sum(hasDeciles) - sum(!is.na(ks)),
-  " with harmonised deciles not tested (not APPROVED, no HARMONISED_UNIT, or no LOINC Group or concept with at least ",
-  minReferencePairs, " other approved pairs)"
+  " with harmonised deciles not tested (not MAPPED, no HARMONISED_UNIT, or no LOINC Group or concept with at least ",
+  minReferencePairs, " other mapped pairs)"
 )
 ParallelLogger::logInfo(
   sum(referenceType %in% "LOINC Group"), " pairs with the LOINC Group as reference, ",
@@ -404,14 +404,14 @@ evaluated <- evaluated |>
   dplyr::arrange(dplyr::desc(n), TEST_NAME, MEASUREMENT_UNIT, UNIT)
 
 # 5. harmonisation_values_status: the row of the Harmonised Values table of the dashboard each pair
-#    falls in, the first that applies. Only APPROVED pairs are compared. A compared pair is DISAGREE when
+#    falls in, the first that applies. Only MAPPED pairs are compared. A compared pair is DISAGREE when
 #    its KS is over ksDisagree, WARNING when its KS is ksAgree to ksDisagree, its median is shifted
 #    (log10_D5_warning: |log10_D5| at least log10D5Warning, judged only when both distributions are above
 #    0) or its range test fails, and AGREE otherwise. A failed range test
 #    whose row in range_test_warning.tsv has `ignore` TRUE counts as passing. A pair with fewer than
-#    minValues values or fewer than minSubjects subjects has no value whatever its status. An approved pair that is not compared has no
+#    minValues values or fewer than minSubjects subjects has no value whatever its status. A MAPPED pair that is not compared has no
 #    UNIT and no CONVERSION (an error; a property with no unit, e.g. pH, is converted with no UNIT), has incomplete deciles, is
-#    qualitative or a panel (target_unit_source), or has too few other approved pairs in its Group
+#    qualitative or a panel (target_unit_source), or has too few other mapped pairs in its Group
 #    (or concept).
 previousRangeWarnings <- if (file.exists(pathToRangeWarningTSV)) {
   readr::read_tsv(
@@ -426,7 +426,7 @@ rangeIgnored <- dplyr::left_join(
   by = pairKey, na_matches = "na"
 )$ignore %in% TRUE
 rangeFails <- !is.na(evaluated$range_match) & evaluated$range_match < rangePass & !rangeIgnored
-isApprovedPair <- evaluated$mapping_status %in% "APPROVED"
+isMappedPair <- evaluated$mapping_status %in% "MAPPED"
 evaluated <- evaluated |>
   dplyr::mutate(
     harmonisation_values_status = dplyr::case_when(
@@ -435,10 +435,10 @@ evaluated <- evaluated |>
       !is.na(KS) & KS > ksDisagree ~ "DISAGREE",
       !is.na(KS) & (KS >= ksAgree | log10_D5_warning %in% TRUE | rangeFails) ~ "WARNING",
       !is.na(KS) ~ "AGREE",
-      !isApprovedPair ~ "Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)",
+      !isMappedPair ~ "Not mapped (MISSING, NOT-MAPPED, ERROR, UNDECIDED or IGNORE)",
       target_unit_source %in% c("isQualitative", "panel") ~ "No value: value ignored, is qualitative or panel",
       is.na(UNIT) & is.na(CONVERSION) ~ "Error: values with missing units",
-      is.na(target_unit) | is.na(CONVERSION) ~ "unexpected: approved pair with a UNIT but no conversion",
+      is.na(target_unit) | is.na(CONVERSION) ~ "unexpected: mapped pair with a UNIT but no conversion",
       is.na(decile_value_harmonised) ~ "unexpected: pair with enough values but no deciles",
       TRUE ~ "Not compared: only one pair per group"
     )
@@ -448,8 +448,8 @@ ParallelLogger::logInfo(
   paste(names(table(evaluated$harmonisation_values_status)), table(evaluated$harmonisation_values_status), collapse = ", "),
   " (harmonisation_values_status)"
 )
-# An approved pair with a UNIT always has a CONVERSION to a target unit: otherwise
-# 4_BuildHarmonisationTable gives it ERROR:MissingConversion (or another error), so it is not approved.
+# A MAPPED pair with a UNIT always has a CONVERSION to a target unit: otherwise
+# 4_BuildHarmonisationTable gives it ERROR:MissingConversion (or another error), so it is not MAPPED.
 # A pair with enough values and subjects always has its deciles: 1_BuildKantaAgregatedTable stops otherwise.
 nUnexpected <- sum(startsWith(evaluated$harmonisation_values_status, "unexpected"))
 if (nUnexpected > 0) {

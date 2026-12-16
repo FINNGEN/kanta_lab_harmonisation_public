@@ -195,27 +195,22 @@ record(
   df = mapping, what = c("TEST_NAME", "UNIT"),
   extra = "not in the Kanta data", level = "WARNING"
 )
-# APPROVED is always the text TRUE or FALSE (read as text, since a logical column also
-# accepts T, F, true and false).
-approvedText <- readr::read_tsv(
-  mappingFile,
-  col_types = readr::cols(.default = readr::col_character()), na = ""
-)$APPROVED
+# ignore_undecided is empty, IGNORE or UNDECIDED; it is set by hand, always with an ignore_undecided_reason.
 record(
-  "mapping.tsv", "APPROVED must be TRUE or FALSE",
-  bad = !(approvedText %in% c("TRUE", "FALSE")),
-  df = tibble::tibble(APPROVED = approvedText), what = "APPROVED"
+  "mapping.tsv", "ignore_undecided is empty, IGNORE or UNDECIDED",
+  bad = !(is.na(mapping$ignore_undecided) | mapping$ignore_undecided %in% c("IGNORE", "UNDECIDED")),
+  df = mapping, what = c("TEST_NAME", "UNIT", "ignore_undecided")
 )
-# A concept_id of 0 (no concept) is only allowed with an ignore_mapping_reason.
 record(
-  "mapping.tsv", "concept_id must not be 0, unless there is an ignore_mapping_reason",
-  bad = mapping$concept_id == 0L & is.na(mapping$ignore_mapping_reason),
-  df = mapping, what = c("TEST_NAME", "UNIT", "concept_id")
+  "mapping.tsv", "ignore_undecided_reason has a value if and only if ignore_undecided is set",
+  bad = is.na(mapping$ignore_undecided) != is.na(mapping$ignore_undecided_reason),
+  df = mapping, what = c("TEST_NAME", "UNIT", "ignore_undecided", "ignore_undecided_reason")
 )
-# A row with an ignore_mapping_reason is not mapped, so its concept_id needs no attributes.
-withConcept <- mapping |> dplyr::filter(is.na(ignore_mapping_reason))
+# A concept_id of 0 is a pair with no concept yet (NOT-MAPPED). Any other concept_id of a row that is not
+# flagged IGNORE or UNDECIDED must be a concept of the target.
+withConcept <- mapping |> dplyr::filter(concept_id != 0L, is.na(ignore_undecided))
 record(
-  "mapping.tsv", "concept_id is in targetTable.tsv, unless there is an ignore_mapping_reason",
+  "mapping.tsv", "concept_id is 0 or in targetTable.tsv, unless ignore_undecided is set",
   bad = !(withConcept$concept_id %in% conceptIds),
   df = withConcept, what = c("TEST_NAME", "UNIT", "concept_id")
 )
