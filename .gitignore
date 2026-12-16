@@ -35,3 +35,8 @@ DATA/5_EvaluateHarmonisedData/harmonisedKantaAgregatedTable.tsv
 
 # Python bytecode cache
 __pycache__/
+
+# Step outputs of the eval runs of Batch_AgentMapping (rebuilt by runEval.sh; the grading is kept)
+SCRIPTS/Batch_AgentMapping/evals/runs/*/*/1_GroupCodes/
+SCRIPTS/Batch_AgentMapping/evals/runs/*/*/2_GuessLoincName/
+SCRIPTS/Batch_AgentMapping/evals/runs/*/*/3_FindConceptId/
