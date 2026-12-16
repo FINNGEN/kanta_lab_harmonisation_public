@@ -25,7 +25,7 @@ In `DATA/5_EvaluateHarmonisedData/`:
   `evaluatedHarmonisedKantaAgregatedTable.tsv`; run the step to get it). `kantaAgregatedTable.tsv` (same rows, same columns, with
   `MEASUREMENT_UNIT` called `MEASUREMENT_UNIT`) followed by the columns of the harmonisation table.
   `mapping_status` is the first column. The others: `UNIT` (the unit after the fix, right after
-  `MEASUREMENT_UNIT`), `unit_fix_reasoning`, `ignore_mapping_reason`, `concept_id`, the concept columns
+  `MEASUREMENT_UNIT`), `unit_fix_reasoning`, `ignore_undecided_reason`, `concept_id`, the concept columns
   (`concept_code`, `concept_name`, `vocabulary_id`, `is_panel`, `has_component`, `has_property`), the LOINC
   Groups, `HARMONISED_UNIT`, `CONVERSION` and `mapping_warning_messages`. The new column
   `decile_value_harmonised` sits right after `decile_value`, followed by `reference_range_harmonised_AF`,
@@ -58,8 +58,8 @@ In `DATA/5_EvaluateHarmonisedData/`:
     `WARNING` (KS 0.5 to 0.8, or the median shifted, `log10_D5_warning`, or the range test fails), `AGREE`
     (KS under 0.5, no shift of the median, and the range test passes or is not done; a failed range test marked `ignore` = `TRUE` in `range_test_warning.tsv` counts as passing), `Error: values with missing units` (no `UNIT` and no `CONVERSION`: a pair of a property whose values have no unit, e.g. pH, is converted with no `UNIT`, see `4_BuildHarmonisationTable`), `Not compared: only one pair per group`, `No value: value ignored, is qualitative or
     panel` (`target_unit_source` is `isQualitative` or `panel`), `No value: fewer than 1000
-    values or 60 subjects` (checked first, whatever the status) and `Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)`
-    (any pair that is not `APPROVED`). An approved pair with a `UNIT` always has a `CONVERSION` (otherwise step 4 makes it `ERROR:MissingConversion`); and a pair with enough values and subjects always has its deciles (`1_BuildKantaAgregatedTable` stops otherwise); the step stops if either does not. The errors and the not-compared rows apply to approved pairs only.
+    values or 60 subjects` (checked first, whatever the status) and `Not mapped (MISSING, NOT-MAPPED, ERROR, UNDECIDED or IGNORE)`
+    (any pair that is not `MAPPED`). A `MAPPED` pair with a `UNIT` always has a `CONVERSION` (otherwise step 4 makes it `ERROR:MissingConversion`); and a pair with enough values and subjects always has its deciles (`1_BuildKantaAgregatedTable` stops otherwise); the step stops if either does not. The errors and the not-compared rows apply to `MAPPED` pairs only.
   - `KS` — the Kolmogorov-Smirnov statistic between the pair and its reference.
   - `KS_mlp` — `-log10` of the KS p-value (capped at 300).
   - `log10_D5` — `log10(decile 5 of the pair / decile 5 of the reference)`; positive
@@ -68,7 +68,7 @@ In `DATA/5_EvaluateHarmonisedData/`:
     2): a KS `WARNING` even when the KS is under 0.5. Judged only when decile 1 of the pair and of the
     reference are above 0 (empty otherwise): near or below 0, e.g. base excess, the ratio of the medians
     means nothing.
-  - `in_reference` — `TRUE` if the pair is approved, has harmonised deciles and does not DISAGREE (or
+  - `in_reference` — `TRUE` if the pair is `MAPPED`, has harmonised deciles and does not DISAGREE (or
     its DISAGREE is marked `ignore`), so it is part of the reference of the other pairs of its Groups (or
     concept) with the same `HARMONISED_UNIT`.
   - `reference_type` (`LOINC Group` or `concept_id`), `reference_group_concept_id` (empty
@@ -124,16 +124,16 @@ The evaluation reads `harmonisedKantaAgregatedTable.tsv`, written by the first s
    counts as having no values: it is neither tested nor part of a reference. The reference is the LOINC
    Group of the concept: all the pairs in it. A concept can be in several Groups, tried
    in the order of `group_concept_id` (the most specific first): the first Group with at
-   least 2 **other** pairs whose `mapping_status` is `APPROVED` (not `ERROR:<reason>`, `IGNORE` or
-   `NOT-APPROVED`) is the reference. If the concept is in no LOINC Group, the reference
+   least 2 **other** pairs whose `mapping_status` is `MAPPED` (not `ERROR:<reason>`, `NOT-MAPPED`,
+   `UNDECIDED` or `IGNORE`) is the reference. If the concept is in no LOINC Group, the reference
    is the concept: all the pairs with the same `concept_id`, with the same condition.
    Only the pairs with the same `HARMONISED_UNIT` as the tested pair are in the reference.
    The pair itself is never in its reference, so a large pair cannot
    agree with itself. A pair that DISAGREEs (KS over 0.8) is left out of the references of the others,
    so a known wrong pair does not shift them; every pair is then tested again, until the pairs left out no
    longer change (at most 5 passes, logged). A pair left out is still tested against the others, and a
-   DISAGREE marked `ignore` = `TRUE` in `ks_test_warning.tsv` stays in the references. Only the approved pairs are tested, each against the other approved
-   pairs; a pair that is not `APPROVED` (`NOT-APPROVED`, `ERROR:<reason>`, `IGNORE`, `MISSING`) is not
+   DISAGREE marked `ignore` = `TRUE` in `ks_test_warning.tsv` stays in the references. Only the `MAPPED` pairs are tested, each against the other `MAPPED`
+   pairs; a pair that is not `MAPPED` (`MISSING`, `NOT-MAPPED`, `ERROR:<reason>`, `UNDECIDED`, `IGNORE`) is not
    tested. For each decile the reference is the
    median of the harmonised deciles of those pairs, weighted by `sqrt(n values)`. The reference range
    of each demographic bin (`reference_range_group_<bin>`) is, for the low and for the high bound, the
@@ -159,7 +159,7 @@ The evaluation reads `harmonisedKantaAgregatedTable.tsv`, written by the first s
 4. A pair with no `HARMONISED_UNIT` (a qualitative concept, a panel, or a concept with no target
    unit) is neither tested nor part of a reference.
 5. A pair with no harmonised deciles (no `CONVERSION`), or whose Groups (or concept, when
-   there is no Group) have fewer than 2 other approved pairs, is not tested: `KS`, `KS_mlp` and `log10_D5` are empty.
+   there is no Group) have fewer than 2 other `MAPPED` pairs, is not tested: `KS`, `KS_mlp` and `log10_D5` are empty.
    The log counts the pairs tested, by type of reference, and not tested.
 
 A pair is only tested if its `TEST_NAME` + `MEASUREMENT_UNIT` is in the harmonisation

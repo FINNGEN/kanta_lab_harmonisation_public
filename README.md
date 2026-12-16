@@ -25,13 +25,32 @@ Each `TEST_NAME [MEASUREMENT_UNIT]` pair of the Kanta lab data has to be mapped 
 
 ```mermaid
 flowchart LR
-    S["TEST_NAME<br>[MEASUREMENT_UNIT]<br>(value)"] -- pipeline --> D["concept_id<br>[harmonised_unit]<br>f_conversion(value)<br>LOINCgroup"]
+    S["TEST_NAME<br>[MEASUREMENT_UNIT]<br>(value)"] -- harmonisation table --> D["concept_id<br>[harmonised_unit]<br>f_conversion(value)<br>LOINCgroup"]
 ```
 
-## Pipeline
+## Harmonisation table
 
-`TEST_NAME` is mapped to `concept_id` with `mapping.tsv`, and the `UNIT` is converted to the
-`harmonised_unit`, when they differ, with `unitHarmonisation.tsv`:
+The harmonisation table (`DATA/4_BuildHarmonisationTable/harmonisationTable.tsv`) contains everything needed to
+go from a `TEST_NAME [MEASUREMENT_UNIT] (value)` of Kanta to its `concept_id [harmonised_unit]` and harmonised
+value: one row per pair, with its `concept_id`, its `HARMONISED_UNIT` and the `CONVERSION` of its values.
+
+It is built from two files:
+
+- `mapping.tsv` says which `concept_id` each `TEST_NAME [UNIT]` goes to;
+- `unitHarmonisation.tsv` says how to convert the `UNIT` to the `harmonised_unit` of the concept, and so the
+  value to the harmonised value, when they differ (a factor, or a formula in `X`). A rule is written once per
+  LOINC property (`has_property`) and holds for all its concepts, or for one `concept_id` only.
+
+```mermaid
+flowchart LR
+    S["TEST_NAME<br>[UNIT]<br>(value)"] -- mapping.tsv --> C["concept_id<br>[UNIT]<br>(value)"]
+    C -- unitHarmonisation.tsv --> D["concept_id<br>[harmonised_unit]<br>f_conversion(value)"]
+```
+
+This is not enough, because either end can be wrong. The `MEASUREMENT_UNIT` of Kanta may be wrong or missing,
+so the `TEST_NAME [MEASUREMENT_UNIT]` is not the right pair to map: `unitFix.tsv` fixes it to the right
+`TEST_NAME [UNIT]`. And the `harmonised_unit` of a concept, taken from OMOP and lab2clean, may be wrong or
+missing: `harmonisedUnitOverwrite.tsv` fixes it.
 
 ```mermaid
 flowchart LR
@@ -41,27 +60,127 @@ flowchart LR
     D --harmonisedUnitOverwrite.tsv--- E[OMOP<br>lab2clean<br>rules]
 ```
 
-However, the `MEASUREMENT_UNIT` on the left may be wrong, and so may the `harmonised_unit` on the right.
-`unitFix.tsv` fixes the first and `harmonisedUnitOverwrite.tsv` the second. The target (`3_Target`) is built only
-from the source data (OMOP, lab2clean) and never edited: every fix by hand is a table of `2_Harmonisation`,
-applied in `4_BuildHarmonisationTable`.
+| Table | Role | Example |
+|---|---|---|
+| `unitFix.tsv` | fixes the input | a `MEASUREMENT_UNIT` that is wrong or missing in Kanta (`-neut[%]` holds fractions → `ratio`) |
+| `mapping.tsv` | connects | `TEST_NAME [UNIT]` → `concept_id` |
+| `unitHarmonisation.tsv` | connects | `UNIT` → `harmonised_unit`, by a factor or a formula in `X` |
+| `harmonisedUnitOverwrite.tsv` | fixes the target | a target unit that is missing or wrong in lab2clean (CA 125 in `[arb'U]` → U/mL) |
 
-## Working mode
+The source (`1_Input`) and the target (`3_Target`, built only from OMOP and lab2clean) are never edited. **The
+only way to change the harmonisation is to edit one of these 4 tables** of `DATA/2_Harmonisation/`; step
+`4_BuildHarmonisationTable` validates them and joins them into the harmonisation table.
 
-The work is split in two: the **pipeline detects** the errors, and **people or agents fix** them by editing the
-hand-edited tables (with the skills, for agents).
+## Harmonizing the kanta summarised data
 
-- **Error detection is the job of the pipeline.** Each step checks its inputs and its result, and flags every
-  error it finds in the mapping and in the harmonised values: an input ERROR stops the step, and the
-  rest is written where it can be reviewed (`mapping_status` and the warning tables of
-  `4_BuildHarmonisationTable`, `harmonisation_values_status` and the warning tables of
-  `5_EvaluateHarmonisedData`, and the dashboard). The pipeline only detects and flags: it never changes a
-  mapping or a conversion to make an error go away.
-- **Error fixing is the job of the users, or of agents working for them.** A fix is an edit of a table of
-  `2_Harmonisation`, or an `ignore` flag of a warning table that accepts a reviewed finding. Tools may suggest a
-  fix, but the decision is the user's.
+This repository does not work with the Kanta lab data itself, only with a summary of it
+(`DATA/1_Input/0_KantaAgregatedData/`). Instead of the events, one per lab test done, the summary counts them:
+for each `TEST_NAME [MEASUREMENT_UNIT]` pair found in the real data, how many records and subjects it has, and
+statistics of its events: the distribution of the values (deciles), the reference ranges, the test outcomes
+(abnormality flags) and the source of the value and of the unit. Counts of 5 subjects or fewer are removed.
 
-### Error detection pipeline
+The summary goes through the harmonisation table like the real data would: each pair gets its `concept_id` and
+`harmonised_unit`, and its deciles and reference ranges are converted, so they can be compared with those of
+the other pairs of the same concept and LOINC Group. The result is a status for each pair: `mapping_status`
+(the mapping and the conversion) and `harmonisation_values_status` (the converted values).
+
+```mermaid
+flowchart LR
+    S["<b>KANTA SUMMARY</b><br>test_name[unit]<br>n_records<br>value deciles<br>reference ranges<br>outcomes"]
+    H["<b>HARMONISATION TABLE</b><br>unitFix.tsv<br>mapping.tsv<br>unitHarmonisation.tsv<br>harmonisedUnitOverwrite.tsv"]
+    D["<b>STATUS TABLE</b><br>concept_id [harmonised_unit]<br>converted deciles and ranges<br><b>MAPPING_STATUS</b>"]
+    B["<b>DASHBOARD</b>"]
+
+    test(["<b>test</b><br><i>find status</i>"])
+    select(["<b>select</b><br><i>a group of rows</i>"])
+    harmonise(["<b>harmonise</b><br><i>edit the tables</i>"])
+    build(["<b>build dashboard</b>"])
+
+    S --> H --> test --> D --> build --> B
+    D --> select --> harmonise --> H
+```
+
+The process starts from the Kanta summary as input. The harmonisation table is applied to it, and **test** runs
+the pipeline, which gives each pair its `MAPPING_STATUS` in the status table. We look at the statuses and
+**select** a few rows, as working on all of them at once would be too much. Those go through **harmonise**: it
+tweaks or changes any of the files of the harmonisation table (`unitFix.tsv`, `mapping.tsv`,
+`unitHarmonisation.tsv`, `harmonisedUnitOverwrite.tsv`), and **test** runs again, until the `MAPPING_STATUS` of
+the selected rows is the right one.
+
+## Harmonisation workflow
+
+The **harmonise** step of the previous diagram, in detail: the `MAPPING_STATUS` a pair can have, and the actions
+that move it from one status to another.
+
+Each `TEST_NAME [UNIT]` pair has one status:
+
+- `MISSING`: the pair is not in the harmonisation table.
+- `NOT-MAPPED`: the pair is in the harmonisation table, but its `concept_id` is `0`: it has not been mapped yet.
+- `ERROR`: the pair has a `concept_id`, but the pipeline finds an error in it (the type of error is given, see
+  [Errors and suggested fixes](#errors-and-suggested-fixes)).
+- `MAPPED`: the pair has a `concept_id`, and it goes through the pipeline with no error.
+- `UNDECIDED`: the pair had errors, and it is not known yet how to fix them; it is left undecided, with the
+  reason.
+- `IGNORE`: an undecided pair that was reviewed and could not be fixed, or is not relevant, so it was actively
+  removed, by hand.
+
+A pair is tested in the pipeline until it is `MAPPED`, or, when no fix can be found, until it is decided to
+`IGNORE` it:
+
+```mermaid
+flowchart LR
+    MISSING["<b>MISSING</b><br><i>test_name[unit] = NA</i>"]
+    NOTMAPPED["<b>NOT-MAPPED</b><br><i>concept_id = 0</i>"]
+    ERROR["<b>ERROR</b><br><i>(type of error)</i>"]
+    MAPPED["<b>MAPPED</b>"]
+    UNDECIDED["<b>UNDECIDED</b><br><i>(explanation)</i>"]
+    IGNORE["<b>IGNORE</b><br><i>(reason)</i>"]
+
+    add(["<b>add to</b><br><i>harmonization table</i>"])
+    map(["<b>map</b><br><i>find a concept_id</i>"])
+    test(["<b>test</b><br><i>find status</i>"])
+    fix(["<b>fix-errors</b>"])
+    ignore(["<b>ignore</b><br><i>set by hand</i>"])
+
+    MISSING --> add --> NOTMAPPED
+    NOTMAPPED --> map --> test
+    test --> MAPPED
+    test --> ERROR
+    ERROR --> fix
+    fix --> test
+    fix --> UNDECIDED
+    UNDECIDED --> ignore --> IGNORE
+```
+
+Statuses are boxes, in capital letters; actions are rounded.
+
+The actions, and who does them (👤 a person, 🤖 an agent, ⚙️ a script):
+
+- **add to harmonisation table** 👤 🤖: adds a row to `mapping.tsv` for the new `TEST_NAME [UNIT]`, with
+  `concept_id` = `0` (no concept yet).
+- **map** 👤 🤖: a person or an agent finds the `concept_id` that represents the `TEST_NAME [UNIT]` and sets
+  it in `mapping.tsv`.
+- **test** ⚙️: runs the pipeline, whose checks look for the list of possible errors described in
+  [Errors and suggested fixes](#errors-and-suggested-fixes).
+- **fix-errors** 👤 🤖: a person or an agent looks at the errors and tries to fix them, then runs **test** again. This
+  is repeated until the errors are fixed and the `TEST_NAME [UNIT]` ends up `MAPPED`, or, when they cannot be
+  fixed, the `TEST_NAME [UNIT]` is moved to `UNDECIDED`: `ignore_undecided` = `UNDECIDED` in `mapping.tsv`, with the
+  explanation in `ignore_undecided_reason`.
+- **ignore** 👤: set by hand. A person looks at the `UNDECIDED` pairs, and when they cannot fix one either, sets
+  `ignore_undecided` = `IGNORE` in `mapping.tsv` by hand, with the reason in `ignore_undecided_reason`.
+
+**map** and **fix-errors** are the most complex actions; they are explained in more detail in the next sections,
+together with **test**.
+
+## Action: map
+
+The `concept_id` of a `TEST_NAME [UNIT]` is found either by a person or by an agent (or subagent).
+
+(To be done.)
+
+
+
+## Action: test
 
 The steps of the pipeline, and what each one does, are described in [`SCRIPTS/README.md`](SCRIPTS/README.md).
 
@@ -72,7 +191,7 @@ inputs, outputs, checks and how to run it) and
 of `1_Input` and `3_Target` (e.g. `3_Target/4_BuildTargetTable`). `1_Input/0_KantaAgregatedData`,
 and `2_Harmonisation` are data and hand-edited tables, with no `run.sh`.
 
-### Error fixing
+## Action: fix-errors
 
 Fixes can be made directly by people editing the tables, or by agents using the skills. Either way the workflow is
 the same:
@@ -95,11 +214,11 @@ fixed in the mapping: it is reported (upstream, or as a change of the code).
 - **People:** follow the guide below: look the error up in [Errors and suggested fixes](#errors-and-suggested-fixes)
   for its Solutions, then rerun as in [Rerunning after an edit](#rerunning-after-an-edit).
 
-#### Errors and suggested fixes
+### Errors and suggested fixes
 
 For each type of error: its Label (how it is flagged), Description, Source and the possible Solutions.
 
-##### Input errors (stop the pipeline)
+#### Input errors (stop the pipeline)
 
 Each block validates its input tables first and stops when a test is an ERROR, so nothing downstream runs on
 broken input. The report says which test failed, with examples:
@@ -114,48 +233,60 @@ Solution: fix the table the failing test names (for `1_Input`, report it upstrea
 summaries) and rerun. The WARNINGs of these reports do not stop the step (e.g. a row of `mapping.tsv` or
 `unitFix.tsv` that no Kanta pair uses); review them when convenient.
 
-##### Errors of the mappings
+#### Errors of the mappings
 
-An `APPROVED` mapping with an error gets `mapping_status` `ERROR:<reason>` in
-`DATA/4_BuildHarmonisationTable/harmonisationTable.tsv`, and the dashboard lists the errors by reason. The
-reason is the first that applies, in this order: `MissingConceptId`, `PropertyUnitMismatch`,
-`SharedProperty`, `MissingConversion`, `LoincGroupUnitsMissmatch`, `SpecimenMismatch`. A warning marked `ignore` in its warning table is not
-an error.
+A `TEST_NAME [UNIT]` with a `concept_id` in which the pipeline finds an error gets `mapping_status`
+`ERROR:<reason>` in `DATA/4_BuildHarmonisationTable/harmonisationTable.tsv`, and the dashboard lists the errors
+by reason. The reason is the first that applies, in this order: `MissingConceptId`, `PropertyUnitMismatch`,
+`SharedProperty`, `MissingConversion`, `LoincGroupUnitsMissmatch`, `SpecimenMismatch`. A warning marked
+`ignore` in its warning table is not an error.
 
-##### Mapping
+#### Mapping
 
-The three statuses of a mapping that is not `APPROVED` say what work is left:
+The statuses of a `TEST_NAME [UNIT]` that is not `MAPPED` say what work is left (see
+[Harmonisation workflow](#harmonisation-workflow)):
 
-- `MISSING`: the abbreviation has no suggested `concept_id` yet.
-- `NOT-APPROVED`: there is a candidate `concept_id`, but it has not been tested in the pipeline. The first step is
-  to test it (approve it and rerun) and see what happens; then fix the errors it shows, if any.
-- `IGNORE`: all possibilities were tried, and no correct `concept_id` can be concluded.
+- `MISSING`: the pair is not in the harmonisation table yet.
+- `NOT-MAPPED`: the pair is in the harmonisation table, but has no `concept_id` yet (`concept_id` = `0`).
+- `ERROR`: the pair has a `concept_id`, and the pipeline finds an error in it (the errors below).
+- `UNDECIDED`: the pair had errors that could not be fixed yet; it is left undecided, with an explanation.
+- `IGNORE`: an undecided pair that a person reviewed and could not fix either, or found not relevant; it is left
+  out on purpose, with the reason.
 
 - **Mapping missing**
   - Label: `mapping_status` = `MISSING`.
-  - Description: the abbreviation has no suggested concept yet, so it is not linked to any OMOP concept.
+  - Description: the pair is not in the harmonisation table, so it is not linked to any OMOP concept.
   - Source: the `TEST_NAME [MEASUREMENT_UNIT]` of `kantaAgregatedTable.tsv` is not in `mapping.tsv` (as
     `TEST_NAME [UNIT]`), nor fixed by `unitFix.tsv` to a `TEST_NAME [UNIT]` of `mapping.tsv`.
-  - Solution: add a row to `mapping.tsv` for it. If `unitFix.tsv` already fixes it (a WARNING "TEST_NAME + UNIT
-    is used downstream" in `harmonisationTable.validation.md`), add the row for the fixed `UNIT`.
-- **Mapping not approved**
-  - Label: `mapping_status` = `NOT-APPROVED`.
-  - Description: the test has a candidate concept that has not been tested in the pipeline yet.
-  - Source: `mapping.tsv` has the `TEST_NAME [UNIT]` with `APPROVED` = `FALSE`.
-  - Solution: test it first: set `APPROVED` to `TRUE`, rerun, and see what the pipeline shows; then fix the
-    errors it brings out, if any.
+  - Solution: **add to harmonisation table**: add a row to `mapping.tsv` for it. If `unitFix.tsv` already fixes
+    it (a WARNING "TEST_NAME + UNIT is used downstream" in `harmonisationTable.validation.md`), add the row for
+    the fixed `UNIT`.
+- **Not mapped**
+  - Label: `mapping_status` = `NOT-MAPPED`.
+  - Description: the pair is in the harmonisation table, but no concept has been found for it yet.
+  - Source: `mapping.tsv` has the `TEST_NAME [UNIT]` with `concept_id` = `0`.
+  - Solution: **map** it (see [Action: map](#action-map)): set its `concept_id` in `mapping.tsv`, then **test**
+    it (rerun) and fix the errors it brings out, if any.
+- **Mapping undecided**
+  - Label: `mapping_status` = `UNDECIDED`.
+  - Description: the pair had errors, and it is not known yet how to fix them.
+  - Source: `mapping.tsv` has the `TEST_NAME [UNIT]` with `ignore_undecided` = `UNDECIDED` and the explanation in
+    `ignore_undecided_reason`.
+  - Solution: try to **fix-errors** again when there is new evidence; if a person cannot fix it either, **ignore**
+    it.
 - **Mapping ignored**
   - Label: `mapping_status` = `IGNORE`.
-  - Description: all possibilities were tried, and no correct OMOP concept can be concluded, so the test is left
-    out on purpose.
-  - Source: `mapping.tsv` has the `TEST_NAME [UNIT]` with a value in `ignore_mapping_reason`.
+  - Description: the pair was undecided, and a person reviewed it and could not fix it, or found it not
+    relevant, so it is left out on purpose.
+  - Source: `mapping.tsv` has the `TEST_NAME [UNIT]` with `ignore_undecided` = `IGNORE` and the reason in
+    `ignore_undecided_reason`, set by hand.
   - Solution: none needed.
 - **Concept not in the target**
   - Label: `mapping_status` = `ERROR:MissingConceptId`.
   - Description: the test is mapped to a concept that is not a target: not a standard `Measurement` concept
     (e.g. an old concept after an update of the OMOP vocabulary), or not in the vocabulary at all.
   - Source: the `concept_id` of the `TEST_NAME [UNIT]` in `mapping.tsv` is not in `targetTable.tsv`
-  - Solution: map it to the right standard concept in `mapping.tsv`, or give it an `ignore_mapping_reason`.
+  - Solution: map it to the right standard concept in `mapping.tsv`, or set `ignore_undecided` to `UNDECIDED` (or `IGNORE`) with a reason.
 - **Shared property**
   - Label: `mapping_status` = `ERROR:SharedProperty`.
   - Description: one test, reported in different units, is mapped to different concepts that measure the
@@ -182,7 +313,7 @@ The three statuses of a mapping that is not `APPROVED` say what work is left:
   - Solution 2: it is right (e.g. a convention of LOINC, as INR "in Blood" for a plasma test); set `ignore`
     to `TRUE` in `testname_specimen_mismatch_warning.tsv`.
 
-##### Unit
+#### Unit
 
 - **Missing conversion**
   - Label: `mapping_status` = `ERROR:MissingConversion`.
@@ -210,7 +341,7 @@ The three statuses of a mapping that is not `APPROVED` say what work is left:
   - Solution 3: the unit is right for the property but has no rule; add it to `unitHarmonisation.tsv`.
   - Solution 4: it is known and accepted; set `ignore` to `TRUE` in `testname_unit_property_missmatch_warning.tsv`.
 
-##### LOINC Group
+#### LOINC Group
 
 - **Mixed units in a Group**
   - Label: `mapping_status` = `ERROR:LoincGroupUnitsMissmatch`; also a WARNING in
@@ -220,8 +351,8 @@ The three statuses of a mapping that is not `APPROVED` say what work is left:
     collection with a volume (`mL`), a duration (`h`) and concentrations. (The `UrineAndSed` Groups, which
     mix cells counted per field and per litre, and the panel Groups, which hold the members of a panel,
     e.g. "Supersaturation panel|-|Urine", are dropped in `3_GetLoincGroupsData`.)
-  - Source: in `harmonisationTable.tsv`, the `APPROVED` pairs (not ignored) of one `group_concept_id` have
-    more than one target unit (`target_unit`); every approved
+  - Source: in `harmonisationTable.tsv`, the pairs with a `concept_id` and no `ignore_undecided` flag of one `group_concept_id`
+    have more than one target unit (`target_unit`); every such
     pair in such a Group that has a target unit gets a row in
     `DATA/4_BuildHarmonisationTable/test_unit_loinc_group_unit_mismatch_warning.tsv`, an error while its `ignore` is
     `FALSE` (a qualitative pair, with no target unit, does not). In `targetTable.validation.md` the same check runs on all the concepts of a
@@ -232,17 +363,17 @@ The three statuses of a mapping that is not `APPROVED` say what work is left:
   - Solution 3: the Group mixes quantities on purpose; set `ignore` to `TRUE` in
     `test_unit_loinc_group_unit_mismatch_warning.tsv`.
 
-##### Value
+#### Value
 
 - **Values mismatch**
   - Label: `KS` over 0.8 (DISAGREE) or 0.5 to 0.8 (WARNING) in the dashboard, or a shift of the median
     |`log10_D5`| of at least 0.3, a factor 2 (WARNING; judged only when the values of the pair and of the
     reference are above 0; highlighted under the KS); the thresholds are in `DATA/settings.yaml`; a row in
     `DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv`, counted in the Warnings(total) of the dashboard.
-  - Description: after the conversion, the values of an approved test do not look like the values of the
-    other approved tests of the same concept or Group.
+  - Description: after the conversion, the values of a `MAPPED` test do not look like the values of the
+    other `MAPPED` tests of the same concept or Group.
   - Source: in `evaluatedHarmonisedKantaAgregatedTable.tsv`, `KS` between `decile_value_harmonised` of the
-    `APPROVED` pair and `reference_decile_value_harmonised` (the median deciles of the other `APPROVED` pairs of its
+    `MAPPED` pair and `reference_decile_value_harmonised` (the median deciles of the other `MAPPED` pairs of its
     LOINC Group, or concept, with the same `HARMONISED_UNIT`; the pairs that DISAGREE are left out of it,
     unless their DISAGREE is marked `ignore`).
   - Solution 1: the values are off by a factor (`log10_D5` near a whole number): the `UNIT` is wrong
@@ -257,8 +388,8 @@ The three statuses of a mapping that is not `APPROVED` say what work is left:
   - Label: `Range match` red in the dashboard (`range_match` under `range_match_pass` of
     `DATA/settings.yaml`); a row in `DATA/5_EvaluateHarmonisedData/range_test_warning.tsv` with `ignore` =
     `FALSE`.
-  - Description: after the conversion, the reference ranges of an approved test do not sit on the typical
-    reference ranges of the other approved tests of the same concept or Group. It makes the pair a
+  - Description: after the conversion, the reference ranges of a `MAPPED` test do not sit on the typical
+    reference ranges of the other `MAPPED` tests of the same concept or Group. It makes the pair a
     `WARNING` in `harmonisation_values_status` (unless `ignore` is `TRUE`), counted in the Warnings(total) of
     the dashboard.
   - Source: in `evaluatedHarmonisedKantaAgregatedTable.tsv`, `range_match`, the share of the pair's
@@ -275,7 +406,7 @@ The three statuses of a mapping that is not `APPROVED` say what work is left:
 
 The `harmonisation_values_status` column of `DATA/5_EvaluateHarmonisedData/evaluatedHarmonisedKantaAgregatedTable.tsv`,
 and the Harmonised Values table of the dashboard, put each pair in the first row that applies: AGREE, WARNING,
-DISAGREE, then the rows below. Only `APPROVED` pairs are compared. A compared pair is DISAGREE when its KS is
+DISAGREE, then the rows below. Only `MAPPED` pairs are compared. A compared pair is DISAGREE when its KS is
 over 0.8 (**Values mismatch**), WARNING when its KS is 0.5 to 0.8 or its median is shifted (**Values
 mismatch**) or its range test fails (**Reference ranges mismatch**, not ignored), and AGREE otherwise. (A pair with no values is counted under
 **No value: fewer than 1000 values or 60 subjects** whatever its status.)
@@ -283,25 +414,25 @@ mismatch**) or its range test fails (**Reference ranges mismatch**, not ignored)
 - **Error: values with missing units** ("Error" in red)
   - Label: the "Error: values with missing units" row of the dashboard.
   - Description: the test has values but was reported with no unit, so they cannot be converted.
-  - Source: an `APPROVED` pair with no `UNIT` (and a concept that is not qualitative or a panel). A pair of a
+  - Source: a `MAPPED` pair with no `UNIT` (and a concept that is not qualitative or a panel). A pair of a
     property whose values have no unit (pH, INR, specific gravity) is not an error: `4_BuildHarmonisationTable`
     converts it x1 to the target unit.
   - Solution: add a row to `unitFix.tsv` giving it the unit its values show.
-##### Informative only
+#### Informative only
 
 These rows of the dashboard are not errors. They count the pairs whose values are not compared, and
 nothing needs to be done about them here (an unmapped test is handled by the **Mapping** entries above).
 
 | Row of the dashboard (grey) | Pairs it holds |
 |---|---|
-| Not compared: only one pair per group | approved pairs with fewer than 2 other approved pairs with harmonised deciles and the same `HARMONISED_UNIT` in any LOINC Group of their concept, or in the concept itself when it is in no Group |
-| No value: value ignored, is qualitative or panel | approved pairs whose concept has `harmonised_unit_source` `isQualitative` or `panel` (no unit, so never compared; `no unit` in grey in the KS column) |
+| Not compared: only one pair per group | `MAPPED` pairs with fewer than 2 other `MAPPED` pairs with harmonised deciles and the same `HARMONISED_UNIT` in any LOINC Group of their concept, or in the concept itself when it is in no Group |
+| No value: value ignored, is qualitative or panel | `MAPPED` pairs whose concept has `harmonised_unit_source` `isQualitative` or `panel` (no unit, so never compared; `no unit` in grey in the KS column) |
 | No value: fewer than 1000 values or 60 subjects | pairs with fewer non-missing values (`n` × (1 − `value_missing_p` / 100)) than `n_records_no_value_threshold`, or fewer subjects than `n_subjects_no_value_threshold`, of `DATA/settings.yaml`, whatever their status. A pair above both always has its deciles: `1_BuildKantaAgregatedTable` stops otherwise (report it upstream) |
-| Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR) | pairs whose `mapping_status` is not `APPROVED`: only approved mappings are compared |
+| Not mapped (MISSING, NOT-MAPPED, ERROR, UNDECIDED or IGNORE) | pairs whose `mapping_status` is not `MAPPED`: only `MAPPED` pairs are compared |
 
 - Solution: none; this is only informative.
 
-#### Rerunning after an edit
+### Rerunning after an edit
 
 Rerun the step that reads the edited file and every step after it (`6_TrackChanges` has nothing to run):
 

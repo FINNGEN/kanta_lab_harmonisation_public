@@ -43,9 +43,9 @@ OMOP `concept_id`, copied in from the earlier version of this project (7,756 row
 |---|---|
 | TEST_NAME | Source lab test name |
 | UNIT | The source unit (after the fix in `unitFix.tsv`); empty for a test with no unit |
-| concept_id | The OMOP `Measurement` concept it is mapped to |
-| ignore_mapping_reason | Why the test is not mapped (e.g. `Histology/pathology procedure`); empty when it is mapped |
-| APPROVED | `TRUE` when the mapping is approved, `FALSE` when it is not |
+| concept_id | The OMOP `Measurement` concept it is mapped to; `0` when no concept has been found yet (`NOT-MAPPED`) |
+| ignore_undecided | Empty, or a flag set by hand: `UNDECIDED` (it has errors that could not be fixed yet) or `IGNORE` (left out on purpose); the flag is the `mapping_status` of the pair, whatever its errors |
+| ignore_undecided_reason | Why the pair is `UNDECIDED` or `IGNORE` (e.g. `Histology/pathology procedure`); required when `ignore_undecided` is set, empty otherwise |
 
 ## unitHarmonisation.tsv
 

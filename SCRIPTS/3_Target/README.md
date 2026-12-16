@@ -73,9 +73,9 @@ Every membership of `3` is a row of `targetTable.tsv`. `group_source` is `lab2cl
 (A Group can have rows of both sources: 3,000 Groups, 6,978 concepts in a Group.)
 
 The `LOINC` memberships widen the Groups beyond lab2clean, but lab2clean's one-unit guarantee does not
-cover them: 83 Groups mix units (a WARNING in `targetTable.validation.md`). In `4_BuildHarmonisationTable` an
-approved pair in a Group whose approved pairs have different target units gets
-`ERROR:LoincGroupUnitsMissmatch`. Since the panel Groups are dropped, no approved pair has it.
+cover them: 83 Groups mix units (a WARNING in `targetTable.validation.md`). In `4_BuildHarmonisationTable` a
+mapped pair in a Group whose mapped pairs have different target units gets
+`ERROR:LoincGroupUnitsMissmatch`. Since the panel Groups are dropped, no mapped pair has it.
 
 ### Choices considered
 

@@ -11,7 +11,7 @@ From `DATA/`:
 - `2_Harmonisation/unitFix.tsv` — `TEST_NAME`, `MEASUREMENT_UNIT`, `UNIT`,
   `unit_fix_reasoning`, `INJECTION_NOTES`. The known unit fixes.
 - `2_Harmonisation/mapping.tsv` — `TEST_NAME`, `UNIT`, `concept_id`,
-  `ignore_mapping_reason`, `APPROVED`. The base of the table.
+  `ignore_undecided`, `ignore_undecided_reason`. The base of the table.
 - `2_Harmonisation/unitHarmonisation.tsv` — `context`, `UNIT`,
   `HARMONISED_UNIT`, `CONVERSION`. The conversion per property or concept, source unit and
   harmonised unit (a unit of lab2clean or of `harmonisedUnitOverwrite.tsv`).
@@ -32,13 +32,13 @@ In `DATA/4_BuildHarmonisationTable/`:
 
 | Column | Type | Description | Comes from |
 |---|---|---|---|
-| **mapping_status** | Character | First column. `IGNORE` if there is an `ignore_mapping_reason`; `ERROR:<reason>` if the mapping is `APPROVED` and has an error, the first of `MissingConceptId` (the `concept_id` is not in `targetTable.tsv`), `PropertyUnitMismatch` and `SharedProperty` (a warning of that table not marked `ignore`), `MissingConversion` and `LoincGroupUnitsMissmatch` (a warning of `test_unit_context_unit_missing_warning.tsv` or `test_unit_loinc_group_unit_mismatch_warning.tsv` not marked `ignore`), `SpecimenMismatch` (a warning of `testname_specimen_mismatch_warning.tsv` not marked `ignore`); `APPROVED` if `APPROVED` is `TRUE`; `NOT-APPROVED` if it is `FALSE` | `mapping.tsv` and the warning tables |
+| **mapping_status** | Character | First column, the first that applies: `IGNORE` or `UNDECIDED`, the flag of `ignore_undecided` (whatever errors the pair has); `NOT-MAPPED` if `concept_id` is `0`; `ERROR:<reason>` if the pair has an error, the first of `MissingConceptId` (the `concept_id` is not in `targetTable.tsv`), `PropertyUnitMismatch` and `SharedProperty` (a warning of that table not marked `ignore`), `MissingConversion` and `LoincGroupUnitsMissmatch` (a warning of `test_unit_context_unit_missing_warning.tsv` or `test_unit_loinc_group_unit_mismatch_warning.tsv` not marked `ignore`), `SpecimenMismatch` (a warning of `testname_specimen_mismatch_warning.tsv` not marked `ignore`); `MAPPED` otherwise | `mapping.tsv` and the warning tables |
 | **TEST_NAME** | Character | Source lab test name (join key) | `mapping.tsv` |
 | MEASUREMENT_UNIT | Character | Unit as it arrives after preprocessing. The `UNIT` when the pair is not in `unitFix.tsv` | `unitFix.tsv` |
 | **UNIT** | Character | Unit after the fix (join key). Empty for qualitative tests | `mapping.tsv` |
 | unit_fix_reasoning | Character | Why the unit was fixed | `unitFix.tsv` |
-| concept_id | Integer | Target OMOP measurement `concept_id` (`0` when unmapped) | `mapping.tsv` |
-| ignore_mapping_reason | Character | Why the test is not mapped | `mapping.tsv` |
+| concept_id | Integer | Target OMOP measurement `concept_id` (`0` when not mapped yet) | `mapping.tsv` |
+| ignore_undecided_reason | Character | Why the pair is `UNDECIDED` or `IGNORE` (the flag itself is the `mapping_status`) | `mapping.tsv` |
 | concept_code, concept_name, vocabulary_id, is_panel, has_component, has_property |  | The concept itself; `has_property` (the kind of quantity) is what decides the unit conversion | `targetTable.tsv` |
 | group_concept_id, group_concept_code, group_concept_name | Character | The LOINC Groups the concept belongs to, joined with `;` (same order in the three columns, by group code) | `targetTable.tsv` |
 | target_unit | Character | The target unit of the concept: its row of `harmonisedUnitOverwrite.tsv`, else `harmonised_unit` of `targetTable.tsv`. Empty for a qualitative concept, a panel, or a concept with no unit | `harmonisedUnitOverwrite.tsv`, `targetTable.tsv` |
@@ -49,17 +49,20 @@ In `DATA/4_BuildHarmonisationTable/`:
 
   Of the concept's six LOINC axes only `has_component` and `has_property` are in the table.
 
+The five warning tables only look at the checked pairs: those with a `concept_id` other than `0` and no
+`ignore_undecided` flag.
+
 - `testname_unit_property_missmatch_warning.tsv` — one row per `TEST_NAME` + `UNIT` whose
   `has_property` + `UNIT` has no rule in `unitHarmonisation.tsv` (neither a rule of the property nor a rule of the
   concept itself): the property of the concept does not agree with the unit. Joins to `harmonisationTable.tsv` on `TEST_NAME` + `UNIT`.
 - `testname_property_shared_warning.tsv` — one row per `TEST_NAME` + `has_property` where the
   `TEST_NAME` maps to more than one `concept_id` with that `has_property` (e.g. Leukocytes in Blood and
-  in Urine); the message lists the ids. Ignored rows are not checked.
+  in Urine); the message lists the ids.
 - `test_unit_context_unit_missing_warning.tsv` — one row per `TEST_NAME` + `UNIT` that has a `UNIT` and whose
   concept has a target unit, but `unitHarmonisation.tsv` has no rule (for the `has_property` or the `concept_id`)
   from that `UNIT` to the target unit: its values cannot be converted. Joins on `TEST_NAME` + `UNIT`.
 - `test_unit_loinc_group_unit_mismatch_warning.tsv` — one row per `TEST_NAME` + `UNIT` with a target unit in a
-  LOINC Group whose approved pairs have more than one target unit; the message lists the Groups and their
+  LOINC Group whose checked pairs have more than one target unit; the message lists the Groups and their
   units. Joins on `TEST_NAME` + `UNIT`.
 - `testname_specimen_mismatch_warning.tsv` — one row per `TEST_NAME` + `UNIT` whose `TEST_NAME` prefix (the
   letters before the first `-`) is in `specimenSystems.tsv` and whose concept's `has_system` is not one of the
@@ -143,7 +146,7 @@ per table:
 |---|---|
 | all tables | The columns match their declared types |
 | `unitFix.tsv` | `TEST_NAME` has a value; `TEST_NAME` + `MEASUREMENT_UNIT` are unique; `UNIT` differs from `MEASUREMENT_UNIT`; `TEST_NAME` + `MEASUREMENT_UNIT` must not appear in `mapping.tsv`; WARNING if a `TEST_NAME` + `UNIT` is not in `mapping.tsv`, so the fix is not used; WARNING if a `TEST_NAME` + `MEASUREMENT_UNIT` is not in the Kanta data (`kantaAgregatedTable.tsv`), so the fix fixes nothing |
-| `mapping.tsv` | `TEST_NAME` and `concept_id` have a value; `TEST_NAME` + `UNIT` are unique; `APPROVED` is `TRUE` or `FALSE`; `concept_id` is not 0, unless there is an `ignore_mapping_reason`; `concept_id` is in `targetTable.tsv`, unless there is an `ignore_mapping_reason`; WARNING if a `TEST_NAME` + `UNIT` is not in the Kanta data, neither directly nor through a fix of `unitFix.tsv` (a test that no longer comes in, or an old unit) |
+| `mapping.tsv` | `TEST_NAME` and `concept_id` have a value; `TEST_NAME` + `UNIT` are unique; `ignore_undecided` is empty, `IGNORE` or `UNDECIDED`; `ignore_undecided_reason` has a value if and only if `ignore_undecided` is set; `concept_id` is `0` or in `targetTable.tsv`, unless `ignore_undecided` is set; WARNING if a `TEST_NAME` + `UNIT` is not in the Kanta data, neither directly nor through a fix of `unitFix.tsv` (a test that no longer comes in, or an old unit) |
 | `unitHarmonisation.tsv` | Only checks of the table itself, with no input or target data: `context`, `UNIT` and `CONVERSION` have a value (an empty `HARMONISED_UNIT` is a unit that maps to no unit, e.g. `estimate`); `context` + `UNIT` + `HARMONISED_UNIT` are unique; `CONVERSION` is a number or a formula in `X` |
 | `harmonisedUnitOverwrite.tsv` | `concept_id`, `harmonised_unit` and `note` have a value; `concept_id` is unique; `concept_id` is in `targetTable.tsv`; WARNING if `harmonised_unit` is the one the concept already has in `targetTable.tsv` (the row is not needed); WARNING if `harmonised_unit` has no rule in `unitHarmonisation.tsv` for the `has_property` or the `concept_id` (nothing converts to it) |
 | `specimenSystems.tsv` | `prefix`, `specimen` and `has_system` have a value; `prefix` + `has_system` are unique |

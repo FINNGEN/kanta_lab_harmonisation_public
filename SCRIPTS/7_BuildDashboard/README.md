@@ -39,8 +39,8 @@ In `DATA/7_BuildDashboard/`:
       test+unit combinations (pairs) fixed, i.e. whose
       `MEASUREMENT_UNIT` was changed to a different `UNIT` (of the mapped pairs), the number of
       records and the percentage of records.
-    - *Harmonised test+unit* — by `mapping_status` (APPROVED, NOT-APPROVED, IGNORE, MISSING,
-      ERROR, which counts every `ERROR:<reason>`): the warnings not ignored and, in brackets, the total (from the five warning tables of
+    - *Harmonised test+unit* — by `mapping_status` (MAPPED, ERROR, which counts every
+      `ERROR:<reason>`, NOT-MAPPED, MISSING, UNDECIDED, IGNORE): the warnings not ignored and, in brackets, the total (from the five warning tables of
       `4_BuildHarmonisationTable`), the number of test+unit
       combinations (pairs), the number of records and the percentage of records, and a
       total row.
@@ -52,30 +52,30 @@ In `DATA/7_BuildDashboard/`:
       (`ks_test_warning.tsv` and `range_test_warning.tsv`; a pair can have both), and one row per `harmonisation_values_status` of
       `evaluatedHarmonisedKantaAgregatedTable.tsv` (set by `5_EvaluateHarmonisedData`): the number of codes (pairs) and records, and the percentage of records,
       in this order (each pair in the first that applies, the rows add up to the total; only
-      `APPROVED` pairs are compared):
+      `MAPPED` pairs are compared):
       AGREE with their LOINC Group (KS under 0.5, |`log10_D5`| under 0.3, and the range match passes or is not
       tested); WARNING (KS from 0.5 to 0.8, both included, or the range match fails, or |`log10_D5`| from 0.3); DISAGREE (KS over 0.8); error: values with missing units (no `UNIT` and no `CONVERSION`; "Error" in red);
       not compared: only one pair
-      per group (fewer than 2 other approved pairs in its LOINC Group or concept; grey row); no value: value ignored, is qualitative or panel (the concept's `harmonised_unit_source` is
+      per group (fewer than 2 other `MAPPED` pairs in its LOINC Group or concept; grey row); no value: value ignored, is qualitative or panel (the concept's `harmonised_unit_source` is
       `isQualitative` or `panel`; grey row); no value (fewer than `n_records_no_value_threshold` values or `n_subjects_no_value_threshold` subjects; grey row);
-      not mapped (`NOT-APPROVED`, `IGNORE`, `MISSING` or `ERROR`; grey row). A pair with no values is
-      counted there first, whatever its status. In the KS column of the Mapping Table an approved pair
+      not mapped (`MISSING`, `NOT-MAPPED`, `ERROR`, `UNDECIDED` or `IGNORE`; grey row). A pair with no values is
+      counted there first, whatever its status. In the KS column of the Mapping Table a `MAPPED` pair
       whose concept has no target unit shows `no unit` in grey.
     - *Status per volume* — a horizontal bar per stratum of records (`n` over 5,000, 1,000 to 5,000, 500
       to 1,000, 100 to 500; pairs with 100 records or fewer are not shown), with the number of pairs of
-      each status on one shared scale: dark green `APPROVED` and AGREE, light green `APPROVED` but its
-      values not tested (not compared, qualitative or panel, or too few values), yellow `APPROVED` and
-      WARNING, red an `ERROR:<reason>` mapping, DISAGREE or values with missing units, grey `NOT-APPROVED`
-      or `MISSING`, and dark grey `IGNORE`, at the end of the bar.
+      each status on one shared scale: dark green `MAPPED` and AGREE, light green `MAPPED` but its
+      values not tested (not compared, qualitative or panel, or too few values), yellow `MAPPED` and
+      WARNING, red an `ERROR:<reason>` mapping, DISAGREE or values with missing units, grey `NOT-MAPPED`,
+      `MISSING` or `UNDECIDED`, and dark grey `IGNORE`, at the end of the bar.
   - **Mapping Table**: one row per pair, in this order. Columns in a grey background are grouped:
     - `Status`: `mapping_status` and, below it in the same cell, the harmonised values status of the pair
       (its row of the *Harmonised Values* table, with the same colour; a second filter under the header
       selects it).
     - Grey: `Group Concept ID` (the reference LOINC Group of the pair, or the first Group of its concept;
       empty when the concept is in no Group) with `(<n>/<index>)` below it: the number of OMOP concepts of
-      the Group that have an `APPROVED` pair and the index of the concept of the pair among them (sorted by
+      the Group that have a `MAPPED` pair and the index of the concept of the pair among them (sorted by
       concept id), and `Group Name`.
-    - `OMOP Concept` (id) with `(<n>/<index>)` below it: the number of `APPROVED` pairs mapped to that
+    - `OMOP Concept` (id) with `(<n>/<index>)` below it: the number of `MAPPED` pairs mapped to that
       concept and the index of the pair among them (in the order of the table, largest `N records` first),
       `OMOP Name` (with ` (panel)` added when the concept is a panel), `Harm. Unit` (the target unit of the
       concept, `target_unit` of the harmonisation table: `harmonisedUnitOverwrite.tsv` or `targetTable.tsv`;
@@ -110,7 +110,7 @@ The number of subjects is not in the aggregated data, so it is not in the dashbo
 ## URL parameters
 
 The URL sets the starting view of the dashboard, e.g.
-`dashboard.html?tab=mappingtable&status=approved&testcodeunit=p-krea`:
+`dashboard.html?tab=mappingtable&status=mapped&testcodeunit=p-krea`:
 
 - `tab` — `inputdata`, `targetdata`, `mappingsummary` or `mappingtable` (also `input`, `target`,
   `summary`, `table`). Without it the page opens on Mapping Summary.

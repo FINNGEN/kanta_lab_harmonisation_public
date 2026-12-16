@@ -18,8 +18,9 @@ tables of `4_BuildHarmonisationTable` and of `ks_test_warning.tsv` and `range_te
 
 - `unitFix.tsv` — the `MEASUREMENT_UNIT` may be wrong or missing; this table gives the corrected `UNIT`
   of a `TEST_NAME [MEASUREMENT_UNIT]` pair.
-- `mapping.tsv` — maps each `TEST_NAME [UNIT]` to a `concept_id`, with `APPROVED` and, for a pair that is
-  not mapped on purpose, an `ignore_mapping_reason`.
+- `mapping.tsv` — maps each `TEST_NAME [UNIT]` to a `concept_id` (`0` when not mapped yet), with an
+  `ignore_undecided` flag (`UNDECIDED` or `IGNORE`) and its `ignore_undecided_reason` for a pair left undecided
+  or ignored by hand.
 - `unitHarmonisation.tsv` — how a `UNIT` converts to the `harmonised_unit` (`CONVERSION`, a factor or a
   formula in `X`). A rule holds for a LOINC property (`context` = `has_property`) or for one concept
   (`context` = `concept_id`, which wins).
@@ -41,7 +42,7 @@ Groups and the unit its values are harmonised to. It is built only from the sour
 ## 4_BuildHarmonisationTable
 
 Validates the `2_Harmonisation` tables against the target and joins them into one table, one row per
-`TEST_NAME [MEASUREMENT_UNIT]`, with a `mapping_status` (`APPROVED`, `NOT-APPROVED`, `IGNORE`, `ERROR:<reason>`)
+`TEST_NAME [MEASUREMENT_UNIT]`, with a `mapping_status` (`MAPPED`, `ERROR:<reason>`, `NOT-MAPPED`, `UNDECIDED`, `IGNORE`)
 and the warnings of each pair.
 
 ## 5_EvaluateHarmonisedData
