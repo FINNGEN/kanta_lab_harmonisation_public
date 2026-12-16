@@ -4,11 +4,13 @@ TEST_NAME	MEASUREMENT_UNIT	changes
 -ca15-3	u/ml	2a13d1d
 -ca19-9		2a13d1d
 -ca19-9	u/ml	2a13d1d
+-calpro	mg/l	7be172d
 -cenp-b-ab(ib)		544af15
+-ebvnh	iu/ml	7be172d
 -eos	%	17a327c
--h-ind		2bac813
--i-ind		2bac813
--l-ind		2bac813
+-h-ind		2bac813,7be172d
+-i-ind		2bac813,7be172d
+-l-ind		2bac813,7be172d
 -mono	%	17a327c
 -neut	%	17a327c
 -niskaturvotus	mm	129216a
@@ -32,6 +34,8 @@ ab-hbo2sat	%	cf9102e,d764f59
 ab-kalsium,ionisoitunut,eitilattava	mmol/l	d764f59
 ab-kalsium,ionisoitunut,ph7.4-korjattu		d764f59
 ab-kalsium,ionisoitunut,ph7.4-korjattu	mmol/l	d764f59
+ab-kokonaishemoglobiini,verikaasuanalysaattorista		7be172d
+ab-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	7be172d
 ab-o2-sis	%	5ae0267
 ab-o2-vol		5ae0267
 ab-o2-vol	%	5ae0267
@@ -42,8 +46,8 @@ ab-ph(t)		746ec0e
 ab-to2c	ml/dl	5ae0267
 alaniiniaminotransferaasi	u/l	af2f41f,d764f59
 ap-hco3st	mmol/l	d764f59
-ap-k		d764f59
-ap-k	mmol/l	d764f59
+ap-k		d764f59,7be172d
+ap-k	mmol/l	d764f59,7be172d
 ap-lakt		d764f59
 ap-lakt	mmol/l	d764f59
 ap-laktaat		d764f59
@@ -51,6 +55,7 @@ ap-laktaat	mmol/l	d764f59
 ap-ph		746ec0e,d764f59
 ap-shco3		d764f59
 ap-shco3	mmol/l	d764f59
+as-solut	e6/l	7be172d
 b-anionivaje	mmol/l	d764f59
 b-bas	e9/l	af2f41f
 b-basofiilisetleukosyytit	e9/l	af2f41f
@@ -79,7 +84,10 @@ b-crpp		d764f59
 b-crpp	mg/l	af2f41f,d764f59
 b-crppika		d764f59
 b-crppika	mg/l	d764f59
+b-diffi	%	7be172d
+b-diffi	e9/l	7be172d
 b-digoks		d764f59
+b-erytroblastit,absoluuttiset,automaattidiffi	e9/l	7be172d
 b-fidd		d764f59
 b-fidd	mg/l	af2f41f,d764f59
 b-fidd-o		d764f59
@@ -90,9 +98,15 @@ b-fidd-pt		d764f59
 b-fidd-pt	mg/l	d764f59
 b-fiddp		d764f59
 b-fiddp	mg/l	d764f59
+b-hb	e9/l	7be172d
+b-hb-a1c	mmol/l	7be172d
+b-hba1c	mmol	7be172d
+b-hba1c	mmol/l	7be172d
 b-heparab		d764f59
 b-hepartp		d764f59
 b-hepartp	u/ml	d764f59
+b-hhv6nh	u/ml	7be172d
+b-hkr	fl	7be172d
 b-inr		746ec0e
 b-inr-pik		746ec0e
 b-inr-pt		746ec0e
@@ -105,9 +119,13 @@ b-keto/pi	mmol/l	d764f59
 b-keto/pik		d764f59
 b-keto/pik	mmol/l	d764f59
 b-ketoaineet		d764f59
-b-ketoaineet,pikahoitoyksiköt(beeta-hydroksibutyraatti)		d764f59
+b-ketoaineet,pikahoitoyksiköt(beeta-hydroksibutyraatti)		d764f59,7be172d
 b-keton-sn	mmol/l	d764f59
 b-kloridi	mmol/l	d764f59
+b-la	mm	7be172d
+b-la	mmol	7be172d
+b-leuk	g/l	7be172d
+b-leuk-vt	ng/l	7be172d
 b-na		d764f59
 b-na	mmol/l	d764f59
 b-natrium	mmol/l	d764f59
@@ -124,6 +142,22 @@ b-probnp	ng/l	d764f59
 b-probnp-o		d764f59
 b-probnp-o	ng/l	d764f59
 b-probnpo	ng/l	d764f59
+b-pvk	%	7be172d
+b-pvk	e12/l	7be172d
+b-pvk	e9/l	7be172d
+b-pvk	fl	7be172d
+b-pvk	g/l	7be172d
+b-pvk	pg	7be172d
+b-pvk+t	%	7be172d
+b-pvk+t	%g	7be172d
+b-pvk+t	%l	7be172d
+b-pvk+t	%m	7be172d
+b-pvk+t	e12/l	7be172d
+b-pvk+t	e9/l	7be172d
+b-pvk+t	fl	7be172d
+b-pvk+t	g/l	7be172d
+b-pvk+t	pg	7be172d
+b-pvk+tkd	%	7be172d
 b-pvk+tkd,eo	e9/l	af2f41f,d764f59
 b-pvk+tkd,mono	%	af2f41f,d764f59
 b-qr-crp		d764f59
@@ -145,6 +179,7 @@ b-tnt-vt		d764f59
 b-tnt-vt	ng/l	d764f59
 b-tntp		d764f59
 b-tntp	ng/l	d764f59
+b-trom-s	e9/l	7be172d
 b-tromabo		d764f59
 b-vrabtu1		d764f59
 b-zn		d764f59
@@ -152,6 +187,8 @@ b-zn	umol/l	d764f59
 baso	e9/l	af2f41f
 bm-fuus-mr		d764f59
 c-reaktiivinenproteiini	mg/l	af2f41f
+c-reaktiivinenproteiini,pikatesti,veri(23318b-crp-pt)		7be172d
+c-reaktiivinenproteiini,pikatesti,veri(23318b-crp-pt)	mg/l	7be172d
 c-reaktiivinenproteiini-pika(crp-pika)	mg/l	af2f41f
 ca12-5antigeeni		2a13d1d
 ca12-5antigeeni	u/ml	2a13d1d
@@ -169,6 +206,7 @@ cb-phpika		746ec0e
 cb-tt-inr		746ec0e
 cb-tt-inrpika		746ec0e
 cb-vekaas		d764f59
+cbhbo2satp	%	7be172d
 cd4	%/lymf	e12fd1e
 cenp-b-ab(ib)		544af15
 cenp-b-ib		544af15
@@ -211,46 +249,82 @@ cu-tilav	ml	b8dbfc6
 cu-tilavu	ml	b8dbfc6
 cu-vm		b8dbfc6
 cu-vm	ml	b8dbfc6
-du-a1miglo	mg	b8dbfc6
+du-5hiaa	umol	7be172d
+du-a1miglo	mg	b8dbfc6,7be172d
+du-aldos	nmol	7be172d
+du-ca(laskennallinen)	mmol	7be172d
 du-cl		b8dbfc6
-du-cl	mmol	b8dbfc6
+du-cl	mmol	b8dbfc6,7be172d
+du-cu	umol	7be172d
+du-hva	umol	7be172d
 du-iglck		b8dbfc6
-du-iglck	g	b8dbfc6
-du-iglck	mg	b8dbfc6
+du-iglck	g	b8dbfc6,7be172d
+du-iglck	mg	b8dbfc6,7be172d
 du-iglcl		b8dbfc6
-du-iglcl	g	b8dbfc6
-du-iglcl	mg	b8dbfc6
-du-immunoglobuliini,kevyetketjut,lambda	g	b8dbfc6
+du-iglcl	g	b8dbfc6,7be172d
+du-iglcl	mg	b8dbfc6,7be172d
+du-immunoglobuliini,kevyetketjut,lambda	g	b8dbfc6,7be172d
 du-k		b8dbfc6
+du-k	mmol	7be172d
 du-k	mmol/24h	b8dbfc6
+du-kalium	mmol	7be172d
+du-kalsium	mmol	7be172d
+du-korsn-v	nmol	7be172d
+du-krea		7be172d
+du-krea	mmol	7be172d
+du-krea	mmol/24h	7be172d
+du-metnef	umol	7be172d
+du-mg	mmol	7be172d
+du-moma	umol	7be172d
 du-na	mmol	b8dbfc6
 du-na	mmol/24h	b8dbfc6
+du-normet	nmol	7be172d
+du-normet	umol	7be172d
 du-oksal	mg/24h	b8dbfc6
 du-oksal	umol/24h	b8dbfc6
+du-pi	mmol	7be172d
 du-prot		b8dbfc6
 du-prot	g	b8dbfc6
 du-prot	g/24h	b8dbfc6
 du-prot	mg/24h	b8dbfc6
 du-prot.	mg	b8dbfc6
 du-sitraat	mg/24h	b8dbfc6
-du-sitraat	mmol	b8dbfc6
+du-sitraat	mmol	b8dbfc6,7be172d
 du-sitraat	mmol/24h	b8dbfc6
 du-tilav		b8dbfc6
 du-tilav	ml	b8dbfc6
 du-tilavu		b8dbfc6
 du-tilavu	ml	b8dbfc6
+du-uraat	mmol	7be172d
+du-uraat	umol	7be172d
+du-urea	mmol	7be172d
+e-fragm	%	7be172d
+e-mch	fl	7be172d
+e-mch	g/l	7be172d
 e-mch	pg/cell	c0f4ce7
+e-mchc	e9/l	7be172d
+e-mchc	pg	7be172d
 e-mchp	pg	c0f4ce7
+e-mcv	%	7be172d
+e-mcv	pg	7be172d
 eos	e9/l	af2f41f,d764f59
+eosinofiilistengranulosyyttienkationinenproteiini	ug/l	7be172d
 eosinofiilit,absol.arvot	e9/l	af2f41f,d764f59
 f-campvi		d764f59
-f-hhb	ug/g	d764f59
+f-hhb	ug/g	d764f59,7be172d
 fb-nh4-ion	umol/l	d764f59
+fibriinind-dimeerit,pikatesti,veri(23283b-fidd-pt)		7be172d
+fibriinind-dimeerit,pikatesti,veri(23283b-fidd-pt)	mg/l	7be172d
+fibriinind-dimeerit,pikatesti,veri(3939b-fidd-pt)	mg/l	7be172d
 fp-bil	umol/l	d764f59
 fp-ca-ion.	mmol/l	d764f59
+fp-gluk-2h	mmol/mol	7be172d
+fp-kol	mmol	7be172d
 fp-kol	mmol/l	af2f41f,d764f59
 fp-kol-hdl	mmol/l	af2f41f
 fp-kolesteroli,highdensitylipoproteiinit	mmol/l	d764f59
+fp-kolesteroli,highdensitylipoproteiinit(ko)	mmol/l	7be172d
+fp-kolesteroli,highdensitylipoprotein,plasmasta	mmol/l	7be172d
 fp-ph		746ec0e
 fp-tffesat		8d4ce0c
 fp-tffesat	%	8d4ce0c
@@ -270,6 +344,7 @@ fs-kolesteroli,highdensitylipoproteiinit	mmol/l	d764f59
 fs-lipob	g/l	d764f59
 fs-ph		746ec0e
 fs-tffesat	%	8d4ce0c
+fs-transf	%	7be172d
 fs-trfesat		8d4ce0c
 fs-trfesat	%	8d4ce0c
 fs-trfesat	osuus	8d4ce0c
@@ -278,19 +353,36 @@ gfr-e-epi	ml/min/173m2	ecfc5df
 glom.suod.nopeusckd-epi	ml/min/173m2	ecfc5df
 glomerulussuodosnopeus,estimo	ml/min/173m2	ecfc5df
 glomerulussuodosnopeus,estimoitu	ml/min/173m2	ecfc5df
-glomerulussuodosnopeus,estimoitu(6354pt-gfre)	ml/min/173m2	ecfc5df
-glomerulussuodosnopeus,estimoitu(pt-gfre)	ml/min/173m2	ecfc5df
-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	ecfc5df
-glomerulussuodosnopeus,estimoitu,ckd-epi-kaavalla	ml/min/173m2	ecfc5df
-glomerulussuodosnopeus,estimoitu,ckd-epi-tutkimuksenkaava	ml/min/173m2	ecfc5df
-glomerulussuodosnopeus,estimoitu,kreatiniini-kystatiinic-kaava	ml/min/173m2	ecfc5df
+glomerulussuodosnopeus,estimoitu(6354pt-gfre)	ml/min/173m2	ecfc5df,7be172d
+glomerulussuodosnopeus,estimoitu(pt-gfre)	ml/min/173m2	ecfc5df,7be172d
+glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	ecfc5df,7be172d
+glomerulussuodosnopeus,estimoitu,ckd-epi-kaavalla	ml/min/173m2	ecfc5df,7be172d
+glomerulussuodosnopeus,estimoitu,ckd-epi-tutkimuksenkaava	ml/min/173m2	ecfc5df,7be172d
+glomerulussuodosnopeus,estimoitu,kreatiniini-kystatiinic-kaava		7be172d
+glomerulussuodosnopeus,estimoitu,kreatiniini-kystatiinic-kaava	ml/min/173m2	ecfc5df,7be172d
 happamuusaste,virtsasta		b8dbfc6,746ec0e
+hemoglobiini-a1c,glykoitunut(6128b-hba1c)	mmol/mol	7be172d
 inr-pika		746ec0e
 inr-vieri		746ec0e,af2f41f
 inrpika		746ec0e
 inrvieri		746ec0e
 inrvieritesti		746ec0e
+kalsium,ionisoitunut,ph7.4-korjattu,seerumista	mmol/l	7be172d
+kalsium,ionisoitunutph	ph	7be172d
 kolesteroli,highdensitylipoproteiinit	mmol/l	d764f59
+kolesteroli,highdensitylipoproteiinit,plasmasta	mmol/l	7be172d
+kolesteroli,highdensitylipoproteiinit/lipidit	mmol/l	7be172d
+kolesteroli,highdensitylipoproteiinit/lipiditosatutkimus	mmol/l	7be172d
+kolesteroli,highdensitylipoprotein,plasmasta,paastotilassa(fp-kol-hdl)	mmol/l	7be172d
+kolesteroli,lowdensitylipoproteiinit(ldl)/lipidit		7be172d
+kolesteroli,lowdensitylipoproteiinit(ldl)/lipidit	mmol/l	7be172d
+kolesteroli,lowdensitylipoproteiinit(ldl)/lipiditosatutkimus	mmol/l	7be172d
+kolesteroli,lowdensitylipoproteiinit/lipidit	mmol/l	7be172d
+kolesteroli,lowdensitylipoproteiniit,plasmasta	mmol/l	7be172d
+kolesteroli,plasmasta,paastotilassa(fp-kol)	mmol/l	7be172d
+kreatiniini,virtsasta(huumeseulonnanyhteydessä)	mmol/l	7be172d
+kudostransglutaminaasi,igavasta-aineet,seerumista		7be172d
+kudostransglutaminaasi,igavasta-aineet,seerumista	u/ml	7be172d
 kudostransglutaminaasi,igg-vasta-aineet		544af15
 kudostransglutaminaasi,iggvasta-aineet		544af15
 l-eos	e9/l	af2f41f,d764f59
@@ -298,7 +390,20 @@ l-monos-m	%	af2f41f,d764f59
 l-monosyytit,mikroskopointi	%	af2f41f,d764f59
 l-sauva	%	af2f41f,d764f59
 l-sauvat	%	af2f41f,d764f59
+li-borrabg	u	7be172d
+li-borrabm	u	7be172d
+li-cmvabg	eiu	7be172d
+li-evirabg	eiu	7be172d
+li-hhv6abg	eiu	7be172d
+li-hsv1abg	eiu	7be172d
+li-hsvabg	eiu	7be172d
+li-igg.	mg/l	7be172d
+li-immunoglobuliinig,li-ig-oc:nosatutkimus,huslab	mg/l	7be172d
+li-infaabg	eiu	7be172d
+li-infbabg	eiu	7be172d
+li-mypnabg	eiu	7be172d
 li-neut+eo	%	17a327c
+li-vzvabg	eiu	7be172d
 lieriöt	e6/l	d764f59
 lieriöt,virtsa	e6/l	d764f59
 lieriöt,virtsasta	e6/l	d764f59
@@ -314,10 +419,12 @@ osmolaliteetti,virtsa		b8dbfc6
 osmolaliteetti,virtsa	mosm/kgh2o	b8dbfc6
 p-alaniiniaminotransferaasi	u/l	af2f41f,d764f59
 p-alat	u/l	af2f41f,d764f59
+p-antifxa	umol/l	7be172d
 p-aptaika		d764f59
 p-aptaika	s	d764f59
 p-apttspr		d764f59
 p-apttspr	s	d764f59
+p-asat	umol/l	7be172d
 p-bil	umol/l	af2f41f,d764f59
 p-bil-kj	umol/l	af2f41f,d764f59
 p-c-reaktiivinenproteiini	mg/l	af2f41f
@@ -350,10 +457,13 @@ p-einr	inr	d764f59
 p-fidd	mg/l	af2f41f,d764f59
 p-fidd-o	mg/l	d764f59
 p-fsh	u/l	af2f41f
+p-fviiiab	bu/ml	7be172d
 p-gfr-kre	ml/min/173m2	ecfc5df
 p-gfreepi	ml/min/173m2	ecfc5df
+p-gluk	mmol	7be172d
 p-gluk,tk		af2f41f,d764f59
 p-glutamyylitransferaasi	u/l	af2f41f,d764f59
+p-gt	mg/ml	7be172d
 p-gt	u/l	af2f41f,d764f59
 p-hcg	u/l	af2f41f
 p-hstni	ng/l	af2f41f
@@ -371,24 +481,36 @@ p-inr-poc	inr	d764f59
 p-inr-vt		746ec0e,d764f59
 p-inr-vt	inr	d764f59
 p-inrviitasaari	inr	d764f59
+p-jcvnh	u/ml	7be172d
+p-k	mmol/mol	7be172d
 p-kalsium-ioni,aktuaali	mmol/l	d764f59
 p-kardabg		544af15
-p-kardabg	gpl	544af15
+p-kardabg	gpl	544af15,7be172d
 p-kardabg	u/ml	544af15
+p-kardabm	mpl	7be172d
 p-kardiolipiini,iggvasta-aineet		544af15
 p-kardiolipiini,iggvasta-aineet	u/ml	544af15
 p-kol	mmol/l	af2f41f,d764f59
 p-kol-hdl	mmol/l	af2f41f
 p-krea	ml/min/173m2	ecfc5df
+p-krea	umol	7be172d
 p-krea+gfr,pt-gfre	ml/min/173m2	ecfc5df
 p-krea+gfr,pt-gfre-md	ml/min/173m2	ecfc5df
 p-krea+gfrviitasaar,pt-gfre	ml/min/173m2	ecfc5df
 p-lipob	g/l	d764f59
+p-natriureettinenpeptidi,b-tyypinn-termin.prop	ng/l	7be172d
+p-natriureettinenpeptidi,b-tyypinn-terminaalinenpropepti(ko)		7be172d
+p-natriureettinenpeptidi,b-tyypinn-terminaalinenpropepti(ko)	ng/l	7be172d
+p-natriureettinenpeptidi,b-tyypinn-terminaalinenpropeptidi		7be172d
+p-natriureettinenpeptidi,b-tyypinn-terminaalinenpropeptidi	ng/l	7be172d
+p-nfl	ng/l	7be172d
 p-ntprobnp	ng/l	d764f59
+p-omagluk	mmol/l	7be172d
 p-pbnp-lb	ng/l	af2f41f
 p-pct	ng/ml	af2f41f
 p-pct	ug/l	af2f41f
 p-ph		746ec0e
+p-prl	nmol/l	7be172d
 p-probnp	ng/l	af2f41f
 p-prostataspesifinenantigeeni,suhde	%	af2f41f,d764f59
 p-tffesat		8d4ce0c
@@ -404,6 +526,7 @@ p-tromboplastiiniaika,inr-tulos	inr	af2f41f,d764f59
 p-tromboplastiiniaika,inr-tulostus		746ec0e,d764f59
 p-tromboplastiiniaika,inr-tulostus	inr	d764f59
 p-tromboplastiiniaika,nycotest,pt,inr-tuloste	inr	d764f59
+p-tshmääritykseenvaikuttavienhäiriötekijöidenselvitys	mu/l	7be172d
 p-tt-inr		746ec0e,d764f59
 p-tt-inr	form	d764f59
 p-tt-inr	inr	af2f41f,d764f59
@@ -414,19 +537,26 @@ p-tt-inrqc	inr	d764f59
 p-ttinrsp		746ec0e,d764f59
 p-ttinrsp	inr	d764f59
 p-ttinrspr	inr	d764f59
+p-uraatti	umol/l	7be172d
+p-vwf-aktt	%	7be172d
 paastoplasmanph		746ec0e
 paastoseeruminph		746ec0e
+paino	kg	7be172d
+pd-solut	e6/l	7be172d
 pf-c3		d764f59
 pf-c3	g/l	d764f59
 pf-komplementtic3		d764f59
 pf-komplementtic3	g/l	d764f59
 pf-ph		746ec0e
+pf-solut	e6/l	7be172d
 ph		746ec0e
 ph,seerumista,osatutk		746ec0e
 pika-crp	mg/l	af2f41f
 pikau-stix,u-ph		746ec0e
 plasmanc-reaktiivinenproteiiniosoitus	mg/l	af2f41f
 prealb	g/l	af2f41f,d764f59
+prostataspesifinenantigeeni,vapaa(4900p-psa-v)	ug/l	7be172d
+prostataspesifinenantigeeni,vapaanosuus(vainlaboratorionkäytössä)	%	7be172d
 pt-gfr-arv	ml/min/173m2	ecfc5df
 pt-gfre	ml/min/173m2	ecfc5df
 pt-gfre-3	ml/min/173m2	ecfc5df
@@ -439,33 +569,53 @@ pt-gfreepi	ml/min/173m2	ecfc5df
 pt-gfreepio1	ml/min/173m2	ecfc5df
 pt-gfrekce	ml/min/173m2	ecfc5df
 pt-gfrekys	ml/min/173m2	ecfc5df
-pt-glomerulussuodatusnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	ecfc5df
+pt-glomerulussuodatusnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	ecfc5df,7be172d
 pt-glomerulussuodosnopeus,estimoitu	ml/min/173m2	ecfc5df
-pt-glomerulussuodosnopeus,estimoitu,ckd-ep	ml/min/173m2	ecfc5df
-pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaav	ml/min/173m2	ecfc5df
-pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	ecfc5df
-pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava(p-kreaosatutkimus)	ml/min/173m2	ecfc5df
-pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava(pt-gfre-3osatutkimus)	ml/min/173m2	ecfc5df
-pt-glomerulussuodosnopeus,estimoitu,kystatiinic-kaava	ml/min/173m2	ecfc5df
-pt-glomerulussuodosnopeus,estimoituckd-epikaavallakystatiinic:stä	ml/min/173m2	ecfc5df
-pt-glomerulussuodosnopeus,pt-gfreepiestimoitu,ckd-epi-kaava	ml/min/173m2	ecfc5df
-pt-glomerulussuodusnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	ecfc5df
-pt-glomerulustensuodatusnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	ecfc5df
-pt-glomerulustensuodatusnopeus,estimoitu,mdrd-kaava	ml/min/173m2	ecfc5df
-pt-glumerulussuodosnopeus,estimoitu,cjd-epikaava	ml/min/173m2	ecfc5df
+pt-glomerulussuodosnopeus,estimoitu,ckd-ep	ml/min/173m2	ecfc5df,7be172d
+pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaav	ml/min/173m2	ecfc5df,7be172d
+pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava		7be172d
+pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	ecfc5df,7be172d
+pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava(p-kreaosatutkimus)		7be172d
+pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava(p-kreaosatutkimus)	ml/min/173m2	ecfc5df,7be172d
+pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava(pt-gfre-3osatutkimus)		7be172d
+pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava(pt-gfre-3osatutkimus)	ml/min/173m2	ecfc5df,7be172d
+pt-glomerulussuodosnopeus,estimoitu,kystatiinic-kaava		7be172d
+pt-glomerulussuodosnopeus,estimoitu,kystatiinic-kaava	ml/min/173m2	ecfc5df,7be172d
+pt-glomerulussuodosnopeus,estimoituckd-epikaavallakystatiinic:stä		7be172d
+pt-glomerulussuodosnopeus,estimoituckd-epikaavallakystatiinic:stä	ml/min/173m2	ecfc5df,7be172d
+pt-glomerulussuodosnopeus,pt-gfreepiestimoitu,ckd-epi-kaava	ml/min/173m2	ecfc5df,7be172d
+pt-glomerulussuodusnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	ecfc5df,7be172d
+pt-glomerulustensuodatusnopeus,estimoitu,ckd-epi-kaava		7be172d
+pt-glomerulustensuodatusnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	ecfc5df,7be172d
+pt-glomerulustensuodatusnopeus,estimoitu,mdrd-kaava		7be172d
+pt-glomerulustensuodatusnopeus,estimoitu,mdrd-kaava	ml/min/173m2	ecfc5df,7be172d
+pt-gluk-r1	mmol/l	7be172d
+pt-glumerulussuodosnopeus,estimoitu,cjd-epikaava	ml/min/173m2	ecfc5df,7be172d
 pt-krea-cl	ml/min/173m2	ecfc5df
+pt-krea-cl	ml/s	7be172d
 pt-krea-cl	ml/s/173m2	ecfc5df
-ribonukleoproteiini,nukleaarinen,vasta-aineet(s-rnpab)		544af15
-ribonukleoproteiini,nukleaarinen,vasta-aineet(s-rnpab)	u/ml	544af15
+pt-paino		7be172d
+pt-paino	kg	7be172d
+pt-pituus	cm	7be172d
+retikulosyytit	e9/l	7be172d
+ribonukleoproteiini,nukleaarinen,vasta-aineet(s-rnpab)		544af15,7be172d
+ribonukleoproteiini,nukleaarinen,vasta-aineet(s-rnpab)	u/ml	544af15,7be172d
 rnpab		544af15
 s-afos	iu/l	80f14a9
+s-afosma	u/l	7be172d
 s-alaniiniaminotransferaasi	u/l	af2f41f,d764f59
 s-alat	iu/l	80f14a9
 s-alat	u/l	af2f41f,d764f59
 s-alfa-1	g/l	af2f41f
 s-alfa-1-fraktio	g/l	d764f59
 s-alfa2	g/l	af2f41f,d764f59
+s-ana-ty	u/ml	7be172d
+s-aqp4ab	titre	7be172d
 s-asat	iu/l	80f14a9
+s-aspeag	index	7be172d
+s-b12-vitamiini,transkobalamiiniii:eensitoutunut,seerumista		7be172d
+s-b12-vitamiini,transkobalamiiniii:eensitoutunut,seerumista	pmol/l	7be172d
+s-b2gpabg	sgu	7be172d
 s-bil	umol/l	af2f41f,d764f59
 s-bil-kj	umol/l	af2f41f,d764f59
 s-borabgjt		544af15
@@ -490,24 +640,46 @@ s-ca19-9		2a13d1d
 s-ca19-9	u/ml	2a13d1d
 s-ca19-9v	u/ml	2a13d1d
 s-ca199ver	u/ml	2a13d1d
+s-cdt	u/l	7be172d
+s-ch100cl	%	7be172d
+s-chpnaba	eiu	7be172d
+s-chpnabg	bu/ml	7be172d
+s-chpnabg	eiu	7be172d
+s-chpnabm	index	7be172d
+s-ck-mm	%	7be172d
 s-clteab		544af15
 s-clteab	iu/ml	544af15
+s-clteab	spu/ml	7be172d
+s-cmvabg	eiu	7be172d
+s-cmvavi	index	7be172d
+s-codiab	spu/ml	7be172d
 s-crp	mg/l	af2f41f
 s-crp-o	mg/l	af2f41f,d764f59
+s-crp-o	u/ml	7be172d
 s-crpsens		d764f59
 s-crpsens	mg/l	d764f59
+s-d-1,25	pmol/l	7be172d
+s-d-1.25	pmol/l	7be172d
 s-d-25	nmol/l	d764f59
 s-dnanab	iu/ml	d764f59
 s-dnanab.	kiu/l	d764f59
 s-ebnaab	u/ml	544af15
 s-ebvabg		544af15
-s-ebvabg	eiu	544af15
+s-ebvabg	eiu	544af15,7be172d
 s-ebvabg	u/ml	544af15
 s-ebvabm		544af15
 s-ebvabm	u/ml	544af15
+s-ebvavi	%	7be172d
 s-ebvnabg		544af15
 s-ebvnabg	u/ml	544af15
+s-ena,seu	ratio	7be172d
+s-enaab	ratio	7be172d
 s-enaabse		544af15
+s-eosinofiilistengranulos.kationinenproteiini	ug/l	7be172d
+s-eosinofiilistengranulosyyttienkationinenproteiini	ug/l	7be172d
+s-epo	pmol/l	7be172d
+s-gliadiinipeptidit,deamidoidut,iga-vasta-aineet	u/ml	7be172d
+s-golimab	au/ml	7be172d
 s-gt	iu/l	80f14a9
 s-gt	u/l	af2f41f,d764f59
 s-hbsab	miu/ml	af2f41f
@@ -516,28 +688,58 @@ s-hcg	u/l	af2f41f
 s-hepyaba		544af15
 s-hepyaba	u/ml	544af15
 s-hepyabg		544af15
+s-hepyabg	eiu	7be172d
+s-hepyabg	index	7be172d
 s-hepyabg	u/ml	544af15
 s-hs-crp	mg/l	af2f41f,d764f59
 s-hscrp	mg/l	af2f41f,d764f59
-s-igd		544af15
+s-hsvabg	eiu	7be172d
+s-hsvabm	index	7be172d
+s-igd		544af15,7be172d
+s-igg-oc	g/l	7be172d
+s-immunoglob,kevyetketjut,vapaat,kappaosatutk	mg/l	7be172d
+s-immunoglobuliini,kevyetketjut,vapaat,kappa-	ratio	7be172d
+s-immunoglobuliini,kevyetketjut,vapaat,lambdaosatutk	mg/l	7be172d
 s-infaabg		544af15
+s-infaabg	eiu	7be172d
 s-infaabg	u/ml	544af15
+s-kardabg	gpl	7be172d
+s-kardabm	mpl	7be172d
 s-keto-o		d764f59
 s-klotsa	nmol/l	d764f59
 s-klotsa	umol/l	af2f41f
 s-kol-hdl	mmol/l	d764f59
+s-kolesteroli,highdensitylipoproteiinit(paketti)	mmol/l	7be172d
+s-kolesteroli,lowdensitylipoproteiinit(paketti)	mmol/l	7be172d
+s-kolesteroli,osatutkimushighdensitylipoproteiinit	mmol/l	7be172d
+s-kudostransglutaminaasi,igavasta-aineet(paketti)	u/ml	7be172d
 s-kudostransglutaminaasi,iggva(keliakia)		544af15
 s-kudostransglutaminaasi,iggvasta-aineet		544af15
 s-lamotrig	umol/l	d764f59
 s-ld		80f14a9
 s-ld	u/l	80f14a9
+s-legiabg	u/ml	7be172d
 s-lh	iu/l	af2f41f,d764f59
 s-lipob	g/l	af2f41f
+s-mypnabg	eiu	7be172d
+s-mypnabm	index	7be172d
+s-natriureettinenpeptidi,b-tyypinn-terminaalinenpropeptidi	ng/l	7be172d
+s-norklot		7be172d
 s-nt	mm	129216a,d764f59
+s-osacdt	mg/l	7be172d
+s-osacdtr	g/l	7be172d
+s-parvabg	eiu	7be172d
+s-parvabg	index	7be172d
 s-pct	ug/l	af2f41f
 s-ph		746ec0e
 s-ph(akt)		746ec0e
+s-prl	nmol/l	7be172d
+s-prostataspesifinenantigeeni,vapaa/kokonais-suhde		7be172d
+s-prostataspesifinenantigeeni,vapaa/kokonais-suhde	%	7be172d
+s-prot-fr	g/l	7be172d
 s-psolab	u/ml	544af15
+s-puumabg	eiu	7be172d
+s-pölyer	u/ml	7be172d
 s-ribonukleoproteiini,nukleaarinen,vasta-aineet		544af15
 s-ribonukleoproteiini,vasta-aineet		544af15
 s-ribonukleoproteiinit,nukleaarinen,vasta-ainee		544af15
@@ -545,6 +747,7 @@ s-rnp-ab		544af15
 s-rnp-ab	u/ml	544af15
 s-rnpab		544af15
 s-rnpab	u/ml	544af15
+s-scl70bl	s	7be172d
 s-sentab		544af15
 s-sentab	u/ml	544af15
 s-sentbab		544af15
@@ -552,17 +755,30 @@ s-sentbab	u/ml	544af15
 s-sentromeeri(cenp-b),vasta-aineet		544af15
 s-sentromeeri-b,vasta-aineet		544af15
 s-sldl	mmol/l	af2f41f
+s-smabbl	s	7be172d
+s-ssbabbl	s	7be172d
+s-tbeabg	eiu	7be172d
+s-testo	nmol	7be172d
+s-tfr	mg	7be172d
+s-toxoavi	index	7be172d
+s-ttgaba,s-kudostransglutaminaasi,igavasta-aineet		7be172d
 s-ttgabg		544af15
 s-ttgabg	eliau/ml	544af15
 s-ttgabg	u/ml	544af15
+s-viseabm,borreliaburgdorferinvisejaospcproteiinit,vasta-ainetigm	au/ml	7be172d
+s-vzvabg	eiu	7be172d
+s-vzvabg	index	7be172d
 sentromeeri(cnpb),vasta-aineet		544af15
 snabb-inr		746ec0e
+sy-diffi	%	7be172d
 sy-leukmuu	%	17a327c
+sy-solut	e6/l	7be172d
+testosteroni,vapaa,laskettu,herkkämenetelmä	pmol/l	7be172d
 tffesat		8d4ce0c
 tffesat	%	8d4ce0c
 transf-sat		8d4ce0c
 transf-sat	%	8d4ce0c
-transferiininrautakyllästeisyys,seerumista,paastotilassa		8d4ce0c
+transferiininrautakyllästeisyys,seerumista,paastotilassa		8d4ce0c,7be172d
 transferriininrautakyllästeisyys		8d4ce0c
 transferriininrautakyllästeisyys	%	8d4ce0c
 transferriininrautakyllästeisyys(4606-trfesat)	%	8d4ce0c
@@ -571,21 +787,27 @@ transferriininrautakyllästeisyys(fp-)	%	8d4ce0c
 transferriininrautakyllästeisyys(fp-trfesat)	%	8d4ce0c
 transferriininrautakyllästeisyys(trfesat)	%	8d4ce0c
 trfesat	%	8d4ce0c
+triglyseridit,plasmasta,paastotilassa(fp-trigly)	mmol/l	7be172d
 tromboplastiiniaika,inr-tulos		746ec0e
 tromboplastiiniaika,inr-tulos	inr	af2f41f
 tromboplastiiniaika,inr-tulostus		746ec0e
 tromboplastiiniaika,inr-tulostus	inr	af2f41f
+tromboplastiiniaika,inr-tulostus,laaduntarkkailu	inr	7be172d
 tromboplastiiniaika,inr-tulostus,plasma		746ec0e
 tromboplastiiniaika,inr-tulostus,plasma	inr	af2f41f
 tromboplastiiniaika,inr-tulostus,plasmasta		746ec0e
 tromboplastiiniaika,inr-tulostus,plasmasta	inr	d764f59
 u-albumiini(kval)		e12fd1e
+u-albumiini/kreatiniini-suhdemikroalbuminuria	mg/mmol	7be172d
 u-bakteerit	e6/l	d764f59
 u-cakre		b8dbfc6
 u-cl		b8dbfc6
 u-cl	mmol/l	b8dbfc6
+u-ctgcnho	umol/l	7be172d
+u-diffi	e6/l	7be172d
 u-epitel		d764f59
 u-epitel	u/field	e12fd1e
+u-eryt	u	7be172d
 u-eryt-o		e12fd1e
 u-erytrosyytit(kval)		e12fd1e
 u-glukoosi(kval)		e12fd1e
@@ -596,6 +818,8 @@ u-iglck		b8dbfc6
 u-iglck	g/l	b8dbfc6
 u-iglcl		b8dbfc6
 u-iglcl	g/l	b8dbfc6
+u-intp	ratio	7be172d
+u-jcvnh	u/ml	7be172d
 u-k		b8dbfc6
 u-k	mmol/l	b8dbfc6
 u-kemseul,eryt		e12fd1e
@@ -605,6 +829,8 @@ u-kemseul,u-ph		746ec0e
 u-kemseula,u-ph		746ec0e
 u-krea	mmol/l	af2f41f
 u-kreatiniini	mmol/l	af2f41f
+u-kreatiniini,virtsasta(huumeseulonnanyhteydessä)	mmol/l	7be172d
+u-leuk	u	7be172d
 u-leuk-o		e12fd1e
 u-leukosyytit(kval)		e12fd1e
 u-lier	e6/l	af2f41f
@@ -619,7 +845,7 @@ u-ominp-h		31fc687,746ec0e
 u-osmest		b8dbfc6
 u-osmest	mosm/kgh2o	b8dbfc6
 u-osmoest		b8dbfc6
-u-osmoest	e6/l	b8dbfc6
+u-osmoest	e6/l	b8dbfc6,7be172d
 u-osmoest	mosm/kgh2o	b8dbfc6
 u-osmoest	mosm/l	b8dbfc6,d764f59
 u-osmoie		b8dbfc6
@@ -631,7 +857,7 @@ u-osmolaliteetti	mosm/kgh2o	b8dbfc6
 u-osmolaliteetti,estimoitu		b8dbfc6
 u-osmolaliteetti,estimoitu	mosm/kgh2o	b8dbfc6
 u-osmolaliteetti,virtsa	mosm/kgh2o	b8dbfc6
-u-osmolaliteettilaskennallinenosatutkuf1000	mosm/kgh2o	b8dbfc6
+u-osmolaliteettilaskennallinenosatutkuf1000	mosm/kgh2o	b8dbfc6,7be172d
 u-osmole		b8dbfc6
 u-osmole	mosm/kgh2o	b8dbfc6
 u-ph		b8dbfc6,746ec0e
@@ -652,12 +878,14 @@ u-prot	mg/l	b8dbfc6
 u-prot-o		e12fd1e
 u-prot-o	form	e12fd1e
 u-proteiini(kval)		e12fd1e
+u-rakkoai	h	7be172d
 u-sakka,leuk	u/field	d764f59
 u-suhteellinentiheys		746ec0e
 u-suhteellinentiheys	kg/l	31fc687
 u-suhti		746ec0e
 u-suhti	g/ml	31fc687
 u-suhti	kg/l	31fc687
+u-suhti	ratio	7be172d
 u-suhti-o		31fc687,746ec0e
 u-suhti.		31fc687,746ec0e
 u-suhtih		746ec0e
@@ -680,6 +908,8 @@ vb-he-tase,p-na	mmol/l	d764f59
 vb-he-tase,vb-ph		746ec0e
 vb-he-tase-pika,p-k	mmol/l	d764f59
 vb-he-tase-pika,p-na	mmol/l	d764f59
+vb-kokonaishemoglobiini,verikaasuanalysaattorista		7be172d
+vb-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	7be172d
 vb-methemoglobiini	%	af2f41f
 vb-o2-sis		5ae0267
 vb-o2-sis	%	5ae0267
