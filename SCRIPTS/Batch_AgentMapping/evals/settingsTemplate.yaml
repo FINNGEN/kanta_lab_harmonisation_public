@@ -1,0 +1,15 @@
+# Settings of an eval run of Batch_AgentMapping (written by runEval.sh from settingsTemplate.yaml).
+codes:
+  file: ../../../sets/{set}/codesToMap.tsv # The eval set, relative to this run folder
+  n_codes: ~ # All the pairs of the set
+llm:
+  provider: {provider}
+  model: {model}
+  workers: 4
+  timeout_seconds: 900
+1_GroupCodes:
+  group_size: 30
+3_FindConceptId:
+  hecate_candidate_limit: 10
+  hecate_score_threshold: 0.5
+  hecate_workers: 4

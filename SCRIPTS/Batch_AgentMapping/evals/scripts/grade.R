@@ -1,0 +1,198 @@
+#
+# --- Description -------------------------------------------------------------
+#
+# Grades one eval run: the concept_id the run gave each pair against the expected one of the eval set.
+#
+# Match class of a pair (the concepts compared on targetTable.tsv):
+# - exact            the same concept_id
+# - same_group       another concept sharing a group_concept_id (differs only in method, scale, ...)
+# - other_component  another has_component (another analyte)
+# - other_property   the same component, another has_property (e.g. mass vs substance concentration)
+# - other_specimen   the same component and property, another has_system
+# - other_detail     the same component, property and system, another group (method, time aspect, ...)
+# - out_of_target    a concept outside the target (reported as a target gap)
+# - not_found        no concept
+#
+# Where a miss comes from: `expected_in_candidates` says whether the expected concept was among the Hecate candidates
+# of the pair's group (score >= threshold). FALSE: step 2 or Hecate lost it; TRUE: the step 3 choice missed it.
+#
+# Usage: Rscript grade.R <runDir> <targetTable.tsv>
+# Writes <runDir>/grading.tsv (one row per pair), grading.json (the metrics) and review.md (the misses to look at).
+
+#
+# --- Configuration -------------------------------------------------------------
+#
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) != 2) stop("Usage: Rscript grade.R <runDir> <targetTable.tsv>")
+runDir <- args[1]
+targetTableFile <- args[2]
+
+ParallelLogger::clearLoggers()
+settings <- yaml::read_yaml(file.path(runDir, "settings.yaml"))
+setFile <- file.path(runDir, settings$codes$file)
+scoreThreshold <- settings[["3_FindConceptId"]]$hecate_score_threshold
+ParallelLogger::logInfo("Grading ", runDir, " against ", setFile)
+
+#
+# --- Input -------------------------------------------------------------
+#
+readChr <- function(f) readr::read_tsv(f, na = "", col_types = readr::cols(.default = readr::col_character()))
+expected <- readChr(setFile)
+result <- readChr(file.path(runDir, "3_FindConceptId", "codesWithConceptIds.tsv"))
+guesses <- readChr(file.path(runDir, "2_GuessLoincName", "codesWithLoincNames.tsv"))
+hecate <- readChr(file.path(runDir, "3_FindConceptId", "hecateCandidates.tsv"))
+targetTable <- readChr(targetTableFile)
+# A concept can be in more than one group of the target: its groups are kept apart, one row per concept here.
+target <- targetTable |> dplyr::distinct(concept_id, has_component, has_property, has_system) |>
+  dplyr::distinct(concept_id, .keep_all = TRUE)
+targetGroups <- targetTable |> dplyr::filter(!is.na(group_concept_id)) |> dplyr::distinct(concept_id, group_concept_id)
+logText <- function(step) {
+  f <- file.path(runDir, step, "log.txt")
+  if (file.exists(f)) readLines(f, warn = FALSE) else character(0)
+}
+timingFile <- file.path(runDir, "timing.json")
+timing <- if (file.exists(timingFile)) jsonlite::fromJSON(timingFile, simplifyVector = FALSE) else NULL
+
+#
+# --- Action -------------------------------------------------------------
+#
+# 1. The candidates of each group: what Hecate found for any guess of the group.
+groupCandidates <- guesses |>
+  dplyr::distinct(group_id, value = loinc_name_guess) |>
+  dplyr::inner_join(
+    hecate |> dplyr::filter(!is.na(concept_id), as.numeric(score) >= scoreThreshold) |> dplyr::distinct(value, concept_id),
+    by = "value", relationship = "many-to-many"
+  ) |>
+  dplyr::distinct(group_id, concept_id)
+
+# 2. Each pair: expected vs given, and the match class.
+sharedGroup <- dplyr::inner_join(
+  targetGroups |> dplyr::rename(expected_concept_id = concept_id),
+  targetGroups,
+  by = "group_concept_id", relationship = "many-to-many"
+) |>
+  dplyr::distinct(expected_concept_id, concept_id) |>
+  dplyr::mutate(shares_group = TRUE)
+graded <- expected |>
+  dplyr::left_join(
+    result |> dplyr::select(
+      TEST_NAME, MEASUREMENT_UNIT, group_id, evidence_level, loinc_name_guess, concept_id, concept_name, in_target,
+      confidence, reason, n_candidates
+    ),
+    by = c("TEST_NAME", "MEASUREMENT_UNIT"), na_matches = "na"
+  ) |>
+  dplyr::left_join(dplyr::rename_with(target, ~ paste0("e_", .x)), by = c("expected_concept_id" = "e_concept_id")) |>
+  dplyr::left_join(dplyr::rename_with(target, ~ paste0("g_", .x)), by = c("concept_id" = "g_concept_id")) |>
+  dplyr::left_join(sharedGroup, by = c("expected_concept_id", "concept_id")) |>
+  dplyr::left_join(
+    groupCandidates |> dplyr::mutate(expected_in_candidates = TRUE),
+    by = c("group_id", "expected_concept_id" = "concept_id")
+  ) |>
+  dplyr::mutate(
+    n = as.numeric(n),
+    expected_in_candidates = dplyr::coalesce(expected_in_candidates, FALSE),
+    match = dplyr::case_when(
+      is.na(concept_id) ~ "not_found",
+      concept_id == expected_concept_id ~ "exact",
+      in_target != "TRUE" ~ "out_of_target",
+      dplyr::coalesce(shares_group, FALSE) ~ "same_group",
+      dplyr::coalesce(e_has_component != g_has_component, TRUE) ~ "other_component",
+      dplyr::coalesce(e_has_property != g_has_property, TRUE) ~ "other_property",
+      dplyr::coalesce(e_has_system != g_has_system, TRUE) ~ "other_specimen",
+      TRUE ~ "other_detail"
+    )
+  ) |>
+  dplyr::select(
+    TEST_NAME, MEASUREMENT_UNIT, UNIT, n, harmonisation_values_status, evidence_level, group_id, match, confidence,
+    expected_concept_id, expected_concept_name, concept_id, concept_name, expected_in_candidates, n_candidates,
+    loinc_name_guess, reason
+  )
+nMissing <- sum(is.na(graded$group_id))
+if (nMissing > 0) ParallelLogger::logWarn(nMissing, " pairs of the set are not in the run's result")
+
+# 3. The metrics.
+matchLevels <- c(
+  "exact", "same_group", "other_detail", "other_specimen", "other_property", "other_component", "out_of_target", "not_found"
+)
+shareTable <- function(d) {
+  lapply(stats::setNames(matchLevels, matchLevels), function(m) {
+    list(
+      n = sum(d$match == m), rate = round(mean(d$match == m), 4),
+      rate_by_n = round(sum(d$n[d$match == m], na.rm = TRUE) / sum(d$n, na.rm = TRUE), 4)
+    )
+  })
+}
+byColumn <- function(column) {
+  groups <- sort(unique(graded[[column]]), na.last = TRUE)
+  stats::setNames(lapply(groups, function(g) {
+    d <- graded[if (is.na(g)) is.na(graded[[column]]) else graded[[column]] %in% g, ]
+    list(n = nrow(d), exact = round(mean(d$match == "exact"), 4), exact_by_n = round(sum(d$n[d$match == "exact"]) / sum(d$n), 4))
+  }), ifelse(is.na(groups), "(none)", groups))
+}
+logCost <- function(step) {
+  hits <- regmatches(logText(step), regexpr("cost USD [0-9.]+", logText(step)))
+  sum(as.numeric(sub("cost USD ", "", hits)))
+}
+misses <- graded |> dplyr::filter(match != "exact")
+metrics <- list(
+  run = basename(runDir),
+  set = basename(dirname(setFile)),
+  provider = settings$llm$provider,
+  model = settings$llm$model,
+  n_pairs = nrow(graded),
+  exact_rate = round(mean(graded$match == "exact"), 4),
+  exact_rate_by_n = round(sum(graded$n[graded$match == "exact"]) / sum(graded$n), 4),
+  match = shareTable(graded),
+  expected_in_candidates_rate = round(mean(graded$expected_in_candidates), 4),
+  misses = list(
+    n = nrow(misses),
+    retrieval = sum(!misses$expected_in_candidates),
+    choice = sum(misses$expected_in_candidates)
+  ),
+  by_confidence = byColumn("confidence"),
+  by_evidence_level = byColumn("evidence_level"),
+  by_harmonisation_values_status = byColumn("harmonisation_values_status"),
+  cost_usd = list(
+    `2_GuessLoincName` = logCost("2_GuessLoincName"),
+    `3_FindConceptId` = logCost("3_FindConceptId")
+  ),
+  timing = timing
+)
+
+# 4. The misses to review: the high-confidence ones by volume first; MAPPED is not always right, so some of these may
+#    be errors of mapping.tsv.
+reviewRows <- misses |>
+  dplyr::filter(match != "not_found") |>
+  dplyr::mutate(conf_order = match(confidence, c("high", "medium", "low"))) |>
+  dplyr::arrange(conf_order, dplyr::desc(n)) |>
+  utils::head(50)
+cell <- function(x) gsub("|", "\\|", ifelse(is.na(x), "", x), fixed = TRUE)
+review <- c(
+  paste0("# Review of ", basename(dirname(runDir)), "/", basename(runDir)),
+  "",
+  paste0(
+    "The 50 misses (match not exact, a concept given) with the highest confidence, then the largest n. The expected ",
+    "concept is the current mapping, which is MAPPED but not necessarily right."
+  ),
+  "",
+  "| Pair | n | Confidence | Match | Expected | Given | Expected in candidates | Reason |",
+  "|---|---|---|---|---|---|---|---|",
+  sprintf(
+    "| `%s[%s]` | %s | %s | %s | %s %s | %s %s | %s | %s |",
+    cell(reviewRows$TEST_NAME), cell(reviewRows$MEASUREMENT_UNIT), format(reviewRows$n, big.mark = ","),
+    cell(reviewRows$confidence), reviewRows$match, reviewRows$expected_concept_id, cell(reviewRows$expected_concept_name),
+    reviewRows$concept_id, cell(reviewRows$concept_name), reviewRows$expected_in_candidates, cell(reviewRows$reason)
+  )
+)
+
+#
+# --- Output -------------------------------------------------------------
+#
+readr::write_tsv(graded, file.path(runDir, "grading.tsv"), na = "")
+jsonlite::write_json(metrics, file.path(runDir, "grading.json"), auto_unbox = TRUE, pretty = TRUE, null = "null")
+writeLines(review, file.path(runDir, "review.md"))
+ParallelLogger::logInfo(
+  "Exact ", sprintf("%.1f%%", 100 * metrics$exact_rate), " (", sprintf("%.1f%%", 100 * metrics$exact_rate_by_n),
+  " by n); misses ", metrics$misses$n, ": retrieval ", metrics$misses$retrieval, ", choice ", metrics$misses$choice
+)
+ParallelLogger::logInfo("Wrote grading.tsv, grading.json and review.md to ", runDir)

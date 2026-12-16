@@ -1,0 +1,12 @@
+{
+  "block": "Batch_AgentMapping",
+  "sets": [
+    {
+      "id": "mapped-1",
+      "base_commit": "7be172d",
+      "source": "DATA/5_EvaluateHarmonisedData/evaluatedHarmonisedKantaAgregatedTable.tsv",
+      "selection": "mapping_status == MAPPED",
+      "description": "Every MAPPED pair of the step 5 table (so every pair is in the Kanta summary), with its current concept_id as the expected answer."
+    }
+  ]
+}

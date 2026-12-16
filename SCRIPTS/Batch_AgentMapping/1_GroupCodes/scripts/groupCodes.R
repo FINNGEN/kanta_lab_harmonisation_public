@@ -1,0 +1,220 @@
+#
+# Takes the pairs to map (codesToMap.tsv), gathers what is known about each one, and groups them by the string
+# distance of their TEST_NAME, so the next steps send a group of similar codes to the LLM at once.
+#
+# - The pairs: the first `codes$n_codes` rows of the codes file (all when empty). Each is a TEST_NAME[MEASUREMENT_UNIT]
+#   of kantaAgregatedTable.tsv; its UNIT is the fixed unit of unitFix.tsv, else MEASUREMENT_UNIT.
+# - The evidence of each pair, from the Kanta summary: n, n_subjects, unit_share (the share of the records of
+#   its TEST_NAME in this MEASUREMENT_UNIT), evidence_level (name+unit+values, name+unit, name+values or name),
+#   value_missing_p, value_deciles, reference_ranges, test_outcome; and from 0_SourceLabelingData: the LongName
+#   of the national lab code list, and the meaning of the prefix and of the suffix of the TEST_NAME. Nothing about
+#   the current mappings is added.
+# - The groups: the distinct TEST_NAMEs are clustered (Levenshtein distance, Ward linkage) and the dendrogram is
+#   walked from the root, cutting each branch where it has at most `group_size` names. group_path is the path of
+#   child choices (1/2) from the root to the group; group_id numbers the groups in group_path order.
+#
+
+#
+# --- Libraries -------------------------------------------------------------
+#
+library(dplyr)
+
+#
+# --- Configuration -------------------------------------------------------------
+#
+args <- commandArgs(trailingOnly = TRUE)
+settingsFile <- args[1]
+kantaFile <- args[2]
+unitFixFile <- args[3]
+sourceLabelingDir <- args[4]
+outDir <- args[5]
+
+settings <- yaml::read_yaml(settingsFile)
+codesFile <- file.path(dirname(settingsFile), settings$codes$file)
+nCodes <- if (is.null(settings$codes$n_codes)) NA_integer_ else as.integer(settings$codes$n_codes)
+groupSize <- as.integer(settings$`1_GroupCodes`$group_size)
+linkageMethod <- "ward.D2" # average linkage gives one giant cluster and singletons (chaining)
+
+ParallelLogger::clearLoggers()
+ParallelLogger::logInfo("Configuration:")
+ParallelLogger::logInfo("  settingsFile = ", settingsFile)
+ParallelLogger::logInfo("  codesFile = ", codesFile)
+ParallelLogger::logInfo("  nCodes = ", if (is.na(nCodes)) "(all)" else nCodes)
+ParallelLogger::logInfo("  groupSize = ", groupSize)
+ParallelLogger::logInfo("  kantaFile = ", kantaFile)
+ParallelLogger::logInfo("  unitFixFile = ", unitFixFile)
+ParallelLogger::logInfo("  sourceLabelingDir = ", sourceLabelingDir)
+ParallelLogger::logInfo("  outDir = ", outDir)
+
+#
+# --- Input -------------------------------------------------------------
+#
+codes <- readr::read_tsv(codesFile, na = "", col_types = readr::cols(.default = readr::col_character()))
+ParallelLogger::logInfo("Read ", nrow(codes), " pairs from ", codesFile)
+kanta <- readr::read_tsv(kantaFile, na = "", col_types = readr::cols(
+  .default = readr::col_character(), n = readr::col_double(), n_subjects = readr::col_double(),
+  value_missing_p = readr::col_double(), decile = readr::col_double(), decile_value = readr::col_double()
+))
+ParallelLogger::logInfo("Read ", nrow(kanta), " rows from ", kantaFile)
+unitFix <- readr::read_tsv(unitFixFile, na = "", col_types = readr::cols(.default = readr::col_character()))
+ParallelLogger::logInfo("Read ", nrow(unitFix), " rows from ", unitFixFile)
+# Files from outside the project: the parser's own missing values.
+labCodes <- readr::read_tsv(file.path(sourceLabelingDir, "lab_codes_kodistopalvely.tsv"), col_types = readr::cols(.default = readr::col_character()))
+prefixes <- readr::read_tsv(file.path(sourceLabelingDir, "code_prefixes.tsv"), show_col_types = FALSE)
+suffixes <- readr::read_tsv(file.path(sourceLabelingDir, "code_suffixes.tsv"), show_col_types = FALSE)
+ParallelLogger::logInfo(
+  "Read ", nrow(labCodes), " lab codes, ", nrow(prefixes), " prefixes and ", nrow(suffixes), " suffixes from ",
+  sourceLabelingDir
+)
+
+#
+# --- Action -------------------------------------------------------------
+#
+stopifnot(all(c("TEST_NAME", "MEASUREMENT_UNIT") %in% names(codes)))
+codes <- codes |>
+  dplyr::select(TEST_NAME, MEASUREMENT_UNIT) |>
+  dplyr::distinct()
+if (!is.na(nCodes) && nCodes < nrow(codes)) codes <- utils::head(codes, nCodes)
+
+# 1. One row per pair of the Kanta summary, the deciles collapsed into one list.
+formatNumber <- function(x) ifelse(is.na(x), "", format(signif(x, 4), scientific = FALSE, trim = TRUE, drop0trailing = TRUE))
+pairs <- kanta |>
+  dplyr::arrange(TEST_NAME, MEASUREMENT_UNIT, decile) |>
+  dplyr::summarise(
+    n = dplyr::first(n), n_subjects = dplyr::first(n_subjects), value_missing_p = dplyr::first(value_missing_p),
+    value_deciles = if (all(is.na(decile_value))) NA_character_ else paste0("[", paste(formatNumber(decile_value[!is.na(decile_value)]), collapse = ", "), "]"),
+    reference_ranges = {
+      bins <- c(AF = dplyr::first(reference_range_AF), AM = dplyr::first(reference_range_AM),
+                MF = dplyr::first(reference_range_MF), MM = dplyr::first(reference_range_MM))
+      bins <- bins[!is.na(bins)]
+      if (length(bins) == 0) NA_character_ else paste0(names(bins), bins, collapse = " ")
+    },
+    test_outcome = dplyr::first(test_outcome),
+    .by = c(TEST_NAME, MEASUREMENT_UNIT)
+  ) |>
+  dplyr::mutate(unit_share = sprintf("%.0f%%", 100 * n / sum(n)), .by = TEST_NAME)
+
+# 2. The pairs to map, with their evidence. A pair that is not in the Kanta summary is dropped.
+selected <- codes |>
+  dplyr::inner_join(pairs, by = c("TEST_NAME", "MEASUREMENT_UNIT"), na_matches = "na")
+nNotInKanta <- nrow(codes) - nrow(selected)
+if (nNotInKanta > 0) ParallelLogger::logWarn(nNotInKanta, " pair(s) of the codes file are not in the Kanta summary; dropped")
+selected <- selected |>
+  dplyr::left_join(
+    unitFix |> dplyr::select(TEST_NAME, MEASUREMENT_UNIT, FIXED_UNIT = UNIT),
+    by = c("TEST_NAME", "MEASUREMENT_UNIT"), na_matches = "na"
+  ) |>
+  dplyr::mutate(
+    UNIT = dplyr::if_else(is.na(FIXED_UNIT), MEASUREMENT_UNIT, FIXED_UNIT),
+    evidence_level = dplyr::case_when(
+      !is.na(UNIT) & !is.na(value_deciles) ~ "name+unit+values",
+      !is.na(UNIT) ~ "name+unit",
+      !is.na(value_deciles) ~ "name+values",
+      TRUE ~ "name"
+    )
+  ) |>
+  dplyr::select(-FIXED_UNIT)
+ParallelLogger::logInfo(
+  nrow(selected), " pairs to map (", sum(dplyr::coalesce(selected$UNIT != selected$MEASUREMENT_UNIT, !is.na(selected$UNIT))),
+  " with a unit fixed by unitFix.tsv); evidence levels: ",
+  paste(names(table(selected$evidence_level)), table(selected$evidence_level), sep = " ", collapse = ", ")
+)
+
+# 3. What the national code list says: the LongName (TEST_NAME = the Abbreviation in lower case, no spaces; the
+#    distinct LongNames of an abbreviation joined with "; "), the prefix (1 or 2 letters before a "-", the longer
+#    wins) and the suffix (the longest id of code_suffixes.tsv that ends the TEST_NAME).
+longNames <- labCodes |>
+  dplyr::mutate(abbreviation = tolower(gsub(" ", "", Abbreviation, fixed = TRUE))) |>
+  dplyr::filter(!is.na(abbreviation), abbreviation != "") |>
+  dplyr::summarise(LongName = paste(unique(LongName), collapse = "; "), .by = abbreviation)
+prefixMeanings <- prefixes |>
+  dplyr::summarise(prefix_meaning = paste(unique(prefix_meaning), collapse = "; "), .by = id)
+suffixMeanings <- suffixes |>
+  dplyr::summarise(suffix_meaning = paste(unique(suffix_meaning), collapse = "; "), .by = id)
+prefix2 <- ifelse(substr(selected$TEST_NAME, 3, 3) == "-", substr(selected$TEST_NAME, 1, 2), NA_character_)
+prefix1 <- ifelse(substr(selected$TEST_NAME, 2, 2) == "-", substr(selected$TEST_NAME, 1, 1), NA_character_)
+suffixMeaning <- rep(NA_character_, nrow(selected))
+nch <- nchar(selected$TEST_NAME)
+for (len in sort(unique(nchar(suffixMeanings$id)), decreasing = TRUE)) {
+  atLength <- suffixMeanings[nchar(suffixMeanings$id) == len, ]
+  ending <- ifelse(nch >= len, substr(selected$TEST_NAME, nch - len + 1, nch), NA_character_)
+  suffixMeaning <- dplyr::coalesce(suffixMeaning, atLength$suffix_meaning[match(ending, atLength$id)])
+}
+selected <- selected |>
+  dplyr::mutate(
+    LongName = longNames$LongName[match(TEST_NAME, longNames$abbreviation)],
+    prefix_meaning = dplyr::coalesce(
+      prefixMeanings$prefix_meaning[match(prefix2, prefixMeanings$id)],
+      prefixMeanings$prefix_meaning[match(prefix1, prefixMeanings$id)]
+    ),
+    suffix_meaning = suffixMeaning
+  )
+ParallelLogger::logInfo(
+  sum(!is.na(selected$LongName)), " pairs with a LongName, ", sum(!is.na(selected$prefix_meaning)), " with a prefix, ",
+  sum(!is.na(selected$suffix_meaning)), " with a suffix"
+)
+
+# 4. The groups.
+names <- sort(unique(selected$TEST_NAME))
+nNames <- length(names)
+if (nNames <= groupSize) {
+  nameGroups <- tibble::tibble(TEST_NAME = names, group_path = "1")
+} else {
+  distances <- utils::adist(names)
+  hc <- stats::hclust(stats::as.dist(distances), method = linkageMethod)
+  # hc$merge[p, ]: the two children of merge p; -j is the name j, q > 0 the merge q (always q < p).
+  subtreeSize <- integer(nNames - 1)
+  childSize <- function(node) if (node < 0) 1L else subtreeSize[node]
+  for (p in seq_len(nNames - 1)) subtreeSize[p] <- childSize(hc$merge[p, 1]) + childSize(hc$merge[p, 2])
+  leavesUnder <- function(node) {
+    stack <- node
+    leaves <- integer(0)
+    while (length(stack) > 0) {
+      top <- stack[length(stack)]
+      stack <- stack[-length(stack)]
+      if (top < 0) leaves <- c(leaves, -top) else stack <- c(stack, hc$merge[top, 1], hc$merge[top, 2])
+    }
+    leaves
+  }
+  stack <- list(list(node = nNames - 1, path = ""))
+  groups <- list()
+  while (length(stack) > 0) {
+    top <- stack[[length(stack)]]
+    stack[[length(stack)]] <- NULL
+    size <- if (top$node < 0) 1L else subtreeSize[top$node]
+    if (top$node < 0 || size <= groupSize) {
+      groups[[length(groups) + 1]] <- tibble::tibble(
+        TEST_NAME = names[leavesUnder(top$node)], group_path = if (nzchar(top$path)) top$path else "1"
+      )
+    } else {
+      prefix <- if (nzchar(top$path)) paste0(top$path, ".") else ""
+      stack[[length(stack) + 1]] <- list(node = hc$merge[top$node, 1], path = paste0(prefix, "1"))
+      stack[[length(stack) + 1]] <- list(node = hc$merge[top$node, 2], path = paste0(prefix, "2"))
+    }
+  }
+  nameGroups <- dplyr::bind_rows(groups)
+}
+nameGroups <- nameGroups |>
+  dplyr::mutate(group_id = match(group_path, sort(unique(group_path))))
+groupSizes <- table(nameGroups$group_id)
+ParallelLogger::logInfo(
+  "Grouped ", nNames, " TEST_NAMEs into ", length(groupSizes), " groups of at most ", groupSize,
+  " (sizes: min ", min(groupSizes), ", median ", stats::median(groupSizes), ", max ", max(groupSizes), ")"
+)
+
+result <- selected |>
+  dplyr::inner_join(nameGroups, by = "TEST_NAME") |>
+  dplyr::arrange(group_id, TEST_NAME, UNIT) |>
+  dplyr::mutate(row_id = dplyr::row_number()) |>
+  dplyr::select(
+    row_id, group_id, TEST_NAME, MEASUREMENT_UNIT, UNIT, n, n_subjects, unit_share, evidence_level,
+    value_missing_p, value_deciles, reference_ranges, test_outcome, LongName, prefix_meaning, suffix_meaning,
+    group_path
+  )
+
+#
+# --- Output -------------------------------------------------------------
+#
+outFile <- file.path(outDir, "codesGrouped.tsv")
+readr::write_tsv(result, outFile, na = "")
+ParallelLogger::logInfo("Wrote ", nrow(result), " rows (", nNames, " TEST_NAMEs, ", length(groupSizes), " groups) to ", outFile)
