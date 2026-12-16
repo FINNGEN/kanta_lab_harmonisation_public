@@ -6,12 +6,13 @@
 #   of kantaAgregatedTable.tsv; its UNIT is the fixed unit of unitFix.tsv, else MEASUREMENT_UNIT.
 # - The evidence of each pair, from the Kanta summary: n, n_subjects, unit_share (the share of the records of
 #   its TEST_NAME in this MEASUREMENT_UNIT), evidence_level (name+unit+values, name+unit, name+values or name),
-#   value_missing_p, value_deciles, reference_ranges, test_outcome; and from 0_SourceLabelingData: the LongName
+#   value_missing_p, value_deciles, reference_ranges, test_outcome; and from sourceLabelingData: the LongName
 #   of the national lab code list, and the meaning of the prefix and of the suffix of the TEST_NAME. Nothing about
 #   the current mappings is added.
 # - The groups: the distinct TEST_NAMEs are clustered (Levenshtein distance, Ward linkage) and the dendrogram is
 #   walked from the root, cutting each branch where it has at most `group_size` names. group_path is the path of
 #   child choices (1/2) from the root to the group; group_id numbers the groups in group_path order.
+# - `n_groups` (optional): keep only that many groups, evenly spaced over the group_ids, to test on part of the pairs.
 #
 
 #
@@ -33,6 +34,7 @@ settings <- yaml::read_yaml(settingsFile)
 codesFile <- file.path(dirname(settingsFile), settings$codes$file)
 nCodes <- if (is.null(settings$codes$n_codes)) NA_integer_ else as.integer(settings$codes$n_codes)
 groupSize <- as.integer(settings$`1_GroupCodes`$group_size)
+nGroups <- if (is.null(settings$`1_GroupCodes`$n_groups)) NA_integer_ else as.integer(settings$`1_GroupCodes`$n_groups)
 linkageMethod <- "ward.D2" # average linkage gives one giant cluster and singletons (chaining)
 
 ParallelLogger::clearLoggers()
@@ -41,6 +43,7 @@ ParallelLogger::logInfo("  settingsFile = ", settingsFile)
 ParallelLogger::logInfo("  codesFile = ", codesFile)
 ParallelLogger::logInfo("  nCodes = ", if (is.na(nCodes)) "(all)" else nCodes)
 ParallelLogger::logInfo("  groupSize = ", groupSize)
+ParallelLogger::logInfo("  nGroups = ", if (is.na(nGroups)) "(all)" else nGroups)
 ParallelLogger::logInfo("  kantaFile = ", kantaFile)
 ParallelLogger::logInfo("  unitFixFile = ", unitFixFile)
 ParallelLogger::logInfo("  sourceLabelingDir = ", sourceLabelingDir)
@@ -212,9 +215,21 @@ result <- selected |>
     group_path
   )
 
+# A test on part of the pairs: `n_groups` groups, evenly spaced over the group_ids so they cover the whole
+# dendrogram. The groups, group_id and row_id are those of the full run, so the answers of a group are the same
+# (and cached) whether it is sent alone or with all the others.
+if (!is.na(nGroups) && nGroups < length(groupSizes)) {
+  keep <- unique(round(seq(1, length(groupSizes), length.out = nGroups)))
+  result <- result |> dplyr::filter(group_id %in% keep)
+  ParallelLogger::logInfo("Kept ", length(keep), " of ", length(groupSizes), " groups (n_groups): ", nrow(result), " rows")
+}
+
 #
 # --- Output -------------------------------------------------------------
 #
 outFile <- file.path(outDir, "codesGrouped.tsv")
 readr::write_tsv(result, outFile, na = "")
-ParallelLogger::logInfo("Wrote ", nrow(result), " rows (", nNames, " TEST_NAMEs, ", length(groupSizes), " groups) to ", outFile)
+ParallelLogger::logInfo(
+  "Wrote ", nrow(result), " rows (", dplyr::n_distinct(result$TEST_NAME), " TEST_NAMEs, ", dplyr::n_distinct(result$group_id),
+  " groups) to ", outFile
+)

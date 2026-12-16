@@ -1,0 +1,106 @@
+{
+  "iteration": "iteration-1",
+  "runs": {
+    "gemini-2.5-pro": {
+      "set": "mapped-1",
+      "provider": "google_vertex",
+      "model": "gemini-2.5-pro",
+      "n_pairs": 1423,
+      "exact_rate": 0.6332,
+      "exact_rate_by_n": 0.8352,
+      "exact_or_same_group_rate": 0.669,
+      "not_found_rate": 0.1286,
+      "expected_in_candidates_rate": 0.8981,
+      "misses": {
+        "n": 522,
+        "retrieval": 145,
+        "choice": 377
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 996,
+          "exact": 0.756
+        },
+        "low": {
+          "n": 15,
+          "exact": 0.5333
+        },
+        "medium": {
+          "n": 229,
+          "exact": 0.6114
+        },
+        "(none)": {
+          "n": 183,
+          "exact": 0
+        }
+      },
+      "cost_usd": 10.8733,
+      "seconds": 905
+    },
+    "sonnet": {
+      "set": "mapped-1",
+      "provider": "claude_code",
+      "model": "sonnet",
+      "n_pairs": 5647,
+      "exact_rate": 0.6396,
+      "exact_rate_by_n": 0.7437,
+      "exact_or_same_group_rate": 0.6736,
+      "not_found_rate": 0.153,
+      "expected_in_candidates_rate": 0.9136,
+      "misses": {
+        "n": 2035,
+        "retrieval": 488,
+        "choice": 1547
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 1618,
+          "exact": 0.8974
+        },
+        "low": {
+          "n": 846,
+          "exact": 0.5284
+        },
+        "medium": {
+          "n": 2317,
+          "exact": 0.7393
+        },
+        "(none)": {
+          "n": 866,
+          "exact": 0
+        }
+      },
+      "cost_usd": 24.1937,
+      "seconds": 2494
+    }
+  },
+  "common_pairs": {
+    "n_pairs": 1423,
+    "runs": {
+      "gemini-2.5-pro": {
+        "exact_rate": 0.6332,
+        "exact_rate_by_n": 0.8352,
+        "exact_or_same_group_rate": 0.669,
+        "not_found_rate": 0.1286,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.756,
+          "low": 0.5333,
+          "medium": 0.6114
+        }
+      },
+      "sonnet": {
+        "exact_rate": 0.6634,
+        "exact_rate_by_n": 0.9017,
+        "exact_or_same_group_rate": 0.6999,
+        "not_found_rate": 0.1251,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.8995,
+          "low": 0.5516,
+          "medium": 0.7337
+        }
+      }
+    }
+  }
+}

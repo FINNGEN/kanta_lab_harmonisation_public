@@ -120,8 +120,11 @@ makeClaudeClient <- function(config) {
     run <- processx::run("claude", args, stdin = promptFile,
                          error_on_status = FALSE, timeout = timeoutSec)
     if (run$status != 0) {
-      stop("claude exited with status ", run$status, ": ",
-           substr(paste(run$stderr, run$stdout), 1, 2000))
+      # The CLI's reason (e.g. a usage limit) is the `result` of its JSON on stdout; the rest of that JSON is
+      # usage counters, so it is shown only when there is no `result`.
+      reason <- tryCatch(jsonlite::fromJSON(run$stdout)$result, error = function(e) NULL)
+      if (is.null(reason) || !nzchar(reason)) reason <- paste(run$stderr, run$stdout)
+      stop("claude exited with status ", run$status, ": ", substr(trimws(reason), 1, 2000))
     }
 
     parsed <- tryCatch(

@@ -7,21 +7,25 @@ set -euo pipefail
 # One eval run: writes runs/<iteration>/<run>/settings.yaml from settingsTemplate.yaml, runs the three steps of
 # Batch_AgentMapping on it (--block-dir), records the time of each step in timing.json, and grades the run.
 #
-# Usage: runEval.sh <PATH_TO_DATA_FOLDER> <SET_ID> <ITERATION> <RUN_NAME> --provider <PROVIDER> --model <MODEL> [--env <ENV_NAME>]
+# Usage: runEval.sh <PATH_TO_DATA_FOLDER> <SET_ID> <ITERATION> <RUN_NAME> --provider <PROVIDER> --model <MODEL>
+#          [--workers <N>] [--n-groups <N>] [--env <ENV_NAME>]
+#   --workers: LLM calls in parallel (default 4); --n-groups: send only N groups, evenly spaced (default all)
 #   e.g. runEval.sh DATA mapped-1 iteration-1 sonnet --provider claude_code --model sonnet --env build
 if [[ $# -lt 4 ]]; then
-  echo "Usage: $0 <PATH_TO_DATA_FOLDER> <SET_ID> <ITERATION> <RUN_NAME> --provider <PROVIDER> --model <MODEL> [--env <ENV_NAME>]" >&2
+  echo "Usage: $0 <PATH_TO_DATA_FOLDER> <SET_ID> <ITERATION> <RUN_NAME> --provider <PROVIDER> --model <MODEL> [--workers <N>] [--n-groups <N>] [--env <ENV_NAME>]" >&2
   exit 1
 fi
 DATA_DIR="$1"; SET_ID="$2"; ITERATION="$3"; RUN_NAME="$4"
 shift 4
 
-PROVIDER=""; MODEL=""; ENV_NAME=""
+PROVIDER=""; MODEL=""; ENV_NAME=""; WORKERS=4; N_GROUPS="~"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --provider) PROVIDER="$2"; shift 2 ;;
     --model) MODEL="$2"; shift 2 ;;
     --env) ENV_NAME="$2"; shift 2 ;;
+    --workers) WORKERS="$2"; shift 2 ;;
+    --n-groups) N_GROUPS="$2"; shift 2 ;;
     *) echo "Unknown argument: $1" >&2; exit 1 ;;
   esac
 done
@@ -50,7 +54,7 @@ done
 # --- Action -------------------------------------------------------------
 #
 mkdir -p "$RUN_DIR"
-sed -e "s#{set}#$SET_ID#" -e "s#{provider}#$PROVIDER#" -e "s#{model}#$MODEL#" \
+sed -e "s#{set}#$SET_ID#" -e "s#{provider}#$PROVIDER#" -e "s#{model}#$MODEL#" -e "s#{workers}#$WORKERS#" -e "s#{n_groups}#$N_GROUPS#" \
   "$EVALS_DIR/settingsTemplate.yaml" > "$RUN_DIR/settings.yaml"
 
 ENV_ARGS=()

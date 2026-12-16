@@ -59,7 +59,7 @@ fi
 SETTINGS_FILE="$BLOCK_DIR/settings.yaml"
 KANTA_FILE="$DATA_DIR/1_Input/1_BuildKantaAgregatedTable/kantaAgregatedTable.tsv"
 UNIT_FIX_FILE="$DATA_DIR/2_Harmonisation/unitFix.tsv"
-SOURCE_LABELING_DIR="$DATA_DIR/Batch_AgentMapping/0_SourceLabelingData"
+SOURCE_LABELING_DIR="$STEP_DIR/sourceLabelingData"
 
 for f in "$SETTINGS_FILE" "$KANTA_FILE" "$UNIT_FIX_FILE" "$SOURCE_LABELING_DIR/lab_codes_kodistopalvely.tsv" \
   "$SOURCE_LABELING_DIR/code_prefixes.tsv" "$SOURCE_LABELING_DIR/code_suffixes.tsv"; do

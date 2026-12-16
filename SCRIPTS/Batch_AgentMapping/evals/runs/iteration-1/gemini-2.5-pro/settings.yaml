@@ -1,0 +1,16 @@
+# Settings of an eval run of Batch_AgentMapping (written by runEval.sh from settingsTemplate.yaml).
+codes:
+  file: ../../../sets/mapped-1/codesToMap.tsv # The eval set, relative to this run folder
+  n_codes: ~ # All the pairs of the set
+llm:
+  provider: google_vertex
+  model: gemini-2.5-pro
+  workers: 10
+  timeout_seconds: 900
+1_GroupCodes:
+  group_size: 30
+  n_groups: 50 # ~ for all the groups
+3_FindConceptId:
+  hecate_candidate_limit: 10
+  hecate_score_threshold: 0.5
+  hecate_workers: 4

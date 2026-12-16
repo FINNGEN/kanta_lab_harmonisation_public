@@ -5,10 +5,11 @@ codes:
 llm:
   provider: {provider}
   model: {model}
-  workers: 4
+  workers: {workers}
   timeout_seconds: 900
 1_GroupCodes:
   group_size: 30
+  n_groups: {n_groups} # ~ for all the groups
 3_FindConceptId:
   hecate_candidate_limit: 10
   hecate_score_threshold: 0.5

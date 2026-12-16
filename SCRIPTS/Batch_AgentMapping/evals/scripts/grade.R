@@ -56,6 +56,13 @@ timing <- if (file.exists(timingFile)) jsonlite::fromJSON(timingFile, simplifyVe
 #
 # --- Action -------------------------------------------------------------
 #
+# 0. A run on part of the groups (n_groups) is graded on the pairs it sent.
+nSet <- nrow(expected)
+expected <- expected |> dplyr::semi_join(result, by = c("TEST_NAME", "MEASUREMENT_UNIT"), na_matches = "na")
+if (nrow(expected) < nSet) {
+  ParallelLogger::logInfo("Grading the ", nrow(expected), " of ", nSet, " pairs of the set the run sent (n_groups)")
+}
+
 # 1. The candidates of each group: what Hecate found for any guess of the group.
 groupCandidates <- guesses |>
   dplyr::distinct(group_id, value = loinc_name_guess) |>
@@ -140,6 +147,8 @@ metrics <- list(
   provider = settings$llm$provider,
   model = settings$llm$model,
   n_pairs = nrow(graded),
+  n_pairs_in_set = nSet,
+  n_groups = dplyr::n_distinct(graded$group_id),
   exact_rate = round(mean(graded$match == "exact"), 4),
   exact_rate_by_n = round(sum(graded$n[graded$match == "exact"]) / sum(graded$n), 4),
   match = shareTable(graded),
