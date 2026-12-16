@@ -1,0 +1,411 @@
+{
+  "rows": [
+    {
+      "row_id": 1377,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No specimen in code '-eos'; values are fractions (0.006-0.067) with unit ratio; specimen cannot be stated.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1378,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No specimen prefix in '-rf'; specimen not settled by name.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1379,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No specimen, no unit, no values; quantity and specimen unsettled.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1380,
+      "omop_concept_id": "3019298",
+      "omop_concept_name": "Eosinophils/Leukocytes in Peritoneal fluid",
+      "reasoning": "eosinophils bcs 'eos' ; fraction of leukocytes bcs unit % ; in peritoneal fluid bcs 'as' = ascitic fluid",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1381,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Name only; count vs percentage cannot be fixed.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1382,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "eosinophils bcs 'eos' ; ratio to leukocytes bcs unit % ; in blood bcs prefix b ; no method stated so plain concept",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1383,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "eosinophils bcs 'eos' ; number concentration bcs e6/l ; in blood bcs prefix b ; no method stated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1384,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "eosinophils bcs 'eos' ; number concentration bcs e9/l ; in blood bcs prefix b ; no method stated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1385,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "eosinophils bcs 'eos' ; count property inferred from reference range 0.01-0.44 (absolute count) ; in blood bcs prefix b",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1386,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Cell morphology review of blood; no candidate matches generic cell morphology.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1387,
+      "omop_concept_id": "3011048",
+      "omop_concept_name": "Pyruvate [Moles/volume] in Blood",
+      "reasoning": "pyruvate bcs 'pyruv' ; moles/volume bcs umol/l ; in blood bcs prefix b",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1388,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Name only; mass vs moles not fixed.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1389,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Name only; property (mass/moles per time) cannot be fixed.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1390,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Name only; property for stool porphyrins cannot be fixed.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1391,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "cholesterol bcs 'kol' ; moles/volume bcs mmol/l ; in plasma bcs fP prefix (fasting not specimen)",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1392,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "cholesterol bcs 'kol' ; moles/volume inferred from reference range upper limit 5 ; in plasma bcs fP",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1393,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "rheumatoid factor bcs 'rf' ; units/volume bcs iu/ml ; plasma bcs fP",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1394,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Name only; quantity not fixed.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1395,
+      "omop_concept_id": "3043745",
+      "omop_concept_name": "Rheumatoid factor [Presence] in Serum",
+      "reasoning": "rheumatoid factor bcs 'rf' ; presence bcs suffix -o qualitative ; specimen: only serum presence concept available, code says plasma",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1396,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "cholesterol bcs 'kol' ; mmol/l ; serum bcs fS",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1397,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "cholesterol ; moles/volume inferred from reference range ~5 ; serum bcs fS",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1398,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "rf ; iu/ml units/volume ; serum bcs fS",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1399,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "rf ; kiu/l units/volume ; serum bcs fS",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1400,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "rf ; units/volume inferred from values 6-29 and ref upper ~14 ; serum bcs fS",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1401,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "eos ; % of leukocytes ; blood (leukocyte prefix L, whole blood count)",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1402,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "eos ; e9/l count ; blood (L prefix)",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1403,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "eos ; percentage inferred from reference range 0.98-6 ; blood (L prefix)",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1404,
+      "omop_concept_id": "3022640",
+      "omop_concept_name": "Eosinophils/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "eos ; % ; CSF bcs prefix li",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1405,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Name only; quantity not fixed.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1406,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "cholesterol ; mmol/l ; plasma bcs prefix p",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1407,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "cholesterol ; moles/volume inferred from reference range 0-5 ; plasma prefix p",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1408,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No plasma porphyrin presence concept among candidates.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1409,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "rf ; iu/ml ; plasma bcs p",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1410,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "rf ; u/ml ; plasma bcs p",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1411,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "rf ; units/volume inferred from ref upper ~14 ; plasma bcs p",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1412,
+      "omop_concept_id": "3038413",
+      "omop_concept_name": "Eosinophils/Leukocytes in Peritoneal dialysis fluid by Manual count",
+      "reasoning": "eos ; % ; peritoneal dialysis fluid bcs pd ; manual method not stated in code, only PD fluid eosinophil concept available",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1413,
+      "omop_concept_id": "3001893",
+      "omop_concept_name": "Eosinophils/Leukocytes in Pleural fluid",
+      "reasoning": "eos ; % ; pleural fluid bcs pf",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1414,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Name only; quantity not fixed.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1415,
+      "omop_concept_id": "3041918",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Pleural fluid",
+      "reasoning": "cholesterol ; mmol/l ; pleural fluid bcs pf",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1416,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Name only; property not fixed.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1417,
+      "omop_concept_id": "3042552",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Pleural fluid",
+      "reasoning": "rf ; iu/ml ; pleural fluid bcs pf",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1418,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Name only; quantity not fixed.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1419,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "pujo = mugwort ; u/ml IgE allergen units ; serum assumed (not stated)",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1420,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "mugwort ; kU/L-like values with ref 0.35 ; serum assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1421,
+      "omop_concept_id": "3027114",
+      "omop_concept_name": "Cholesterol [Mass/volume] in Serum or Plasma",
+      "reasoning": "cholesterol ; mass/volume bcs mg/ml ; serum bcs prefix s",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1422,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "cholesterol ; mmol/l ; serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1423,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "pujo (w6) IgE antibodies ; u/ml ; serum bcs prefix s",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1424,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "pujo IgE ; units from values/ref 0.35 ; serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1425,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "rf ; iu/l units/volume ; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1426,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "rf ; iu/ml ; serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1427,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "rf ; kiu/l ; serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1428,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "rf ; u/ml ; serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1429,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "rf ; units/volume inferred from ref upper ~14-16 ; serum; could be qualitative",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1430,
+      "omop_concept_id": "3035611",
+      "omop_concept_name": "Eosinophils/Leukocytes in Synovial fluid",
+      "reasoning": "eos ; % ; synovial fluid bcs prefix sy",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1431,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Name only; quantity not fixed.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1432,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Name only; quantity vs presence not fixed.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1433,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Name only; porphyrin property not fixed.",
+      "certainty": ""
+    },
+    {
+      "row_id": 1434,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'xxeos' has no specimen; garbled prefix.",
+      "certainty": ""
+    }
+  ],
+  "reflection": "Most unit-bearing rows mapped cleanly (cholesterol, RF, eosinophils, mugwort IgE, pyruvate). I left name-only rows blank when the property or specimen was undecidable (porphyrins, pyruvate, pleural/synovial name-only rows, and codes without a specimen prefix such as -eos, -rf, xxeos). Gaps in the candidates: no generic blood cell morphology concept, no plasma porphyrin presence concept, and no plain peritoneal dialysis fluid eosinophil concept. I mapped the ascitic fluid rows to peritoneal fluid."
+}

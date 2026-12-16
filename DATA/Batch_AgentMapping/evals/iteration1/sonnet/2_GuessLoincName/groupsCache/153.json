@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "row_id": 4318,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4319,
+      "loinc_name_guess": "Fibrin D-dimer DDU [Mass/volume] in Platelet poor plasma"
+    },
+    {
+      "row_id": 4320,
+      "loinc_name_guess": "Fibrin D-dimer [Mass/volume] in Platelet poor plasma"
+    },
+    {
+      "row_id": 4321,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4322,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4323,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4324,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 4325,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 4326,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 4327,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 4328,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4329,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4330,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4331,
+      "loinc_name_guess": "Potassium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4332,
+      "loinc_name_guess": "Potassium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4333,
+      "loinc_name_guess": "Lactate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4334,
+      "loinc_name_guess": "Lactate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4335,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4336,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4337,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4338,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4339,
+      "loinc_name_guess": "Sodium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4340,
+      "loinc_name_guess": "Sodium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4341,
+      "loinc_name_guess": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4342,
+      "loinc_name_guess": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4343,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "The \"pika\" suffix means point-of-care (rapid test), which LOINC mostly doesn't encode, so I assumed Blood as the system. fiddpika is probably D-dimer (fibrin D-dimer), but that is a guess. tnipika and tnlpika are probably troponin I and troponin T, but tnl may be a typo. The INR rows have a unit of \"inr\" or none. Some INR values are therapeutic and others are normal. Sample type (capillary or whole blood) is unknown. A POC flag in the prompt would help."
+}

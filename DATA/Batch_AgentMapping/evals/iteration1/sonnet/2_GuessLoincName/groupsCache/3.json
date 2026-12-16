@@ -1,0 +1,161 @@
+{
+  "reflection": "Most codes are autoantibody or allergen-IgE tests with no unit or with unit u/ml. Qualitative/quantitative was decided from unit presence: rows with u/ml get [Units/volume]; rows with no unit get [Presence] or the plain unit-less form. \"tuma\" is the Finnish abbreviation for ANA (antinuclear antibodies). \"Titre\" gives [Titer]. Ambiguity: the unitless rows may be quantitative with the unit missing, so I guessed [Presence] for them. The sentromeeri-P/B naming is ambiguous (CENP-B vs. the generic centromere antibody).",
+  "rows": [
+    {
+      "row_id": 27,
+      "loinc_name_guess": "Glomerular basement membrane Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 28,
+      "loinc_name_guess": "Cardiolipin IgG Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 29,
+      "loinc_name_guess": "Cardiolipin IgG Ab [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 30,
+      "loinc_name_guess": "Cladosporium herbarum IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 31,
+      "loinc_name_guess": "Endomysium IgA Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 32,
+      "loinc_name_guess": "Deamidated gliadin peptide IgA Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 33,
+      "loinc_name_guess": "Glomerular basement membrane Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 34,
+      "loinc_name_guess": "Horse dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 35,
+      "loinc_name_guess": "Dog dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 36,
+      "loinc_name_guess": "Birch pollen IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 37,
+      "loinc_name_guess": "Pollen mix IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 38,
+      "loinc_name_guess": "Centromere protein B Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 39,
+      "loinc_name_guess": "Centromere Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 40,
+      "loinc_name_guess": "Centromere Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 41,
+      "loinc_name_guess": "Centromere protein B Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 42,
+      "loinc_name_guess": "Centromere Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 43,
+      "loinc_name_guess": "Centromere Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 44,
+      "loinc_name_guess": "Cyclic citrullinated peptide Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 45,
+      "loinc_name_guess": "Cyclic citrullinated peptide Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 46,
+      "loinc_name_guess": "Cyclic citrullinated peptide Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 47,
+      "loinc_name_guess": "Scleroderma 70 Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 48,
+      "loinc_name_guess": "Scleroderma 70 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 49,
+      "loinc_name_guess": "Smith extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 50,
+      "loinc_name_guess": "Smith extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 51,
+      "loinc_name_guess": "Cyclic citrullinated peptide Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 52,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 53,
+      "loinc_name_guess": "Thyrotropin receptor Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 54,
+      "loinc_name_guess": "Thyrotropin receptor Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 55,
+      "loinc_name_guess": "Nuclear Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 56,
+      "loinc_name_guess": "Nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 57,
+      "loinc_name_guess": "Centromere protein B Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 58,
+      "loinc_name_guess": "Centromere Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 59,
+      "loinc_name_guess": "Cyclic citrullinated peptide Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 60,
+      "loinc_name_guess": "Cyclic citrullinated peptide Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 61,
+      "loinc_name_guess": "Cyclic citrullinated peptide Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 62,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 63,
+      "loinc_name_guess": "Thyrotropin receptor Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 64,
+      "loinc_name_guess": "Thyrotropin receptor Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 65,
+      "loinc_name_guess": "Extractable nuclear antigen Ab [Units/volume] in Serum"
+    }
+  ]
+}

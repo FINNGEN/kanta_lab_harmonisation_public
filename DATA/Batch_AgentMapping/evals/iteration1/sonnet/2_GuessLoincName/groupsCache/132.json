@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "row_id": 3715,
+      "loinc_name_guess": "Leukocytes [#/volume] in Peritoneal fluid"
+    },
+    {
+      "row_id": 3716,
+      "loinc_name_guess": "Leukocytes [#/volume] in Peritoneal fluid"
+    },
+    {
+      "row_id": 3717,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3718,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3719,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3720,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3721,
+      "loinc_name_guess": "Leukocytes [#/volume] in Capillary blood"
+    },
+    {
+      "row_id": 3722,
+      "loinc_name_guess": "Leukocytes [#/volume] in Capillary blood"
+    },
+    {
+      "row_id": 3723,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3724,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3725,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 3726,
+      "loinc_name_guess": "Leukocytes [#/area] in Urine sediment"
+    },
+    {
+      "row_id": 3727,
+      "loinc_name_guess": "Leukocytes [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3728,
+      "loinc_name_guess": "Leukocytes [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3729,
+      "loinc_name_guess": "Leukocytes [#/volume] in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 3730,
+      "loinc_name_guess": "Leukocytes [#/volume] in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 3731,
+      "loinc_name_guess": "Leukocytes [#/volume] in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 3732,
+      "loinc_name_guess": "Leukocytes [#/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 3733,
+      "loinc_name_guess": "Leukocytes [#/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 3734,
+      "loinc_name_guess": "Leukocytes [#/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 3735,
+      "loinc_name_guess": "Leukocytes [#/volume] in Body fluid"
+    },
+    {
+      "row_id": 3736,
+      "loinc_name_guess": "Leukocytes [#/volume] in Body fluid"
+    },
+    {
+      "row_id": 3737,
+      "loinc_name_guess": "Leukocytes [#/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 3738,
+      "loinc_name_guess": "Leukocytes [#/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 3739,
+      "loinc_name_guess": "Leukocytes [#/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 3740,
+      "loinc_name_guess": "Leukocytes [#/area] in Urine sediment"
+    }
+  ],
+  "reflection": "Rows were mostly clear from the prefix: as = ascitic fluid, pd = peritoneal dialysis fluid, pf = pleural fluid, sy = synovial fluid, li = CSF. I used \"Peritoneal fluid\" for ascitic fluid, which is the closest LOINC system. I read `se-` as secretion and guessed \"Body fluid\", which is uncertain. `fb-leuk` has the prefix meaning \"Fasting blood / foreign body\", but its values and ranges look like blood WBC, so I treated it as blood. `leuk` and `uleuk` in u/field are urine sediment leukocytes per high-power field. The `leuk` row in e6/l is probably urine as well, but I couldn't confirm that. Odd units such as e9/l on `pf-leuk` and `sy-leuk` are likely entry errors. I kept the count property for them anyway."
+}

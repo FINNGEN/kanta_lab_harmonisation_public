@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "row_id": 1449,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1450,
+      "loinc_name_guess": "Glucose [Moles/volume] in Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1451,
+      "loinc_name_guess": "Glucose [Moles/volume] in Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1452,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose"
+    },
+    {
+      "row_id": 1453,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1454,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose"
+    },
+    {
+      "row_id": 1455,
+      "loinc_name_guess": "Glucose [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 1456,
+      "loinc_name_guess": "Glucose [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 1457,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 1458,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 1459,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1460,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1461,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1462,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood --fasting"
+    },
+    {
+      "row_id": 1463,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood --fasting"
+    },
+    {
+      "row_id": 1464,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood --fasting"
+    },
+    {
+      "row_id": 1465,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1466,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1467,
+      "loinc_name_guess": "Glucose [Moles/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 1468,
+      "loinc_name_guess": "Glucose [Moles/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 1469,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1470,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1471,
+      "loinc_name_guess": "Glucose [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 1472,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1473,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1474,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1475,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1476,
+      "loinc_name_guess": "Glucose [Moles/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 1477,
+      "loinc_name_guess": "Glucose [Moles/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 1478,
+      "loinc_name_guess": "Glucose [Mass/volume] in Urine"
+    },
+    {
+      "row_id": 1479,
+      "loinc_name_guess": "Glucose [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 1480,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1481,
+      "loinc_name_guess": "Glucose [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 1482,
+      "loinc_name_guess": "Glucose [Moles/volume] in Venous blood"
+    }
+  ],
+  "reflection": "Group is all glucose variants. The main ambiguity is the timed OGTT codes (120m, 1h, 2h, 60m): I guessed post-dose glucose challenge, with specimen uncertain. oma-gluk and pika-gluk mean self-measured and point-of-care glucose, so I used capillary blood. u-gluk with no unit has values 0–4, which looks like semi-quantitative dipstick results, so I used a Presence name. Reference ranges and fasting prefixes helped. The Foreign body prefix decode for fb is wrong, since fb means fasting blood."
+}

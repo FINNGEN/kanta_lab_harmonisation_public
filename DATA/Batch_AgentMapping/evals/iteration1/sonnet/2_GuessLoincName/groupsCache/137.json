@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row_id": 3882,
+      "loinc_name_guess": "Chromosome analysis panel - Blood"
+    },
+    {
+      "row_id": 3883,
+      "loinc_name_guess": "Chromosome analysis panel - Blood"
+    },
+    {
+      "row_id": 3884,
+      "loinc_name_guess": "Tacrolimus [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 3885,
+      "loinc_name_guess": "Tacrolimus [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 3886,
+      "loinc_name_guess": "Tacrolimus [Mass/volume] in Blood by Liquid chromatography/Tandem mass spectrometry"
+    },
+    {
+      "row_id": 3887,
+      "loinc_name_guess": "Tacrolimus [Mass/volume] in Blood by Liquid chromatography/Tandem mass spectrometry"
+    },
+    {
+      "row_id": 3888,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 3889,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 3890,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 3891,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 3892,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 3893,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 3894,
+      "loinc_name_guess": "Chromosome analysis panel - Bone marrow"
+    },
+    {
+      "row_id": 3895,
+      "loinc_name_guess": "Chromosome analysis panel - Bone marrow"
+    },
+    {
+      "row_id": 3896,
+      "loinc_name_guess": "Chromosome analysis panel - Chorionic villus"
+    },
+    {
+      "row_id": 3897,
+      "loinc_name_guess": "Dermatophagoides pteronyssinus IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3898,
+      "loinc_name_guess": "Dermatophagoides pteronyssinus IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3899,
+      "loinc_name_guess": "Choriogonadotropin.beta subunit free [Multiple of the median] in Serum or Plasma"
+    },
+    {
+      "row_id": 3900,
+      "loinc_name_guess": "Heparin [Units/volume] in Blood"
+    },
+    {
+      "row_id": 3901,
+      "loinc_name_guess": "Nuchal translucency thickness [Multiple of the median] by US"
+    },
+    {
+      "row_id": 3902,
+      "loinc_name_guess": "Thrombin time in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 3903,
+      "loinc_name_guess": "Thrombin time in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 3904,
+      "loinc_name_guess": "Thrombophilia panel - Plasma"
+    },
+    {
+      "row_id": 3905,
+      "loinc_name_guess": "Thrombin time in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 3906,
+      "loinc_name_guess": "Thrombin time in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 3907,
+      "loinc_name_guess": "Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma"
+    },
+    {
+      "row_id": 3908,
+      "loinc_name_guess": "Chromosome analysis panel - Tissue"
+    }
+  ],
+  "reflection": "Chromosome codes (kromos/kromhem) carry no unit or values; I named them as chromosome analysis panels by specimen. MoM codes (hcgbvkmom, ntkmom, pappakmom) are ratios; I guessed the analytes from the abbreviations (free beta-hCG, nuchal translucency, PAPP-A). heptem/ml is a guess: it could be a heparin-related test, and the % unit contradicts that. b-tacroms is probably the LC-MS/MS method, which the code implies but doesn't state. The b-trom* variants are all platelet counts."
+}

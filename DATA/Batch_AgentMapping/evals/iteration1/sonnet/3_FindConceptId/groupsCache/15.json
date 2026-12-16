@@ -1,0 +1,215 @@
+{
+  "rows": [
+    {
+      "row_id": 284,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "ionized calcium bcs 'kalsium,ionisoitunut'; pH 7.4 adjusted bcs 'korjattuph7,40'; [Moles/volume] bcs mmol/l; Serum or Plasma, no specimen in code (default)",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 285,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "ionized calcium; actual pH (aktuaalinen) so unadjusted; mmol/l; no specimen stated, default Serum or Plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 286,
+      "omop_concept_id": "3035279",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Capillary blood",
+      "reasoning": "ionized calcium; mmol/l; capillary blood bcs 'kapillaariverestä'",
+      "certainty": "high"
+    },
+    {
+      "row_id": 287,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit or values; property cannot be fixed from the name alone (mass and molar forms exist)",
+      "certainty": ""
+    },
+    {
+      "row_id": 288,
+      "omop_concept_id": "3039602",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Capillary blood",
+      "reasoning": "ionized calcium; pH7.4-korjattu adjusted; mmol/l and values 1.1-1.3; cb- capillary blood. Concept has 0 records but fits exactly",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 289,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit or values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 290,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "ionized calcium; mmol/l; fS serum so Serum or Plasma; aktuaal. = unadjusted",
+      "certainty": "high"
+    },
+    {
+      "row_id": 291,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit or values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 292,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "ionized calcium; ph7.4 adjusted; mmol/l; fS serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 293,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit or values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 294,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "ionized calcium; (7.4) adjusted; mmol/l; plasma maps to Serum or Plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 295,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "ionized calcium; (7.4) adjusted; mmol/l; seerumi",
+      "certainty": "high"
+    },
+    {
+      "row_id": 296,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "ionized calcium; aktuaali unadjusted; mmol/l; no specimen stated, default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 297,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "ionized calcium; ph7.4-korjattu; mmol/l; no specimen stated, default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 298,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "ionized calcium; aktuaalinen unadjusted; mmol/l; p- plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 299,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "ionized calcium; mmol/l; p- plasma; point-of-care 'pika' not a separate concept; no pH adjustment stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 300,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "ionized calcium; values 1.1-1.3 imply mmol/l; p- plasma; no pH adjustment stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 301,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "ionized calcium; ph7.4 adjusted; mmol/l; pt- prefix gives no specimen, default Serum or Plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 302,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit or values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 303,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "ionized calcium; aktuaali unadjusted; mmol/l; s- serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 304,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "ionized calcium; values 1.1-1.28 imply mmol/l; s- serum; unadjusted",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 305,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "ionized calcium; aktuaalinen unadjusted; mmol/l; s- serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 306,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit or values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 307,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "ionized calcium; actual pH (aktuaalisessa pH:ssa) unadjusted; mmol/l; s- serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 308,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "ionized calcium; ph7.4-korjattu; mmol/l; s- serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 309,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit or values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 310,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "ionized calcium; ph7.4:ssä adjusted; mmol/l; s- serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 311,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "ionized calcium; ph7.4korjattu; mmol/l; s- serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 312,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit or values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 313,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "ionized calcium; mmol/l; s- serum ('seerumista'); no pH adjustment stated",
+      "certainty": "high"
+    }
+  ],
+  "reflection": "Every row in this group is ionized calcium, so the work was choosing the specimen and whether the pH 7.4 adjustment applies. The candidate list had every concept I needed. I mapped rows with a unit or values. I left the eight name-only rows empty (287, 289, 291, 293, 302, 306, 309, 312), because the name alone doesn't fix the property: mass and molar forms both exist. Their sibling rows with units are all mmol/l, and I didn't borrow that. The capillary pH-adjusted concept (3039602) has 0 records but is the exact match for row 288. Specimen is often missing from the code. In those rows I used the generic Serum or Plasma concept, and I rated them medium."
+}

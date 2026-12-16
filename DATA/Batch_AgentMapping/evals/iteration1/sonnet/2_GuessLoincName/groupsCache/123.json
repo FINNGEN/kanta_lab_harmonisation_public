@@ -1,0 +1,185 @@
+{
+  "rows": [
+    {
+      "row_id": 3433,
+      "loinc_name_guess": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3434,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3435,
+      "loinc_name_guess": "Alpha-1-Fetoprotein [Units/volume] in Amniotic fluid"
+    },
+    {
+      "row_id": 3436,
+      "loinc_name_guess": "Other cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 3437,
+      "loinc_name_guess": "Acanthocytes/100 erythrocytes in Blood"
+    },
+    {
+      "row_id": 3438,
+      "loinc_name_guess": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3439,
+      "loinc_name_guess": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3440,
+      "loinc_name_guess": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3441,
+      "loinc_name_guess": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3442,
+      "loinc_name_guess": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3443,
+      "loinc_name_guess": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3444,
+      "loinc_name_guess": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3445,
+      "loinc_name_guess": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3446,
+      "loinc_name_guess": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3447,
+      "loinc_name_guess": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3448,
+      "loinc_name_guess": "pH of Blood"
+    },
+    {
+      "row_id": 3449,
+      "loinc_name_guess": "Alkaline phosphatase.liver/Alkaline phosphatase.total in Serum or Plasma"
+    },
+    {
+      "row_id": 3450,
+      "loinc_name_guess": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3451,
+      "loinc_name_guess": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3452,
+      "loinc_name_guess": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3453,
+      "loinc_name_guess": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3454,
+      "loinc_name_guess": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3455,
+      "loinc_name_guess": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3456,
+      "loinc_name_guess": "Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3457,
+      "loinc_name_guess": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3458,
+      "loinc_name_guess": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3459,
+      "loinc_name_guess": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3460,
+      "loinc_name_guess": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3461,
+      "loinc_name_guess": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3462,
+      "loinc_name_guess": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3463,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3464,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3465,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3466,
+      "loinc_name_guess": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3467,
+      "loinc_name_guess": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3468,
+      "loinc_name_guess": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3469,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3470,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3471,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3472,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3473,
+      "loinc_name_guess": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3474,
+      "loinc_name_guess": "Olanzapine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3475,
+      "loinc_name_guess": "Olanzapine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3476,
+      "loinc_name_guess": "pH of Serum or Plasma"
+    },
+    {
+      "row_id": 3477,
+      "loinc_name_guess": "pH of Serum or Plasma"
+    }
+  ],
+  "reflection": "Several codes are ambiguous. `afluu`, `afluust` and `luust` were read as liver ALP, which is a guess. `b-muut` was read as other cells in a differential count. `e-akantos` was read as acanthocytes. The `ph(akt)` rows have no clear specimen: the blood and serum prefixes are probably gas-analyser pH, so they may really be whole blood. Rows with `u/ml` AFP values in the thousands are amniotic fluid. Rows with the same code and no unit were named like their sibling that has a unit. That is the same test, but it is a weak basis."
+}

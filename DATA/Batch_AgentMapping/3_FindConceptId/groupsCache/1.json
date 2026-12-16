@@ -1,0 +1,152 @@
+{
+  "rows": [
+    {
+      "row_id": 1,
+      "omop_concept_id": "3023599",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells by Automated count",
+      "reasoning": "MCV bcs b-hkr, fl unit and values 85-95 ; [Entitic mean volume] bcs fl ; in Red Blood Cells ; automated count is the standard concept, not stated in code",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 2,
+      "omop_concept_id": "3019897",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells by Automated count",
+      "reasoning": "RDW-CV bcs % unit and reference 7.6-37 in b-pvk+t ; [DistWidth] bcs %; in Red Blood Cells; method automated count is standard",
+      "certainty": "low"
+    },
+    {
+      "row_id": 3,
+      "omop_concept_id": "3020416",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood by Automated count",
+      "reasoning": "erythrocyte count bcs e9/l with ref 3.4-7.3 (e12 scale mislabeled) ; [#/volume] ; in Blood bcs B prefix ; automated count",
+      "certainty": "low"
+    },
+    {
+      "row_id": 4,
+      "omop_concept_id": "3009744",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count",
+      "reasoning": "MCHC bcs g/l with values 322-349 ; [Entitic Mass/volume] ; in Red Blood Cells ; automated count",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 5,
+      "omop_concept_id": "3012030",
+      "omop_concept_name": "MCH [Entitic mass] by Automated count",
+      "reasoning": "MCH bcs pg unit values 29-33 ; [Entitic mass] bcs pg ; automated count",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 6,
+      "omop_concept_id": "3016330",
+      "omop_concept_name": "Potassium [Moles/time] in 24 hour Urine",
+      "reasoning": "potassium bcs du-k ; [Moles/time] bcs mmol per day values 39-133 ; 24 hour urine bcs dU prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 7,
+      "omop_concept_id": "3006741",
+      "omop_concept_name": "Osmotic fragility of Red Blood Cells",
+      "reasoning": "e-fragm erythrocyte fragility ; % unit; in Red Blood Cells; no method stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 8,
+      "omop_concept_id": "3019897",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells by Automated count",
+      "reasoning": "values 12-14.6 % are RDW despite e-mcv name ; [DistWidth] % ; in Red Blood Cells ; automated count standard",
+      "certainty": "low"
+    },
+    {
+      "row_id": 9,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs unit ph and values 7.34-7.44 ; blood in ionized calcium pH context; specimen type not specific",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 10,
+      "omop_concept_id": "3026493",
+      "omop_concept_name": "Urate [Moles/volume] in Serum or Plasma",
+      "reasoning": "uraatti = urate ; umol/l values 232-512 -> Moles/volume ; plasma prefix P, Serum or Plasma term",
+      "certainty": "high"
+    },
+    {
+      "row_id": 11,
+      "omop_concept_id": "3025315",
+      "omop_concept_name": "Body weight",
+      "reasoning": "pt-paino = patient body weight ; kg values 60-102 ; whole patient",
+      "certainty": "high"
+    },
+    {
+      "row_id": 12,
+      "omop_concept_id": "3038769",
+      "omop_concept_name": "Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay",
+      "reasoning": "chpn IgG bcs chpnabg and LongName ; Units/volume bcs EIU unit and values ; in Serum bcs S prefix ; immunoassay for EIU assays, not stated in code",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 13,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "1,25-OH vitamin D (calcitriol) in pmol/l; no 1,25-dihydroxyvitamin D candidate returned; 25-OH D3 would be wrong analyte",
+      "certainty": ""
+    },
+    {
+      "row_id": 14,
+      "omop_concept_id": "3024072",
+      "omop_concept_name": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay",
+      "reasoning": "M. pneumoniae IgG bcs mypnabg ; Units/volume bcs EIU unit ; in Serum ; immunoassay assumed for EIU",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 15,
+      "omop_concept_id": "3024605",
+      "omop_concept_name": "Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay",
+      "reasoning": "M. pneumoniae IgM bcs mypnabm ; Units/volume bcs index unit and values ; in Serum ; immunoassay",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 16,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "asialotransferrin (CDT) in mg/l; no matching Transferrin.asialo mass concentration LOINC among candidates (SNOMED options lack unit/specimen fit)",
+      "certainty": ""
+    },
+    {
+      "row_id": 17,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "osacdtr likely CDT ratio/relative value but values 2-3 g/l look like transferrin; no name evidence of plain transferrin; ambiguous, left unmapped",
+      "certainty": ""
+    },
+    {
+      "row_id": 18,
+      "omop_concept_id": "3001247",
+      "omop_concept_name": "Common Ragweed IgE Ab [Units/volume] in Serum",
+      "reasoning": "pölyerittely = ragweed (pollen mix) IgE ; Units/volume bcs u/ml ; in Serum ; common ragweed is the most common, species not stated so low",
+      "certainty": "low"
+    },
+    {
+      "row_id": 19,
+      "omop_concept_id": "3023895",
+      "omop_concept_name": "Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay",
+      "reasoning": "vesirokkovirus = VZV IgG bcs vzvabg ; Units/volume bcs EIU ; in Serum ; immunoassay assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 20,
+      "omop_concept_id": "3039497",
+      "omop_concept_name": "Nucleated cells [#/volume] in Synovial fluid by Manual count",
+      "reasoning": "Sy-Solut = synovial fluid cells ; #/volume bcs e6/l counts; synovial fluid bcs Sy; manual count not stated, nucleated cells guess",
+      "certainty": "low"
+    },
+    {
+      "row_id": 21,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "u-osmoest urine osmolality ; values 330-920 fit mmol/kg despite wrong unit ; Urine bcs U prefix",
+      "certainty": "medium"
+    }
+  ],
+  "reflection": "Most rows mapped from name and values. Rows 13 (1,25-OH vitamin D) and 16 (asialotransferrin) have no matching candidate. Row 17 is ambiguous. Several units are mislabelled, such as e9/l for RBC, and I trusted values over the unit. Row 8 (e-mcv) holds RDW values, so I mapped it to RDW."
+}

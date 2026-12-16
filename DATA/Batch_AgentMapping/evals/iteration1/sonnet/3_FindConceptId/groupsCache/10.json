@@ -1,0 +1,152 @@
+{
+  "rows": [
+    {
+      "row_id": 187,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs e9/l ; in Blood bcs b- prefix ; no automated-count method stated in code",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 188,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils in blood from name; no unit or values so property not fixed, but eosinophils in blood with count is the usual form; plain concept, no method stated",
+      "certainty": "low"
+    },
+    {
+      "row_id": 189,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs e9/l ; in Blood bcs b- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 190,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils in blood from name; no unit, count assumed as the usual form for this code; low confidence on property",
+      "certainty": "low"
+    },
+    {
+      "row_id": 191,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs e9/l ; in Blood bcs b- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 192,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs e9/l and values 1.9-6.7 ; in Blood bcs b- prefix ; no method stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 193,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs e9/l ; in Blood bcs b- prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 194,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs e9/l and values ; in Blood bcs b- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 195,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils in blood from name; reference range 1.5-6.7 fits absolute count; no unit given",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 196,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs e9/l and values ; in Blood bcs b- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 197,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs e9/l ; in Blood bcs fb- (fasting is not specimen), PVK panel context but single result reported",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 198,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kolesteroli ; [Moles/volume] bcs mmol/l ; Serum or Plasma as routine chemistry, no specimen stated; values 3.6-6.2 total cholesterol",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 199,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kolesteroli ; [Moles/volume] bcs mmol/l ; Serum or Plasma bcs s- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 200,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triglyceride bcs triglyseridi ; [Moles/volume] bcs mmol/l ; Serum or Plasma bcs s- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 201,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triglyceride bcs triglyseridit ; [Moles/volume] bcs mmol/l ; Serum or Plasma default, specimen unstated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 202,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triglyceride by name; no unit but triglyceride in serum/plasma moles is the common form; property unverified",
+      "certainty": "low"
+    },
+    {
+      "row_id": 203,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triglyceride bcs triglyseridit ; [Moles/volume] bcs mmol/l ; Serum or Plasma default",
+      "certainty": "high"
+    },
+    {
+      "row_id": 204,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs e6/l ; in Urine bcs u- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 205,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells in urine from name; no unit, count assumed from sibling-independent name; low confidence on property",
+      "certainty": "low"
+    },
+    {
+      "row_id": 206,
+      "omop_concept_id": "3002582",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [#/volume] bcs e6/l ; in Urine bcs u- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 207,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs mmol/l ; in Urine bcs u- prefix",
+      "certainty": "high"
+    }
+  ],
+  "reflection": "All rows mapped. The guesses were mostly sound. For rows 187, 192 and 193 the guess added \"by Automated count\", and I took the plain concept because the code doesn't state a method. The `name`-only rows (188, 190, 202, 205) are low certainty because the quantity isn't fixed by a unit. Even so, each analyte has an obvious usual form."
+}

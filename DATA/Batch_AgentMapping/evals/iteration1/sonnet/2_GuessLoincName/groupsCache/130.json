@@ -1,0 +1,173 @@
+{
+  "rows": [
+    {
+      "row_id": 3620,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3621,
+      "loinc_name_guess": "Mycobacterium sp [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3622,
+      "loinc_name_guess": "Mycobacterium sp identified in Isolate by Organism specific culture"
+    },
+    {
+      "row_id": 3623,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3624,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3625,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3626,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3627,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3628,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3629,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3630,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3631,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3632,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3633,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3634,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3635,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3636,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3637,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3638,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3639,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3640,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3641,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3642,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3643,
+      "loinc_name_guess": "Myelocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3644,
+      "loinc_name_guess": "Myelocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3645,
+      "loinc_name_guess": "Myelocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3646,
+      "loinc_name_guess": "Myelocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3647,
+      "loinc_name_guess": "Myelocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3648,
+      "loinc_name_guess": "Myelocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3649,
+      "loinc_name_guess": "Promyelocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3650,
+      "loinc_name_guess": "Promyelocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3651,
+      "loinc_name_guess": "Monocytes/Leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3652,
+      "loinc_name_guess": "Monocytes/Leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3653,
+      "loinc_name_guess": "Myoglobin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3654,
+      "loinc_name_guess": "Myoglobin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3655,
+      "loinc_name_guess": "Monocytes+Macrophages/Leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 3656,
+      "loinc_name_guess": "Myoglobin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3657,
+      "loinc_name_guess": "Myoglobin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3658,
+      "loinc_name_guess": "Monocytes+Macrophages/Leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 3659,
+      "loinc_name_guess": "Mononuclear cells/Leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 3660,
+      "loinc_name_guess": "Mononuclear cells/Leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 3661,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    }
+  ],
+  "reflection": "Most rows are monocyte differentials. The share unit (%) is a fraction, so I used the no-bracket \"X/Leukocytes\" form. E9/l rows are absolute counts. Prefixes like l- and b- both mean the blood differential, so I used Blood for both. Rows with no unit or values were guessed from the analyte's usual form. The -mono and xxmono codes have no specimen, so I assumed Blood. The \"-m\" suffix means supine, which LOINC doesn't model, so I ignored it. For -myconho and -mycoty I relied on the LongName."
+}

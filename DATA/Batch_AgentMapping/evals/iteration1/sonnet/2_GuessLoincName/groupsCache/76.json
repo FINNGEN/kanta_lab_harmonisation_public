@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "row_id": 2107,
+      "loinc_name_guess": "Acetylcholine receptor Ab [Moles/volume] in Serum"
+    },
+    {
+      "row_id": 2108,
+      "loinc_name_guess": "Acetylcholine receptor Ab [Moles/volume] in Serum"
+    },
+    {
+      "row_id": 2109,
+      "loinc_name_guess": "Chlamydia sp Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2110,
+      "loinc_name_guess": "Coxiella burnetii Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2111,
+      "loinc_name_guess": "Corynebacterium diphtheriae toxoid IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2112,
+      "loinc_name_guess": "Corynebacterium diphtheriae Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2113,
+      "loinc_name_guess": "Celiac disease Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2114,
+      "loinc_name_guess": "Respiratory syncytial virus Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2115,
+      "loinc_name_guess": "Salmonella sp Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2116,
+      "loinc_name_guess": "Schistosoma sp Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2117,
+      "loinc_name_guess": "Smooth muscle Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2118,
+      "loinc_name_guess": "Smooth muscle Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2119,
+      "loinc_name_guess": "Smooth muscle Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2120,
+      "loinc_name_guess": "Smooth muscle Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2121,
+      "loinc_name_guess": "Streptococcus DNase B Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2122,
+      "loinc_name_guess": "Streptococcus DNase B Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2123,
+      "loinc_name_guess": "Toxocara canis+cati Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2124,
+      "loinc_name_guess": "Trypanosoma cruzi Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2125,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2126,
+      "loinc_name_guess": "Trichinella spiralis Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2127,
+      "loinc_name_guess": "Trichinella Ab [Presence] in Serum"
+    }
+  ],
+  "reflection": "Many codes here are truncated (s-keliab, s-trciabe, s-trviabg) and I guessed them: keliab as celiac antibodies, trciabe as T. cruzi, and trviabg as a guess based on trichinella. These three are low confidence. s-achr-ab in nmol/l gave a mass-style value range (0.25 cutoff), so I used Moles/volume. The unitless rows have mostly missing values, so I took the property to be Presence, or Titer for smooth muscle Ab. The IgG/IgM class is not stated for most antibody codes."
+}

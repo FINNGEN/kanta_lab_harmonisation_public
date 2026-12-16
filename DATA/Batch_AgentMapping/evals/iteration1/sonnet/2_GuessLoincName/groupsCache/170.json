@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "row_id": 4835,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 4836,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 4837,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 4838,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 4839,
+      "loinc_name_guess": "Holter monitor EKG study"
+    },
+    {
+      "row_id": 4840,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 4841,
+      "loinc_name_guess": "Spirometry panel"
+    },
+    {
+      "row_id": 4842,
+      "loinc_name_guess": "Spirometry panel"
+    },
+    {
+      "row_id": 4843,
+      "loinc_name_guess": "Spirometry panel"
+    },
+    {
+      "row_id": 4844,
+      "loinc_name_guess": "Spirometry panel"
+    },
+    {
+      "row_id": 4845,
+      "loinc_name_guess": "Body weight [Mass]"
+    },
+    {
+      "row_id": 4846,
+      "loinc_name_guess": "Cytology report of Cervical or vaginal smear"
+    },
+    {
+      "row_id": 4847,
+      "loinc_name_guess": "Cytology report of Cervical or vaginal smear"
+    },
+    {
+      "row_id": 4848,
+      "loinc_name_guess": "Cytology report of Cervical or vaginal smear screening"
+    },
+    {
+      "row_id": 4849,
+      "loinc_name_guess": "Polysomnography panel"
+    },
+    {
+      "row_id": 4850,
+      "loinc_name_guess": "Peak expiratory flow rate [Volume Rate]"
+    },
+    {
+      "row_id": 4851,
+      "loinc_name_guess": "Semen analysis panel"
+    },
+    {
+      "row_id": 4852,
+      "loinc_name_guess": "Spirometry panel"
+    },
+    {
+      "row_id": 4853,
+      "loinc_name_guess": "Spirometry panel"
+    }
+  ],
+  "reflection": "Most codes in this group are Pt- procedures (EKG, spirometry, Pap smear, polygraphy), not specimen tests. They carry no unit, and the values are mostly 0/1 flags. I named them as panels or studies. Some guesses are loose: pt-potot, pt-paino and pt-ekg-15 are unclear. pt-fvspi* was read as FVS/spirometry (FVS probably stands for forced vital capacity). The LongName column was missing for most rows, so a fuller code table would help."
+}

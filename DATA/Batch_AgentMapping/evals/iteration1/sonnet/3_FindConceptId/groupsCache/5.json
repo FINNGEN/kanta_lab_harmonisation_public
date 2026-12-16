@@ -1,0 +1,82 @@
+{
+  "rows": [
+    {
+      "row_id": 78,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "hCG free beta subunit bcs 'b-alayksikkö,vapaa' ; [Mass/volume] bcs ug/l and values 21-130 ; in Serum or Plasma bcs no specimen prefix, routine chemistry default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 79,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "hCG bcs 'koriongonadotropiini,ihmisen' ; [Units/volume] bcs u/l and wide values ; in Serum or Plasma bcs p- prefix plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 80,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; the quantity cannot be fixed (hCG has Units, Mass and Moles forms), so no concept chosen.",
+      "certainty": ""
+    },
+    {
+      "row_id": 81,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "total hCG bcs 'koriongonadotropiini,totaali' ; [Units/volume] bcs unit u/l ; in Serum or Plasma bcs p- prefix plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 82,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; quantity cannot be settled for hCG, so no concept chosen.",
+      "certainty": ""
+    },
+    {
+      "row_id": 83,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "RNP 70kD antibodies with no unit, no values and no specimen; presence vs units cannot be settled, and the candidates lack a 70kD concept in a clearly matching form.",
+      "certainty": ""
+    },
+    {
+      "row_id": 84,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "hCG free beta subunit bcs 'b-alayksikkö,vapaa' ; [Mass/volume] bcs ug/l and values 22-123 ; in Serum or Plasma bcs s- prefix, serum/plasma default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 85,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "70kD RNP antibodies with no unit or values; the quantity (presence vs units) is not fixed, so no concept chosen.",
+      "certainty": ""
+    },
+    {
+      "row_id": 86,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Extractable nuclear RNP antibodies in serum, but no unit or values to fix quantity (presence vs units); left empty.",
+      "certainty": ""
+    },
+    {
+      "row_id": 87,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "RNP antibodies with no unit or values; the quantity cannot be fixed, so no concept chosen.",
+      "certainty": ""
+    },
+    {
+      "row_id": 88,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Extractable nuclear RNP antibodies with no unit or values; the quantity cannot be fixed, so no concept chosen.",
+      "certainty": ""
+    }
+  ],
+  "reflection": "I mapped the three hCG rows that have a unit (78, 79, 81) and one free-beta row (84). Row 79 shows a wide range of values in U/l, so it fits the Units/volume concept. I left the seven rows with no unit and no values empty (80, 82, 83, 85–88). That includes the RNP antibody rows, where the quantity (presence, units or titer) can't be told from the name alone. The candidate list has no 70kD-specific concept in a clearly matching form. Row 81's guess said \"pregnancy test\", but the code is only total hCG, so I chose the plain concept."
+}

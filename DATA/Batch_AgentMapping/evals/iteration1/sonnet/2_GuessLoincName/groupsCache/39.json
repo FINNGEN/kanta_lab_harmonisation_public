@@ -1,0 +1,201 @@
+{
+  "rows": [
+    {
+      "row_id": 973,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Arterial blood"
+    },
+    {
+      "row_id": 974,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Arterial blood"
+    },
+    {
+      "row_id": 975,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Arterial blood"
+    },
+    {
+      "row_id": 976,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Arterial blood"
+    },
+    {
+      "row_id": 977,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Arterial blood"
+    },
+    {
+      "row_id": 978,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 979,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 980,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 981,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 982,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 983,
+      "loinc_name_guess": "Mercury [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 984,
+      "loinc_name_guess": "Mercury [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 985,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 986,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 987,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 988,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 989,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 990,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 991,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 992,
+      "loinc_name_guess": "Hemoglobin [Presence] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 993,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 994,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 995,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Plasma"
+    },
+    {
+      "row_id": 996,
+      "loinc_name_guess": "Hemoglobin.free [Mass/volume] in Plasma"
+    },
+    {
+      "row_id": 997,
+      "loinc_name_guess": "Hemoglobin.free [Mass/volume] in Plasma"
+    },
+    {
+      "row_id": 998,
+      "loinc_name_guess": "Choriogonadotropin [Units/volume] in Plasma"
+    },
+    {
+      "row_id": 999,
+      "loinc_name_guess": "Choriogonadotropin [Units/volume] in Plasma"
+    },
+    {
+      "row_id": 1000,
+      "loinc_name_guess": "Choriogonadotropin [Units/volume] in Plasma"
+    },
+    {
+      "row_id": 1001,
+      "loinc_name_guess": "Epididymal secretory protein E4 [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 1002,
+      "loinc_name_guess": "Epididymal secretory protein E4 [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 1003,
+      "loinc_name_guess": "Sex hormone binding globulin [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 1004,
+      "loinc_name_guess": "Sex hormone binding globulin [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 1005,
+      "loinc_name_guess": "Choriogonadotropin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1006,
+      "loinc_name_guess": "Choriogonadotropin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1007,
+      "loinc_name_guess": "Choriogonadotropin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1008,
+      "loinc_name_guess": "Epididymal secretory protein E4 [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1009,
+      "loinc_name_guess": "Epididymal secretory protein E4 [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1010,
+      "loinc_name_guess": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1011,
+      "loinc_name_guess": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1012,
+      "loinc_name_guess": "Hemoglobin [Presence] in Urine"
+    },
+    {
+      "row_id": 1013,
+      "loinc_name_guess": "Mercury [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 1014,
+      "loinc_name_guess": "Mercury [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 1015,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Umbilical artery blood"
+    },
+    {
+      "row_id": 1016,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Umbilical vein blood"
+    },
+    {
+      "row_id": 1017,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Venous blood"
+    },
+    {
+      "row_id": 1018,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Venous blood"
+    },
+    {
+      "row_id": 1019,
+      "loinc_name_guess": "Bicarbonate standard [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 1020,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Venous blood"
+    },
+    {
+      "row_id": 1021,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Venous blood"
+    }
+  ],
+  "reflection": "Most rows are hemoglobin variants differing by specimen prefix (ab/cb/vb/ua/uv). Ambiguities: ab-chb/mb-hb (chb = cHb, mb unclear), p-hb in mg/l is free hemoglobin (values 30-130 mg/l), but p-hb with no unit has values around 140 (g/l-like), which suggests mixed units. hCG in U/l vs IU/l are treated the same. mi-2b is unreadable (probably anti-Mi-2 antibody, but I left it empty). Units for HCG are hard to tell between total and beta subunit."
+}

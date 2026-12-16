@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "row_id": 1047,
+      "loinc_name_guess": "Erythrocyte sedimentation rate by Westergren method"
+    },
+    {
+      "row_id": 1048,
+      "loinc_name_guess": "Erythrocyte sedimentation rate by Westergren method"
+    },
+    {
+      "row_id": 1049,
+      "loinc_name_guess": "Erythrocyte sedimentation rate by Westergren method"
+    },
+    {
+      "row_id": 1050,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 1051,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 1052,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 1053,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 1054,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 1055,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 1056,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 1057,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 1058,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 1059,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 1060,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 1061,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 1062,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 1063,
+      "loinc_name_guess": "Lysozyme [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 1064,
+      "loinc_name_guess": "Lysozyme [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 1065,
+      "loinc_name_guess": "Lysozyme [Mass/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 1066,
+      "loinc_name_guess": "Lysozyme [Mass/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 1067,
+      "loinc_name_guess": "Lysozyme [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1068,
+      "loinc_name_guess": "Lysozyme [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1069,
+      "loinc_name_guess": "Lysozyme [Mass/volume] in Urine"
+    }
+  ],
+  "reflection": "Main ambiguity: b-la / b-lap are \"Lasko\" (ESR), not lymphocytes, so the \"la\" prefix-like readings are misleading. For ESR I omitted the bracketed property and system; a better guess would be \"Erythrocyte sedimentation rate [Length/time]...\" but I'm unsure of the exact LOINC form. b-ly rows without a unit are ambiguous between count and percent; I guessed count for the unit-less rows. Lymphocyte codes like b-lym, b-lyp are variants of the same analyte. The l- (leukocyte) prefix is probably blood too."
+}

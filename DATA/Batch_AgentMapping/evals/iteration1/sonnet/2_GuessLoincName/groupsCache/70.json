@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "row_id": 1898,
+      "loinc_name_guess": "Erythrocyte antibody screen [Presence] in Plasma"
+    },
+    {
+      "row_id": 1899,
+      "loinc_name_guess": "Erythrocyte antibody screen [Presence] in Plasma"
+    },
+    {
+      "row_id": 1900,
+      "loinc_name_guess": "Histidyl-tRNA synthetase Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1901,
+      "loinc_name_guess": "Histidyl-tRNA synthetase Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1902,
+      "loinc_name_guess": "Histidyl-tRNA synthetase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1903,
+      "loinc_name_guess": "Histidyl-tRNA synthetase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1904,
+      "loinc_name_guess": "Histidyl-tRNA synthetase Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1905,
+      "loinc_name_guess": "Histidyl-tRNA synthetase Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1906,
+      "loinc_name_guess": "Histidyl-tRNA synthetase Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1907,
+      "loinc_name_guess": "Infectious mononucleosis heterophile Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1908,
+      "loinc_name_guess": "Myeloperoxidase Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1909,
+      "loinc_name_guess": "Smith extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1910,
+      "loinc_name_guess": "Sjogren's syndrome-A extractable nuclear Ab.52kD [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1911,
+      "loinc_name_guess": "Sjogren's syndrome-A extractable nuclear Ab.52kD [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1912,
+      "loinc_name_guess": "Sjogren's syndrome-A extractable nuclear Ab.60kD [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1913,
+      "loinc_name_guess": "Sjogren's syndrome-A extractable nuclear Ab.60kD [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1914,
+      "loinc_name_guess": "Sjogren's syndrome-A extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1915,
+      "loinc_name_guess": "Sjogren's syndrome-A extractable nuclear Ab.52kD [Presence] in Serum"
+    },
+    {
+      "row_id": 1916,
+      "loinc_name_guess": "Sjogren's syndrome-A extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1917,
+      "loinc_name_guess": "Sjogren's syndrome-A extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1918,
+      "loinc_name_guess": "Sjogren's syndrome-A extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1919,
+      "loinc_name_guess": "Sjogren's syndrome-A extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1920,
+      "loinc_name_guess": "Sjogren's syndrome-B extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1921,
+      "loinc_name_guess": "Sjogren's syndrome-B extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1922,
+      "loinc_name_guess": "Sjogren's syndrome-B extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1923,
+      "loinc_name_guess": "Sjogren's syndrome-B extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1924,
+      "loinc_name_guess": "Sjogren's syndrome-B extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1925,
+      "loinc_name_guess": "Sjogren's syndrome-B extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1926,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum"
+    },
+    {
+      "row_id": 1927,
+      "loinc_name_guess": "Streptococcus pyogenes Ag [Presence] in Specimen"
+    }
+  ],
+  "reflection": "Many codes here are local suffix variants (bl, bi, anbi) that probably denote lab-specific panel or result flavours (e.g. \"bl\" for a blot assay). I treated them as qualitative presence tests. straag-o has no prefix, so I guessed it is a Strep A antigen test, and the specimen is uncertain. The units on s-jo1ab and s-ssaab were u/ml on only a small share of records. The rest had no unit, but their values and ranges were similar, so I gave both the same name."
+}

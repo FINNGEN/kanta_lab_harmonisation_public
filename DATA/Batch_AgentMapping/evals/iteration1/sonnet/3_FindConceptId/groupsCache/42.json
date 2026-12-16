@@ -1,0 +1,278 @@
+{
+  "rows": [
+    {
+      "row_id": 1070,
+      "omop_concept_id": "3025059",
+      "omop_concept_name": "Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma",
+      "reasoning": "CDT bcs '-cdt'; [Mass/volume] bcs unit mg/l; Serum or Plasma assumed, no specimen prefix in code",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1071,
+      "omop_concept_id": "3025059",
+      "omop_concept_name": "Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma",
+      "reasoning": "CDT bcs '-cdt'; [Mass/volume] bcs mg/l; specimen not stated, serum/plasma assumed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1072,
+      "omop_concept_id": "3005033",
+      "omop_concept_name": "Fetal Nuchal fold Thickness US",
+      "reasoning": "NT nuchal translucency bcs '-nt' with mm unit; US thickness; closest available concept",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1073,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; NT with no quantity evidence; unmapped",
+      "certainty": ""
+    },
+    {
+      "row_id": 1074,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 bcs b-cd3; [#/volume] bcs e6/l; in Blood bcs prefix B",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1075,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 bcs b-cd3; [#/volume] bcs e9/l; in Blood bcs prefix B",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1076,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 in Blood by name; reference ranges suggest count per volume; no unit",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1077,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "CD4 alone not among candidates; only CD3+CD4+ helper variants, not stated by code; unmapped",
+      "certainty": ""
+    },
+    {
+      "row_id": 1078,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "CD4 without unit; no exact CD4 concept; unmapped",
+      "certainty": ""
+    },
+    {
+      "row_id": 1079,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "CD8 not among candidates; unmapped",
+      "certainty": ""
+    },
+    {
+      "row_id": 1080,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "CD8 not among candidates and no unit; unmapped",
+      "certainty": ""
+    },
+    {
+      "row_id": 1081,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs b-cl and ref 99-109; [Moles/volume] bcs mmol/l; in Blood bcs prefix B",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1082,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Chloride but no unit or values; quantity not fixed by evidence",
+      "certainty": ""
+    },
+    {
+      "row_id": 1083,
+      "omop_concept_id": "3026470",
+      "omop_concept_name": "Cobalt [Mass/volume] in Blood",
+      "reasoning": "Cobalt bcs b-co, Koboltti; [Mass/volume] bcs ug/l; in Blood bcs prefix B",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1084,
+      "omop_concept_id": "3026470",
+      "omop_concept_name": "Cobalt [Mass/volume] in Blood",
+      "reasoning": "Cobalt b-co; values 0.9-6 match ug/l magnitude; in Blood",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1085,
+      "omop_concept_id": "3025577",
+      "omop_concept_name": "Chromium [Mass/volume] in Blood",
+      "reasoning": "Chromium bcs b-cr, Kromi; [Mass/volume] bcs ug/l; in Blood bcs prefix B",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1086,
+      "omop_concept_id": "3025577",
+      "omop_concept_name": "Chromium [Mass/volume] in Blood",
+      "reasoning": "Chromium b-cr; values 1-3.6 ug/l magnitude; in Blood",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1087,
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "Cyclosporine bcs b-cya; [Mass/volume] bcs ug/l; in Blood bcs prefix B; no method or trough stated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1088,
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "Cyclosporine b-cya; values 62-199 match ug/l; in Blood",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1089,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs b-inr and unit inr; in Blood bcs prefix B",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1090,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR has a single ratio form; in Blood bcs prefix B",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1091,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "INTEM thromboelastometry clotting time not among candidates; no unit",
+      "certainty": ""
+    },
+    {
+      "row_id": 1092,
+      "omop_concept_id": "3025271",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood",
+      "reasoning": "NK cells bcs b-nk; [#/volume] bcs e6/l; in Blood bcs prefix B",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1093,
+      "omop_concept_id": "3025271",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood",
+      "reasoning": "NK cells bcs b-nk; [#/volume] bcs e9/l; in Blood bcs prefix B",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1094,
+      "omop_concept_id": "3025271",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood",
+      "reasoning": "NK cells b-nk; mixed-scale values but count per volume; in Blood",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1095,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "RDW bcs b-rdw; [DistWidth] bcs unit %; no automated method stated in the code",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1096,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Temperature bcs b-temp; values 36.7-37.7 degC",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1097,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Temperature bcs b-temp; single concept form",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1098,
+      "omop_concept_id": "40762814",
+      "omop_concept_name": "Titanium [Mass/volume] in Blood",
+      "reasoning": "Titanium bcs b-ti, Titaani; [Mass/volume] bcs ug/l; in Blood bcs prefix B",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1099,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Titanium but no unit and values; quantity not fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1100,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "B-TVK is the complete blood count panel; in Blood",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1101,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "RDW bcs e-rdv; % unit; erythrocyte specimen",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1102,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "RDW bcs e-rdw, Punasolujen kokojakauma; % unit; in Red Blood Cells bcs prefix E",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1103,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "RDW e-rdw with reference range 0-15 matching percent; no unit given",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1104,
+      "omop_concept_id": "3027831",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells/cells in Blood",
+      "reasoning": "NK of lymphocytes bcs ly-nk; % unit; blood",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1105,
+      "omop_concept_id": "3027831",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells/cells in Blood",
+      "reasoning": "NK of lymphocytes ly-nk; reference range 5-26 indicates percent",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1106,
+      "omop_concept_id": "3052708",
+      "omop_concept_name": "Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma",
+      "reasoning": "Desialotransferrin bcs s-cdt; ratio bcs unit %; Serum bcs prefix S",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1107,
+      "omop_concept_id": "3052708",
+      "omop_concept_name": "Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma",
+      "reasoning": "s-cdt reference range 0-2.1 indicates percent; serum prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1108,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "U-INTP is urine N-telopeptide but no unit or values to choose between mass, molar or ratio forms",
+      "certainty": ""
+    }
+  ],
+  "reflection": "Mapped most analytes. Unmapped: rows without unit/values (chloride, titanium, NT), CD4/CD8 (no exact candidates), INTEM, urine NTx (quantity unsettled). Some name-only rows (b-inr, b-temp, CD3 without unit) were mapped because the analyte has a single form. CD4/CD8 were left empty conservatively."
+}

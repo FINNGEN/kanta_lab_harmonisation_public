@@ -1,0 +1,53 @@
+{
+  "rows": [
+    {
+      "row_id": 66,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 67,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 68,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 69,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 70,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 71,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 72,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 73,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 74,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 75,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 76,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 77,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "Group is two analytes: thyroglobulin antibodies (TgAb) and thyroid peroxidase antibodies (TPOAb). Names were clear. Most rows have no unit or values, so I defaulted to [Units/volume], which is the usual form for these assays. Typos such as \"tyroideaperoksidaasi\" and \"tyroideaperoksidaasiva(tpoab)\" were easy to read. Osatutkimus (partial test) rows were treated as plain tests. A reference range showing 0–40 in IU/ml supports the units property."
+}

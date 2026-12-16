@@ -1,0 +1,105 @@
+{
+  "rows": [
+    {
+      "row_id": 1022,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1023,
+      "loinc_name_guess": "Natriuretic peptide B [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1024,
+      "loinc_name_guess": "Base excess [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 1025,
+      "loinc_name_guess": "Base excess [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 1026,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Peritoneal fluid"
+    },
+    {
+      "row_id": 1027,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Peritoneal fluid"
+    },
+    {
+      "row_id": 1028,
+      "loinc_name_guess": "Base excess [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 1029,
+      "loinc_name_guess": "Base excess [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 1030,
+      "loinc_name_guess": "Base excess [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1031,
+      "loinc_name_guess": "Base excess [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1032,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1033,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1034,
+      "loinc_name_guess": "Base excess [Moles/volume] in Mixed venous blood"
+    },
+    {
+      "row_id": 1035,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1036,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1037,
+      "loinc_name_guess": "Natriuretic peptide B [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1038,
+      "loinc_name_guess": "Natriuretic peptide B [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1039,
+      "loinc_name_guess": "Natriuretic peptide B [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1040,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1041,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1042,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1043,
+      "loinc_name_guess": "Base excess [Moles/volume] in Umbilical cord arterial blood"
+    },
+    {
+      "row_id": 1044,
+      "loinc_name_guess": "Base excess [Moles/volume] in Umbilical cord arterial blood"
+    },
+    {
+      "row_id": 1045,
+      "loinc_name_guess": "Base excess [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 1046,
+      "loinc_name_guess": "Base excess [Moles/volume] in Venous blood"
+    }
+  ],
+  "reflection": "Group mixes bilirubin, base excess (BE) and BNP across specimens. The `-bil` and `-bnp` rows have no prefix, so I assumed serum/plasma. `probnp` is read as NT-proBNP. `mb-be` is read as mixed venous blood, though it could be something else. For `p-bnp` in ng/ml, the unit is likely mislabelled. I kept it as Mass/volume. Rows without a unit were named from the analyte alone."
+}

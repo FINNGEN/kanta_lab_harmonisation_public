@@ -1,0 +1,149 @@
+{
+  "rows": [
+    {
+      "row_id": 5360,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5361,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5362,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5363,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5364,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5365,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5366,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5367,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5368,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5369,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5370,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5371,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5372,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5373,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5374,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5375,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5376,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5377,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5378,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5379,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5380,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5381,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5382,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5383,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5384,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5385,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5386,
+      "loinc_name_guess": "Neutrophils.segmented/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5387,
+      "loinc_name_guess": "Neutrophils.segmented/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5388,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5389,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5390,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5391,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5392,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5393,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5394,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5395,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    }
+  ],
+  "reflection": "Group is differential count components. The unit (% vs e9/l) decides between the fraction form and the [#/volume] form. Rows with no unit or values (5365, 5369, 5376, 5382, 5385, 5390) were guessed from the reference ranges. A range around 40-78 means a percentage, and a range around 0.03-0.45 means an absolute count. Some are ambiguous. The `l-` prefix (leukocyte) is really the blood differential, so I used Blood. Rows 5379 and 5383 (`basobasofiilit`, `eoseosinofiilit`) look like a prefix typo."
+}

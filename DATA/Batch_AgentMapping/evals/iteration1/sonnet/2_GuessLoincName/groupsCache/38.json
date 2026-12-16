@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "row_id": 942,
+      "loinc_name_guess": "Collection duration of Urine"
+    },
+    {
+      "row_id": 943,
+      "loinc_name_guess": "Collection duration of Urine"
+    },
+    {
+      "row_id": 944,
+      "loinc_name_guess": "Calcium [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 945,
+      "loinc_name_guess": "Calcium [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 946,
+      "loinc_name_guess": "Calcium [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 947,
+      "loinc_name_guess": "Chloride [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 948,
+      "loinc_name_guess": "Copper [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 949,
+      "loinc_name_guess": "Copper [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 950,
+      "loinc_name_guess": "Homovanillate [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 951,
+      "loinc_name_guess": "Magnesium [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 952,
+      "loinc_name_guess": "Vanillylmandelate [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 953,
+      "loinc_name_guess": "Vanillylmandelate [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 954,
+      "loinc_name_guess": "Collection duration of 24 hour Urine"
+    },
+    {
+      "row_id": 955,
+      "loinc_name_guess": "Collection duration of 24 hour Urine"
+    },
+    {
+      "row_id": 956,
+      "loinc_name_guess": "Volume of 24 hour Urine"
+    },
+    {
+      "row_id": 957,
+      "loinc_name_guess": "Volume of 24 hour Urine"
+    },
+    {
+      "row_id": 958,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 959,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 960,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 961,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 962,
+      "loinc_name_guess": "Aluminum [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 963,
+      "loinc_name_guess": "Calcium [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 964,
+      "loinc_name_guess": "Calcium [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 965,
+      "loinc_name_guess": "Chloride [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 966,
+      "loinc_name_guess": "Chloride [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 967,
+      "loinc_name_guess": "Cobalt [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 968,
+      "loinc_name_guess": "Cobalt [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 969,
+      "loinc_name_guess": "Copper [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 970,
+      "loinc_name_guess": "Copper [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 971,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 972,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Urine"
+    }
+  ],
+  "reflection": "Several codes here (cu-vm, du-vm, du-vmml) aren't analytes. I read \"vm\" as virtsan määrä (urine volume). The values are 300–1100 ml for cu-vm and 1000–3000 ml for du-vm, which look like volumes. cu-vm may not be 24-hour, so I guessed its name. Rows with no unit take the analyte's usual unit. du-moma is MOMA, which LOINC calls vanillylmandelate (VMA). \"Kloridi\" has a Clearance suffix in the decoding, but that is probably a mis-decoding of \"-cl\", so I treated it as chloride. P-Mg and S-Mg both map to Serum or Plasma."
+}

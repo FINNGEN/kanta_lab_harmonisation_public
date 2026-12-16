@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "row_id": 4666,
+      "loinc_name_guess": "Bone marrow pathology biopsy study"
+    },
+    {
+      "row_id": 4667,
+      "loinc_name_guess": "Kidney pathology biopsy study"
+    },
+    {
+      "row_id": 4668,
+      "loinc_name_guess": "Lymph node pathology biopsy study"
+    },
+    {
+      "row_id": 4669,
+      "loinc_name_guess": "Lymph node pathology frozen section study"
+    },
+    {
+      "row_id": 4670,
+      "loinc_name_guess": "Sentinel lymph node pathology biopsy study"
+    },
+    {
+      "row_id": 4671,
+      "loinc_name_guess": "Liver pathology biopsy study"
+    },
+    {
+      "row_id": 4672,
+      "loinc_name_guess": "Tissue pathology biopsy study"
+    },
+    {
+      "row_id": 4673,
+      "loinc_name_guess": "Tissue pathology biopsy study"
+    },
+    {
+      "row_id": 4674,
+      "loinc_name_guess": "Tissue pathology biopsy study"
+    },
+    {
+      "row_id": 4675,
+      "loinc_name_guess": "Tissue pathology surgical specimen study"
+    },
+    {
+      "row_id": 4676,
+      "loinc_name_guess": "Tissue pathology surgical specimen study"
+    },
+    {
+      "row_id": 4677,
+      "loinc_name_guess": "Tumor tissue pathology study"
+    },
+    {
+      "row_id": 4678,
+      "loinc_name_guess": "Tissue pathology study"
+    },
+    {
+      "row_id": 4679,
+      "loinc_name_guess": "Tissue pathology study by Immune stain"
+    },
+    {
+      "row_id": 4680,
+      "loinc_name_guess": "Tissue pathology study by In situ hybridization"
+    },
+    {
+      "row_id": 4681,
+      "loinc_name_guess": "Tissue pathology cytology study"
+    },
+    {
+      "row_id": 4682,
+      "loinc_name_guess": "Tissue pathology study"
+    },
+    {
+      "row_id": 4683,
+      "loinc_name_guess": "Breast core needle biopsy pathology study"
+    },
+    {
+      "row_id": 4684,
+      "loinc_name_guess": "Colon biopsy pathology study"
+    },
+    {
+      "row_id": 4685,
+      "loinc_name_guess": "Prostate biopsy pathology study"
+    }
+  ],
+  "reflection": "All rows are pathology (PAD) reports with no units or values, so I named them as generic pathology study terms by specimen. Suffixes such as -ev, -tk, -y, -5tu are ambiguous and were guessed. Separating the ts-pad-1 to -4 size categories isn't possible in LOINC naming."
+}

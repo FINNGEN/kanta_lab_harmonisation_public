@@ -1,0 +1,173 @@
+{
+  "rows": [
+    {
+      "row_id": 1608,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "fasting glucose bcs fp- fasting plasma prefix; [Moles/volume] bcs mmol/l; Serum or Plasma bcs plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1609,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "fasting plasma glucose; nmol/l likely typo for mmol/l given ref range 4-6.1",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1610,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "fasting plasma glucose by name; no unit but ref range 4-6 implies mmol/l",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1611,
+      "omop_concept_id": "3048522",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --pre dose glucose",
+      "reasoning": "gluk.ras0 = glucose load baseline sample; mmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1612,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "gluk.ras2h = 2h after glucose load; mmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1613,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "fp- fasting plasma glucose, 0-sample; mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1614,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "fp- and paastonäyte = fasting sample; mmol/l; plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1615,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "fs- fasting serum glucose; mmol/l",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1616,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "fasting serum glucose but no unit, values or reference range; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1617,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "fs- fasting serum glucose, 0-sample; mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1618,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "glukoosi(kval) qualitative; values all 0; specimen not stated, urine assumed; no method stated so plain concept",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1619,
+      "omop_concept_id": "3048522",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --pre dose glucose",
+      "reasoning": "glukoosikoe 0näyte = baseline of glucose load test; mmol/l; specimen not stated",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1620,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "2hnäyte of glucose test; mmol/l; values up to 12",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1621,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "p- plasma glucose; mmol/l",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1622,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "p- plasma glucose; values 5-13 imply mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1623,
+      "omop_concept_id": "3048522",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --pre dose glucose",
+      "reasoning": "0-näyte = pre-load sample; mmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1624,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "2h sample; mmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1625,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "2hnäyte; mmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1626,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "p-glukoosi plasma; mmol/l",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1627,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "2h suffix; mmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1628,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "p-gluk2hnäyte; mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1629,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "s- serum, 2hnäyte; mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1630,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "u- urine; (kval) qualitative; values 0; no strip method stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1631,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "u- urine; (kval) qualitative; ordinal values 1-3; no method stated",
+      "certainty": "medium"
+    }
+  ],
+  "reflection": "Most rows mapped. Fasting codes went to the fasting-glucose concept. Load-test samples went to the pre-dose and 2-hour post-dose concepts. Rows 1619 and 1620 state no specimen in the code, so I mapped them as serum or plasma on low to medium certainty. Row 1616 (fasting serum, no unit, values or range) was left empty. Row 1609 has a nmol/l unit that I treated as a typo for mmol/l. The urine qualitative rows went to the plain \"Presence in Urine\" concept because the code states no test-strip method."
+}

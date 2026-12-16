@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "row_id": 2478,
+      "loinc_name_guess": "Bacteria [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2479,
+      "loinc_name_guess": "Human bocavirus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2480,
+      "loinc_name_guess": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2481,
+      "loinc_name_guess": "Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2482,
+      "loinc_name_guess": "Borrelia burgdorferi DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2483,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2484,
+      "loinc_name_guess": "Human coronavirus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2485,
+      "loinc_name_guess": "Toxoplasma gondii DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2486,
+      "loinc_name_guess": "Base excess [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 2487,
+      "loinc_name_guess": "Astrovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2488,
+      "loinc_name_guess": "Bacteria [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2489,
+      "loinc_name_guess": "Clostridioides difficile toxin B gene [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2490,
+      "loinc_name_guess": "Cryptosporidium DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2491,
+      "loinc_name_guess": "Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2492,
+      "loinc_name_guess": "Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2493,
+      "loinc_name_guess": "Giardia lamblia DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2494,
+      "loinc_name_guess": "Norovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2495,
+      "loinc_name_guess": "Rotavirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2496,
+      "loinc_name_guess": "Sapovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2497,
+      "loinc_name_guess": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2498,
+      "loinc_name_guess": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2499,
+      "loinc_name_guess": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2500,
+      "loinc_name_guess": "Shigella+Escherichia coli enteroinvasive DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2501,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    }
+  ],
+  "reflection": "Nearly all rows are qualitative nucleic acid tests (the `nho` suffix means nukleiinihappo). The prefix is often missing or empty, so the specimen had to be guessed. Several pathogen mnemonics were read from truncated names: boppnho as B. parapertussis, kv229e/nl63/oc43 as coronavirus strains, and sh/eiec as Shigella/EIEC. `ab-vkteho` is unclear; I guessed base excess in arterial blood. The 100% missing values and absent units gave no help. A clear LongName would have helped most."
+}

@@ -1,0 +1,166 @@
+{
+  "rows": [
+    {
+      "row_id": 919,
+      "omop_concept_id": "3019977",
+      "omop_concept_name": "pH of Arterial blood",
+      "reasoning": "pH bcs ab-ph/Happamuusaste; [pH] bcs values 7.33-7.49; in arterial blood bcs prefix ab",
+      "certainty": "high"
+    },
+    {
+      "row_id": 920,
+      "omop_concept_id": "3019977",
+      "omop_concept_name": "pH of Arterial blood",
+      "reasoning": "pH bcs name ab-ph; arterial blood bcs prefix; pH has one property; no unit but ref range 7.35-7.45",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 921,
+      "omop_concept_id": "3003577",
+      "omop_concept_name": "Lead [Moles/volume] in Blood",
+      "reasoning": "lead bcs b-pb/Lyijy; umol/l -> Moles/volume; blood bcs prefix B",
+      "certainty": "high"
+    },
+    {
+      "row_id": 922,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Lead in blood but no unit or values; mass vs molar quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 923,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs b-ph; [pH] bcs values 7.34-7.47; blood bcs prefix b, no arterial/venous stated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 924,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs b-ph; blood bcs prefix; pH single property; ref range 7.35-7.44",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 925,
+      "omop_concept_id": "3009343",
+      "omop_concept_name": "pH of Capillary blood",
+      "reasoning": "pH bcs cb-ph/Happamuusaste; capillary blood bcs prefix cB; values 7.35-7.47",
+      "certainty": "high"
+    },
+    {
+      "row_id": 926,
+      "omop_concept_id": "3009343",
+      "omop_concept_name": "pH of Capillary blood",
+      "reasoning": "pH bcs name; capillary blood bcs cB prefix; ref range 7.35-7.45",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 927,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Inorganic phosphate in 24h urine but no unit or values; moles/time vs mass vs concentration cannot be settled",
+      "certainty": ""
+    },
+    {
+      "row_id": 928,
+      "omop_concept_id": "3012388",
+      "omop_concept_name": "pH of Mixed venous blood",
+      "reasoning": "pH bcs mb-ph values 7.29-7.44; mixed venous bcs prefix mb (mixed blood) plausible; no LongName",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 929,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Urine lead but no unit or values; molar vs mass quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 930,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs u-ph/Happamuusaste; [pH] bcs values 5-7.5; urine bcs prefix U; no strip method stated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 931,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs u-ph; values 5-7; urine bcs prefix U; method not stated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 932,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs u-ph; urine bcs U prefix; ref range 5-8.9 is urine pH",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 933,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs u-ph.; urine bcs U; values 5-7",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 934,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs u-phv; urine bcs U; values 5-7; suffix v unclear so no strip method claimed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 935,
+      "omop_concept_id": "3022229",
+      "omop_concept_name": "Phosphate [Moles/volume] in Urine",
+      "reasoning": "phosphate bcs u-pi/Fosfaatti epäorgaaninen; mmol/l -> Moles/volume; urine bcs U, not 24h",
+      "certainty": "high"
+    },
+    {
+      "row_id": 936,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Urine phosphate but no unit or values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 937,
+      "omop_concept_id": "3006598",
+      "omop_concept_name": "pH of Arterial cord blood",
+      "reasoning": "pH bcs ua-ph values 7.14-7.37; umbilical artery bcs prefix ua; arterial cord blood is the LOINC equivalent",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 938,
+      "omop_concept_id": "3022670",
+      "omop_concept_name": "pH of Venous cord blood",
+      "reasoning": "pH bcs uv-ph values 7.17-7.41; umbilical vein bcs prefix uv",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 939,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs vb-ph/Happamuusaste; venous blood bcs vB; values 7.3-7.45",
+      "certainty": "high"
+    },
+    {
+      "row_id": 940,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs name; venous blood bcs vB prefix; ref range 7.32-7.42",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 941,
+      "omop_concept_id": "1616438",
+      "omop_concept_name": "pH of Central venous blood",
+      "reasoning": "pH bcs zb-ph values 7.29-7.44; central blood bcs LongName zB Central blood; central venous is the available concept",
+      "certainty": "medium"
+    }
+  ],
+  "reflection": "Most pH rows mapped cleanly from the prefix and the values. I left rows 922, 927, 929 and 936 empty: they have no unit or values, so molar vs mass quantity can't be fixed. The urine pH rows use the plain urine concept because the codes don't state a test strip. The cord blood and central blood rows (937, 938, 941) rest on inferred prefixes, so I rated them medium."
+}

@@ -1,0 +1,149 @@
+{
+  "rows": [
+    {
+      "row_id": 5085,
+      "loinc_name_guess": "Albumin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5086,
+      "loinc_name_guess": "Albumin [Mass/volume] in Urine"
+    },
+    {
+      "row_id": 5087,
+      "loinc_name_guess": "Erythropoietin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5088,
+      "loinc_name_guess": "Calprotectin [Mass/mass] in Stool"
+    },
+    {
+      "row_id": 5089,
+      "loinc_name_guess": "Ferritin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5090,
+      "loinc_name_guess": "Ferritin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5091,
+      "loinc_name_guess": "Ferritin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5092,
+      "loinc_name_guess": "Epididymis protein 4 [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5093,
+      "loinc_name_guess": "Homocysteine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5094,
+      "loinc_name_guess": "Clozapine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5095,
+      "loinc_name_guess": "Albumin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5096,
+      "loinc_name_guess": "Albumin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5097,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5098,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5099,
+      "loinc_name_guess": "Ferritin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5100,
+      "loinc_name_guess": "Ferritin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5101,
+      "loinc_name_guess": "Homocysteine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5102,
+      "loinc_name_guess": "Transthyretin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5103,
+      "loinc_name_guess": "Transthyretin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5104,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5105,
+      "loinc_name_guess": "Transthyretin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5106,
+      "loinc_name_guess": "Albumin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5107,
+      "loinc_name_guess": "Albumin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5108,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5109,
+      "loinc_name_guess": "Erythropoietin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5110,
+      "loinc_name_guess": "Erythropoietin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5111,
+      "loinc_name_guess": "Erythropoietin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5112,
+      "loinc_name_guess": "Ferritin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5113,
+      "loinc_name_guess": "Ferritin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5114,
+      "loinc_name_guess": "Ferritin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5115,
+      "loinc_name_guess": "Ferritin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5116,
+      "loinc_name_guess": "Clozapine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5117,
+      "loinc_name_guess": "Transthyretin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5118,
+      "loinc_name_guess": "Transthyretin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5119,
+      "loinc_name_guess": "Albumin [Mass/volume] in Urine"
+    },
+    {
+      "row_id": 5120,
+      "loinc_name_guess": "Albumin [Mass/volume] in Urine"
+    }
+  ],
+  "reflection": "Mostly straightforward. Ambiguities: p-troponiinit is assumed to be troponin T (the Finnish default; troponin I is possible). Stool calprotectin in ug/g is a mass ratio. Unitless rows were named like their unit-bearing siblings by analyte only. Erythropoietin u/l and iu/l were both treated as Units/volume. Plain \"albumiini\" with no prefix and g/l was assumed to be serum or plasma; the mg/l row was assumed to be urine."
+}

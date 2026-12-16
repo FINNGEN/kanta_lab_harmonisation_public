@@ -1,0 +1,166 @@
+{
+  "rows": [
+    {
+      "row_id": 420,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Scleroderma immunoblot panel; no matching panel concept in candidates; no specimen in code",
+      "certainty": ""
+    },
+    {
+      "row_id": 421,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Borrelia confirmatory test, unit au/ml; code does not state IgG or IgM so class is ambiguous",
+      "certainty": ""
+    },
+    {
+      "row_id": 422,
+      "omop_concept_id": "40759836",
+      "omop_concept_name": "Histone Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Histone Ab bcs histoni vasta-aineet ; Presence bcs qualitative blot, N flags ; in Serum bcs s- ; by Immunoblot bcs immunoblotting",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 423,
+      "omop_concept_id": "40759836",
+      "omop_concept_name": "Histone Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Histone Ab bcs histoni ; Presence assumed from blot ; in Serum bcs s- ; by Immunoblot bcs name",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 424,
+      "omop_concept_id": "40759850",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Jo-1 Ab bcs name ; Presence bcs blot ; in Serum bcs s- ; by Immunoblot bcs (ib)",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 425,
+      "omop_concept_id": "40759850",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Jo-1 Ab bcs name ; Presence bcs blot ; in Serum bcs s- ; by Immunoblot bcs name",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 426,
+      "omop_concept_id": "40759850",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Jo-1 Ab bcs name ; Presence bcs blot, N flags ; in Serum bcs s- ; by Immunoblot bcs blotting",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 427,
+      "omop_concept_id": "40759842",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "RNP Ab bcs rnp-vasta-aineet ; Presence bcs blot ; in Serum bcs s- ; by Immunoblot bcs blotting",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 428,
+      "omop_concept_id": "40759812",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Scl-70 Ab bcs name ; Presence bcs blot ; in Serum bcs s- ; by Immunoblot bcs blotting",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 429,
+      "omop_concept_id": "40760849",
+      "omop_concept_name": "Centromere Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Centromere Ab bcs sentromeeri ; Presence bcs blot ; in Serum bcs s- ; by Immunoblot bcs name",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 430,
+      "omop_concept_id": "40759812",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Scl-70 bcs skleroderma70 ; Presence bcs blot ; in Serum bcs s- ; by Immunoblot bcs name",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 431,
+      "omop_concept_id": "40759849",
+      "omop_concept_name": "Smith extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Smith Ab bcs sm(smith) ; Presence bcs blot ; in Serum bcs s- ; by Immunoblot bcs name",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 432,
+      "omop_concept_id": "40759843",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "SSA = Sjogren A bcs name ; Presence bcs blot, N flags ; in Serum bcs s- ; by Immunoblot bcs blotting",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 433,
+      "omop_concept_id": "40759844",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "SSB = Sjogren B bcs name ; Presence bcs blot ; in Serum bcs s- ; by Immunoblot bcs blotting",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 434,
+      "omop_concept_id": "3014568",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Scl-70 Ab bcs name ; Presence bcs N flags, ref 0-7 ; in Serum bcs s-scl70ab ; no method stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 435,
+      "omop_concept_id": "3014568",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Scl-70 Ab bcs name ; Presence assumed ; in Serum bcs seerumista ; no method",
+      "certainty": "low"
+    },
+    {
+      "row_id": 436,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Scleroderma immunoblot panel; no matching panel concept in candidates; no specimen",
+      "certainty": ""
+    },
+    {
+      "row_id": 437,
+      "omop_concept_id": "3016921",
+      "omop_concept_name": "Smith extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Smith Ab bcs name ; Units/volume bcs u/ml ; in Serum bcs s-smab ; no method",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 438,
+      "omop_concept_id": "3023428",
+      "omop_concept_name": "Smith extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Smith Ab bcs name ; Presence bcs no unit, N flags ; in Serum bcs s-smab ; no method",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 439,
+      "omop_concept_id": "3004616",
+      "omop_concept_name": "Nuclear Ab [Presence] in Serum",
+      "reasoning": "Nuclear Ab bcs ANA ; Presence bcs N flags ; in Serum bcs s-ana ; no method",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 440,
+      "omop_concept_id": "3004616",
+      "omop_concept_name": "Nuclear Ab [Presence] in Serum",
+      "reasoning": "Nuclear Ab bcs ANA ; Presence bcs N flags ; Serum assumed, not stated ; no method",
+      "certainty": "low"
+    },
+    {
+      "row_id": 441,
+      "omop_concept_id": "3004616",
+      "omop_concept_name": "Nuclear Ab [Presence] in Serum",
+      "reasoning": "Nuclear Ab bcs ANA ; Presence bcs N flags ; in Serum bcs s-ana ; no method",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 442,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs anaab ; Titer bcs ref range 0-400 ; in Serum bcs s-anaab ; no method",
+      "certainty": "medium"
+    }
+  ],
+  "reflection": "Most rows are name-only immunoblot antibody codes, mapped to Presence concepts by immunoblot. The two scleroderma panel rows (420, 436) have no panel candidate, so they are left empty. Row 421 (Borrelia confirmatory test) is left empty because the code does not say whether it is IgG or IgM. All other rows are mapped from the name alone, so most are medium or low certainty."
+}

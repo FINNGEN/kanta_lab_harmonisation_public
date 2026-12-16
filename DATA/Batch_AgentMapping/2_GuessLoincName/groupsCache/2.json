@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "row_id": 22,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Arterial blood"
+    },
+    {
+      "row_id": 23,
+      "loinc_name_guess": "Erythroblasts [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 24,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood"
+    },
+    {
+      "row_id": 25,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood"
+    },
+    {
+      "row_id": 26,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 27,
+      "loinc_name_guess": "Cholesterol in HDL/Cholesterol [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 28,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 29,
+      "loinc_name_guess": "Cholesterol in LDL/Cholesterol [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 30,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 31,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 32,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 33,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 34,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 35,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 36,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 37,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 38,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 39,
+      "loinc_name_guess": "Triglyceride [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 40,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Venous blood"
+    }
+  ],
+  "reflection": "Most of this group is eGFR (CKD-EPI) with many misspelled variants (glumerulus, cjd-epikaava); the unit ml/min/173m2 settled them. Row 33 has no unit or values, but the name is enough. The HDL/LDL \"/lipidit\" rows have mmol/l units and values of about 1 to 4. That looks like cholesterol concentration, not a ratio, so I may be wrong to name them as ratios. A hint on whether \"/lipidit\" means a ratio would help. The fasting prefix (fP) was folded into Serum or Plasma, as the rules say."
+}

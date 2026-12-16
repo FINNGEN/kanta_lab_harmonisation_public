@@ -1,0 +1,105 @@
+{
+  "rows": [
+    {
+      "row_id": 1873,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1874,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1875,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1876,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1877,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1878,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1879,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1880,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1881,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1882,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1883,
+      "loinc_name_guess": "Aspergillus fumigatus IgE Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 1884,
+      "loinc_name_guess": "Aspergillus fumigatus IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 1885,
+      "loinc_name_guess": "Aspergillus Ag [Presence] in Serum"
+    },
+    {
+      "row_id": 1886,
+      "loinc_name_guess": "Aspergillus fumigatus IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1887,
+      "loinc_name_guess": "Aspergillus fumigatus IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1888,
+      "loinc_name_guess": "Aspergillus fumigatus IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 1889,
+      "loinc_name_guess": "Aspergillus fumigatus IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 1890,
+      "loinc_name_guess": "Aspergillus IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1891,
+      "loinc_name_guess": "Aspergillus versicolor IgE Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 1892,
+      "loinc_name_guess": "Aspergillus versicolor IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 1893,
+      "loinc_name_guess": "Fasciola hepatica Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1894,
+      "loinc_name_guess": "Squamous cell carcinoma Ag [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 1895,
+      "loinc_name_guess": "Squamous cell carcinoma Ag [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 1896,
+      "loinc_name_guess": "Streptococcus pyogenes antideoxyribonuclease B Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1897,
+      "loinc_name_guess": "Streptococcus pyogenes IgE Ab [Mass/volume] in Serum"
+    }
+  ],
+  "reflection": "Many codes are cryptic (asfuabe, asveabg, statabg, stchabe). I guessed: asfu = A. fumigatus, asve = A. versicolor, stat = anti-streptolysin/ASTA, stch = unclear. Trailing 'e'/'g' probably = IgE/IgG. Context such as units for sibling rows was not borrowed."
+}

@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "row_id": 3101,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3102,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3103,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3104,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3105,
+      "loinc_name_guess": "Calcium [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 3106,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3107,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3108,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3109,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3110,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3111,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3112,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3113,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3114,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3115,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3116,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3117,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3118,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3119,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3120,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3121,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3122,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3123,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3124,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "The group was easy: it is all electrolytes. The prefix `ap-` is probably \"arterial plasma\" (blood-gas analyser). I mapped it to Serum or Plasma anyway, though a \"Blood arterial\" system could also fit. `du-kalsium` has no unit, but the 24-hour urine prefix and the reference range of 1.3–6.5 point to mmol/24h, so I used [Moles/time]. Rows with no unit or values got the ordinary mmol/l form. The `(ko)` and `(pi)` suffixes are local lab labels and I ignored them."
+}

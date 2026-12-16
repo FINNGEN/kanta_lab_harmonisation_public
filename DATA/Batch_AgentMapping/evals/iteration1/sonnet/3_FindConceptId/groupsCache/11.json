@@ -1,0 +1,173 @@
+{
+  "rows": [
+    {
+      "row_id": 208,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "basophils bcs basofiiliset; [#/volume] bcs e9/l; blood bcs b- prefix; no method stated in code so plain concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 209,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "basophils bcs name; fraction of leukocytes bcs unit %; blood assumed, no specimen in code; no method stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 210,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "basophils; [#/volume] bcs e9/l; blood assumed (no specimen stated); no method",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 211,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "basophils; e9/l count; (b-baso) says blood; no method",
+      "certainty": "high"
+    },
+    {
+      "row_id": 212,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "basophils; % of leukocytes; l- prefix leukocyte-based, blood specimen; no method",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 213,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "basophils; % unit; blood; no method stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 214,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "basophils/leukocytes from name and ref range 0-1 (%-like); blood; no unit or values, name settles it moderately",
+      "certainty": "low"
+    },
+    {
+      "row_id": 215,
+      "omop_concept_id": "3009797",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Manual count",
+      "reasoning": "basophils; % unit; blood; manual count bcs mikroskopointi",
+      "certainty": "high"
+    },
+    {
+      "row_id": 216,
+      "omop_concept_id": "3009797",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Manual count",
+      "reasoning": "basophils; fraction of leukocytes by differential counterpart; manual bcs mikroskopointi; no unit so property inferred from sibling-free name only",
+      "certainty": "low"
+    },
+    {
+      "row_id": 217,
+      "omop_concept_id": "3015956",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Manual count",
+      "reasoning": "eosinophils; % unit; blood; manual bcs mikroskopointi",
+      "certainty": "high"
+    },
+    {
+      "row_id": 218,
+      "omop_concept_id": "3015956",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Manual count",
+      "reasoning": "eosinophils; ref range 1-6 suggests %; blood; manual bcs mikroskopointi; no unit",
+      "certainty": "low"
+    },
+    {
+      "row_id": 219,
+      "omop_concept_id": "3038058",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "lymphocytes; % unit; blood; manual bcs mikroskopointi",
+      "certainty": "high"
+    },
+    {
+      "row_id": 220,
+      "omop_concept_id": "3038058",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "lymphocytes; ref range 18-52 suggests %; blood; manual; no unit",
+      "certainty": "low"
+    },
+    {
+      "row_id": 221,
+      "omop_concept_id": "3022407",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "monocytes; % unit; blood; manual bcs mikroskopointi",
+      "certainty": "high"
+    },
+    {
+      "row_id": 222,
+      "omop_concept_id": "3022407",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "monocytes; ref range 4-12 suggests %; blood; manual; no unit",
+      "certainty": "low"
+    },
+    {
+      "row_id": 223,
+      "omop_concept_id": "3027368",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Manual count",
+      "reasoning": "neutrophils; % unit; blood; manual bcs mikroskopointi",
+      "certainty": "high"
+    },
+    {
+      "row_id": 224,
+      "omop_concept_id": "3027368",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Manual count",
+      "reasoning": "neutrophils; ref range 35-72 suggests %; blood; manual; no unit",
+      "certainty": "low"
+    },
+    {
+      "row_id": 225,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "neutrophils bcs neutrofiiliset; [#/volume] bcs e9/l; blood assumed; md suffix not a stated method",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 226,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "mononuclear cells bcs mononukleaariset; % of leukocytes; synovial fluid bcs sy- and nivelnesteestä",
+      "certainty": "high"
+    },
+    {
+      "row_id": 227,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "polymorphonuclear/Leukocytes in synovial fluid not in candidates; granulocyte concepts are different components",
+      "certainty": ""
+    },
+    {
+      "row_id": 228,
+      "omop_concept_id": "1091200",
+      "omop_concept_name": "Bacteria [#/volume] in Urine",
+      "reasoning": "bacteria bcs u-bakteerit; [#/volume] bcs e6/l; urine bcs u-; screening not a method concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 229,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no unit or values; quantity cannot be fixed (count vs presence)",
+      "certainty": ""
+    },
+    {
+      "row_id": 230,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "leukocytes bcs u-leukosyytit; [#/volume] bcs e6/l; urine bcs u-; no method stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 231,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no unit or values; quantity cannot be fixed",
+      "certainty": ""
+    }
+  ],
+  "reflection": "Most rows mapped to plain or manual-count differential concepts. Rows with no unit were mapped only where the reference range makes the % quantity clear; those are marked low. Row 227 (polymorphonuclear cells in synovial fluid) had no matching candidate. Rows 229 and 231 have no unit or values, so I left them unmapped."
+}

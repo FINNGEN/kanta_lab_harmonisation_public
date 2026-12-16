@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "row_id": 1,
+      "loinc_name_guess": "Erythrocyte mean corpuscular volume [Entitic mean volume] in Red Blood Cells by Automated count"
+    },
+    {
+      "row_id": 2,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Blood by Automated count"
+    },
+    {
+      "row_id": 3,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 4,
+      "loinc_name_guess": "Erythrocyte mean corpuscular hemoglobin concentration [Mass/volume] in Red Blood Cells by Automated count"
+    },
+    {
+      "row_id": 5,
+      "loinc_name_guess": "Erythrocyte mean corpuscular hemoglobin [Entitic mass] in Red Blood Cells by Automated count"
+    },
+    {
+      "row_id": 6,
+      "loinc_name_guess": "Potassium [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 7,
+      "loinc_name_guess": "Erythrocyte osmotic fragility [Fraction] in Red Blood Cells"
+    },
+    {
+      "row_id": 8,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count"
+    },
+    {
+      "row_id": 9,
+      "loinc_name_guess": "pH of Blood"
+    },
+    {
+      "row_id": 10,
+      "loinc_name_guess": "Urate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 11,
+      "loinc_name_guess": "Body weight [Mass]"
+    },
+    {
+      "row_id": 12,
+      "loinc_name_guess": "Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay"
+    },
+    {
+      "row_id": 13,
+      "loinc_name_guess": "25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 14,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay"
+    },
+    {
+      "row_id": 15,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay"
+    },
+    {
+      "row_id": 16,
+      "loinc_name_guess": "Transferrin.asialo [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 17,
+      "loinc_name_guess": "Transferrin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 18,
+      "loinc_name_guess": "Ragweed IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 19,
+      "loinc_name_guess": "Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay"
+    },
+    {
+      "row_id": 20,
+      "loinc_name_guess": "Nucleated cells [#/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 21,
+      "loinc_name_guess": "Osmolality [Osmolality] in Urine"
+    }
+  ],
+  "reflection": "Several rows are ambiguous. `b-pvk+t` has four unit variants, so I read them as different CBC components: % as RDW, e9/l as RBC, g/l as MCHC, and pg as MCH. `b-hkr` is labelled as hematocrit/volume fraction, but its values of 85–95 fl are MCV. Rows 6 and 21 carry odd or wrong units: row 21 `u-osmoest` has e6/l but values of 330–920, which look like osmolality. Row 18 `s-pölyer` is a guess (ragweed IgE), and row 17 `s-osacdtr` is also a guess. Row 13's `d-1,25` is more likely 1,25-dihydroxyvitamin D, so my 25-hydroxy guess is probably wrong. The unit-to-analyte mismatches suggest that checking values against units would help."
+}

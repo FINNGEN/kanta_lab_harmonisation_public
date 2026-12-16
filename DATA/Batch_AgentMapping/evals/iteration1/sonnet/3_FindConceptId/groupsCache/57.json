@@ -1,0 +1,243 @@
+{
+  "rows": [
+    {
+      "row_id": 1574,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "glucose bcs gluk; [Moles/volume] bcs mmol/l; in Blood bcs b- prefix; pik rapid test has no candidate",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1575,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma bcs fp-; 2h bcs -2h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1576,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma bcs fp-; r2h = load 2h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1577,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma bcs p-; 1h bcs /1h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1578,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no unit, no values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1579,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; 2h bcs /2h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1580,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; unit absent but reference upper limits 7.8-8.3 imply mmol/l; plasma; 2h",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1581,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; truncated '(2' read as 2h, uncertain",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1582,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; '(2)' read as 2h, uncertain",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1583,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; mmol/l; plasma; no timing stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1584,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; /1h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1585,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; /2h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1586,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no unit or values; quantity not fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1587,
+      "omop_concept_id": "3048522",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --pre dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; 0h = pre-load",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1588,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; 120 min = 2h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1589,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; 1h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1590,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no unit or values; quantity not fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1591,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; 2h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1592,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; values 5-12 imply mmol/l; plasma; 2h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1593,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; 2t = 2 tuntia",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1594,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; gr2 = glucose load 2h, guessed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1595,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; mmol/l; plasma; no timing stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1596,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; values 5-13 imply mmol/l; plasma; no timing",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1597,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; mmol/l; plasma; no timing",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1598,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; mmol/l; plasma; pik rapid has no candidate",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1599,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no unit or values; quantity not fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1600,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; mmol/l; plasma; no timing",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1601,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; mmol/l; plasma; poc not in candidates",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1602,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; r1h = load 1h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1603,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no unit or values; quantity not fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1604,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; r2h = load 2h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1605,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no unit or values; quantity not fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1606,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no unit or values; quantity not fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1607,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; serum bcs s-; r2h = load 2h",
+      "certainty": "medium"
+    }
+  ],
+  "reflection": "I mapped rows that have a unit or values. I left rows with neither empty, because their quantity can't be fixed. The candidates covered the timing variants well. There is no rapid or POC concept, so the pik and poc rows got the plain serum/plasma concept. Some truncated codes ('(2', 'gr2') are low-confidence readings of 2h."
+}

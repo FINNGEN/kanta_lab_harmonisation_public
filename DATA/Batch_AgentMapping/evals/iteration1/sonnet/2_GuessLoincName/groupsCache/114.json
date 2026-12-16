@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "row_id": 3125,
+      "loinc_name_guess": "Edema [Length] by US"
+    },
+    {
+      "row_id": 3126,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 3127,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3128,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3129,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3130,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3131,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3132,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 3133,
+      "loinc_name_guess": "Iron [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3134,
+      "loinc_name_guess": "Rheumatoid factor [Interpretation] in Serum"
+    },
+    {
+      "row_id": 3135,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 3136,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 3137,
+      "loinc_name_guess": "Iron [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3138,
+      "loinc_name_guess": "Iron [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3139,
+      "loinc_name_guess": "Food allergen mix fx5 IgE [Presence] in Serum"
+    },
+    {
+      "row_id": 3140,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 3141,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 3142,
+      "loinc_name_guess": "Squamous epithelial cells [#/area] in Urine sediment"
+    },
+    {
+      "row_id": 3143,
+      "loinc_name_guess": "Erythrocytes [#/area] in Urine sediment"
+    },
+    {
+      "row_id": 3144,
+      "loinc_name_guess": "Erythrocytes [#/area] in Urine sediment"
+    },
+    {
+      "row_id": 3145,
+      "loinc_name_guess": "Leukocytes [#/area] in Urine sediment"
+    },
+    {
+      "row_id": 3146,
+      "loinc_name_guess": "Leukocytes [#/area] in Urine sediment"
+    },
+    {
+      "row_id": 3147,
+      "loinc_name_guess": "pH of Venous blood"
+    }
+  ],
+  "reflection": "Most rows were readable. Ambiguities: \"niskaturvotus\" (nape/neck edema, mm) is likely nuchal translucency, so my \"Edema by US\" guess is weak. \"ruokafx5\" is the fx5 food allergen mix. \"epiteelit\" has no prefix, so I assumed urine from the sibling \"u-epiteelit\"; its E6/l unit is consistent with that. Rows that differ only by unit (empty vs. present) got the same name. A decoded prefix or long name would help for the unprefixed codes."
+}

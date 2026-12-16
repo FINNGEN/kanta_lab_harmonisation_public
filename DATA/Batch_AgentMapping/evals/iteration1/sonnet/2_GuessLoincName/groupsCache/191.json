@@ -1,0 +1,73 @@
+{
+  "rows": [
+    {
+      "row_id": 5434,
+      "loinc_name_guess": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5435,
+      "loinc_name_guess": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5436,
+      "loinc_name_guess": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5437,
+      "loinc_name_guess": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5438,
+      "loinc_name_guess": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5439,
+      "loinc_name_guess": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5440,
+      "loinc_name_guess": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5441,
+      "loinc_name_guess": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5442,
+      "loinc_name_guess": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5443,
+      "loinc_name_guess": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5444,
+      "loinc_name_guess": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5445,
+      "loinc_name_guess": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5446,
+      "loinc_name_guess": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5447,
+      "loinc_name_guess": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5448,
+      "loinc_name_guess": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5449,
+      "loinc_name_guess": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5450,
+      "loinc_name_guess": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "All rows are free T3 or free T4. Units are pmol/l, so I used [Moles/volume] throughout. I named rows without a unit the same way, since the analyte and its usual form are clear. The suffixes (ko), (pi), (t3v) and (t4v) look like local lab or instrument variants, so I ignored them. Serum and plasma were both mapped to \"Serum or Plasma\"."
+}

@@ -1,0 +1,157 @@
+{
+  "rows": [
+    {
+      "row_id": 4369,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Arterial blood"
+    },
+    {
+      "row_id": 4370,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 4371,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 4372,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4373,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4374,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 4375,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 4376,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 4377,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 4378,
+      "loinc_name_guess": "Acid base panel with electrolytes - Capillary blood"
+    },
+    {
+      "row_id": 4379,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4380,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4381,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4382,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4383,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4384,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4385,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4386,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4387,
+      "loinc_name_guess": "Ammonia [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4388,
+      "loinc_name_guess": "Ammonia [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4389,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum"
+    },
+    {
+      "row_id": 4390,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum"
+    },
+    {
+      "row_id": 4391,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum"
+    },
+    {
+      "row_id": 4392,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum"
+    },
+    {
+      "row_id": 4393,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4394,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4395,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4396,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4397,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4398,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4399,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4400,
+      "loinc_name_guess": "Ammonia [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4401,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum"
+    },
+    {
+      "row_id": 4402,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum"
+    },
+    {
+      "row_id": 4403,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum"
+    },
+    {
+      "row_id": 4404,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum"
+    },
+    {
+      "row_id": 4405,
+      "loinc_name_guess": "Magnesium.ionized [Moles/volume] in Serum"
+    },
+    {
+      "row_id": 4406,
+      "loinc_name_guess": "Acid base panel with electrolytes - Venous blood"
+    }
+  ],
+  "reflection": "Most codes here are ionized calcium (ca-ion, ca-iona, with stray punctuation) in various specimens. `het-ion` is ambiguous: LongName says \"Happoemäste ja elektrolyytit\" (acid-base and electrolytes) for cB/vB, so I named those as panels. For `ab-het-ion` there is no LongName, so I guessed hematocrit from \"het\", which may be wrong, since the same pattern probably means a blood-gas panel. `nh4-ion` is ammonium/ammonia in µmol/l. Rows with no unit and no values were named from the code alone."
+}

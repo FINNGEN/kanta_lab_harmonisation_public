@@ -1,0 +1,187 @@
+{
+  "rows": [
+    {
+      "row_id": 1224,
+      "omop_concept_id": "3000620",
+      "omop_concept_name": "Complement C3 [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement C3 bcs s-c3 ; [Mass/volume] bcs g/l, values ~1 ; in Serum or Plasma bcs S prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1225,
+      "omop_concept_id": "3000620",
+      "omop_concept_name": "Complement C3 [Mass/volume] in Serum or Plasma",
+      "reasoning": "C3 bcs name ; values 0.8-1.6 and ref 0.7-1.43 indicate g/l mass conc ; serum bcs S prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1226,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-c3h likely C3 nephritic factor but unit g/l, no values; reading of code is uncertain, so left unmapped",
+      "certainty": ""
+    },
+    {
+      "row_id": 1227,
+      "omop_concept_id": "3017766",
+      "omop_concept_name": "Complement C4 [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement C4 bcs s-c4 ; [Mass/volume] bcs g/l ; Serum or Plasma bcs S prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1228,
+      "omop_concept_id": "3017766",
+      "omop_concept_name": "Complement C4 [Mass/volume] in Serum or Plasma",
+      "reasoning": "C4 bcs name ; values 0.11-0.31 and ref 0.12-0.36 indicate g/l ; serum bcs S prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1229,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-c4h ambiguous (C4 nephritic factor?), no values, no LongName; no confident candidate",
+      "certainty": ""
+    },
+    {
+      "row_id": 1230,
+      "omop_concept_id": "3006906",
+      "omop_concept_name": "Calcium [Mass/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs s-ca ; [Mass/volume] bcs unit g/l as given (13 records, likely mis-typed) ; Serum or Plasma bcs S",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1231,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs s-ca ; [Moles/volume] bcs mmol/l, values 2.2-2.5 ; Serum or Plasma bcs S",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1232,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "CEA bcs s-cea/LongName ; [Mass/volume] bcs ug/l ; Serum or Plasma bcs S",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1233,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "CEA bcs name ; ref range 0-4.8 matches ug/l ; serum bcs S",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1234,
+      "omop_concept_id": "3039162",
+      "omop_concept_name": "Centromere protein B Ab [Units/volume] in Serum",
+      "reasoning": "CENP-B antibody bcs s-cenp ; [Units/volume] bcs u/ml ; Serum bcs S",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1235,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-cenp without unit or values; could be quantitative or presence; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1236,
+      "omop_concept_id": "3007220",
+      "omop_concept_name": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "CK bcs s-ck ; [Enzymatic activity/volume] bcs u/l ; Serum or Plasma bcs S",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1237,
+      "omop_concept_id": "3007220",
+      "omop_concept_name": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "CK bcs name ; ref ranges 32-240 are U/l scale ; serum bcs S",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1238,
+      "omop_concept_id": "3014576",
+      "omop_concept_name": "Chloride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Chloride bcs s-cl (Kloridi) ; [Moles/volume] bcs mmol/l, values ~100 ; Serum or Plasma bcs S",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1239,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "CRP bcs s-crp ; [Mass/volume] bcs mg/l ; Serum or Plasma bcs S ; no high-sensitivity stated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1240,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "CRP bcs s-crp ; ref 0-9 matches mg/l mass conc ; serum bcs S ; no hs qualifier",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1241,
+      "omop_concept_id": "3001186",
+      "omop_concept_name": "Copper [Moles/volume] in Serum or Plasma",
+      "reasoning": "Copper bcs s-cu (Kupari) ; [Moles/volume] bcs umol/l ; Serum or Plasma bcs S",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1242,
+      "omop_concept_id": "3001186",
+      "omop_concept_name": "Copper [Moles/volume] in Serum or Plasma",
+      "reasoning": "Copper bcs name ; values 12-26 fit umol/l ; serum bcs S",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1243,
+      "omop_concept_id": "3005791",
+      "omop_concept_name": "Eosinophil cationic protein (ECP) [Mass/volume] in Serum",
+      "reasoning": "ECP bcs s-ecp ; [Mass/volume] bcs mg/l (likely typo for ug/l, still mass) ; Serum bcs S",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1244,
+      "omop_concept_id": "3005791",
+      "omop_concept_name": "Eosinophil cationic protein (ECP) [Mass/volume] in Serum",
+      "reasoning": "ECP bcs s-ecp ; [Mass/volume] bcs ug/l values 7-43 ; Serum bcs S",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1245,
+      "omop_concept_id": "3005791",
+      "omop_concept_name": "Eosinophil cationic protein (ECP) [Mass/volume] in Serum",
+      "reasoning": "ECP bcs name ; values 6-45 and ref 0-15.8 fit ug/l ; Serum bcs S",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1246,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "CRP bcs hcrp ; [Mass/volume] bcs mg/l ; serum bcs S ; high sensitivity bcs h prefix, values down to 0.5",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1247,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "hs CRP bcs hcrp ; ref <3 mg/l; no unit given; serum bcs S",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1248,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "CRP bcs ucrp (ultrasensitive) ; mg/l, values 0.4-10 ; serum bcs S ; high sensitivity bcs u-crp and ref <3",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1249,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "ucrp ultrasensitive CRP ; values 1-7 fit mg/l ; serum bcs S ; ref <3",
+      "certainty": "medium"
+    }
+  ],
+  "reflection": "Most rows mapped cleanly to common serum concepts (C3, C4, Ca, CEA, CK, Cl, CRP, Cu, ECP). I left s-c3h and s-c4h unmapped: the codes are ambiguous, they have no values, and the nephritic-factor reading is a guess. s-cenp without a unit was also left unmapped because its quantity is unknown. The hs-CRP rows rely on the h and u prefixes, plus ref <3 mg/l and low values. I took the unit at face value for the 13 s-ca g/l records and the 11 s-ecp mg/l records, with low or medium certainty. Both are probably typos."
+}

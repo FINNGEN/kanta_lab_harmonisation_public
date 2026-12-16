@@ -1,0 +1,313 @@
+{
+  "rows": [
+    {
+      "row_id": 1511,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "glucose bcs 'gluk'; [Moles/volume] bcs mmol/l; serum/plasma assumed; baseline bcs '0m' (0 min) in test code r1; code cryptic",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1512,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "glucose bcs gluk; mmol/l; capillary blood bcs 'cb' prefix; no glucometer stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1513,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit/values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1514,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "glucose; mmol/l with values 5-20; capillary blood bcs 'cb'",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1515,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit/values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1516,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "fasting bcs 'fp' prefix; glucose; mmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1517,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit/values",
+      "certainty": ""
+    },
+    {
+      "row_id": 1518,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; mmol/l; plasma prefix p",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1519,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit/values",
+      "certainty": ""
+    },
+    {
+      "row_id": 1520,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "glucose; mmol/l; plasma; baseline bcs '0h' (0 hours)",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1521,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit; quantity not fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1522,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; 1 hour bcs '-1' timepoint",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1523,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; 1h bcs '1h'",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1524,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "values 5.8-10 imply mmol/l; plasma; 1h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1525,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; 1 hour bcs '1t'",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1526,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit/values",
+      "certainty": ""
+    },
+    {
+      "row_id": 1527,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; 2 hours bcs '-2'",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1528,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; 2h; ref upper 7.8 fits OGTT 2h",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1529,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "values 4.8-8.9 imply mmol/l; plasma; 2h",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1530,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose; mmol/l; plasma; 2h bcs '2t'; ref upper 7.8",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1531,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit/values",
+      "certainty": ""
+    },
+    {
+      "row_id": 1532,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; mmol/l; plasma; no timing stated in 'a2'",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1533,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "values 6-18 imply mmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1534,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; mmol/l with numeric values; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1535,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit/values; -o suggests qualitative",
+      "certainty": ""
+    },
+    {
+      "row_id": 1536,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; mmol/l; plasma; upright posture not representable",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1537,
+      "omop_concept_id": "3041930",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "glucose; mmol/l; plasma; post meal bcs 'po' (postprandial)",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1538,
+      "omop_concept_id": "3041930",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "values 5-12 imply mmol/l; plasma; postprandial",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1539,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; mmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1540,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit/values",
+      "certainty": ""
+    },
+    {
+      "row_id": 1541,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; mmol/l; plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1542,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; unit mmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1543,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose; unit mmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1544,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "glucose; mmol/l; baseline bcs '0h'; Pt prefix, specimen assumed serum/plasma",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1545,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "values 5-6.6 imply mmol/l; baseline 0h; specimen assumed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1546,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "glucose; mmol/l; 1h bcs '1h'; specimen assumed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1547,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit/values",
+      "certainty": ""
+    },
+    {
+      "row_id": 1548,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "glucose tolerance panel of unknown breadth; no matching generic panel among candidates",
+      "certainty": ""
+    },
+    {
+      "row_id": 1549,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "short oral glucose test panel; duration not stated; no matching candidate",
+      "certainty": ""
+    },
+    {
+      "row_id": 1550,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pregnancy OGTT panel; duration unknown (2h vs 3h), no certain candidate",
+      "certainty": ""
+    },
+    {
+      "row_id": 1551,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "urine glucose; values 0-3 ordinal semi-quantitative so presence; urine prefix u; strip assumed from ordinal scale",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1552,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "urine glucose; -o qualitative, LongName kval; values 0/1; test strip assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1553,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "urine glucose; -o qualitative per LongName kval; strip method assumed, common mapping",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1554,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "urine glucose; -o. qualitative suffix; method assumed",
+      "certainty": "low"
+    }
+  ],
+  "reflection": "Most plasma glucose rows mapped to serum/plasma mmol/l concepts with timing qualifiers read from the suffix (0h, 1h, 2h, po). Name-only rows with no unit were left empty. The three OGTT panel rows (pt-gluk-r, r1, r6) were left empty because the candidates had no generic or short-test panel. Urine rows were mapped to Presence by test strip, which is partly assumed."
+}

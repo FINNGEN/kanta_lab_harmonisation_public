@@ -1,0 +1,311 @@
+value	concept_id	concept_name	vocabulary_id	concept_code	score	record_count
+25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma	3024390	25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma	LOINC	14635-7	1	14300
+25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma	3051659	25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma	LOINC	46269-7	0.9634857177734375	0
+25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma	40771025	25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma	LOINC	68438-1	0.942901611328125	340880
+25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma	3020149	25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma	LOINC	1989-3	0.92411041259765625	36451450
+25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma	40760678	25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma --pre dose calcium	LOINC	57566-2	0.90036773681640625	0
+25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma	42529188	25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma by Immunoassay	LOINC	83071-1	0.8967437744140625	0
+25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma	3046609	Cholecalciferol (Vit D3) [Moles/volume] in Serum or Plasma	LOINC	33958-0	0.892913818359375	0
+25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma	3049536	25-hydroxyvitamin D2 [Mass/volume] in Serum or Plasma	LOINC	49054-0	0.8927764892578125	446260
+25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma	1469740	24,25-dihydroxyvitamin D3+24,25-dihydroxyvitamin D2 [Moles/volume] in Serum or Plasma	LOINC	106774-3	0.89040374755859375	0
+25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma	649454	25-hydroxyvitamin D3 [Measurement] in Serum or Plasma	LOINC	109073-7	0.8897247314453125	0
+Body weight [Mass]	3025315	Body weight	LOINC	29463-7	0.83525848388671875	2198610450
+Body weight [Mass]	3013762	Body weight Measured	LOINC	3141-9	0.76837921142578125	8206560
+Body weight [Mass]	3023166	Body weight Stated	LOINC	3142-7	0.73687744140625	424400
+Body weight [Mass]	4178502	Body weight measure	SNOMED	363808001	0.7165374755859375	0
+Body weight [Mass]	42536495	Current body weight	SNOMED	735395000	0.71169281005859375	0
+Body weight [Mass]	3038553	Body mass index (BMI) [Ratio]	LOINC	39156-5	0.70035552978515625	1359599690
+Body weight [Mass]	43533987	Body muscle mass/Body weight Measured	LOINC	73965-6	0.68798065185546875	0
+Body weight [Mass]	3011054	Body weight Measured --without clothes	LOINC	8351-9	0.6826019287109375	0
+Body weight [Mass]	4181041	Body weight characteristic	SNOMED	363804004	0.682342529296875	0
+Body weight [Mass]	46234683	Body weight - Reported --usual	LOINC	75292-3	0.67971038818359375	1004470
+Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3038769	Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	LOINC	51806-8	1	0
+Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3040234	Chlamydophila pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	LOINC	51807-6	0.976470947265625	0
+Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	1988265	Chlamydophila pneumoniae IgA Ab [Units/volume] in Serum by Immunoassay	LOINC	100124-7	0.97100067138671875	0
+Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3006237	Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum	LOINC	31302-3	0.95842742919921875	0
+Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3025830	Chlamydophila pneumoniae IgM Ab [Units/volume] in Serum	LOINC	31304-9	0.9307098388671875	1440
+Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3004915	Chlamydophila pneumoniae IgA Ab [Units/volume] in Serum	LOINC	31300-7	0.91761016845703125	0
+Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	1175686	Chlamydophila pneumoniae IgG Ab [Presence] in Serum by Immunoassay	LOINC	89641-5	0.91724395751953125	0
+Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3016661	Chlamydophila pneumoniae Ab [Units/volume] in Serum	LOINC	5078-1	0.91606903076171875	0
+Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3051300	Chlamydophila pneumoniae Ab [Units/volume] in Serum by Immunofluorescence	LOINC	47052-6	0.91196441650390625	0
+Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	40761852	Chlamydophila pneumoniae IgG Ab [Units/volume] in Cerebral spinal fluid by Immunoassay	LOINC	58758-4	0.90563201904296875	0
+Cholesterol [Moles/volume] in Serum or Plasma	3019900	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	14647-2	1	3139390
+Cholesterol [Moles/volume] in Serum or Plasma	40758961	Cholesterol esters [Moles/volume] in Serum or Plasma	LOINC	55840-3	0.9223899841308594	0
+Cholesterol [Moles/volume] in Serum or Plasma	3027114	Cholesterol [Mass/volume] in Serum or Plasma	LOINC	2093-3	0.9168968200683594	125403880
+Cholesterol [Moles/volume] in Serum or Plasma	3001308	Cholesterol in LDL [Moles/volume] in Serum or Plasma	LOINC	22748-8	0.9082679748535156	3110520
+Cholesterol [Moles/volume] in Serum or Plasma	3023602	Cholesterol in HDL [Moles/volume] in Serum or Plasma	LOINC	14646-4	0.9050559997558594	3073020
+Cholesterol [Moles/volume] in Serum or Plasma	44787075	Cholestanol [Moles/volume] in Serum or Plasma	LOINC	74432-6	0.90213775634765625	0
+Cholesterol [Moles/volume] in Serum or Plasma	40757504	Cholesterol.non-esterified [Moles/volume] in Serum or Plasma	LOINC	54373-6	0.8978309631347656	0
+Cholesterol [Moles/volume] in Serum or Plasma	3022487	Cholesterol in VLDL [Moles/volume] in Serum or Plasma	LOINC	25371-6	0.8935890197753906	28650
+Cholesterol [Moles/volume] in Serum or Plasma	44817191	Cholesterol sulfate [Moles/volume] in Serum or Plasma	LOINC	74517-4	0.8925895690917969	0
+Cholesterol [Moles/volume] in Serum or Plasma	3015548	Cholesterol [Moles/volume] in Specimen	LOINC	32308-9	0.8876991271972656	17040
+Cholesterol in HDL [Moles/volume] in Serum or Plasma	3023602	Cholesterol in HDL [Moles/volume] in Serum or Plasma	LOINC	14646-4	1	3073020
+Cholesterol in HDL [Moles/volume] in Serum or Plasma	3020189	Cholesterol in HDL 2 [Moles/volume] in Serum or Plasma	LOINC	26015-8	0.9388389587402344	9530
+Cholesterol in HDL [Moles/volume] in Serum or Plasma	3005561	Cholesterol in HDL 3 [Moles/volume] in Serum or Plasma	LOINC	26017-4	0.9299964904785156	0
+Cholesterol in HDL [Moles/volume] in Serum or Plasma	3007070	Cholesterol in HDL [Mass/volume] in Serum or Plasma	LOINC	2085-9	0.9069633483886719	120196300
+Cholesterol in HDL [Moles/volume] in Serum or Plasma	3019900	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	14647-2	0.9050559997558594	3139390
+Cholesterol in HDL [Moles/volume] in Serum or Plasma	40759253	Cholesterol in HDL 2a [Moles/volume] in Serum or Plasma	LOINC	56132-4	0.9040946960449219	1620
+Cholesterol in HDL [Moles/volume] in Serum or Plasma	40759254	Cholesterol in HDL 2b [Moles/volume] in Serum or Plasma	LOINC	56133-2	0.8938560485839844	0
+Cholesterol in HDL [Moles/volume] in Serum or Plasma	3001308	Cholesterol in LDL [Moles/volume] in Serum or Plasma	LOINC	22748-8	0.8828315734863281	3110520
+Cholesterol in HDL [Moles/volume] in Serum or Plasma	3022487	Cholesterol in VLDL [Moles/volume] in Serum or Plasma	LOINC	25371-6	0.8754310607910156	28650
+Cholesterol in HDL [Moles/volume] in Serum or Plasma	3030792	Cholesterol in HDL [Moles/volume] in Body fluid	LOINC	50840-8	0.8708686828613281	0
+Cholesterol in HDL/Cholesterol [Mass Ratio] in Serum or Plasma	3027939	Cholesterol in HDL/Cholesterol in LDL [Mass Ratio] in Serum or Plasma	LOINC	16616-5	0.9517173767089844	142360
+Cholesterol in HDL/Cholesterol [Mass Ratio] in Serum or Plasma	3023884	Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma	LOINC	2095-8	0.9438819885253906	5105590
+Cholesterol in HDL/Cholesterol [Mass Ratio] in Serum or Plasma	3002109	Cholesterol in LDL/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	11054-4	0.9134483337402344	11690630
+Cholesterol in HDL/Cholesterol [Mass Ratio] in Serum or Plasma	3011163	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	9830-1	0.9117927551269531	75064970
+Cholesterol in HDL/Cholesterol [Mass Ratio] in Serum or Plasma	3047111	Triglyceride/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	44733-4	0.89948272705078125	27670
+Cholesterol in HDL/Cholesterol [Mass Ratio] in Serum or Plasma	3007070	Cholesterol in HDL [Mass/volume] in Serum or Plasma	LOINC	2085-9	0.8975639343261719	120196300
+Cholesterol in HDL/Cholesterol [Mass Ratio] in Serum or Plasma	3049783	Cholesterol in HDL/Cholesterol in HDL+VLDL [Molar ratio] in Serum or Plasma	LOINC	48090-5	0.8927650451660156	0
+Cholesterol in HDL/Cholesterol [Mass Ratio] in Serum or Plasma	42868674	Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma	LOINC	70200-1	0.8900566101074219	0
+Cholesterol in HDL/Cholesterol [Mass Ratio] in Serum or Plasma	40759156	Apolipoprotein A-I/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	56035-9	0.8709564208984375	0
+Cholesterol in HDL/Cholesterol [Mass Ratio] in Serum or Plasma	3045001	Cholesterol in LDL/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	44915-7	0.8587837219238281	71410
+Cholesterol in LDL/Cholesterol [Mass Ratio] in Serum or Plasma	3002109	Cholesterol in LDL/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	11054-4	0.9503898620605469	11690630
+Cholesterol in LDL/Cholesterol [Mass Ratio] in Serum or Plasma	3010132	Cholesterol in LDL/Cholesterol.total [Mass Ratio] in Serum or Plasma	LOINC	13459-3	0.9244041442871094	111830
+Cholesterol in LDL/Cholesterol [Mass Ratio] in Serum or Plasma	3045368	Cholesterol in LDL/Apolipoprotein B [Mass Ratio] in Serum or Plasma	LOINC	44711-0	0.9230766296386719	0
+Cholesterol in LDL/Cholesterol [Mass Ratio] in Serum or Plasma	3028437	Cholesterol in LDL [Mass/volume] in Serum or Plasma	LOINC	2089-1	0.9213905334472656	124476490
+Cholesterol in LDL/Cholesterol [Mass Ratio] in Serum or Plasma	3027939	Cholesterol in HDL/Cholesterol in LDL [Mass Ratio] in Serum or Plasma	LOINC	16616-5	0.9174613952636719	142360
+Cholesterol in LDL/Cholesterol [Mass Ratio] in Serum or Plasma	3013104	Cholesterol.total/Cholesterol in LDL [Mass Ratio] in Serum or Plasma	LOINC	16615-7	0.9042396545410156	9710
+Cholesterol in LDL/Cholesterol [Mass Ratio] in Serum or Plasma	3045001	Cholesterol in LDL/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	44915-7	0.9017143249511719	71410
+Cholesterol in LDL/Cholesterol [Mass Ratio] in Serum or Plasma	40759157	Apolipoprotein B/Cholesterol in LDL [Mass Ratio] in Serum or Plasma	LOINC	56036-7	0.88600921630859375	0
+Cholesterol in LDL/Cholesterol [Mass Ratio] in Serum or Plasma	1176351	Cholesterol in LDL 2 [Mass/volume] in Serum or Plasma	LOINC	91106-5	0.8745994567871094	69940
+Cholesterol in LDL/Cholesterol [Mass Ratio] in Serum or Plasma	1175959	Cholesterol in LDL 1 [Mass/volume] in Serum or Plasma	LOINC	91105-7	0.8675880432128906	70280
+Erythroblasts [#/volume] in Blood by Automated count	3020416	Erythrocytes [#/volume] in Blood by Automated count	LOINC	789-8	0.9167633056640625	220404730
+Erythroblasts [#/volume] in Blood by Automated count	3007238	Nucleated erythrocytes [#/volume] in Blood by Automated count	LOINC	771-6	0.883453369140625	20005040
+Erythroblasts [#/volume] in Blood by Automated count	42528762	Erythrocytes [#/volume] in Bone marrow by Automated count	LOINC	82588-5	0.87914276123046875	0
+Erythroblasts [#/volume] in Blood by Automated count	3003159	Erythrocytes [#/volume] in Body fluid by Automated count	LOINC	23860-0	0.8522834777832031	80110
+Erythroblasts [#/volume] in Blood by Automated count	40763528	Reticulocytes [#/volume] in Blood by Automated count	LOINC	60474-4	0.85162353515625	300590
+Erythroblasts [#/volume] in Blood by Automated count	40765001	Erythrocytes [#/volume] in Blood from Fetus by Automated count	LOINC	62240-7	0.8482704162597656	5240
+Erythroblasts [#/volume] in Blood by Automated count	3040005	Erythroid cells [#/volume] in Blood or Marrow	LOINC	53610-2	0.8355522155761719	0
+Erythroblasts [#/volume] in Blood by Automated count	3027017	Erythrocytes [#/volume] in Blood by Manual count	LOINC	790-6	0.8332672119140625	83150
+Erythroblasts [#/volume] in Blood by Automated count	40765009	Nucleated erythrocytes [#/volume] in Blood from Fetus by Automated count	LOINC	62248-0	0.83324432373046875	0
+Erythroblasts [#/volume] in Blood by Automated count	3020775	Erythrocytes [#/volume] in Pleural fluid by Automated count	LOINC	794-8	0.82862091064453125	17540
+Erythrocyte distribution width [Ratio] in Blood by Automated count	3002385	Erythrocyte distribution width [Ratio]	LOINC	30385-9	0.92205810546875	361155380
+Erythrocyte distribution width [Ratio] in Blood by Automated count	40765008	Erythrocyte distribution width [Ratio] in Blood from Fetus by Automated count	LOINC	62247-2	0.9022483825683594	0
+Erythrocyte distribution width [Ratio] in Blood by Automated count	3049383	Erythrocyte distribution width [Ratio] in Cord blood	LOINC	47277-9	0.875244140625	1963280
+Erythrocyte distribution width [Ratio] in Blood by Automated count	3015182	Erythrocyte distribution width [Entitic volume] by Automated count	LOINC	21000-5	0.8608894348144531	39847170
+Erythrocyte distribution width [Ratio] in Blood by Automated count	46235808	Reticulocyte distribution width [Ratio] in Blood by calculation	LOINC	76138-7	0.8415718078613281	0
+Erythrocyte distribution width [Ratio] in Blood by Automated count	3039417	Platelet distribution width [Ratio] in Blood	LOINC	51631-0	0.81050872802734375	18125380
+Erythrocyte distribution width [Ratio] in Blood by Automated count	3002736	Platelet distribution width [Entitic volume] in Blood by Automated count	LOINC	32207-3	0.7799072265625	15706740
+Erythrocyte distribution width [Ratio] in Blood by Automated count	3002888	Erythrocyte distribution width [Entitic volume]	LOINC	30384-2	0.7776298522949219	11134140
+Erythrocyte distribution width [Ratio] in Blood by Automated count	3019897	Erythrocyte [DistWidth] in Blood by Automated count	LOINC	788-0	0.7731971740722656	187023820
+Erythrocyte distribution width [Ratio] in Blood by Automated count	37397924	Red blood cell distribution width	SNOMED	993501000000105	0.7653007507324219	5390340
+Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count	3002385	Erythrocyte distribution width [Ratio]	LOINC	30385-9	0.92790985107421875	361155380
+Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count	40765008	Erythrocyte distribution width [Ratio] in Blood from Fetus by Automated count	LOINC	62247-2	0.8865547180175781	0
+Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count	3049383	Erythrocyte distribution width [Ratio] in Cord blood	LOINC	47277-9	0.86911773681640625	1963280
+Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count	3015182	Erythrocyte distribution width [Entitic volume] by Automated count	LOINC	21000-5	0.8638343811035156	39847170
+Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count	46235808	Reticulocyte distribution width [Ratio] in Blood by calculation	LOINC	76138-7	0.8390388488769531	0
+Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count	3039417	Platelet distribution width [Ratio] in Blood	LOINC	51631-0	0.80097198486328125	18125380
+Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count	3002888	Erythrocyte distribution width [Entitic volume]	LOINC	30384-2	0.7897682189941406	11134140
+Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count	37397924	Red blood cell distribution width	SNOMED	993501000000105	0.78301239013671875	5390340
+Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count	3002736	Platelet distribution width [Entitic volume] in Blood by Automated count	LOINC	32207-3	0.76837158203125	15706740
+Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count	3019897	Erythrocyte [DistWidth] in Blood by Automated count	LOINC	788-0	0.7658424377441406	187023820
+Erythrocyte mean corpuscular hemoglobin [Entitic mass] in Red Blood Cells by Automated count	3026112	Erythrocyte mean corpuscular diameter [Length] by Automated count	LOINC	784-9	0.77752685546875	85360
+Erythrocyte mean corpuscular hemoglobin [Entitic mass] in Red Blood Cells by Automated count	3009744	MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count	LOINC	786-4	0.7586822509765625	210549670
+Erythrocyte mean corpuscular hemoglobin [Entitic mass] in Red Blood Cells by Automated count	3023599	MCV [Entitic mean volume] in Red Blood Cells by Automated count	LOINC	787-2	0.75655364990234375	221833740
+Erythrocyte mean corpuscular hemoglobin [Entitic mass] in Red Blood Cells by Automated count	46234968	Reticulocyte cellular hemoglobin distribution width [Entitic mass] in Blood by calculation	LOINC	76686-5	0.7313995361328125	65900
+Erythrocyte mean corpuscular hemoglobin [Entitic mass] in Red Blood Cells by Automated count	42869451	Hemoglobin [Entitic mass] in Reticulocytes by Automated count	LOINC	71694-4	0.72881317138671875	182920
+Erythrocyte mean corpuscular hemoglobin [Entitic mass] in Red Blood Cells by Automated count	3012030	MCH [Entitic mass] by Automated count	LOINC	785-6	0.7263641357421875	223843360
+Erythrocyte mean corpuscular hemoglobin [Entitic mass] in Red Blood Cells by Automated count	4016935	Erythrocyte mean corpuscular diameter determination	SNOMED	104132008	0.71778106689453125	0
+Erythrocyte mean corpuscular hemoglobin [Entitic mass] in Red Blood Cells by Automated count	4016239	Erythrocyte mean corpuscular volume determination	SNOMED	104133003	0.71393585205078125	101772550
+Erythrocyte mean corpuscular hemoglobin [Entitic mass] in Red Blood Cells by Automated count	3024731	MCV [Entitic mean volume] in Red Blood Cells	LOINC	30428-7	0.70600128173828125	360858490
+Erythrocyte mean corpuscular hemoglobin [Entitic mass] in Red Blood Cells by Automated count	43533918	Hemoglobin [Entitic substance] in Reticulocytes by Automated count	LOINC	73895-5	0.70110321044921875	81850
+Erythrocyte mean corpuscular hemoglobin concentration [Mass/volume] in Red Blood Cells by Automated count	3026112	Erythrocyte mean corpuscular diameter [Length] by Automated count	LOINC	784-9	0.8193473815917969	85360
+Erythrocyte mean corpuscular hemoglobin concentration [Mass/volume] in Red Blood Cells by Automated count	3009744	MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count	LOINC	786-4	0.78582000732421875	210549670
+Erythrocyte mean corpuscular hemoglobin concentration [Mass/volume] in Red Blood Cells by Automated count	46235811	Reticulocyte corpuscular hemoglobin concentration mean [Mass/volume] in Blood	LOINC	76141-1	0.7666587829589844	2797090
+Erythrocyte mean corpuscular hemoglobin concentration [Mass/volume] in Red Blood Cells by Automated count	3023599	MCV [Entitic mean volume] in Red Blood Cells by Automated count	LOINC	787-2	0.75316619873046875	221833740
+Erythrocyte mean corpuscular hemoglobin concentration [Mass/volume] in Red Blood Cells by Automated count	4016239	Erythrocyte mean corpuscular volume determination	SNOMED	104133003	0.7520637512207031	101772550
+Erythrocyte mean corpuscular hemoglobin concentration [Mass/volume] in Red Blood Cells by Automated count	4016935	Erythrocyte mean corpuscular diameter determination	SNOMED	104132008	0.7338752746582031	0
+Erythrocyte mean corpuscular hemoglobin concentration [Mass/volume] in Red Blood Cells by Automated count	3009744	MCHC [Mass/volume] by Automated count	LOINC	786-4	0.7264404296875	210549670
+Erythrocyte mean corpuscular hemoglobin concentration [Mass/volume] in Red Blood Cells by Automated count	3001289	Erythrocyte mean corpuscular diameter [Length]	LOINC	30386-7	0.7114524841308594	0
+Erythrocyte mean corpuscular hemoglobin concentration [Mass/volume] in Red Blood Cells by Automated count	3023599	MCV [Entitic volume] by Automated count	LOINC	787-2	0.70986175537109375	221833740
+Erythrocyte mean corpuscular hemoglobin concentration [Mass/volume] in Red Blood Cells by Automated count	3012030	MCH [Entitic mass] by Automated count	LOINC	785-6	0.70389556884765625	223843360
+Erythrocyte mean corpuscular volume [Entitic mean volume] in Red Blood Cells by Automated count	3023599	MCV [Entitic mean volume] in Red Blood Cells by Automated count	LOINC	787-2	0.861572265625	221833740
+Erythrocyte mean corpuscular volume [Entitic mean volume] in Red Blood Cells by Automated count	3024731	MCV [Entitic mean volume] in Red Blood Cells	LOINC	30428-7	0.82938385009765625	360858490
+Erythrocyte mean corpuscular volume [Entitic mean volume] in Red Blood Cells by Automated count	4016239	Erythrocyte mean corpuscular volume determination	SNOMED	104133003	0.8235588073730469	101772550
+Erythrocyte mean corpuscular volume [Entitic mean volume] in Red Blood Cells by Automated count	3026112	Erythrocyte mean corpuscular diameter [Length] by Automated count	LOINC	784-9	0.8088569641113281	85360
+Erythrocyte mean corpuscular volume [Entitic mean volume] in Red Blood Cells by Automated count	3049858	Reticulocyte mean volume [Entitic volume] in Reticulocytes	LOINC	48706-6	0.8062705993652344	17080
+Erythrocyte mean corpuscular volume [Entitic mean volume] in Red Blood Cells by Automated count	3023599	MCV [Entitic volume] by Automated count	LOINC	787-2	0.7931976318359375	221833740
+Erythrocyte mean corpuscular volume [Entitic mean volume] in Red Blood Cells by Automated count	3015182	Erythrocyte distribution width [Entitic volume] by Automated count	LOINC	21000-5	0.7742462158203125	39847170
+Erythrocyte mean corpuscular volume [Entitic mean volume] in Red Blood Cells by Automated count	3043111	Platelet mean volume [Entitic volume] in Blood by Automated count	LOINC	32623-1	0.7691192626953125	20916600
+Erythrocyte mean corpuscular volume [Entitic mean volume] in Red Blood Cells by Automated count	3039385	Mean sphered cell volume [Entitic volume] in Red Blood Cells	LOINC	51641-9	0.7534942626953125	0
+Erythrocyte mean corpuscular volume [Entitic mean volume] in Red Blood Cells by Automated count	40765003	MCV [Entitic mean volume] in Red Blood Cells from Fetus by Automated count	LOINC	62242-3	0.7519378662109375	4570
+Erythrocyte osmotic fragility [Fraction] in Red Blood Cells	37397922	Red blood cell osmotic fragility	SNOMED	993471000000103	0.84598541259765625	0
+Erythrocyte osmotic fragility [Fraction] in Red Blood Cells	4217997	Erythrocyte osmotic fragility	SNOMED	416701009	0.8446197509765625	0
+Erythrocyte osmotic fragility [Fraction] in Red Blood Cells	3006741	Osmotic fragility of Red Blood Cells	LOINC	4667-2	0.8268890380859375	0
+Erythrocyte osmotic fragility [Fraction] in Red Blood Cells	3032605	Osmotic fragility [Interpretation] of Red Blood Cells	LOINC	34964-7	0.82241058349609375	0
+Erythrocyte osmotic fragility [Fraction] in Red Blood Cells	4216420	Red cell mean osmotic fragility	SNOMED	415258002	0.8040580749511719	0
+Erythrocyte osmotic fragility [Fraction] in Red Blood Cells	3019419	Osmotic fragility of Red Blood Cells by Diluted RBC	LOINC	12241-6	0.7841796875	0
+Erythrocyte osmotic fragility [Fraction] in Red Blood Cells	4012468	Osmotic fragility	SNOMED	113039000	0.780548095703125	1310
+Erythrocyte osmotic fragility [Fraction] in Red Blood Cells	1988951	Osmotic fragility panel of Red Blood Cells	LOINC	98904-6	0.77620697021484375	0
+Erythrocyte osmotic fragility [Fraction] in Red Blood Cells	3046583	Osmotic fragility [Interpretation] of Red Blood Cells--Incubated	LOINC	32862-5	0.77408599853515625	0
+Erythrocyte osmotic fragility [Fraction] in Red Blood Cells	3021594	Osmotic fragility of Red Blood Cells--0.50% sodium chloride	LOINC	23915-2	0.7725677490234375	0
+Erythrocytes [#/volume] in Blood by Automated count	3020416	Erythrocytes [#/volume] in Blood by Automated count	LOINC	789-8	1	220404730
+Erythrocytes [#/volume] in Blood by Automated count	3003159	Erythrocytes [#/volume] in Body fluid by Automated count	LOINC	23860-0	0.928955078125	80110
+Erythrocytes [#/volume] in Blood by Automated count	3002864	Erythrocytes [#/volume] in Urine by Automated count	LOINC	798-9	0.9074134826660156	4886040
+Erythrocytes [#/volume] in Blood by Automated count	42528762	Erythrocytes [#/volume] in Bone marrow by Automated count	LOINC	82588-5	0.9048881530761719	0
+Erythrocytes [#/volume] in Blood by Automated count	3027017	Erythrocytes [#/volume] in Blood by Manual count	LOINC	790-6	0.9045753479003906	83150
+Erythrocytes [#/volume] in Blood by Automated count	3007238	Nucleated erythrocytes [#/volume] in Blood by Automated count	LOINC	771-6	0.8962554931640625	20005040
+Erythrocytes [#/volume] in Blood by Automated count	40765001	Erythrocytes [#/volume] in Blood from Fetus by Automated count	LOINC	62240-7	0.8861846923828125	5240
+Erythrocytes [#/volume] in Blood by Automated count	3026361	Erythrocytes [#/volume] in Blood	LOINC	26453-1	0.8794822692871094	362010460
+Erythrocytes [#/volume] in Blood by Automated count	40760950	Erythrocytes [#/volume] in Dialysis fluid by Automated count	LOINC	57841-9	0.8759307861328125	0
+Erythrocytes [#/volume] in Blood by Automated count	3020775	Erythrocytes [#/volume] in Pleural fluid by Automated count	LOINC	794-8	0.8716621398925781	17540
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood	40771922	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood	LOINC	69405-9	1	407178970
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood	40764999	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)	LOINC	62238-1	0.93186187744140625	12293620
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood	46236952	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)	LOINC	77147-7	0.92987823486328125	185449030
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood	36660257	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)	LOINC	94677-2	0.921722412109375	5620990
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood	3030104	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (Schwartz)	LOINC	50384-7	0.9167327880859375	300519620
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood	3029859	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula	LOINC	50210-4	0.9087982177734375	1502770
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood	3965919	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine, Cystatin C and Urea-based formula (CKiD)	LOINC	102097-3	0.89946746826171875	0
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood	1619025	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)	LOINC	98979-8	0.8953399658203125	19297660
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood	42869913	Glomerular filtration rate/1.73 sq M.predicted among males [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)	LOINC	70969-1	0.8930816650390625	16400
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood	40771922	Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M	LOINC	69405-9	0.88758087158203125	407178970
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)	40764999	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)	LOINC	62238-1	1	12293620
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)	36660257	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)	LOINC	94677-2	0.98320770263671875	5620990
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)	1619025	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)	LOINC	98979-8	0.9618682861328125	19297660
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)	46236952	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)	LOINC	77147-7	0.953125	185449030
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)	1619026	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI 2021)	LOINC	98980-6	0.94849395751953125	512980
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)	36303797	Glomerular filtration rate/1.73 sq M.predicted among non-blacks [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)	LOINC	88294-4	0.9464263916015625	25689800
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)	40771922	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood	LOINC	69405-9	0.93186187744140625	407178970
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)	3965919	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine, Cystatin C and Urea-based formula (CKiD)	LOINC	102097-3	0.9310150146484375	0
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)	3030104	Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (Schwartz)	LOINC	50384-7	0.9288177490234375	300519620
+Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)	40764999	Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M	LOINC	62238-1	0.9285430908203125	12293620
+Hemoglobin [Mass/volume] in Arterial blood	3002173	Hemoglobin [Mass/volume] in Arterial blood	LOINC	30313-1	1	10283980
+Hemoglobin [Mass/volume] in Arterial blood	21490721	Hemoglobin [Moles/volume] in Arterial blood	LOINC	75928-2	0.896209716796875	0
+Hemoglobin [Mass/volume] in Arterial blood	3006239	Hemoglobin [Mass/volume] in Arterial blood by Oximetry	LOINC	14775-1	0.88971710205078125	934310
+Hemoglobin [Mass/volume] in Arterial blood	3000963	Hemoglobin [Mass/volume] in Blood	LOINC	718-7	0.8798675537109375	404041080
+Hemoglobin [Mass/volume] in Arterial blood	645703	Hemoglobin [Measurement] in Arterial blood	LOINC	109484-6	0.8705291748046875	0
+Hemoglobin [Mass/volume] in Arterial blood	3027901	Hemoglobin [Mass/volume] in Arterial cord blood	LOINC	30354-5	0.852264404296875	0
+Hemoglobin [Mass/volume] in Arterial blood	3006184	Hemoglobin [Mass/volume] in Capillary blood	LOINC	30352-9	0.85007476806640625	545330
+Hemoglobin [Mass/volume] in Arterial blood	3004119	Hemoglobin [Mass/volume] in Venous blood	LOINC	30350-3	0.837646484375	622250
+Hemoglobin [Mass/volume] in Arterial blood	3029461	Hemoglobin [Mass/volume] in Arterial cord blood by calculation	LOINC	33026-6	0.8182220458984375	5240
+Hemoglobin [Mass/volume] in Arterial blood	40758903	Hemoglobin [Mass/volume] in Blood by Oximetry	LOINC	55782-7	0.81777191162109375	18540
+Hemoglobin [Mass/volume] in Venous blood	3004119	Hemoglobin [Mass/volume] in Venous blood	LOINC	30350-3	1	622250
+Hemoglobin [Mass/volume] in Venous blood	1091321	Hemoglobin [Mass/volume] in Venous blood by calculation	LOINC	105274-5	0.90303802490234375	0
+Hemoglobin [Mass/volume] in Venous blood	1002216	Hemoglobin [Moles/volume] in Venous blood	LOINC	93846-4	0.8988189697265625	0
+Hemoglobin [Mass/volume] in Venous blood	46235392	Hemoglobin [Mass/volume] in Venous blood by Oximetry	LOINC	76769-9	0.8887786865234375	97550
+Hemoglobin [Mass/volume] in Venous blood	3007302	Hemoglobin [Mass/volume] in Mixed venous blood	LOINC	30351-1	0.88146209716796875	156950
+Hemoglobin [Mass/volume] in Venous blood	649284	Hemoglobin [Measurement] in Venous blood	LOINC	109886-2	0.868499755859375	0
+Hemoglobin [Mass/volume] in Venous blood	3026820	Hemoglobin [Mass/volume] in Venous cord blood	LOINC	30353-7	0.85216522216796875	0
+Hemoglobin [Mass/volume] in Venous blood	3000963	Hemoglobin [Mass/volume] in Blood	LOINC	718-7	0.85207366943359375	404041080
+Hemoglobin [Mass/volume] in Venous blood	3002173	Hemoglobin [Mass/volume] in Arterial blood	LOINC	30313-1	0.837646484375	10283980
+Hemoglobin [Mass/volume] in Venous blood	3006184	Hemoglobin [Mass/volume] in Capillary blood	LOINC	30352-9	0.83254241943359375	545330
+Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3024072	Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	LOINC	5255-5	1	78480
+Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3024605	Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	LOINC	5256-3	0.97914886474609375	77760
+Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3018387	Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum	LOINC	7970-7	0.95500946044921875	8510
+Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3008417	Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum	LOINC	8078-8	0.933990478515625	9970
+Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3035919	Mycoplasma pneumoniae IgG+IgM Ab [Units/volume] in Serum	LOINC	17304-7	0.9336395263671875	0
+Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3007522	Mycoplasma pneumoniae Ab [Units/volume] in Serum	LOINC	7969-9	0.90998077392578125	0
+Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3019407	Mycoplasma pneumoniae IgA Ab [Units/volume] in Serum	LOINC	13270-4	0.908966064453125	0
+Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3038769	Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	LOINC	51806-8	0.90523529052734375	0
+Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3045068	Mycoplasma pneumoniae IgG Ab [Presence] in Serum by Immunoassay	LOINC	45224-3	0.90451812744140625	4630
+Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	3040234	Chlamydophila pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	LOINC	51807-6	0.90126800537109375	0
+Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	3024605	Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	LOINC	5256-3	1	77760
+Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	3024072	Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay	LOINC	5255-5	0.97914886474609375	78480
+Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	3008417	Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum	LOINC	8078-8	0.9586944580078125	9970
+Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	3018387	Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum	LOINC	7970-7	0.9318084716796875	8510
+Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	3035919	Mycoplasma pneumoniae IgG+IgM Ab [Units/volume] in Serum	LOINC	17304-7	0.92757415771484375	0
+Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	3040234	Chlamydophila pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	LOINC	51807-6	0.9233551025390625	0
+Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	3007522	Mycoplasma pneumoniae Ab [Units/volume] in Serum	LOINC	7969-9	0.91605377197265625	0
+Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	3019407	Mycoplasma pneumoniae IgA Ab [Units/volume] in Serum	LOINC	13270-4	0.9157867431640625	0
+Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	3010521	Mycoplasma pneumoniae IgM Ab [Presence] in Serum by Immunoassay	LOINC	5257-1	0.896942138671875	102470
+Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay	40761876	Mycoplasma pneumoniae IgM Ab [Units/volume] in Cerebral spinal fluid by Immunoassay	LOINC	58782-4	0.89527130126953125	0
+Nucleated cells [#/volume] in Synovial fluid	3039497	Nucleated cells [#/volume] in Synovial fluid by Manual count	LOINC	53557-5	0.93506622314453125	6030
+Nucleated cells [#/volume] in Synovial fluid	1988206	Nucleated cells [#/volume] in Synovial fluid by Automated count	LOINC	98999-6	0.9304046630859375	0
+Nucleated cells [#/volume] in Synovial fluid	40758914	Nucleated cells [#/volume] in Body fluid	LOINC	55793-4	0.878692626953125	85350
+Nucleated cells [#/volume] in Synovial fluid	3031142	Polymorphonuclear cells [#/volume] in Synovial fluid	LOINC	35004-1	0.87090301513671875	6450
+Nucleated cells [#/volume] in Synovial fluid	3000541	Mononuclear cells [#/volume] in Synovial fluid	LOINC	26491-1	0.86518096923828125	6570
+Nucleated cells [#/volume] in Synovial fluid	3044364	Nucleated erythrocytes [#/volume] in Synovial fluid by Manual count	LOINC	43220-3	0.86396026611328125	0
+Nucleated cells [#/volume] in Synovial fluid	40761570	Nucleated cells [#/volume] in Cerebral spinal fluid	LOINC	58470-6	0.862945556640625	40800
+Nucleated cells [#/volume] in Synovial fluid	3015187	Cells [#/volume] in Synovial fluid by Manual count	LOINC	32164-6	0.86135101318359375	12520
+Nucleated cells [#/volume] in Synovial fluid	40765175	Nucleated erythrocytes [#/volume] in Synovial fluid by Automated count	LOINC	62438-7	0.86066436767578125	0
+Nucleated cells [#/volume] in Synovial fluid	3008359	Neutrophils [#/volume] in Synovial fluid	LOINC	26504-1	0.8596038818359375	9840
+Osmolality [Osmolality] in Urine	3026782	Osmolality of Urine	LOINC	2695-5	0.89516448974609375	1849520
+Osmolality [Osmolality] in Urine	4193226	Osmolality measurement, urine	SNOMED	78888000	0.82071685791015625	5086180
+Osmolality [Osmolality] in Urine	3006147	Osmolality of 24 hour Urine	LOINC	2694-8	0.7882537841796875	10800
+Osmolality [Osmolality] in Urine	37398646	Urine osmolality	SNOMED	1019781000000103	0.78015899658203125	0
+Osmolality [Osmolality] in Urine	40758490	Osmolality of Urine--baseline	LOINC	55361-0	0.77538299560546875	0
+Osmolality [Osmolality] in Urine	3051698	Osmolality of Urine by calculation	LOINC	48148-1	0.768890380859375	18180
+Osmolality [Osmolality] in Urine	40760486	Osmolality of 12 hour Urine	LOINC	57372-5	0.74164581298828125	0
+Osmolality [Osmolality] in Urine	4237146	Osmolality	SNOMED	56953008	0.7415313720703125	0
+Osmolality [Osmolality] in Urine	36031493	Protein/Osmolality [Ratio] in Urine	LOINC	96504-6	0.740081787109375	0
+Osmolality [Osmolality] in Urine	3028160	Osmolality of Specimen	LOINC	2696-3	0.73575592041015625	30430
+pH of Blood	3010421	pH of Blood	LOINC	11558-4	1	3403090
+pH of Blood	3012544	pH of Venous blood	LOINC	2746-6	0.80564117431640625	1537530
+pH of Blood	3038908	pH of Blood product unit	LOINC	53600-3	0.80051422119140625	0
+pH of Blood	3009343	pH of Capillary blood	LOINC	2745-8	0.79869842529296875	682320
+pH of Blood	3018672	pH of Body fluid	LOINC	2748-2	0.78765106201171875	3876790
+pH of Blood	3019977	pH of Arterial blood	LOINC	2744-1	0.7792205810546875	28990570
+pH of Blood	1616438	pH of Central venous blood	LOINC	97536-7	0.7588348388671875	0
+pH of Blood	3018418	pH of Serum or Plasma	LOINC	2753-2	0.7542877197265625	2714570
+pH of Blood	3012388	pH of Mixed venous blood	LOINC	19213-8	0.7541046142578125	409190
+pH of Blood	3030091	pH of Blood adjusted to patient's actual temperature	LOINC	49701-6	0.74851226806640625	2047740
+Potassium [Moles/time] in 24 hour Urine	3016330	Potassium [Moles/time] in 24 hour Urine	LOINC	2829-0	1	168220
+Potassium [Moles/time] in 24 hour Urine	3010796	Potassium [Moles/volume] in 24 hour Urine	LOINC	21476-7	0.9502105712890625	40000
+Potassium [Moles/time] in 24 hour Urine	40760494	Potassium [Moles/time] in 12 hour Urine	LOINC	57380-8	0.9399871826171875	0
+Potassium [Moles/time] in 24 hour Urine	3039613	Potassium [Moles/time] in 1 hour Urine	LOINC	53123-6	0.92888641357421875	0
+Potassium [Moles/time] in 24 hour Urine	3010303	Potassium [Moles/time] in 6 hour Urine	LOINC	18372-3	0.91759490966796875	0
+Potassium [Moles/time] in 24 hour Urine	3040170	Potassium [Mass/time] in 24 hour Urine	LOINC	51720-1	0.91356658935546875	0
+Potassium [Moles/time] in 24 hour Urine	40762089	Potassium [Moles/time] in 18 hour Urine	LOINC	58996-0	0.9070892333984375	0
+Potassium [Moles/time] in 24 hour Urine	3017367	Potassium [Moles/time] in 24 hour Stool	LOINC	6792-6	0.903289794921875	0
+Potassium [Moles/time] in 24 hour Urine	40760469	Potassium [Moles/volume] in 12 hour Urine	LOINC	57355-0	0.88616180419921875	0
+Potassium [Moles/time] in 24 hour Urine	40760493	Potassium [Moles/volume] in 2 hour Urine	LOINC	57379-0	0.88066864013671875	0
+Ragweed IgE Ab [Units/volume] in Serum	3001247	Common Ragweed IgE Ab [Units/volume] in Serum	LOINC	6085-5	0.9474334716796875	497680
+Ragweed IgE Ab [Units/volume] in Serum	3025554	Western Ragweed IgE Ab [Units/volume] in Serum	LOINC	6275-2	0.93671417236328125	26030
+Ragweed IgE Ab [Units/volume] in Serum	3003152	Marsh Ragweed IgE Ab [Units/volume] in Serum	LOINC	17509-1	0.9332733154296875	0
+Ragweed IgE Ab [Units/volume] in Serum	3013310	Southern Ragweed IgE Ab [Units/volume] in Serum	LOINC	7655-4	0.93148040771484375	0
+Ragweed IgE Ab [Units/volume] in Serum	3008228	False ragweed IgE Ab [Units/volume] in Serum	LOINC	6115-0	0.92496490478515625	16440
+Ragweed IgE Ab [Units/volume] in Serum	3037777	Common Ragweed IgG Ab [Units/volume] in Serum	LOINC	7646-3	0.92089080810546875	0
+Ragweed IgE Ab [Units/volume] in Serum	3027383	Giant Ragweed IgE Ab [Units/volume] in Serum	LOINC	6124-2	0.91570281982421875	20540
+Ragweed IgE Ab [Units/volume] in Serum	3022136	Slender Ragweed IgE Ab [Units/volume] in Serum	LOINC	7654-7	0.9066925048828125	6690
+Ragweed IgE Ab [Units/volume] in Serum	3033538	False ragweed IgG Ab [Units/volume] in Serum	LOINC	13187-0	0.90261077880859375	0
+Ragweed IgE Ab [Units/volume] in Serum	3033776	Desert Ragweed IgE Ab [Units/volume] in Serum	LOINC	7647-1	0.8990440368652344	0
+Transferrin [Mass/volume] in Serum or Plasma	3004789	Transferrin [Mass/volume] in Serum or Plasma	LOINC	3034-6	1	7008090
+Transferrin [Mass/volume] in Serum or Plasma	3002903	Transferrin [Moles/volume] in Serum or Plasma	LOINC	22674-6	0.92368316650390625	35660
+Transferrin [Mass/volume] in Serum or Plasma	648872	Transferrin [Measurement] in Serum or Plasma	LOINC	110293-8	0.9025726318359375	0
+Transferrin [Mass/volume] in Serum or Plasma	1988962	Transferrin [Mass/volume] in Serum or Plasma by Electrophoresis	LOINC	98996-2	0.881134033203125	0
+Transferrin [Mass/volume] in Serum or Plasma	3023017	Iron/Transferrin [Mass Ratio] in Serum or Plasma	LOINC	13452-8	0.8741340637207031	166840
+Transferrin [Mass/volume] in Serum or Plasma	37208861	Transferrin mass concentration in serum	SNOMED	1109791000000106	0.87133026123046875	0
+Transferrin [Mass/volume] in Serum or Plasma	37208860	Transferrin mass concentration in plasma	SNOMED	1109781000000109	0.8701019287109375	0
+Transferrin [Mass/volume] in Serum or Plasma	3015399	Transferrin receptor.soluble [Mass/volume] in Serum or Plasma	LOINC	30248-9	0.86968994140625	26540
+Transferrin [Mass/volume] in Serum or Plasma	3007886	Transferrin [Mass/volume] in Urine	LOINC	3035-3	0.8653106689453125	0
+Transferrin [Mass/volume] in Serum or Plasma	3001122	Ferritin [Mass/volume] in Serum or Plasma	LOINC	2276-4	0.860076904296875	17170840
+Transferrin.asialo [Mass/volume] in Serum	3004789	Transferrin [Mass/volume] in Serum or Plasma	LOINC	3034-6	0.85144805908203125	7008090
+Transferrin.asialo [Mass/volume] in Serum	3015399	Transferrin receptor.soluble [Mass/volume] in Serum or Plasma	LOINC	30248-9	0.81972503662109375	26540
+Transferrin.asialo [Mass/volume] in Serum	37170631	Asialotransferrin mass concentration in fluid	SNOMED	28531000237105	0.8096160888671875	0
+Transferrin.asialo [Mass/volume] in Serum	37208861	Transferrin mass concentration in serum	SNOMED	1109791000000106	0.80622100830078125	0
+Transferrin.asialo [Mass/volume] in Serum	3002903	Transferrin [Moles/volume] in Serum or Plasma	LOINC	22674-6	0.79937744140625	35660
+Transferrin.asialo [Mass/volume] in Serum	3007886	Transferrin [Mass/volume] in Urine	LOINC	3035-3	0.78803253173828125	0
+Transferrin.asialo [Mass/volume] in Serum	1988962	Transferrin [Mass/volume] in Serum or Plasma by Electrophoresis	LOINC	98996-2	0.78789520263671875	0
+Transferrin.asialo [Mass/volume] in Serum	3036413	Transferrin.carbohydrate deficient.asialo/Transferrin.carbohydrate deficient.tetrasialo [Mass Ratio] in Serum or Plasma	LOINC	35475-3	0.78142547607421875	1040
+Transferrin.asialo [Mass/volume] in Serum	648872	Transferrin [Measurement] in Serum or Plasma	LOINC	110293-8	0.77931976318359375	0
+Transferrin.asialo [Mass/volume] in Serum	46284358	Serum asialotransferrin measurement	SNOMED	944531000000109	0.777557373046875	0
+Triglyceride [Moles/volume] in Serum or Plasma	3025839	Triglyceride [Moles/volume] in Serum or Plasma	LOINC	14927-8	1	3225460
+Triglyceride [Moles/volume] in Serum or Plasma	3022192	Triglyceride [Mass/volume] in Serum or Plasma	LOINC	2571-8	0.92612457275390625	122062100
+Triglyceride [Moles/volume] in Serum or Plasma	3048773	Triglyceride [Moles/volume] in Serum or Plasma --fasting	LOINC	47210-0	0.92540740966796875	0
+Triglyceride [Moles/volume] in Serum or Plasma	3038920	Triglyceride in VLDL [Moles/volume] in Serum or Plasma	LOINC	53526-0	0.8979949951171875	1410
+Triglyceride [Moles/volume] in Serum or Plasma	3019038	Triglyceride [Moles/volume] in Serum or Plasma --12 hours fasting	LOINC	30524-3	0.89386749267578125	0
+Triglyceride [Moles/volume] in Serum or Plasma	42868692	Triglyceride [Moles/volume] in Blood	LOINC	70218-3	0.8919219970703125	54410
+Triglyceride [Moles/volume] in Serum or Plasma	3012789	Triglyceride [Moles/volume] in Specimen	LOINC	22731-4	0.88739013671875	7410
+Triglyceride [Moles/volume] in Serum or Plasma	3050630	Triglyceride in HDL 3 [Moles/volume] in Serum or Plasma	LOINC	53528-6	0.882904052734375	0
+Triglyceride [Moles/volume] in Serum or Plasma	3026101	Triglyceride [Moles/volume] in Body fluid	LOINC	29766-3	0.8587493896484375	11160
+Triglyceride [Moles/volume] in Serum or Plasma	3040324	Triglyceride in HDL 2 [Moles/volume] in Serum or Plasma	LOINC	53527-8	0.85788726806640625	0
+Urate [Moles/volume] in Serum or Plasma	3026493	Urate [Moles/volume] in Serum or Plasma	LOINC	14933-6	1	1228620
+Urate [Moles/volume] in Serum or Plasma	3037556	Urate [Mass/volume] in Serum or Plasma	LOINC	3084-1	0.9205169677734375	38093470
+Urate [Moles/volume] in Serum or Plasma	3028566	Urate [Moles/volume] in Specimen	LOINC	32343-6	0.8864288330078125	0
+Urate [Moles/volume] in Serum or Plasma	3027874	Urate [Moles/volume] in Urine	LOINC	14934-4	0.87360382080078125	27490
+Urate [Moles/volume] in Serum or Plasma	647936	Urate [Measurement] in Serum or Plasma	LOINC	108691-7	0.87017059326171875	0
+Urate [Moles/volume] in Serum or Plasma	3008520	Urate [Moles/volume] in Body fluid	LOINC	25548-9	0.8582000732421875	1860
+Urate [Moles/volume] in Serum or Plasma	3020779	Urea [Moles/volume] in Serum or Plasma	LOINC	22664-7	0.84491729736328125	0
+Urate [Moles/volume] in Serum or Plasma	3012713	Urate [Moles/volume] in 24 hour Urine	LOINC	25997-8	0.83333587646484375	0
+Urate [Moles/volume] in Serum or Plasma	3042301	Urate [Moles/volume] in Synovial fluid	LOINC	39788-5	0.82833099365234375	0
+Urate [Moles/volume] in Serum or Plasma	21491327	Allopurinol [Moles/volume] in Serum or Plasma	LOINC	79662-3	0.82807159423828125	0
+Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay	3023895	Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay	LOINC	5403-1	1	650280
+Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay	3022575	Varicella zoster virus IgG Ab [Units/volume] in Serum	LOINC	8047-3	0.967681884765625	47230
+Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay	3024489	Varicella zoster virus IgM Ab [Units/volume] in Serum by Immunoassay	LOINC	5404-9	0.96733856201171875	101380
+Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay	36031160	Varicella zoster virus IgG Ab [Units/volume] in Specimen by Immunoassay	LOINC	95714-2	0.96636199951171875	0
+Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay	3049675	Varicella zoster virus Ab [Units/volume] in Serum by Immunoassay	LOINC	47419-7	0.96184539794921875	1480
+Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay	3013969	Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunofluorescence	LOINC	17763-4	0.95404815673828125	0
+Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay	3964943	Varicella zoster virus IgA Ab [Units/volume] in Serum or Plasma by Immunoassay	LOINC	101204-6	0.95223236083984375	0
+Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay	3005245	Varicella zoster virus IgM Ab [Units/volume] in Serum	LOINC	8048-1	0.93692779541015625	6500
+Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay	3019014	Varicella zoster virus Ab [Units/volume] in Serum	LOINC	8046-5	0.927398681640625	69560
+Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay	3018599	Varicella zoster virus IgM Ab [Units/volume] in Serum by Immunofluorescence	LOINC	17766-7	0.926422119140625	3260

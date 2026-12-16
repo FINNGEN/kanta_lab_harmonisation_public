@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "row_id": 2972,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2973,
+      "loinc_name_guess": "Cortisol [Presence] in Urine"
+    },
+    {
+      "row_id": 2974,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2975,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2976,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2977,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2978,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2979,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2980,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2981,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Saliva (oral fluid)"
+    },
+    {
+      "row_id": 2982,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Saliva (oral fluid)"
+    }
+  ],
+  "reflection": "Group is all cortisol (korsol/kortisoli). np-pkorsi is ambiguous (no unit, A flags only); I guessed a urine qualitative cortisol, but it could be something else (e.g. a \"P-korsi\" panel). Rows without a unit were named by analyte and specimen only."
+}

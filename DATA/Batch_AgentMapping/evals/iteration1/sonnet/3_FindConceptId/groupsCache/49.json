@@ -1,0 +1,292 @@
+{
+  "rows": [
+    {
+      "row_id": 1294,
+      "omop_concept_id": "3013023",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Jo-1 Ab bcs name; A flag only -> qualitative presence; serum assumed, no specimen in code",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1295,
+      "omop_concept_id": "3015302",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Jo-1 Ab; unit u/ml -> Units/volume; serum assumed, no specimen stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1296,
+      "omop_concept_id": "3013023",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Jo-1 Ab; N/A flags -> presence; serum assumed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1297,
+      "omop_concept_id": "40759850",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Jo-1 Ab; suffix -ib = immunoblot; presence assumed qualitative; serum assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1298,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "LDL cholesterol bcs sldl; mmol/l -> Moles/volume; P prefix plasma -> Serum or Plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1299,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "LDL cholesterol; no unit but ref range 0-3 fits mmol/l; plasma prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1300,
+      "omop_concept_id": "3026989",
+      "omop_concept_name": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Free T3 bcs t3-v; pmol/l -> Moles/volume; plasma prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1301,
+      "omop_concept_id": "3026989",
+      "omop_concept_name": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Free T3; no unit but ref 2.8-6.2 matches pmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1302,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Free T4 bcs t4-v; pmol/l; plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1303,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Free T4; no unit but ref 10.5-21 matches pmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1304,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Free T4 bcs t4v; pmol/l; plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1305,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Free T4; ref 10.9-21.8 matches pmol/l; plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1306,
+      "omop_concept_id": "3022725",
+      "omop_concept_name": "Serotonin [Moles/volume] in Serum",
+      "reasoning": "5-HT serotonin; nmol/l -> Moles/volume; serum prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1307,
+      "omop_concept_id": "3022725",
+      "omop_concept_name": "Serotonin [Moles/volume] in Serum",
+      "reasoning": "Serotonin in serum; no unit, quantity assumed as for usual nmol/l reporting",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1308,
+      "omop_concept_id": "3017761",
+      "omop_concept_name": "Creatine kinase isoenzymes [Interpretation] in Serum or Plasma",
+      "reasoning": "CK isoenzymes bcs ck-is; N flag only, interpretive result; serum",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1309,
+      "omop_concept_id": "42868691",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma by Dialysis",
+      "reasoning": "Free T4 with d prefix in dt4v suggests dialysis; pmol/l; serum. Dialysis inferred from d",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1310,
+      "omop_concept_id": "3013023",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Jo-1 Ab in serum; qualitative assumed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1311,
+      "omop_concept_id": "3023919",
+      "omop_concept_name": "Lactate dehydrogenase 2/Lactate dehydrogenase.total in Serum or Plasma by Electrophoresis",
+      "reasoning": "LD isoenzyme 2 as % of total; unit %; serum; electrophoresis is the only fraction concept available",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1312,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LD-2 without unit or values; fraction vs activity cannot be settled",
+      "certainty": ""
+    },
+    {
+      "row_id": 1313,
+      "omop_concept_id": "3007858",
+      "omop_concept_name": "Lactate dehydrogenase 3/Lactate dehydrogenase.total in Serum or Plasma by Electrophoresis",
+      "reasoning": "LD isoenzyme 3 fraction; unit %; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1314,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LD-3 without unit or values; quantity unsettled",
+      "certainty": ""
+    },
+    {
+      "row_id": 1315,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LD-4 % fraction; no LD4/total serum concept in candidates (only urine or activity)",
+      "certainty": ""
+    },
+    {
+      "row_id": 1316,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LD-4 without unit or values; quantity unsettled",
+      "certainty": ""
+    },
+    {
+      "row_id": 1317,
+      "omop_concept_id": "3009347",
+      "omop_concept_name": "Lactate dehydrogenase isoenzymes [Interpretation] in Serum or Plasma",
+      "reasoning": "LD isoenzymes bcs ld-is; N flag only, interpretive; serum",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1318,
+      "omop_concept_id": "3051671",
+      "omop_concept_name": "S100 calcium binding protein B [Mass/volume] in Serum",
+      "reasoning": "S100 protein; ug/l -> Mass/volume; serum prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1319,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "S100 without unit or values; quantity not fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1320,
+      "omop_concept_id": "3017950",
+      "omop_concept_name": "Salicylates [Moles/volume] in Serum or Plasma",
+      "reasoning": "Salicylates bcs salis; mmol/l -> Moles/volume; serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1321,
+      "omop_concept_id": "3017950",
+      "omop_concept_name": "Salicylates [Moles/volume] in Serum or Plasma",
+      "reasoning": "Salicylates; umol/l -> Moles/volume; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1322,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Salicylates with no unit or values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1323,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "LDL cholesterol; mmol/l; serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1324,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "LDL cholesterol in serum; no unit, mmol/l is the Finnish norm; assumed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1325,
+      "omop_concept_id": "3020013",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "suoli = intestinal ALP; u/l -> enzymatic activity; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1326,
+      "omop_concept_id": "3026989",
+      "omop_concept_name": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Free T3; pmol/l; serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1327,
+      "omop_concept_id": "3026989",
+      "omop_concept_name": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Free T3; values 3.5-6 fit pmol/l; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1328,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Free T4; pmol/l; serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1329,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Free T4; ref 9.5-18.8 matches pmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1330,
+      "omop_concept_id": "42868691",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma by Dialysis",
+      "reasoning": "Free T4 with vd = free by dialysis; pmol/l; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1331,
+      "omop_concept_id": "42868691",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma by Dialysis",
+      "reasoning": "Free T4 dialysis per vd; no unit, pmol/l assumed from sibling convention of code; weak",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1332,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Free T4 bcs t4v; pmol/l; serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1333,
+      "omop_concept_id": "3001729",
+      "omop_concept_name": "Color of Synovial fluid",
+      "reasoning": "sy = synovial fluid, väri = color; qualitative",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1334,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Umbilical cord serum free T4, no unit or values; candidate cord blood concept is not serum and quantity unfixed",
+      "certainty": ""
+    }
+  ],
+  "reflection": "Most thyroid, LDL, salicylate and Jo-1 rows mapped easily. Unitless rows were mapped only when the reference ranges fixed the quantity. LD isoenzyme fractions have candidates only for LD2 and LD3 in serum, so LD4 was left unmapped. The unitless salicylate row and the umbilical free T4 row were left empty because nothing fixes the quantity. The dialysis qualifier for dt4v and t4-vd is inferred from the 'd' in the code, so those rows are medium or low certainty."
+}

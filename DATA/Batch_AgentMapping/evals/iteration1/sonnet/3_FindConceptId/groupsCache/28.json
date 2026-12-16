@@ -1,0 +1,222 @@
+{
+  "rows": [
+    {
+      "row_id": 613,
+      "omop_concept_id": "4131377",
+      "omop_concept_name": "Antinuclear factor titer",
+      "reasoning": "ANA = antinuclear antibody ; unit 'titre' => titer ; specimen not stated in code (SNOMED generic concept); LOINC nuclear Ab titer in serum alternatives exist but specimen unstated",
+      "certainty": "low"
+    },
+    {
+      "row_id": 614,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit, no values; ANA could be titer or presence, quantity cannot be fixed.",
+      "certainty": ""
+    },
+    {
+      "row_id": 615,
+      "omop_concept_id": "4131377",
+      "omop_concept_name": "Antinuclear factor titer",
+      "reasoning": "ana = antinuclear antibody ; unit 'titre' => titer ; specimen unstated",
+      "certainty": "low"
+    },
+    {
+      "row_id": 616,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; ANA result type (titer vs presence) cannot be determined.",
+      "certainty": ""
+    },
+    {
+      "row_id": 617,
+      "omop_concept_id": "3021119",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Blood",
+      "reasoning": "ca++ = ionized calcium ; mmol/l => Moles/volume, values 1.1-1.3 ; in Blood, no specimen qualifier in code",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 618,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ca++ with no unit or values; ionized Ca has mass and moles forms, so quantity unsettled.",
+      "certainty": ""
+    },
+    {
+      "row_id": 619,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "cd4 = CD4 T cells ; % unit with values 17-61 => fraction ; in Blood; denominator ambiguous (lymphocytes) but best available",
+      "certainty": "low"
+    },
+    {
+      "row_id": 620,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "cd4 without unit or values; absolute vs percent cannot be settled.",
+      "certainty": ""
+    },
+    {
+      "row_id": 621,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "crp = C reactive protein ; mg/l => Mass/volume, ref 0-10 ; serum/plasma routine; floor 6 so not high sensitivity",
+      "certainty": "high"
+    },
+    {
+      "row_id": 622,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "crp ; reference range 0-10 matches mg/l scale ; no unit but CRP essentially single common form; serum/plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 623,
+      "omop_concept_id": "3011185",
+      "omop_concept_name": "Granulocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "gra = granulocytes ; % unit values 46-77 => fraction of leukocytes ; blood ; automated count is the common concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 624,
+      "omop_concept_id": "3011185",
+      "omop_concept_name": "Granulocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "gran = granulocytes ; % values 26-74 ; blood; automated count is the common concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 625,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "hct = hematocrit ; values 0.34-0.46 volume fraction (unit % mislabeled) ; blood ; by calculation is the most-used hematocrit concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 626,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "hgb = hemoglobin ; g/l => Mass/volume, values 114-155 ; in Blood",
+      "certainty": "high"
+    },
+    {
+      "row_id": 627,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "iga = IgA ; g/l => Mass/volume ; serum/plasma assumed for immunoglobulin",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 628,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "igg = IgG ; g/l => Mass/volume ; serum/plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 629,
+      "omop_concept_id": "3028026",
+      "omop_concept_name": "IgM [Mass/volume] in Serum or Plasma",
+      "reasoning": "igm = IgM ; g/l => Mass/volume ; serum/plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 630,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "ly = lymphocytes ; % values 13-42 => fraction of leukocytes ; blood; automated count common concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 631,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "ly ; reference range 20-48 indicates percent ; blood; automated count common concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 632,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "lym ; % values 19-48 => fraction ; blood",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 633,
+      "omop_concept_id": "3004327",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood by Automated count",
+      "reasoning": "lym ; e9/l => number concentration, values 1.2-3.7 ; blood",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 634,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "ph ; values 7.33-7.44 are blood pH ; no unit ; blood specimen type (arterial/venous) unstated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 635,
+      "omop_concept_id": "3024929",
+      "omop_concept_name": "Platelets [#/volume] in Blood by Automated count",
+      "reasoning": "plt = platelets ; e9/l => #/volume, values 172-350 ; blood",
+      "certainty": "high"
+    },
+    {
+      "row_id": 636,
+      "omop_concept_id": "3019897",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells by Automated count",
+      "reasoning": "rdw = red cell distribution width ; % values 12-15 => relative width (CV) ; automated count",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 637,
+      "omop_concept_id": "3019897",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells by Automated count",
+      "reasoning": "rdw ; values 13-14 indicate relative width in %; no unit given",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 638,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "rf = rheumatoid factor ; iu/ml => Units/volume ; serum/plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 639,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "rf with no unit or values (only A flags); could be qualitative or quantitative.",
+      "certainty": ""
+    },
+    {
+      "row_id": 640,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "tb1 likely TSH receptor antibody (TRAb) ; iu/ml, values 0.4-5, ref <0.35 ; serum",
+      "certainty": "low"
+    },
+    {
+      "row_id": 641,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "tb1 TRAb ; values 0.4-6 with ref 0-0.35 fit IU/L-type units ; serum",
+      "certainty": "low"
+    },
+    {
+      "row_id": 642,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "tb2 TRAb ; iu/ml values 0.4-5, ref <0.35 ; serum",
+      "certainty": "low"
+    },
+    {
+      "row_id": 643,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "tb2 TRAb ; values and ref range match ; serum",
+      "certainty": "low"
+    }
+  ],
+  "reflection": "Most routine analytes (CRP, Hb, platelets, lymphocytes, Ca++, immunoglobulins) mapped well. The ANA rows with a titre unit went to a generic SNOMED titer concept because no clearly right LOINC titer was in the list. Rows with no unit and no values (ANA, ca++, cd4, rf) were left empty. The tb1 and tb2 codes are cryptic, and I mapped them to TRAb on a weak basis, so they are low certainty. I mapped hct, whose values are fractions despite the % unit, to the calculated hematocrit concept."
+}

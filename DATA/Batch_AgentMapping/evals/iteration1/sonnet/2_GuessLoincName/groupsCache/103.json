@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "row_id": 2859,
+      "loinc_name_guess": "Pepsinogen I [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2860,
+      "loinc_name_guess": "Pepsinogen I [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2861,
+      "loinc_name_guess": "Bile acids [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2862,
+      "loinc_name_guess": "Bile acids [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2863,
+      "loinc_name_guess": "Ferritin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2864,
+      "loinc_name_guess": "Ferritin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2865,
+      "loinc_name_guess": "Ferritin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2866,
+      "loinc_name_guess": "Flecainide [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2867,
+      "loinc_name_guess": "Flecainide [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2868,
+      "loinc_name_guess": "Phthalic anhydride IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2869,
+      "loinc_name_guess": "Hepcidin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2870,
+      "loinc_name_guess": "Hepcidin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2871,
+      "loinc_name_guess": "Hepcidin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2872,
+      "loinc_name_guess": "Bile acids [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2873,
+      "loinc_name_guess": "Bile acids [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2874,
+      "loinc_name_guess": "BCL2 gene t(14;18) [Presence] in Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 2875,
+      "loinc_name_guess": "BRAF gene mutations tested for in Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 2876,
+      "loinc_name_guess": "Breast tissue pathology report"
+    },
+    {
+      "row_id": 2877,
+      "loinc_name_guess": "EGFR gene mutations tested for in Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 2878,
+      "loinc_name_guess": "EGFR gene amplification [Presence] in Tissue by FISH"
+    },
+    {
+      "row_id": 2879,
+      "loinc_name_guess": "ERBB2 gene amplification [Presence] in Tissue by FISH"
+    },
+    {
+      "row_id": 2880,
+      "loinc_name_guess": "Stomach biopsy pathology report, histology"
+    }
+  ],
+  "reflection": "Most rows are readable. Ambiguities: `sappih` is bile acids, which I took as total bile acids in µmol/l. `ts-breast` and `ts-padgast` look like pathology reports, so I named them as reports. The `ish` tests could be FISH or CISH, and I guessed FISH. Rows with the same code but different units, such as the empty-unit rows, got the same name because the code gives no reason to split them. The `s-hepsid` rows with mmol/l at 1% are probably a unit error."
+}

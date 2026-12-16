@@ -1,0 +1,37 @@
+{
+  "rows": [
+    {
+      "row_id": 2546,
+      "loinc_name_guess": "Horse epithelium IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2547,
+      "loinc_name_guess": "Horse epithelium IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2548,
+      "loinc_name_guess": "Horse epithelium IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2549,
+      "loinc_name_guess": "Horse dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2550,
+      "loinc_name_guess": "Horse dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2551,
+      "loinc_name_guess": "Horse dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2552,
+      "loinc_name_guess": "Horse epithelium IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2553,
+      "loinc_name_guess": "Horse dander IgE Ab [Units/volume] in Serum"
+    }
+  ],
+  "reflection": "Codes are Finnish allergen names (hevonen = horse; hevonee/hevonhie truncated or typo forms of epithelium/dander \"hilse\"). I mapped all to horse dander (e3) IgE in kU/L-type units (u/ml). Rows without a unit are guessed as Units/volume. Some of the \"hevonen\" rows may lack an IgE marker, which is unconfirmed."
+}

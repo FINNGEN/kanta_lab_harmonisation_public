@@ -1,0 +1,189 @@
+{
+  "rows": [
+    {
+      "row_id": 2259,
+      "loinc_name_guess": "Oxyhemoglobin/Hemoglobin.total in Arterial blood"
+    },
+    {
+      "row_id": 2260,
+      "loinc_name_guess": "Oxyhemoglobin/Hemoglobin.total in Arterial blood"
+    },
+    {
+      "row_id": 2261,
+      "loinc_name_guess": "Oxyhemoglobin/Hemoglobin.total in Arterial blood"
+    },
+    {
+      "row_id": 2262,
+      "loinc_name_guess": "Oxyhemoglobin/Hemoglobin.total in Arterial blood"
+    },
+    {
+      "row_id": 2263,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Arterial blood"
+    },
+    {
+      "row_id": 2264,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Arterial blood"
+    },
+    {
+      "row_id": 2265,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Arterial blood by temperature corrected"
+    },
+    {
+      "row_id": 2266,
+      "loinc_name_guess": "pH of Arterial blood by temperature corrected"
+    },
+    {
+      "row_id": 2267,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Arterial blood"
+    },
+    {
+      "row_id": 2268,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Arterial blood"
+    },
+    {
+      "row_id": 2269,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Arterial blood by temperature corrected"
+    },
+    {
+      "row_id": 2270,
+      "loinc_name_guess": "Oxygen [Volume/volume] in Arterial blood"
+    },
+    {
+      "row_id": 2271,
+      "loinc_name_guess": "Oxygen [Volume/volume] in Arterial blood"
+    },
+    {
+      "row_id": 2272,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Blood"
+    },
+    {
+      "row_id": 2273,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Blood"
+    },
+    {
+      "row_id": 2274,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Blood"
+    },
+    {
+      "row_id": 2275,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Blood"
+    },
+    {
+      "row_id": 2276,
+      "loinc_name_guess": "Oxyhemoglobin/Hemoglobin.total in Capillary blood"
+    },
+    {
+      "row_id": 2277,
+      "loinc_name_guess": "Oxyhemoglobin/Hemoglobin.total in Capillary blood"
+    },
+    {
+      "row_id": 2278,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Capillary blood"
+    },
+    {
+      "row_id": 2279,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Capillary blood"
+    },
+    {
+      "row_id": 2280,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Capillary blood"
+    },
+    {
+      "row_id": 2281,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Capillary blood"
+    },
+    {
+      "row_id": 2282,
+      "loinc_name_guess": "Oxygen content [Volume Fraction] in Capillary blood"
+    },
+    {
+      "row_id": 2283,
+      "loinc_name_guess": "Oxygen [Volume/volume] in Capillary blood"
+    },
+    {
+      "row_id": 2284,
+      "loinc_name_guess": "Oxygen [Volume/volume] in Capillary blood"
+    },
+    {
+      "row_id": 2285,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Mixed venous blood"
+    },
+    {
+      "row_id": 2286,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Mixed venous blood"
+    },
+    {
+      "row_id": 2287,
+      "loinc_name_guess": "Oxyhemoglobin/Hemoglobin.total in Blood"
+    },
+    {
+      "row_id": 2288,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Umbilical artery blood"
+    },
+    {
+      "row_id": 2289,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Umbilical artery blood"
+    },
+    {
+      "row_id": 2290,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Umbilical artery blood"
+    },
+    {
+      "row_id": 2291,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Umbilical artery blood"
+    },
+    {
+      "row_id": 2292,
+      "loinc_name_guess": "Oxyhemoglobin/Hemoglobin.total in Venous blood"
+    },
+    {
+      "row_id": 2293,
+      "loinc_name_guess": "Oxyhemoglobin/Hemoglobin.total in Venous blood"
+    },
+    {
+      "row_id": 2294,
+      "loinc_name_guess": "Oxyhemoglobin/Hemoglobin.total in Venous blood"
+    },
+    {
+      "row_id": 2295,
+      "loinc_name_guess": "Oxyhemoglobin/Hemoglobin.total in Venous blood"
+    },
+    {
+      "row_id": 2296,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Venous blood"
+    },
+    {
+      "row_id": 2297,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Venous blood"
+    },
+    {
+      "row_id": 2298,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Venous blood"
+    },
+    {
+      "row_id": 2299,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Venous blood"
+    },
+    {
+      "row_id": 2300,
+      "loinc_name_guess": "Oxygen [Volume/volume] in Venous blood"
+    },
+    {
+      "row_id": 2301,
+      "loinc_name_guess": "Oxygen [Volume/volume] in Venous blood"
+    },
+    {
+      "row_id": 2302,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Central venous blood"
+    },
+    {
+      "row_id": 2303,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Central venous blood"
+    },
+    {
+      "row_id": 2304,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Central venous blood"
+    }
+  ],
+  "reflection": "Blood-gas group. The main ambiguity is the sample type: the `zb-` prefix (central blood) and `mb-` prefix (mixed venous) are guesses. The `to2c` rows (total oxygen content) have mixed units (% and ml/dl). I used Volume/volume for ml/dl. LOINC may have a dedicated oxygen content property, so the later step should check. `hbo2` and `o2hb` are both oxyhemoglobin fraction. `(t)` suffix means temperature corrected, which I put in the method slot."
+}

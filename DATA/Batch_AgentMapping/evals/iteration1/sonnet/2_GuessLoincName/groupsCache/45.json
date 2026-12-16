@@ -1,0 +1,165 @@
+{
+  "reflection": "Many rows lack units; named the analyte and used the ordinary property. Ambiguities: s-ana titre vs. qualitative (no unit rows -> Presence guess), s-ast is antistreptolysin (not AST enzyme), s-asta antistaphylolysin, s-ace unit U/l, s-ipro unit mmol/l. s-ffa assumed free fatty acids; s-fpsa free PSA.",
+  "rows": [
+    {
+      "row_id": 1172,
+      "loinc_name_guess": "Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1173,
+      "loinc_name_guess": "Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1174,
+      "loinc_name_guess": "Prolactin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1175,
+      "loinc_name_guess": "Prolactin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1176,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1177,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1178,
+      "loinc_name_guess": "Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1179,
+      "loinc_name_guess": "Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1180,
+      "loinc_name_guess": "Adenosine deaminase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1181,
+      "loinc_name_guess": "Adenosine deaminase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1182,
+      "loinc_name_guess": "Anti-Mullerian hormone [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1183,
+      "loinc_name_guess": "Anti-Mullerian hormone [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1184,
+      "loinc_name_guess": "Amikacin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1185,
+      "loinc_name_guess": "Amikacin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1186,
+      "loinc_name_guess": "Nuclear Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 1187,
+      "loinc_name_guess": "Nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1188,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1189,
+      "loinc_name_guess": "Streptolysin O Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1190,
+      "loinc_name_guess": "Streptolysin O Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 1191,
+      "loinc_name_guess": "Streptolysin O Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1192,
+      "loinc_name_guess": "Staphylolysin Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1193,
+      "loinc_name_guess": "Staphylolysin Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1194,
+      "loinc_name_guess": "Staphylolysin Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1195,
+      "loinc_name_guess": "Erythropoietin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1196,
+      "loinc_name_guess": "Erythropoietin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1197,
+      "loinc_name_guess": "Erythropoietin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1198,
+      "loinc_name_guess": "Fatty acids.nonesterified [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1199,
+      "loinc_name_guess": "Prostate specific Ag.free [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1200,
+      "loinc_name_guess": "Isopropanol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1201,
+      "loinc_name_guess": "Isopropanol [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 1202,
+      "loinc_name_guess": "Enolase.neuron specific [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1203,
+      "loinc_name_guess": "Enolase.neuron specific [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1204,
+      "loinc_name_guess": "Prolactin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1205,
+      "loinc_name_guess": "Prolactin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1206,
+      "loinc_name_guess": "Prolactin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1207,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1208,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1209,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1210,
+      "loinc_name_guess": "Treponema pallidum Ab [Titer] in Serum by Hemagglutination"
+    },
+    {
+      "row_id": 1211,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Serum by Hemagglutination"
+    }
+  ]
+}

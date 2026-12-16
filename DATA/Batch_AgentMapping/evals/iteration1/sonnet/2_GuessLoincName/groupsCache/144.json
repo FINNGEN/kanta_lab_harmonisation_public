@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "row_id": 4113,
+      "loinc_name_guess": "Hemoglobin.human [Presence] in Stool"
+    },
+    {
+      "row_id": 4114,
+      "loinc_name_guess": "Choriogonadotropin (pregnancy test) [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4115,
+      "loinc_name_guess": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4116,
+      "loinc_name_guess": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4117,
+      "loinc_name_guess": "Choriogonadotropin (pregnancy test) [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 4118,
+      "loinc_name_guess": "Hemoglobin [Presence] in Urine"
+    },
+    {
+      "row_id": 4119,
+      "loinc_name_guess": "Hemoglobin [Presence] in Urine"
+    },
+    {
+      "row_id": 4120,
+      "loinc_name_guess": "Choriogonadotropin (pregnancy test) [Presence] in Urine"
+    },
+    {
+      "row_id": 4121,
+      "loinc_name_guess": "Isoniazid [Presence] in Urine"
+    },
+    {
+      "row_id": 4122,
+      "loinc_name_guess": "pH of Urine"
+    },
+    {
+      "row_id": 4123,
+      "loinc_name_guess": "pH of Urine"
+    },
+    {
+      "row_id": 4124,
+      "loinc_name_guess": "pH of Urine"
+    },
+    {
+      "row_id": 4125,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 4126,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 4127,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    }
+  ],
+  "reflection": "Several codes carry no unit or values (hCG, CK, f-hhb-o), so I used the plainest property. The hCG codes are ambiguous between quantitative and qualitative. `p-hcg-tot` has a reference range up to 5 and no unit, so I guessed [Moles/volume]; it could be [Units/volume] instead. The `u-ph-*` variants (0, huu, hy) look like local suffix variants of urine pH, and I mapped them all to plain urine pH. Hand-corrected units such as `ph` or `form` would help if they were given consistently."
+}

@@ -1,0 +1,157 @@
+{
+  "rows": [
+    {
+      "row_id": 3514,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3515,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3516,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3517,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3518,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3519,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3520,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3521,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3522,
+      "loinc_name_guess": "Erythroblasts [#/volume] in Blood"
+    },
+    {
+      "row_id": 3523,
+      "loinc_name_guess": "Erythroblasts [#/volume] in Blood"
+    },
+    {
+      "row_id": 3524,
+      "loinc_name_guess": "Erythrocyte sedimentation rate by Westergren method"
+    },
+    {
+      "row_id": 3525,
+      "loinc_name_guess": "Erythrocyte sedimentation rate by Westergren method"
+    },
+    {
+      "row_id": 3526,
+      "loinc_name_guess": "Plasmodium [Presence] in Blood"
+    },
+    {
+      "row_id": 3527,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3528,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3529,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3530,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3531,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3532,
+      "loinc_name_guess": "Blasts/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3533,
+      "loinc_name_guess": "Blasts/Leukocytes in Bone marrow"
+    },
+    {
+      "row_id": 3534,
+      "loinc_name_guess": "Pancreatic elastase [Mass/mass] in Stool"
+    },
+    {
+      "row_id": 3535,
+      "loinc_name_guess": "Pancreatic elastase [Mass/mass] in Stool"
+    },
+    {
+      "row_id": 3536,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3537,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3538,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3539,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3540,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3541,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3542,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3543,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 3544,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3545,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3546,
+      "loinc_name_guess": "Blasts/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 3547,
+      "loinc_name_guess": "Blasts/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 3548,
+      "loinc_name_guess": "Blasts/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3549,
+      "loinc_name_guess": "Blasts/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3550,
+      "loinc_name_guess": "Blasts [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3551,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    }
+  ],
+  "reflection": "Most rows are basophil counts: % maps to Basophils/Leukocytes, and e9/l maps to Basophils [#/volume]. Prefix L- (leukocyte) is really blood, so I wrote Blood. The `-baso` row had unit % corrected to ratio, but I still used the fraction name. Rows without a unit (`b-baso` with no unit) default to the absolute count. Rows with a -m suffix (for example `l-baso-m`) were decoded as \"supine\", but the suffix more likely means manual count. Several codes (`b-lasko`, `f-elast1`, `blasti`) were guessed from the Finnish abbreviation. A few have no prefix, so the system is uncertain."
+}

@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row_id": 2396,
+      "loinc_name_guess": "BCR-ABL1 fusion transcript [Presence] in Blood by NAA with probe detection"
+    },
+    {
+      "row_id": 2397,
+      "loinc_name_guess": "Cyclosporine [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 2398,
+      "loinc_name_guess": "Cyclosporine [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 2399,
+      "loinc_name_guess": "FMR1 gene CGG repeats [#] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2400,
+      "loinc_name_guess": "Gene fusion transcript [Presence] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2401,
+      "loinc_name_guess": "Coagulation factor V Leiden mutation [Presence] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2402,
+      "loinc_name_guess": "HFE gene mutations tested for [Identifier] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2403,
+      "loinc_name_guess": "JAK2 gene p.V617F [Presence] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2404,
+      "loinc_name_guess": "BCR-ABL1 fusion transcript [Presence] in Blood by NAA with probe detection"
+    },
+    {
+      "row_id": 2405,
+      "loinc_name_guess": "LCT gene c.-13910C>T [Presence] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2406,
+      "loinc_name_guess": "T cell receptor gene rearrangement [Presence] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2407,
+      "loinc_name_guess": "T cell receptor gamma gene rearrangement [Presence] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2408,
+      "loinc_name_guess": "TPMT gene mutations tested for [Identifier] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2409,
+      "loinc_name_guess": "Bone marrow aspiration study"
+    },
+    {
+      "row_id": 2410,
+      "loinc_name_guess": "BCR-ABL1 fusion transcript [Presence] in Bone marrow by NAA with probe detection"
+    },
+    {
+      "row_id": 2411,
+      "loinc_name_guess": "CBFB-MYH11 fusion transcript [Presence] in Bone marrow by NAA with probe detection"
+    },
+    {
+      "row_id": 2412,
+      "loinc_name_guess": "CD34 cells/100 cells in Bone marrow by Flow cytometry"
+    },
+    {
+      "row_id": 2413,
+      "loinc_name_guess": "FLT3 gene mutations tested for [Identifier] in Bone marrow by Molecular genetics method"
+    },
+    {
+      "row_id": 2414,
+      "loinc_name_guess": "JAK2 gene p.V617F [Presence] in Bone marrow by Molecular genetics method"
+    },
+    {
+      "row_id": 2415,
+      "loinc_name_guess": "Bone marrow smear study with iron stain"
+    },
+    {
+      "row_id": 2416,
+      "loinc_name_guess": "Multiple myeloma plasma cells in Bone marrow by Immunofluorescence"
+    },
+    {
+      "row_id": 2417,
+      "loinc_name_guess": "PML-RARA fusion transcript [Presence] in Bone marrow by NAA with probe detection"
+    },
+    {
+      "row_id": 2418,
+      "loinc_name_guess": "T cell receptor gene rearrangement [Presence] in Bone marrow by Molecular genetics method"
+    },
+    {
+      "row_id": 2419,
+      "loinc_name_guess": "T cell receptor gamma gene rearrangement [Presence] in Bone marrow by Molecular genetics method"
+    },
+    {
+      "row_id": 2420,
+      "loinc_name_guess": "ETV6-RUNX1 fusion transcript [Presence] in Bone marrow by NAA with probe detection"
+    },
+    {
+      "row_id": 2421,
+      "loinc_name_guess": "T cell receptor gene rearrangement [Presence] in Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 2422,
+      "loinc_name_guess": "T cell receptor gamma gene rearrangement [Presence] in Tissue by Molecular genetics method"
+    }
+  ],
+  "reflection": "Most rows in this group are molecular genetics tests (DNA or fusion-RNA) with no unit or values. The names therefore rest on the decoded LongName and the prefix. For these I guessed `[Presence]` or `[Identifier]` and a molecular-genetics method, so the search lands in the right family.\n\nSome guesses are shaky:\n- `b-cya-ms` (the unit is ug/l, so it is almost certainly cyclosporine by mass spectrometry) could have a `by Mass spectrometry` method in LOINC. I left the method off.\n- `bm-cd34-ks` and `bm-mm-ift` are readings of abbreviations I'm not sure of.\n- `b-fuus-mr` and `b-kml-qr` are generic fusion/BCR-ABL guesses.\n- `bm-aspir` and `bm-mggfe` are procedure or morphology studies, not analytes.\n\nThe `qr` suffix looks like quantitative RT-PCR. The LongName column was very helpful. Reference ranges and `value_deciles` were empty for the genetics rows."
+}

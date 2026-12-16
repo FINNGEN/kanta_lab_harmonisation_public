@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "row_id": 1,
+      "loinc_name_guess": "Sjogren's syndrome A extractable nuclear Ab [Presence] in Serum by Immunoassay"
+    },
+    {
+      "row_id": 2,
+      "loinc_name_guess": "Sjogren's syndrome A extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3,
+      "loinc_name_guess": "Sjogren's syndrome A extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 4,
+      "loinc_name_guess": "Sjogren's syndrome Ro52 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 5,
+      "loinc_name_guess": "Sjogren's syndrome Ro60 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6,
+      "loinc_name_guess": "Sjogren's syndrome B extractable nuclear Ab [Presence] in Serum by Immunoassay"
+    },
+    {
+      "row_id": 7,
+      "loinc_name_guess": "Sjogren's syndrome B extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 8,
+      "loinc_name_guess": "Sjogren's syndrome B extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 9,
+      "loinc_name_guess": "Sjogren's syndrome A extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 10,
+      "loinc_name_guess": "Sjogren's syndrome A extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 11,
+      "loinc_name_guess": "Sjogren's syndrome B extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 12,
+      "loinc_name_guess": "Sjogren's syndrome A extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 13,
+      "loinc_name_guess": "Sjogren's syndrome B extractable nuclear Ab [Units/volume] in Serum"
+    }
+  ],
+  "reflection": "All rows are anti-SSA (Ro) / anti-SSB (La) antibodies. Most have no unit or values, so I chose [Presence] for the rows flagged N/A and without a reference range. Rows 12 and 13 have reference ranges of 0–7 but no unit, so I guessed [Units/volume]. Rows 2 and 7 have u/ml, so I used [Units/volume]. The Ro52 and Ro60 rows are separate LOINC components. The -O suffix is absent throughout, so qualitative vs. quantitative was inferred from the A/N flags alone."
+}

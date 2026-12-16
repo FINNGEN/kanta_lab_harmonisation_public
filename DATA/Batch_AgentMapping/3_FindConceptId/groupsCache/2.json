@@ -1,0 +1,138 @@
+{
+  "rows": [
+    {
+      "row_id": 22,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs kokonaishemoglobiini ; [Mass/volume] bcs g/l ; in Arterial blood bcs ab- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 23,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Erythroblasts (nucleated RBC) absolute automated count in blood; the closest candidate Nucleated erythrocytes 3007238 is a possible match but erytroblastit naming is not certain; values all 0. Leaving unmapped.",
+      "certainty": ""
+    },
+    {
+      "row_id": 24,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "eGFR bcs glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] bcs ml/min/173m2 ; serum/plasma/blood ; no formula stated in name so generic concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 25,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "eGFR bcs name ; unit ml/min/173m2 ; no formula stated so generic concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 26,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "eGFR bcs name ; CKD-EPI bcs ckd-epi-kaava ; unit ml/min/173m2",
+      "certainty": "high"
+    },
+    {
+      "row_id": 27,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "HDL/lipids ratio in mmol/l values 1-2 is really HDL concentration; name says 'lipidit' ambiguous. Ratio candidate HDL/total chol would be fractions <1; values contradict. Concentration candidate possible but uncertain; left unmapped.",
+      "certainty": ""
+    },
+    {
+      "row_id": 28,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "HDL cholesterol bcs kolesteroli,highdensitylipoprotein ; [Moles/volume] bcs mmol/l ; plasma bcs plasmasta (Serum or Plasma)",
+      "certainty": "high"
+    },
+    {
+      "row_id": 29,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "LDL cholesterol bcs ldl ; [Moles/volume] bcs mmol/l with values 2-4 (not a ratio) ; Serum or Plasma default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 30,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Total cholesterol bcs kolesteroli ; [Moles/volume] bcs mmol/l ; plasma bcs plasmasta",
+      "certainty": "high"
+    },
+    {
+      "row_id": 31,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "eGFR bcs name ; CKD-EPI bcs ckd-epi-kaav ; unit ml/min/173m2",
+      "certainty": "high"
+    },
+    {
+      "row_id": 32,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "eGFR bcs name ; CKD-EPI bcs ckd-epi-kaava ; unit ml/min/173m2",
+      "certainty": "high"
+    },
+    {
+      "row_id": 33,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "eGFR CKD-EPI bcs name; no unit or values but name settles analyte and eGFR has a single unit form",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 34,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "eGFR CKD-EPI bcs name ; unit ml/min/173m2",
+      "certainty": "high"
+    },
+    {
+      "row_id": 35,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "eGFR CKD-EPI bcs name ; unit ml/min/173m2",
+      "certainty": "high"
+    },
+    {
+      "row_id": 36,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "eGFR CKD-EPI bcs name (misspelled suodus) ; unit ml/min/173m2",
+      "certainty": "high"
+    },
+    {
+      "row_id": 37,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "eGFR CKD-EPI bcs name ; unit ml/min/173m2",
+      "certainty": "high"
+    },
+    {
+      "row_id": 38,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "eGFR CKD-EPI bcs garbled name (cjd-epi) ; unit ml/min/173m2",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 39,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triglyceride bcs triglyseridit ; [Moles/volume] bcs mmol/l ; plasma bcs plasmasta; fasting is not specimen",
+      "certainty": "high"
+    },
+    {
+      "row_id": 40,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs kokonaishemoglobiini ; [Mass/volume] bcs g/l ; Venous blood bcs vb- prefix",
+      "certainty": "high"
+    }
+  ],
+  "reflection": "Most rows were mapped. The eGFR and lipid rows were straightforward. I left row 23 (erythroblasts) unmapped because the candidates had no exact erythroblast concept. I also left row 27 (HDL/lipids) unmapped. Its mmol/l values look like a concentration, but the name could mean a ratio, so I couldn't settle it. The guesses for rows 29 and 27 proposed ratios, and that was wrong for LDL because the values are concentrations. The guesses for the eGFR rows included 'predicted', which doesn't exist in the candidate names."
+}

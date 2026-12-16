@@ -1,0 +1,131 @@
+{
+  "rows": [
+    {
+      "row_id": 367,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs unit % ; Serum or Plasma bcs fp- prefix (plasma)",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 368,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "iron saturation by name; no unit/values but analyte has a single dominant LOINC form; plasma from fp-",
+      "certainty": "low"
+    },
+    {
+      "row_id": 369,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "iron saturation by name ; % unit ; plasma from fp-",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 370,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "iron saturation by name ; % unit and values 8-42 ; plasma from p-",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 371,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "soluble transferrin receptor bcs transferriinireseptori,liukoinen ; mg/l = mass/volume ; plasma from p-",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 372,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "soluble transferrin receptor by name ; mg/l mass/volume, values 0.9-3 ; serum from s-",
+      "certainty": "high"
+    },
+    {
+      "row_id": 373,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "soluble transferrin receptor by name ; mg/l ; serum from s-",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 374,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "iron saturation by name ; % unit, values 8-39 ; no specimen stated, Serum or Plasma default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 375,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "iron saturation by name ; values 8-37 consistent with percent ; no specimen stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 376,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "iron saturation by name ; % unit ; no specimen stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 377,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "iron saturation by name ; % unit, values 11-43 ; plasma from (fp-)",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 378,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "iron saturation by name only; no unit; single dominant form",
+      "certainty": "low"
+    },
+    {
+      "row_id": 379,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "iron saturation by name ; % unit ; plasma from fp-",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 380,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "iron saturation by name ; % unit ; no specimen stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 381,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "soluble transferrin receptor by name ; mg/l, values 1.6-4.2 ; no specimen stated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 382,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "soluble transferrin receptor by name; no unit, but mass/volume in mg/l is the usual form for this code; low confidence",
+      "certainty": "low"
+    },
+    {
+      "row_id": 383,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "soluble transferrin receptor by name ; mg/l ; p-tfr suggests plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 384,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "soluble transferrin receptor by name ; mg/l ; no specimen stated",
+      "certainty": "medium"
+    }
+  ],
+  "reflection": "All rows mapped to two concepts: iron saturation (mass fraction, %) and soluble transferrin receptor (mass/volume). The guesses for the receptor rows said \"Transferrin receptor\" without \"soluble\", but the candidate list had the soluble concept and the code names liukoinen, so I used that. Rows with no unit or values (368, 378, 382) are low certainty. The molar-fraction iron saturation concept (3009814) was not chosen, since % with these values fits the mass-fraction concept, which has far more records."
+}

@@ -1,0 +1,159 @@
+{
+  "rows": [
+    {
+      "row_id": 1150,
+      "omop_concept_id": "3017312",
+      "omop_concept_name": "HC gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "IgH gene rearrangement bcs igh-d ; [Presence] bcs DNA test ; Blood bcs b- prefix (Blood or Tissue concept) ; molecular genetics bcs DNA test",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1151,
+      "omop_concept_id": "40763629",
+      "omop_concept_name": "HC gene rearrangements [Presence] in Bone marrow by Molecular genetics method",
+      "reasoning": "IgH gene rearrangement bcs igh-d ; Presence bcs DNA test ; Bone marrow bcs bm- prefix ; molecular genetics bcs DNA test",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1152,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "dU light chains total with no unit or values; property (mass/time vs mass/volume) cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1153,
+      "omop_concept_id": "3004677",
+      "omop_concept_name": "Kappa light chains [Mass/volume] in 24 hour Urine",
+      "reasoning": "kappa light chains bcs iglck ; Mass/volume bcs small concentration values (0.017-0.99), no unit, likely g/l ; 24 hour urine bcs dU prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1154,
+      "omop_concept_id": "3017831",
+      "omop_concept_name": "Lambda light chains [Mass/volume] in 24 hour Urine",
+      "reasoning": "lambda light chains bcs iglcl ; Mass/volume bcs concentration-like values 0.009-0.48 ; 24 hour urine bcs dU prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1155,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "CSF IgG index has no exact candidate; ratio concepts (IgG/albumin, CSF/serum IgG) are different quantities",
+      "certainty": ""
+    },
+    {
+      "row_id": 1156,
+      "omop_concept_id": "40759883",
+      "omop_concept_name": "Oligoclonal Bands IgG [Presence] in Cerebral spinal fluid by Isoelectric focusing",
+      "reasoning": "oligoclonal IgG bcs igg-oc ; Presence bcs qualitative oligoclonal, N flags ; CSF bcs li- prefix ; method IEF not stated in code, taken as the commonly used IgG OCB concept",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1157,
+      "omop_concept_id": "43533584",
+      "omop_concept_name": "Insulin-like growth factor-I [Z-score] in Serum or Plasma",
+      "reasoning": "IGF-1 bcs igf1 ; Z-score bcs sds and values -2.3..2.3 with range [-2,2] (unit nmol/l is wrong) ; serum bcs s- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1158,
+      "omop_concept_id": "3050039",
+      "omop_concept_name": "IgG subclass panel [Mass/volume] - Serum",
+      "reasoning": "IgG subclasses bcs igg-sc/alaluokat ; panel bcs subclass classification ; serum bcs s- prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1159,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgG bcs igg-sum ; Mass/volume bcs g/l with values 7-17 ; serum bcs s- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1160,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; quantity cannot be fixed from name alone",
+      "certainty": ""
+    },
+    {
+      "row_id": 1161,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Free light chains without kappa/lambda specified and no unit; no matching candidate for combined free light chains",
+      "certainty": ""
+    },
+    {
+      "row_id": 1162,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Free light chains unspecified, no unit or values",
+      "certainty": ""
+    },
+    {
+      "row_id": 1163,
+      "omop_concept_id": "3034860",
+      "omop_concept_name": "Kappa light chains.free [Mass/volume] in Serum",
+      "reasoning": "free kappa bcs iglck-v ; Mass/volume bcs mg/l ; serum bcs s- prefix; most used concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1164,
+      "omop_concept_id": "3034860",
+      "omop_concept_name": "Kappa light chains.free [Mass/volume] in Serum",
+      "reasoning": "free kappa bcs iglck-v ; Mass/volume inferred from reference range 5-25 (mg/l scale), no unit ; serum bcs s- prefix",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1165,
+      "omop_concept_id": "3047169",
+      "omop_concept_name": "Lambda light chains.free [Mass/volume] in Serum or Plasma",
+      "reasoning": "free lambda bcs iglcl-v ; Mass/volume bcs mg/l ; serum bcs s- prefix, widely used concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1166,
+      "omop_concept_id": "3047169",
+      "omop_concept_name": "Lambda light chains.free [Mass/volume] in Serum or Plasma",
+      "reasoning": "free lambda bcs iglcl-v ; Mass/volume inferred from reference range 7-26 mg/l scale, no unit ; serum bcs s- prefix",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1167,
+      "omop_concept_id": "3017312",
+      "omop_concept_name": "HC gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "IgH rearrangement bcs igh-d ; Presence bcs DNA test ; Tissue bcs ts- prefix (Blood or Tissue) ; molecular genetics bcs DNA test",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1168,
+      "omop_concept_id": "3035082",
+      "omop_concept_name": "Kappa light chains [Mass/volume] in Urine",
+      "reasoning": "kappa light chains bcs iglck ; Mass/volume bcs g/l ; urine bcs u- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1169,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; quantity not fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1170,
+      "omop_concept_id": "3006969",
+      "omop_concept_name": "Lambda light chains [Mass/volume] in Urine",
+      "reasoning": "lambda light chains bcs iglcl ; Mass/volume bcs g/l ; urine bcs u- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1171,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; quantity not fixed",
+      "certainty": ""
+    }
+  ],
+  "reflection": "Mapped gene rearrangements, kappa/lambda light chains, IGF-1 SDS, IgG and the IgG subclass panel. I left name-only rows unmapped (total and unspecified free light chains, CSF IgG index, the unit-less IgG and urine rows). I mapped the two unit-less serum free kappa/lambda rows only because their reference ranges fix the scale. The candidate list had no CSF IgG index concept, only ratio concepts. The oligoclonal band choice is uncertain because the code gives no method. The IGF1 SDS unit (nmol/l) was wrong, but the values and reference ranges settled it."
+}

@@ -1,0 +1,177 @@
+{
+  "rows": [
+    {
+      "row_id": 3809,
+      "loinc_name_guess": "Cells Counted and identified in Body fluid"
+    },
+    {
+      "row_id": 3810,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Peritoneal fluid"
+    },
+    {
+      "row_id": 3811,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Peritoneal fluid"
+    },
+    {
+      "row_id": 3812,
+      "loinc_name_guess": "Cell count panel - Peritoneal fluid"
+    },
+    {
+      "row_id": 3813,
+      "loinc_name_guess": "Erythroblasts [#/volume] in Blood"
+    },
+    {
+      "row_id": 3814,
+      "loinc_name_guess": "Erythroblasts [#/volume] in Blood"
+    },
+    {
+      "row_id": 3815,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3816,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3817,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3818,
+      "loinc_name_guess": "Erythroblasts [#/volume] in Blood"
+    },
+    {
+      "row_id": 3819,
+      "loinc_name_guess": "Erythroblasts [#/volume] in Blood"
+    },
+    {
+      "row_id": 3820,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3821,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3822,
+      "loinc_name_guess": "Cell count panel - Bronchial fluid"
+    },
+    {
+      "row_id": 3823,
+      "loinc_name_guess": "Bone marrow aspirate findings"
+    },
+    {
+      "row_id": 3824,
+      "loinc_name_guess": "Erythroblasts [#/volume] in Blood"
+    },
+    {
+      "row_id": 3825,
+      "loinc_name_guess": "Erythroblasts [#/volume] in Blood"
+    },
+    {
+      "row_id": 3826,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Body fluid"
+    },
+    {
+      "row_id": 3827,
+      "loinc_name_guess": "Cytology findings in Vaginal fluid"
+    },
+    {
+      "row_id": 3828,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3829,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3830,
+      "loinc_name_guess": "Cell count panel - Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3831,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 3832,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 3833,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 3834,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 3835,
+      "loinc_name_guess": "Cell count panel - Pleural fluid"
+    },
+    {
+      "row_id": 3836,
+      "loinc_name_guess": "Clinical finding in Patient"
+    },
+    {
+      "row_id": 3837,
+      "loinc_name_guess": "Clinical finding in Patient"
+    },
+    {
+      "row_id": 3838,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 3839,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 3840,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 3841,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 3842,
+      "loinc_name_guess": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field"
+    },
+    {
+      "row_id": 3843,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 3844,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 3845,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 3846,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 3847,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 3848,
+      "loinc_name_guess": "Dysmorphic erythrocytes [Presence] in Urine"
+    },
+    {
+      "row_id": 3849,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 3850,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 3851,
+      "loinc_name_guess": "Cell count panel - Urine"
+    }
+  ],
+  "reflection": "Group is mostly erythrocyte counts across body fluids. The `-syto` rows (irtosolututkimus, free-cell study) are ambiguous between a panel and a cytology finding. Several have no unit or values, so the property was guessed. `u-erytla` is probably a different quantity (perhaps erythrocytes by flow cytometry); I mapped it to the plain count. `-notto` codes (probably \"finding/note\") are guessed vaguely."
+}

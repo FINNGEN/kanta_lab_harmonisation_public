@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "row_id": 2983,
+      "loinc_name_guess": "Chylomicrons [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 2984,
+      "loinc_name_guess": "Uric acid [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2985,
+      "loinc_name_guess": "Uric acid [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2986,
+      "loinc_name_guess": "Complement alternative pathway hemolytic activity (AH50) [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2987,
+      "loinc_name_guess": "Complement alternative pathway hemolytic activity (AH50) [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2988,
+      "loinc_name_guess": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum"
+    },
+    {
+      "row_id": 2989,
+      "loinc_name_guess": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum"
+    },
+    {
+      "row_id": 2990,
+      "loinc_name_guess": "Chemistry screening panel - Serum"
+    },
+    {
+      "row_id": 2991,
+      "loinc_name_guess": "Chemistry screening panel - Serum"
+    },
+    {
+      "row_id": 2992,
+      "loinc_name_guess": "Ceruloplasmin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2993,
+      "loinc_name_guess": "Ceruloplasmin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2994,
+      "loinc_name_guess": "Ceruloplasmin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2995,
+      "loinc_name_guess": "Cold agglutinin [Titer] in Serum"
+    },
+    {
+      "row_id": 2996,
+      "loinc_name_guess": "Cold agglutinin [Titer] in Serum"
+    },
+    {
+      "row_id": 2997,
+      "loinc_name_guess": "Theophylline [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2998,
+      "loinc_name_guess": "First trimester fetal developmental disorders screen panel - Serum"
+    },
+    {
+      "row_id": 2999,
+      "loinc_name_guess": "Crystals [Presence] in Synovial fluid"
+    },
+    {
+      "row_id": 3000,
+      "loinc_name_guess": "Turbidity of Synovial fluid"
+    },
+    {
+      "row_id": 3001,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 3002,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 3003,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 3004,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    }
+  ],
+  "reflection": "Several codes are cryptic: s-aurpulg (guessed uric acid, \"urea/uric\"?), s-thevulg (guessed theophylline, uncertain), s-keliseu(l) (celiac screen? guessed chemistry panel but could be coeliac antibody screening). Pure-name rows lack units, so properties are guesses. u-kemseul has junk units (form, h), likely data errors."
+}

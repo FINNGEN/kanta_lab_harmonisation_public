@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "row_id": 78,
+      "loinc_name_guess": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 79,
+      "loinc_name_guess": "Choriogonadotropin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 80,
+      "loinc_name_guess": "Choriogonadotropin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 81,
+      "loinc_name_guess": "Choriogonadotropin (pregnancy test) [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 82,
+      "loinc_name_guess": "Choriogonadotropin (pregnancy test) [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 83,
+      "loinc_name_guess": "Ribonucleoprotein 70 kD IgG Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 84,
+      "loinc_name_guess": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 85,
+      "loinc_name_guess": "Ribonucleoprotein 70 kD IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 86,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 87,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 88,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum"
+    }
+  ],
+  "reflection": "Group mixes hCG (total vs free beta) with anti-RNP antibodies. The anti-RNP rows have no unit or values, so the property is a guess; the next step should choose between Presence, Units/volume and Titer. Row 83 has an N flag but no numeric values, so I guessed Presence. The hCG rows 79 and 80 share a code but differ in unit and values, and the wide values (up to 35000 U/l) suggest pregnancy or tumour-marker use. Free beta hCG at 21–130 ug/l looks odd, since pregnancy-screening free beta is usually in ug/l or IU/l."
+}

@@ -1,0 +1,157 @@
+{
+  "rows": [
+    {
+      "row_id": 5396,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5397,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Arterial blood"
+    },
+    {
+      "row_id": 5398,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 5399,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 5400,
+      "loinc_name_guess": "Hemoglobin A1c [Moles/mole] in Blood"
+    },
+    {
+      "row_id": 5401,
+      "loinc_name_guess": "Hemoglobin A1c [Moles/mole] in Blood"
+    },
+    {
+      "row_id": 5402,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 5403,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 5404,
+      "loinc_name_guess": "Hemoglobin [Entitic mass] in Red Blood Cells"
+    },
+    {
+      "row_id": 5405,
+      "loinc_name_guess": "Hemoglobin [Entitic mass] in Red Blood Cells"
+    },
+    {
+      "row_id": 5406,
+      "loinc_name_guess": "Hemoglobin [Entitic mass] in Red Blood Cells"
+    },
+    {
+      "row_id": 5407,
+      "loinc_name_guess": "Hemoglobin [Entitic mass] in Red Blood Cells"
+    },
+    {
+      "row_id": 5408,
+      "loinc_name_guess": "Hemoglobin [Entitic mass] in Red Blood Cells"
+    },
+    {
+      "row_id": 5409,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 5410,
+      "loinc_name_guess": "Hemoglobin [Entitic mass] in Red Blood Cells"
+    },
+    {
+      "row_id": 5411,
+      "loinc_name_guess": "IgA [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5412,
+      "loinc_name_guess": "IgA [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5413,
+      "loinc_name_guess": "IgE [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5414,
+      "loinc_name_guess": "IgG [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5415,
+      "loinc_name_guess": "IgG [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5416,
+      "loinc_name_guess": "IgG1 [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5417,
+      "loinc_name_guess": "IgG2 [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5418,
+      "loinc_name_guess": "IgG3 [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5419,
+      "loinc_name_guess": "IgG4 [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5420,
+      "loinc_name_guess": "IgA [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5421,
+      "loinc_name_guess": "IgA [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5422,
+      "loinc_name_guess": "IgA [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5423,
+      "loinc_name_guess": "IgE [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5424,
+      "loinc_name_guess": "IgE [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5425,
+      "loinc_name_guess": "IgG [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5426,
+      "loinc_name_guess": "IgG1 [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5427,
+      "loinc_name_guess": "IgG2 [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5428,
+      "loinc_name_guess": "IgG3 [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5429,
+      "loinc_name_guess": "IgG4 [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5430,
+      "loinc_name_guess": "IgG4 [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5431,
+      "loinc_name_guess": "IgM [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5432,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5433,
+      "loinc_name_guess": "Methemoglobin/Hemoglobin.total in Venous blood"
+    }
+  ],
+  "reflection": "Many codes are truncated Finnish words. \"immunoglobuliinia/e/g/m\" is the Ig class letter fused to the word, so I read it as IgA, IgE, IgG or IgM. \"tyreoglobuliiniva\" most likely means thyroglobulin antibodies (-vasta-aineet), but it could be thyroglobulin itself. Row 5420 (celiac, IgA) is ambiguous: it could be total IgA or tTG-IgA, and I guessed total IgA from the g/l unit. I could only guess the \"pvk:nosana\" rows as plain hemoglobin and platelets in blood. Hemoglobin A1c in mmol/mol is the IFCC ratio."
+}

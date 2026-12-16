@@ -1,0 +1,149 @@
+{
+  "rows": [
+    {
+      "row_id": 4558,
+      "loinc_name_guess": "Thiamine [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4559,
+      "loinc_name_guess": "Thiamine [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 4560,
+      "loinc_name_guess": "Pyridoxal phosphate [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4561,
+      "loinc_name_guess": "Pyridoxal phosphate [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4562,
+      "loinc_name_guess": "Retinol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4563,
+      "loinc_name_guess": "Retinol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4564,
+      "loinc_name_guess": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4565,
+      "loinc_name_guess": "Alpha tocopherol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4566,
+      "loinc_name_guess": "Alpha tocopherol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4567,
+      "loinc_name_guess": "Vitamin B12 binding capacity [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4568,
+      "loinc_name_guess": "Vitamin B12 binding capacity [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4569,
+      "loinc_name_guess": "Holotranscobalamin [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4570,
+      "loinc_name_guess": "Holotranscobalamin [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4571,
+      "loinc_name_guess": "Cobalamin (Vitamin B12) [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4572,
+      "loinc_name_guess": "Cobalamin (Vitamin B12) [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4573,
+      "loinc_name_guess": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4574,
+      "loinc_name_guess": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4575,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4576,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4577,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4578,
+      "loinc_name_guess": "Bilirubin.total [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 4579,
+      "loinc_name_guess": "Holotranscobalamin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4580,
+      "loinc_name_guess": "Holotranscobalamin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4581,
+      "loinc_name_guess": "Holotranscobalamin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4582,
+      "loinc_name_guess": "Holotranscobalamin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4583,
+      "loinc_name_guess": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4584,
+      "loinc_name_guess": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4585,
+      "loinc_name_guess": "Holotranscobalamin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4586,
+      "loinc_name_guess": "Holotranscobalamin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4587,
+      "loinc_name_guess": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4588,
+      "loinc_name_guess": "Pyridoxal phosphate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4589,
+      "loinc_name_guess": "Pyridoxal phosphate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4590,
+      "loinc_name_guess": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4591,
+      "loinc_name_guess": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4592,
+      "loinc_name_guess": "Bilirubin [Presence] in Urine"
+    },
+    {
+      "row_id": 4593,
+      "loinc_name_guess": "Bilirubin [Presence] in Urine"
+    }
+  ],
+  "reflection": "Many codes are ambiguous. `b12-akt` (active B12) and `b12-tc2` (TC2-bound) were both mapped to holotranscobalamin. `p-bil-l`, `p-bil-lap` and `p-bil-vt` were read as total bilirubin. They might instead be bilirubin in other forms (such as \"lapsi\", child), so those guesses are uncertain. `fb-b1-vit` is thiamine in blood. The `fb` prefix was wrongly decoded as \"foreign body\" in the table. For `fp-b6-vit` I assumed pyridoxal phosphate, though LOINC may use plain pyridoxine. Rows with a blank unit got the same name as their sibling with a unit. Their reference ranges and values suggest the same unit, but the table gives no direct unit for them."
+}

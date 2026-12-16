@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "row_id": 5516,
+      "loinc_name_guess": "Triglyceride [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5517,
+      "loinc_name_guess": "Triglyceride [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5518,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5519,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5520,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5521,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5522,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5523,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5524,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 5525,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 5526,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)"
+    },
+    {
+      "row_id": 5527,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)"
+    },
+    {
+      "row_id": 5528,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5529,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 5530,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5531,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by calculation"
+    },
+    {
+      "row_id": 5532,
+      "loinc_name_guess": "Urate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5533,
+      "loinc_name_guess": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    },
+    {
+      "row_id": 5534,
+      "loinc_name_guess": "Hemoglobin A1c [Moles/mole] in Blood"
+    },
+    {
+      "row_id": 5535,
+      "loinc_name_guess": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    },
+    {
+      "row_id": 5536,
+      "loinc_name_guess": "Hemoglobin A1c [Moles/mole] in Blood"
+    }
+  ],
+  "reflection": "Group is Viitasaari-site lipid/renal codes and point-of-care HbA1c. Rows with no unit/values were named like their sibling unit-bearing rows only because the same code text states the analyte. The GFR formula (CKD-EPI vs MDRD) is guessed from \"-md\" suffix; ambiguous. Concatenated codes (p-krea+gfr,pt-gfre) needed splitting to read the part that applies to each row."
+}

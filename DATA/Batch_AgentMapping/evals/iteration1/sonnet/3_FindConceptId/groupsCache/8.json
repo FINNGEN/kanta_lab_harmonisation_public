@@ -1,0 +1,103 @@
+{
+  "rows": [
+    {
+      "row_id": 131,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "basofiilit = basophils; % = fraction of leukocytes; blood prefix B; act5diff = automated analyzer differential",
+      "certainty": "high"
+    },
+    {
+      "row_id": 132,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "eosinofiilit = eosinophils; % unit, values 0.7-7.9; blood; act5diff automated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 133,
+      "omop_concept_id": "3013650",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
+      "reasoning": "neutrofiilit abs = absolute count; e9/l; blood; act5diff automated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 134,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "basofiilit-osuus = basophil share; % ; diffi automated differential; blood assumed, not stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 135,
+      "omop_concept_id": "3028615",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood by Automated count",
+      "reasoning": "eosinofiilit abs = absolute; e9/l; konediffi = machine differential; blood assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 136,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "eosinofiilit-osuus = share; % ; diffi automated; blood assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 137,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "neutrofiilit; % unit with values 42-72 = fraction; act5diff automated; prefix L is likely a blood-count code; blood used",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 138,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "lymfosyytit = lymphocytes; % ; konediffi machine differential; blood assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 139,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "lymfosyytit-osuus = share; % values 22-49; diffi automated; blood assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 140,
+      "omop_concept_id": "3011948",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "monosyytit = monocytes; % ; konediffi machine; blood assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 141,
+      "omop_concept_id": "3011948",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "monosyytit-osuus = share; % values 7-13; diffi automated; blood assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 142,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "neutrofiilit; % ; konediffi machine; blood assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 143,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "neutrofiilit-osuus = share; % values 36-65; diffi automated; blood assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 144,
+      "omop_concept_id": "3013650",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
+      "reasoning": "neutrofiilit abs; e9/l; konediffi machine; blood assumed",
+      "certainty": "medium"
+    }
+  ],
+  "reflection": "All 14 rows are automated white-cell differentials, and the candidate list had the right concept for each. Rows 134-144 don't state the specimen. I assumed blood, which is the usual specimen for these codes, so I rated them medium. Row 137 has the prefix L (leukocyte), but I mapped it to the blood-based percentage concept, because \"L\" here most likely marks a blood count. Names like \"konediffi\" and \"diffi\" say the differential was machine-run, so I chose the automated-count concepts. I didn't choose the \"Pure number fraction\" concepts because their record counts are tiny, and the % unit fits the standard concepts."
+}

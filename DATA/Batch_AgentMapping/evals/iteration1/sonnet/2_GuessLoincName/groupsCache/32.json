@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "row_id": 752,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 753,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 754,
+      "loinc_name_guess": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 755,
+      "loinc_name_guess": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 756,
+      "loinc_name_guess": "Angiotensin I converting enzyme [Enzymatic activity/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 757,
+      "loinc_name_guess": "Angiotensin I converting enzyme [Enzymatic activity/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 758,
+      "loinc_name_guess": "Adenosine deaminase [Enzymatic activity/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 759,
+      "loinc_name_guess": "Adenosine deaminase [Enzymatic activity/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 760,
+      "loinc_name_guess": "Carcinoembryonic Ag [Mass/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 761,
+      "loinc_name_guess": "Carcinoembryonic Ag [Mass/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 762,
+      "loinc_name_guess": "Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 763,
+      "loinc_name_guess": "Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 764,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 765,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 766,
+      "loinc_name_guess": "Macrophages/Leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 767,
+      "loinc_name_guess": "Macrophages/Leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 768,
+      "loinc_name_guess": "Mesothelial cells/Leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 769,
+      "loinc_name_guess": "Mesothelial cells/Leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 770,
+      "loinc_name_guess": "Mononuclear cells/Leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 771,
+      "loinc_name_guess": "Polymorphonuclear cells/Leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 772,
+      "loinc_name_guess": "Polymorphonuclear cells/Leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 773,
+      "loinc_name_guess": "Pneumococcus Ag [Presence] in Urine"
+    },
+    {
+      "row_id": 774,
+      "loinc_name_guess": "12 lead EKG panel"
+    }
+  ],
+  "reflection": "Most rows were pairs of the same code with and without a unit. I named the unitless rows the same way as their unit-carrying partners, because the analyte and specimen are explicit in the code. Two codes were ambiguous:\n- `pneag` has no prefix. I guessed pneumococcal antigen in urine, but the specimen could instead be a respiratory sample.\n- `pt-ekg` is an ECG study. I named it as a panel, but a LOINC EKG impression term might fit better.\n\nThe pleural differential codes (`pf-makro`, `pf-meso`, `pf-mn`, `pf-pmn`) have `%` units but no LongName. I assumed they are fractions of leukocytes, so I wrote them as ratios with the brackets left off. A LongName or a list of the code's source systems would have helped most."
+}

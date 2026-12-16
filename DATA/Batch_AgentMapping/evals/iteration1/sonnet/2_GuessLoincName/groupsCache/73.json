@@ -1,0 +1,169 @@
+{
+  "rows": [
+    {
+      "row_id": 2005,
+      "loinc_name_guess": "Helicobacter pylori Ag [Presence] in Stool"
+    },
+    {
+      "row_id": 2006,
+      "loinc_name_guess": "Helicobacter pylori Ag [Presence] in Stool"
+    },
+    {
+      "row_id": 2007,
+      "loinc_name_guess": "Dengue virus Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2008,
+      "loinc_name_guess": "Epstein Barr virus Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2009,
+      "loinc_name_guess": "Epstein Barr virus capsid IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2010,
+      "loinc_name_guess": "Epstein Barr virus capsid IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2011,
+      "loinc_name_guess": "Epstein Barr virus capsid IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2012,
+      "loinc_name_guess": "Epstein Barr virus capsid IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2013,
+      "loinc_name_guess": "Epstein Barr virus nuclear IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2014,
+      "loinc_name_guess": "Epstein Barr virus nuclear IgG Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2015,
+      "loinc_name_guess": "Endomysium IgA Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2016,
+      "loinc_name_guess": "Endomysium IgA Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2017,
+      "loinc_name_guess": "Endomysium IgG Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2018,
+      "loinc_name_guess": "Endomysium IgG Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2019,
+      "loinc_name_guess": "Etanercept [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2020,
+      "loinc_name_guess": "Etanercept [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2021,
+      "loinc_name_guess": "Rabies virus Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2022,
+      "loinc_name_guess": "Helicobacter pylori Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2023,
+      "loinc_name_guess": "Helicobacter pylori IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2024,
+      "loinc_name_guess": "Helicobacter pylori IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2025,
+      "loinc_name_guess": "Helicobacter pylori IgG Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2026,
+      "loinc_name_guess": "Helicobacter pylori IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2027,
+      "loinc_name_guess": "Helicobacter pylori IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2028,
+      "loinc_name_guess": "Islet cell Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2029,
+      "loinc_name_guess": "Legionella pneumophila Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2030,
+      "loinc_name_guess": "Legionella pneumophila IgG Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2031,
+      "loinc_name_guess": "Legionella pneumophila IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2032,
+      "loinc_name_guess": "Leptospira IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2033,
+      "loinc_name_guess": "Leptospira IgG Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2034,
+      "loinc_name_guess": "Leptospira IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2035,
+      "loinc_name_guess": "Leptospira IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2036,
+      "loinc_name_guess": "Parvovirus B19 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2037,
+      "loinc_name_guess": "Pertussis toxin Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2038,
+      "loinc_name_guess": "Bullous pemphigoid 180 Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2039,
+      "loinc_name_guess": "Bullous pemphigoid 180 Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2040,
+      "loinc_name_guess": "Pneumococcus IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2041,
+      "loinc_name_guess": "Teichoic acid Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2042,
+      "loinc_name_guess": "Teichoic acid Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2043,
+      "loinc_name_guess": "Venlafaxine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2044,
+      "loinc_name_guess": "Venlafaxine [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2045,
+      "loinc_name_guess": "Helicobacter pylori [Presence] in Tissue by Organism specific culture"
+    }
+  ],
+  "reflection": "Most codes here are serology (Finnish \"vasta-aineet\" = antibodies). Several rows have no unit and no values, so property was guessed from the analyte's usual form. Some codes are ambiguous: s-pespabg could be pneumococcal polysaccharide Ab, s-evirab could be rabies or another virus, and s-pavaabe and s-pebrabe are my best readings. The same code appears with units (u/ml, titre) and without, so a titre/units split was guessed. The unit \"titre\" on EBV and H. pylori is probably a data-entry issue."
+}

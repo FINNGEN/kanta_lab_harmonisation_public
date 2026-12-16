@@ -1,0 +1,103 @@
+{
+  "rows": [
+    {
+      "row_id": 1435,
+      "omop_concept_id": "3048522",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --pre dose glucose",
+      "reasoning": "glucose bcs gluk; [Moles/volume] bcs mmol/l; serum/plasma assumed; time 0 = pre dose glucose bcs '0' (OGTT baseline)",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1436,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose bcs gluk; 120min = 2 hours post dose; no unit but values 4-13 fit mmol/l; serum/plasma assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1437,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "glucose bcs gluk; 1h = 1 hour post dose; mmol/l; serum/plasma assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1438,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glucose bcs gluk; 2h post dose; mmol/l; serum/plasma assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1439,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glukoosi120min = glucose 120 min; mmol/l; serum/plasma assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1440,
+      "omop_concept_id": "3048522",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --pre dose glucose",
+      "reasoning": "glukr-0 = glucose load test time 0; mmol/l; serum/plasma assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1441,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "glukr-1h = 1 hour; mmol/l; serum/plasma assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1442,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glukr-2h = 2 hours; mmol/l; serum/plasma assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1443,
+      "omop_concept_id": "3048522",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --pre dose glucose",
+      "reasoning": "glukr0 = time 0; mmol/l; serum/plasma assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1444,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "glukr1h = 1 hour; mmol/l; serum/plasma assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1445,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glukr2h = 2 hours; mmol/l; serum/plasma assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1446,
+      "omop_concept_id": "3048522",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --pre dose glucose",
+      "reasoning": "glukras-0 = glucose load time 0; mmol/l; serum/plasma assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1447,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "glukras-60 = 60 min = 1 hour; mmol/l; serum/plasma assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1448,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "glukras120 = 120 min = 2 hours; mmol/l; serum/plasma assumed",
+      "certainty": "medium"
+    }
+  ],
+  "reflection": "All 14 rows are OGTT glucose timepoints (0, 1h, 2h) and mapped to the matching post-dose or pre-dose glucose concepts in mmol/L. The specimen is not stated in the codes, so I assumed Serum or Plasma. Row 1436 has no unit, but its values (4-13) fit mmol/l. The pre-dose concept 3048522 has zero records, but it is the only fit for time 0."
+}

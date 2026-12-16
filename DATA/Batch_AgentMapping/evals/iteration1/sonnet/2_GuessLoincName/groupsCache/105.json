@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "row_id": 2906,
+      "loinc_name_guess": "Parasites [Presence] in Stool"
+    },
+    {
+      "row_id": 2907,
+      "loinc_name_guess": "Parasites DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2908,
+      "loinc_name_guess": "Cardiolipin IgG Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2909,
+      "loinc_name_guess": "Cardiolipin IgG Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2910,
+      "loinc_name_guess": "Cardiolipin IgM Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2911,
+      "loinc_name_guess": "Carbamazepine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2912,
+      "loinc_name_guess": "Carbamazepine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2913,
+      "loinc_name_guess": "Cardiolipin Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2914,
+      "loinc_name_guess": "Cardiolipin Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2915,
+      "loinc_name_guess": "Cardiolipin IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2916,
+      "loinc_name_guess": "Cardiolipin IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2917,
+      "loinc_name_guess": "Cardiolipin IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2918,
+      "loinc_name_guess": "Carnitine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2919,
+      "loinc_name_guess": "Carnitine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2920,
+      "loinc_name_guess": "Carnitine free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2921,
+      "loinc_name_guess": "Carnitine free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2922,
+      "loinc_name_guess": "10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2923,
+      "loinc_name_guess": "10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2924,
+      "loinc_name_guess": "Parvovirus B19 IgG Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2925,
+      "loinc_name_guess": "Parvovirus B19 IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2926,
+      "loinc_name_guess": "Parvovirus B19 IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2927,
+      "loinc_name_guess": "Parvovirus B19 DNA [Presence] in Serum by NAA with probe detection"
+    }
+  ],
+  "reflection": "Most codes here were readable from the abbreviations (kardab = cardiolipin antibodies, karba = carbamazepine, ohkarba = hydroxycarbazepine, parv = parvovirus). For the same code, rows with and without a unit are ambiguous between titre and U/ml, so I used the unit and value shape to choose. IgM rows with no unit or values are a guess: I used [Presence] for parvovirus IgM, but the reference ranges on the cardiolipin IgM rows suggest a numeric result. Some p-kardab rows are labelled Plasma, but I used Serum or Plasma. s-kardab has no isotype in the code, so I left it generic."
+}

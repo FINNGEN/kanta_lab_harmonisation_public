@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "row_id": 208,
+      "loinc_name_guess": "Basophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 209,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 210,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 211,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 212,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 213,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 214,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 215,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 216,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 217,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 218,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 219,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 220,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 221,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 222,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 223,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 224,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 225,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 226,
+      "loinc_name_guess": "Mononuclear cells/Leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 227,
+      "loinc_name_guess": "Polymorphonuclear cells/Leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 228,
+      "loinc_name_guess": "Bacteria [#/volume] in Urine"
+    },
+    {
+      "row_id": 229,
+      "loinc_name_guess": "Bacteria [#/volume] in Urine"
+    },
+    {
+      "row_id": 230,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 231,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine"
+    }
+  ],
+  "reflection": "Mostly differential counts. The % rows are named as fractions of leukocytes. Rows with `mikroskopointi` in the name got \"by Manual count\". Rows with no unit or values were named from the analyte alone. The urine screening rows (e6/l) look like flow cytometry counts, so I used [#/volume]. Without a unit, the `basofiilisetleukosyytit` row without a prefix could be either % or absolute, so the unit was the deciding evidence there."
+}

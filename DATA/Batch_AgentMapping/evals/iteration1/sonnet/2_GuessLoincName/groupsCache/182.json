@@ -1,0 +1,169 @@
+{
+  "rows": [
+    {
+      "row_id": 5121,
+      "loinc_name_guess": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5122,
+      "loinc_name_guess": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5123,
+      "loinc_name_guess": "Cancer Ag 125 [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5124,
+      "loinc_name_guess": "Cancer Ag 125 [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5125,
+      "loinc_name_guess": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5126,
+      "loinc_name_guess": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5127,
+      "loinc_name_guess": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5128,
+      "loinc_name_guess": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5129,
+      "loinc_name_guess": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5130,
+      "loinc_name_guess": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5131,
+      "loinc_name_guess": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5132,
+      "loinc_name_guess": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5133,
+      "loinc_name_guess": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5134,
+      "loinc_name_guess": "Cobalamin (Vitamin B12) [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 5135,
+      "loinc_name_guess": "Cancer Ag 125 [Units/volume] in Plasma"
+    },
+    {
+      "row_id": 5136,
+      "loinc_name_guess": "Cancer Ag 125 [Units/volume] in Plasma"
+    },
+    {
+      "row_id": 5137,
+      "loinc_name_guess": "Cancer Ag 19-9 [Units/volume] in Plasma"
+    },
+    {
+      "row_id": 5138,
+      "loinc_name_guess": "Cancer Ag 19-9 [Units/volume] in Plasma"
+    },
+    {
+      "row_id": 5139,
+      "loinc_name_guess": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 5140,
+      "loinc_name_guess": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 5141,
+      "loinc_name_guess": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 5142,
+      "loinc_name_guess": "Albumin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 5143,
+      "loinc_name_guess": "Albumin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 5144,
+      "loinc_name_guess": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 5145,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 5146,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 5147,
+      "loinc_name_guess": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5148,
+      "loinc_name_guess": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5149,
+      "loinc_name_guess": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5150,
+      "loinc_name_guess": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5151,
+      "loinc_name_guess": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 5152,
+      "loinc_name_guess": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 5153,
+      "loinc_name_guess": "Cancer Ag 125 [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5154,
+      "loinc_name_guess": "Cancer Ag 125 [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5155,
+      "loinc_name_guess": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5156,
+      "loinc_name_guess": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5157,
+      "loinc_name_guess": "25-Hydroxyvitamin D3 [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5158,
+      "loinc_name_guess": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5159,
+      "loinc_name_guess": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5160,
+      "loinc_name_guess": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5161,
+      "loinc_name_guess": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "Most codes here are readable Finnish long names. Two guesses are uncertain. Neither has a LongName to confirm it.\n\n- **\"maksa-1/2-isoentsyymi\"**: I read these as alkaline phosphatase isoenzymes, liver for 1 and bone for 2. The values (U/l, with 2 roughly 4–76) fit ALP isoenzymes. They could be another enzyme, such as a GGT isoenzyme.\n- **\"s-d3-vitamiini-25-oh\"**: I mapped this to 25-OH vitamin D3 alone. The lab may report total 25-OH D instead.\n\nI treated the albumin and globulin fractions as electrophoresis results. Rows with no unit and no values got the plainest property for the analyte."
+}

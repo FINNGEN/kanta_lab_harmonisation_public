@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "row_id": 458,
+      "loinc_name_guess": "CBC panel - Blood by Automated count"
+    },
+    {
+      "row_id": 459,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 460,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 461,
+      "loinc_name_guess": "Thyroid peroxidase and thyroglobulin Ab panel - Serum"
+    },
+    {
+      "row_id": 462,
+      "loinc_name_guess": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 463,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 464,
+      "loinc_name_guess": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 465,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 466,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 467,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 468,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 469,
+      "loinc_name_guess": "Triglyceride [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 470,
+      "loinc_name_guess": "CBC panel - Blood by Automated count"
+    },
+    {
+      "row_id": 471,
+      "loinc_name_guess": "Erythroblasts [#/volume] in Blood"
+    },
+    {
+      "row_id": 472,
+      "loinc_name_guess": "Erythroblasts [#/volume] in Blood"
+    }
+  ],
+  "reflection": "Perusterveyspaketti* codes are a health-check package prefix followed by an abbreviated analyte (alat = ALT, gt = GGT, krea = creatinine). Units made the property clear. The \"perusverenkuvajatrombosyytit\" codes are a CBC with platelets (panel), with no unit or values. The CRP \"vo:n yhteydessä otettu\" row is a CRP drawn with another test. Specimen was guessed as serum or plasma."
+}

@@ -1,0 +1,133 @@
+{
+  "rows": [
+    {
+      "row_id": 2928,
+      "loinc_name_guess": "Calprotectin [Mass/mass] in Stool"
+    },
+    {
+      "row_id": 2929,
+      "loinc_name_guess": "Calprotectin [Mass/mass] in Stool"
+    },
+    {
+      "row_id": 2930,
+      "loinc_name_guess": "Calprotectin [Mass/mass] in Stool"
+    },
+    {
+      "row_id": 2931,
+      "loinc_name_guess": "Iron [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2932,
+      "loinc_name_guess": "Gastrin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2933,
+      "loinc_name_guess": "Gastrin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2934,
+      "loinc_name_guess": "Iron [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2935,
+      "loinc_name_guess": "Milk IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2936,
+      "loinc_name_guess": "Milk IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2937,
+      "loinc_name_guess": "Haptoglobin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2938,
+      "loinc_name_guess": "Haptoglobin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2939,
+      "loinc_name_guess": "17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2940,
+      "loinc_name_guess": "17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2941,
+      "loinc_name_guess": "Cashew nut IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2942,
+      "loinc_name_guess": "Gamma globulin [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2943,
+      "loinc_name_guess": "Gamma globulin [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2944,
+      "loinc_name_guess": "Haptoglobin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2945,
+      "loinc_name_guess": "Haptoglobin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2946,
+      "loinc_name_guess": "Hazelnut IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2947,
+      "loinc_name_guess": "Hazelnut IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2948,
+      "loinc_name_guess": "Peanut IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2949,
+      "loinc_name_guess": "Peanut IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2950,
+      "loinc_name_guess": "Milk IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2951,
+      "loinc_name_guess": "Milk IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2952,
+      "loinc_name_guess": "Apolipoprotein A1 [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2953,
+      "loinc_name_guess": "Apolipoprotein B [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2954,
+      "loinc_name_guess": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2955,
+      "loinc_name_guess": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2956,
+      "loinc_name_guess": "Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma"
+    },
+    {
+      "row_id": 2957,
+      "loinc_name_guess": "Parathyrin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2958,
+      "loinc_name_guess": "Valproate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2959,
+      "loinc_name_guess": "Valproate [Moles/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "Guesses: s-caspähe read as cashew nut (cashew = cashewpähkinä) IgE; s-parprot read as PTH (parathyroid protein), uncertain. f-calpro units ug/g give Mass/mass. The maito rows have no prefix, so I assumed serum IgE. Rows with identical codes but empty units were named the same as their unit-bearing siblings, because the code alone carries the analyte."
+}

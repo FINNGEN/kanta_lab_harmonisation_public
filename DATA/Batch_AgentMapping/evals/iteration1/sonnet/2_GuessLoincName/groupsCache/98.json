@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "row_id": 2698,
+      "loinc_name_guess": "Streptococcus pneumoniae Ag [Presence] in Specimen"
+    },
+    {
+      "row_id": 2699,
+      "loinc_name_guess": "Streptococcus sp identified in Specimen by Culture"
+    },
+    {
+      "row_id": 2700,
+      "loinc_name_guess": "Microorganism identified in Vaginal fluid by Culture"
+    },
+    {
+      "row_id": 2701,
+      "loinc_name_guess": "Streptococcus agalactiae DNA [Presence] in Vaginal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 2702,
+      "loinc_name_guess": "Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture"
+    },
+    {
+      "row_id": 2703,
+      "loinc_name_guess": "Streptococcus pyogenes Ag [Presence] in Throat"
+    },
+    {
+      "row_id": 2704,
+      "loinc_name_guess": "Streptococcus pyogenes Ag [Presence] in Throat"
+    },
+    {
+      "row_id": 2705,
+      "loinc_name_guess": "Streptococcus sp identified in Throat by Culture"
+    },
+    {
+      "row_id": 2706,
+      "loinc_name_guess": "Streptococcus sp identified in Throat by Culture"
+    },
+    {
+      "row_id": 2707,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 2708,
+      "loinc_name_guess": "Streptococcus pneumoniae 1 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2709,
+      "loinc_name_guess": "Streptococcus pneumoniae 1 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2710,
+      "loinc_name_guess": "Streptococcus pneumoniae 14 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2711,
+      "loinc_name_guess": "Streptococcus pneumoniae 14 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2712,
+      "loinc_name_guess": "Streptococcus pneumoniae 18C IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2713,
+      "loinc_name_guess": "Streptococcus pneumoniae 18C IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2714,
+      "loinc_name_guess": "Streptococcus pneumoniae 19F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2715,
+      "loinc_name_guess": "Streptococcus pneumoniae 19F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2716,
+      "loinc_name_guess": "Streptococcus pneumoniae 23F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2717,
+      "loinc_name_guess": "Streptococcus pneumoniae 23F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2718,
+      "loinc_name_guess": "Streptococcus pneumoniae 4 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2719,
+      "loinc_name_guess": "Streptococcus pneumoniae 4 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2720,
+      "loinc_name_guess": "Streptococcus pneumoniae 5 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2721,
+      "loinc_name_guess": "Streptococcus pneumoniae 5 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2722,
+      "loinc_name_guess": "Streptococcus pneumoniae 6B IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2723,
+      "loinc_name_guess": "Streptococcus pneumoniae 6B IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2724,
+      "loinc_name_guess": "Streptococcus pneumoniae 7F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2725,
+      "loinc_name_guess": "Streptococcus pneumoniae 7F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2726,
+      "loinc_name_guess": "Streptococcus pneumoniae 9V IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 2727,
+      "loinc_name_guess": "Streptococcus pneumoniae 9V IgG Ab [Mass/volume] in Serum"
+    }
+  ],
+  "reflection": "Most rows are streptococcal tests. The s-stpnN rows are serotype-specific pneumococcal IgG antibodies in mg/l. I inferred this from the code and the values, and the LongName is empty. The \"-stpnag\" and \"-strjvi\" codes have no system prefix, so I used a generic Specimen. I guessed the \"fl-\" prefix is vaginal fluid, which the decoded prefix confirms. The ps-straag unit is missing, but it is qualitative, so I used Presence. Prefix-less codes and empty LongNames limited what I could confirm."
+}

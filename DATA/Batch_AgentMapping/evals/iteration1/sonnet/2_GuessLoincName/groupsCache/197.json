@@ -1,0 +1,145 @@
+{
+  "rows": [
+    {
+      "row_id": 5572,
+      "loinc_name_guess": "Carboxyhemoglobin/Hemoglobin.total in Arterial blood"
+    },
+    {
+      "row_id": 5573,
+      "loinc_name_guess": "Carboxyhemoglobin/Hemoglobin.total in Arterial blood"
+    },
+    {
+      "row_id": 5574,
+      "loinc_name_guess": "Calcium [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 5575,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 5576,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 5577,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 5578,
+      "loinc_name_guess": "Potassium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 5579,
+      "loinc_name_guess": "Hyaline casts [#/volume] in Urine"
+    },
+    {
+      "row_id": 5580,
+      "loinc_name_guess": "Hyaline casts [#/volume] in Urine"
+    },
+    {
+      "row_id": 5581,
+      "loinc_name_guess": "Hyaline casts [#/volume] in Urine"
+    },
+    {
+      "row_id": 5582,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 5583,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 5584,
+      "loinc_name_guess": "Sodium [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 5585,
+      "loinc_name_guess": "pH of Serum or Plasma"
+    },
+    {
+      "row_id": 5586,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 5587,
+      "loinc_name_guess": "Allergen panel, pollen IgE - Serum"
+    },
+    {
+      "row_id": 5588,
+      "loinc_name_guess": "Birch IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 5589,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 5590,
+      "loinc_name_guess": "CBC panel with differential - Blood"
+    },
+    {
+      "row_id": 5591,
+      "loinc_name_guess": "Albumin/Creatinine [Mass Ratio] in Urine"
+    },
+    {
+      "row_id": 5592,
+      "loinc_name_guess": "Albumin/Creatinine [Mass Ratio] in Urine"
+    },
+    {
+      "row_id": 5593,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 5594,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 5595,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 5596,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 5597,
+      "loinc_name_guess": "Squamous epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 5598,
+      "loinc_name_guess": "Squamous epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 5599,
+      "loinc_name_guess": "Hyaline casts [#/volume] in Urine"
+    },
+    {
+      "row_id": 5600,
+      "loinc_name_guess": "Small round epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 5601,
+      "loinc_name_guess": "Small round epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 5602,
+      "loinc_name_guess": "Small round epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 5603,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 5604,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 5605,
+      "loinc_name_guess": "Carboxyhemoglobin/Hemoglobin.total in Venous blood"
+    },
+    {
+      "row_id": 5606,
+      "loinc_name_guess": "Carboxyhemoglobin/Hemoglobin.total in Venous blood"
+    }
+  ],
+  "reflection": "Many rows are the same analyte, differing only by unit presence. Casts (lieriöt) are guessed as hyaline casts, but the code doesn't say so, so that may be wrong. Rows 5583/5584 are point-of-care (\"neste-pika\") codes. 5587 (pölyerittely) is a pollen panel but reports a single unit, so a panel name is a guess. The name field is empty for no rows."
+}

@@ -1,0 +1,243 @@
+{
+  "rows": [
+    {
+      "row_id": 1449,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "120m = 120 min = 2 h post glucose load; mmol/l -> moles/volume; specimen not stated, serum or plasma generic",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1450,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "120m = 2 h post load; mp = plasma, no plasma-specific 2h concept, Serum or Plasma used; mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1451,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "120m = 2 h post load; mp = plasma, Serum or Plasma concept; mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1452,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "1h = 1 hour post load; mmol/l moles/volume; specimen unstated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1453,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "2h = 2 hours post load; mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1454,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "60m = 1 hour post load; mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1455,
+      "omop_concept_id": "3044242",
+      "omop_concept_name": "Glucose [Moles/volume] in Arterial blood",
+      "reasoning": "ab = arterial blood prefix; mmol/l",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1456,
+      "omop_concept_id": "3044242",
+      "omop_concept_name": "Glucose [Moles/volume] in Arterial blood",
+      "reasoning": "ap-gluk likely arterial (ap = arterial); mmol/l; prefix interpretation somewhat uncertain",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1457,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "b = blood; mmol/l",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1458,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "b = blood; values 5-13 indicate mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1459,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "cb = capillary blood; mmol/l",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1460,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "cb = capillary blood; values 5-14 indicate mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1461,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "cb = capillary blood; mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1462,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "fb = fasting blood; fasting concept for blood has zero use; plain blood; mmol/l",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1463,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "fb = fasting blood; mmol/l; plain blood concept",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1464,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "fb blood; values 5-6.6 mmol/l",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1465,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "fs = fasting serum; mmol/l; serum or plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1466,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "fs = fasting serum; values 4.8-6.7 mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1467,
+      "omop_concept_id": "3020044",
+      "omop_concept_name": "Glucose [Moles/volume] in Cerebral spinal fluid",
+      "reasoning": "li = CSF; mmol/l",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1468,
+      "omop_concept_id": "3020044",
+      "omop_concept_name": "Glucose [Moles/volume] in Cerebral spinal fluid",
+      "reasoning": "li = CSF; values 3-5 mmol/l",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1469,
+      "omop_concept_id": "3001501",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood by Glucometer",
+      "reasoning": "oma-gluk = own (home) glucose measurement, glucometer; mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1470,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit, no values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1471,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; own-measurement plasma, quantity unsettled",
+      "certainty": ""
+    },
+    {
+      "row_id": 1472,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "pika = rapid point-of-care glucose; mmol/l; capillary blood typical; no rapid-specific concept",
+      "certainty": "low"
+    },
+    {
+      "row_id": 1473,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1474,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "s = serum; mmol/l",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1475,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1476,
+      "omop_concept_id": "3020618",
+      "omop_concept_name": "Glucose [Moles/volume] in Synovial fluid",
+      "reasoning": "sy = synovial fluid; mmol/l",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1477,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 1478,
+      "omop_concept_id": "3020399",
+      "omop_concept_name": "Glucose [Mass/volume] in Urine",
+      "reasoning": "u = urine; g/l mass/volume",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1479,
+      "omop_concept_id": "3005570",
+      "omop_concept_name": "Glucose [Moles/volume] in Urine",
+      "reasoning": "u = urine; mmol/l moles/volume",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1480,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "u = urine; values 0-4 ordinal semi-quantitative dipstick grades; test strip method implied by ordinal result",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 1481,
+      "omop_concept_id": "3038515",
+      "omop_concept_name": "Glucose [Moles/volume] in Venous blood",
+      "reasoning": "vb = venous blood; mmol/l",
+      "certainty": "high"
+    },
+    {
+      "row_id": 1482,
+      "omop_concept_id": "3038515",
+      "omop_concept_name": "Glucose [Moles/volume] in Venous blood",
+      "reasoning": "vb = venous blood; values 5-12 mmol/l",
+      "certainty": "medium"
+    }
+  ],
+  "reflection": "Most rows mapped from the specimen prefix plus mmol/l. Rows with no unit and no values (1470, 1471, 1473, 1475, 1477) were left empty because nothing fixes the quantity. The fasting-blood and capillary concepts that match exactly have few records, but I chose them because the name states the specimen. The \"ap-\" prefix is ambiguous (arterial vs plasma), so I rated row 1456 low. There is no plasma-specific OGTT concept, so Serum or Plasma was used for the timed glucose rows. For the unit-less u-gluk row (1480), I chose the test-strip presence concept because its values are 0–4 grades."
+}

@@ -1,0 +1,96 @@
+{
+  "rows": [
+    {
+      "row_id": 14,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "IgA tTG antibodies but no unit, values or reference range; quantitative vs presence cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 15,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "tTG IgA bcs 'iga-vasta-aineet' ; [Units/volume] bcs reference range upper 7 suggests quantitative U/ml (no unit given) ; serum assumed, no specimen stated in code",
+      "certainty": "low"
+    },
+    {
+      "row_id": 16,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "tTG IgA bcs name ; [Units/volume] bcs u/ml and values 0.2-2.1 ; serum assumed, specimen not stated; no method stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 17,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit, values or range; property cannot be fixed, and no specimen stated",
+      "certainty": ""
+    },
+    {
+      "row_id": 18,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "IgG tTG but no unit, values, range; property unresolved and no specimen",
+      "certainty": ""
+    },
+    {
+      "row_id": 19,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "IgG tTG but no unit, values, range; property unresolved and no specimen",
+      "certainty": ""
+    },
+    {
+      "row_id": 20,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "tTG IgA bcs name ; [Units/volume] bcs u/ml ; in Serum bcs S- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 21,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "tTG IgA bcs name ; [Units/volume] bcs reference range [,7] indicating quantitative U/ml though no unit ; in Serum bcs S- prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 22,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "tTG IgA bcs name ; [Units/volume] bcs u/ml, values 0.2-1.5, range 0-7 ; in Serum bcs S- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 23,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "tTG IgA bcs name ; [Units/volume] bcs reference range [0,7] though no unit ; in Serum bcs S- prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 24,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "IgG tTG in serum but no unit, values or range; quantitative vs presence unresolved",
+      "certainty": ""
+    },
+    {
+      "row_id": 25,
+      "omop_concept_id": "3046870",
+      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
+      "reasoning": "tTG IgG bcs 'iggvasta-aineet' ; [Units/volume] bcs reference range [,7] though no unit ; in Serum bcs S- prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 26,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "IgA tTG in serum but no unit, values or range; property unresolved (truncated name)",
+      "certainty": ""
+    }
+  ],
+  "reflection": "Candidates covered tTG IgA/IgG well. Rows with no unit, values or range were left empty because quantitative vs presence can't be settled. Rows with only a reference range (upper limit 7) were mapped to Units/volume at low/medium certainty. I chose plain Serum concepts, not the \"by Immunoassay\" variants, as the code states no method. I could not tell whether the Serum or Plasma form was right for rows 15/16, since the Serum or Plasma IgA concept was not offered."
+}

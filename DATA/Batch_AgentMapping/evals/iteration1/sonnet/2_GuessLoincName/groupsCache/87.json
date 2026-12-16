@@ -1,0 +1,41 @@
+{
+  "rows": [
+    {
+      "row_id": 2433,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 2434,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 2435,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 2436,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 2437,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 2438,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 2439,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 2440,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 2441,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    }
+  ],
+  "reflection": "All rows are INR (prothrombin time ratio), venous blood or capillary point-of-care. INR is unitless, so no property is bracketed. The \"-pik\" and \"-hoi\" suffixes are quick or point-of-care and anticoagulation-treatment hints. I kept the method as a generic coagulation assay. Units added no information here."
+}

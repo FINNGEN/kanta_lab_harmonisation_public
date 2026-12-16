@@ -1,0 +1,278 @@
+{
+  "rows": [
+    {
+      "row_id": 850,
+      "omop_concept_id": "3026692",
+      "omop_concept_name": "Albumin [Mass/volume] in Peritoneal fluid",
+      "reasoning": "albumin bcs alb; [Mass/volume] bcs g/l; in peritoneal fluid bcs as- prefix ascitic fluid",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 851,
+      "omop_concept_id": "3026692",
+      "omop_concept_name": "Albumin [Mass/volume] in Peritoneal fluid",
+      "reasoning": "albumin; mass/volume bcs mg/l; ascitic fluid = peritoneal fluid per as- prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 852,
+      "omop_concept_id": "3026692",
+      "omop_concept_name": "Albumin [Mass/volume] in Peritoneal fluid",
+      "reasoning": "albumin from alb; ascitic fluid from as-; no unit so property assumed mass/volume (usual form)",
+      "certainty": "low"
+    },
+    {
+      "row_id": 853,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "cU-albumin collected urine, no unit or values; property (mass/volume vs mass/time) cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 854,
+      "omop_concept_id": "3027035",
+      "omop_concept_name": "Albumin [Mass/time] in 24 hour Urine",
+      "reasoning": "albumin; [Mass/time] bcs mg/24h; 24 hour urine bcs dU prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 855,
+      "omop_concept_id": "3027035",
+      "omop_concept_name": "Albumin [Mass/time] in 24 hour Urine",
+      "reasoning": "albumin; mass/time bcs UNIT mg/24h and values; 24h urine bcs dU",
+      "certainty": "high"
+    },
+    {
+      "row_id": 856,
+      "omop_concept_id": "3027035",
+      "omop_concept_name": "Albumin [Mass/time] in 24 hour Urine",
+      "reasoning": "albumin; mass/time bcs mg/24h; 24h urine bcs dU",
+      "certainty": "high"
+    },
+    {
+      "row_id": 857,
+      "omop_concept_id": "3013293",
+      "omop_concept_name": "Extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "enaab = ENA antibodies; serum assumed; presence is the usual form but no unit/values",
+      "certainty": "low"
+    },
+    {
+      "row_id": 858,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "kissa = cat; IgE allergen units bcs U/ml and low values with 0.35 limit; serum assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 859,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "kissa = cat; values and 0.35 reference limit typical of IgE kU/l; serum assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 860,
+      "omop_concept_id": "3007930",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "meta = methemoglobin; % unit fraction of total Hb; blood specimen",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 861,
+      "omop_concept_id": "3007930",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "metam = methemoglobin; % unit; blood unspecified",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 862,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "albumin; mass/time bcs ug/min; night urine timed excretion, unspecified duration",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 863,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "albumin nu-; reference 0-20 matches ug/min excretion; no unit though",
+      "certainty": "low"
+    },
+    {
+      "row_id": 864,
+      "omop_concept_id": "3044590",
+      "omop_concept_name": "Delta aminolevulinate [Moles/volume] in Urine",
+      "reasoning": "delta-aminolevulinate from dala/LongName; moles/volume bcs umol/l; urine from nU",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 865,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "albumin; mass/volume bcs g/l; plasma P- fits Serum or Plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 866,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "albumin plasma; reference 35-45 indicates g/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 867,
+      "omop_concept_id": "3002568",
+      "omop_concept_name": "Complement factor B [Mass/volume] in Serum or Plasma",
+      "reasoning": "factor B from fakb; g/l mass/volume; plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 868,
+      "omop_concept_id": "3002568",
+      "omop_concept_name": "Complement factor B [Mass/volume] in Serum or Plasma",
+      "reasoning": "factor B plasma; no unit, mass/volume the sole form",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 869,
+      "omop_concept_id": "3041198",
+      "omop_concept_name": "Albumin [Mass/volume] in Peritoneal dialysis fluid",
+      "reasoning": "albumin; mg/l mass/volume; pd prefix peritoneal dialysis fluid",
+      "certainty": "high"
+    },
+    {
+      "row_id": 870,
+      "omop_concept_id": "3011544",
+      "omop_concept_name": "Albumin [Mass/volume] in Pleural fluid",
+      "reasoning": "albumin; g/l; pf pleural fluid",
+      "certainty": "high"
+    },
+    {
+      "row_id": 871,
+      "omop_concept_id": "3011544",
+      "omop_concept_name": "Albumin [Mass/volume] in Pleural fluid",
+      "reasoning": "albumin; mg/l mass/volume; pleural fluid",
+      "certainty": "high"
+    },
+    {
+      "row_id": 872,
+      "omop_concept_id": "3011544",
+      "omop_concept_name": "Albumin [Mass/volume] in Pleural fluid",
+      "reasoning": "albumin pleural fluid; unit absent, mass/volume assumed as standard",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 873,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "prealbumin; g/l mass/volume (target mg/L reachable); serum/plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 874,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "prealbumin; values 0.2-0.3 g/l magnitude; serum/plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 875,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "rauta = iron; umol/l moles/volume; serum/plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 876,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "reuma = rheumatoid factor; no unit, units/volume is the usual form; weak",
+      "certainty": "low"
+    },
+    {
+      "row_id": 877,
+      "omop_concept_id": "3008025",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "rnpab = RNP antibody; serum assumed; presence usual",
+      "certainty": "low"
+    },
+    {
+      "row_id": 878,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "albumin; g/l; serum via S-",
+      "certainty": "high"
+    },
+    {
+      "row_id": 879,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "mg/g unit is a ratio, inconsistent with serum albumin; 7 records, no candidate fits",
+      "certainty": ""
+    },
+    {
+      "row_id": 880,
+      "omop_concept_id": "3023428",
+      "omop_concept_name": "Smith extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "smab = anti-Smith; serum assumed; presence usual",
+      "certainty": "low"
+    },
+    {
+      "row_id": 881,
+      "omop_concept_id": "3015154",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "ssaab = SSA antibody; serum assumed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 882,
+      "omop_concept_id": "3008914",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "ssbab = SSB antibody; serum assumed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 883,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TIF1-gamma Ab only in non-target or method-specific forms; quantity unknown, no unit",
+      "certainty": ""
+    },
+    {
+      "row_id": 884,
+      "omop_concept_id": "3027238",
+      "omop_concept_name": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "tpoab = TPO antibody; U/ml units/volume; serum/plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 885,
+      "omop_concept_id": "3027238",
+      "omop_concept_name": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "tpoab TPO antibody; no unit, quantitative usual form",
+      "certainty": "low"
+    },
+    {
+      "row_id": 886,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "trpaab = T. pallidum antibody; serum; presence for syphilis serology",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 887,
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "albumin; mg/l mass/volume; urine U-",
+      "certainty": "high"
+    },
+    {
+      "row_id": 888,
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "albumin urine; reference 0-24 matches mg/l; no unit",
+      "certainty": "medium"
+    }
+  ],
+  "reflection": "Most albumin, prealbumin, iron and factor B rows mapped well. Unit-less antibody rows (ENA, SSA, SSB, Sm, RNP, TPO, RF, treponema) were mapped on the usual LOINC form and are low certainty. I left cU-alb, TIF1-gamma and the mg/g serum albumin row unmapped. The candidate list had no sound match for them, and their quantity can't be fixed from the evidence."
+}

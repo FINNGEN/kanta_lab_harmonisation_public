@@ -1,0 +1,193 @@
+{
+  "rows": [
+    {
+      "row_id": 2812,
+      "loinc_name_guess": "Mugwort IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2813,
+      "loinc_name_guess": "Formaldehyde IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2814,
+      "loinc_name_guess": "Formaldehyde IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2815,
+      "loinc_name_guess": "Millet IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2816,
+      "loinc_name_guess": "Chicken meat IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2817,
+      "loinc_name_guess": "Chicken meat IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2818,
+      "loinc_name_guess": "Pork IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2819,
+      "loinc_name_guess": "Pork IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2820,
+      "loinc_name_guess": "Casein IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2821,
+      "loinc_name_guess": "Casein IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2822,
+      "loinc_name_guess": "Oat IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2823,
+      "loinc_name_guess": "Oat IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2824,
+      "loinc_name_guess": "Oat IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2825,
+      "loinc_name_guess": "Kiwi fruit IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2826,
+      "loinc_name_guess": "Kiwi fruit IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2827,
+      "loinc_name_guess": "Cat dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2828,
+      "loinc_name_guess": "Cat dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2829,
+      "loinc_name_guess": "Dog dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2830,
+      "loinc_name_guess": "Dog dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2831,
+      "loinc_name_guess": "Egg white IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2832,
+      "loinc_name_guess": "Egg white IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2833,
+      "loinc_name_guess": "Beef IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2834,
+      "loinc_name_guess": "Casein IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2835,
+      "loinc_name_guess": "Timothy grass pollen IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2836,
+      "loinc_name_guess": "Timothy grass pollen IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2837,
+      "loinc_name_guess": "Ovomucoid IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2838,
+      "loinc_name_guess": "Ovomucoid IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2839,
+      "loinc_name_guess": "Bell pepper IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2840,
+      "loinc_name_guess": "Bell pepper IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2841,
+      "loinc_name_guess": "Peach IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2842,
+      "loinc_name_guess": "Peach IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2843,
+      "loinc_name_guess": "Potato IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2844,
+      "loinc_name_guess": "Potato IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2845,
+      "loinc_name_guess": "Pine nut IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2846,
+      "loinc_name_guess": "Pine nut IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2847,
+      "loinc_name_guess": "Carrot IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2848,
+      "loinc_name_guess": "Carrot IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2849,
+      "loinc_name_guess": "Pear IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2850,
+      "loinc_name_guess": "Sesame seed IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2851,
+      "loinc_name_guess": "Sesame seed IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2852,
+      "loinc_name_guess": "Mustard IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2853,
+      "loinc_name_guess": "Lemon IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2854,
+      "loinc_name_guess": "Soybean IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2855,
+      "loinc_name_guess": "Soybean IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2856,
+      "loinc_name_guess": "Soybean IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2857,
+      "loinc_name_guess": "Garlic IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2858,
+      "loinc_name_guess": "Garlic IgE Ab [Units/volume] in Serum"
+    }
+  ],
+  "reflection": "All rows are allergen-specific IgE tests (kU/l-like, reported as u/ml). Codes are truncated allergen names (e.g. s-aukusie = mugwort/\"Artemisia\"? guessed; s-kaurae = oat, s-kaurjae likely oat too; s-pääryne = pear; s-pinsiee = pine nut guess; s-valksie = garlic). Several are uncertain guesses (aukusie, kanalie, karmpue, nkaseie, sinappe). Missing-unit rows were named the same as unit rows."
+}

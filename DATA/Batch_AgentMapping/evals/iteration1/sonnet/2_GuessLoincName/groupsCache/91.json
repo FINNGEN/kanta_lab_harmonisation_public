@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row_id": 2519,
+      "loinc_name_guess": "Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2520,
+      "loinc_name_guess": "Enterovirus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2521,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2522,
+      "loinc_name_guess": "Human papillomavirus high risk DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2523,
+      "loinc_name_guess": "Haemophilus influenzae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2524,
+      "loinc_name_guess": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2525,
+      "loinc_name_guess": "Human papillomavirus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2526,
+      "loinc_name_guess": "Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2527,
+      "loinc_name_guess": "Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2528,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2529,
+      "loinc_name_guess": "Pneumocystis jirovecii DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2530,
+      "loinc_name_guess": "Respiratory virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2531,
+      "loinc_name_guess": "Streptococcus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2532,
+      "loinc_name_guess": "Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2533,
+      "loinc_name_guess": "Mycobacterium tuberculosis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2534,
+      "loinc_name_guess": "Campylobacter DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2535,
+      "loinc_name_guess": "Clostridioides difficile DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2536,
+      "loinc_name_guess": "Human papillomavirus high risk DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2537,
+      "loinc_name_guess": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2538,
+      "loinc_name_guess": "Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2539,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2540,
+      "loinc_name_guess": "Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2541,
+      "loinc_name_guess": "Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2542,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2543,
+      "loinc_name_guess": "Salmonella DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 2544,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 2545,
+      "loinc_name_guess": "Yersinia DNA [Presence] in Stool by NAA with probe detection"
+    }
+  ],
+  "reflection": "All rows are qualitative nucleic-acid tests (NHO = nukleiinihappo), with no unit or values. The prefix is missing or empty, so I guessed the specimen. I used Stool for the enteric pathogens (Campylobacter, Salmonella, Yersinia, Plesiomonas, C. difficile) and Specimen for the respiratory and other tests. `-hinnho` is probably H. influenzae, and `-stinho` and `-cldinho` are guesses. The NAA method is an assumption. The specimen type is the main gap, and a source-system or specimen column would help."
+}

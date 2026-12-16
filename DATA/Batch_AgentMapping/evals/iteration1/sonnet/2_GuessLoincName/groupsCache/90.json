@@ -1,0 +1,73 @@
+{
+  "rows": [
+    {
+      "row_id": 2502,
+      "loinc_name_guess": "Influenza virus A RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2503,
+      "loinc_name_guess": "Influenza virus B RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2504,
+      "loinc_name_guess": "Influenza virus A variant RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2505,
+      "loinc_name_guess": "Human parainfluenza virus 1 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2506,
+      "loinc_name_guess": "Human parainfluenza virus 2 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2507,
+      "loinc_name_guess": "Human parainfluenza virus 3 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2508,
+      "loinc_name_guess": "Human parainfluenza virus 4 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2509,
+      "loinc_name_guess": "Human parainfluenza virus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2510,
+      "loinc_name_guess": "Rhinovirus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2511,
+      "loinc_name_guess": "Influenza virus A RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2512,
+      "loinc_name_guess": "Influenza virus A RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2513,
+      "loinc_name_guess": "Influenza virus B RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2514,
+      "loinc_name_guess": "Human parainfluenza virus 1 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2515,
+      "loinc_name_guess": "Human parainfluenza virus 2 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2516,
+      "loinc_name_guess": "Human parainfluenza virus 3 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2517,
+      "loinc_name_guess": "Human parainfluenza virus 4 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2518,
+      "loinc_name_guess": "Vibrio RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    }
+  ],
+  "reflection": "Most codes are respiratory virus nucleic acid tests, with Finnish LongNames that decode them. Rows without a LongName (inanho, infanho, and the pin*nho codes) were read from siblings' spellings. The system is not given, so I assumed a respiratory specimen. `vibrnho` is ambiguous. It could be Vibrio, but it may be a local code for another respiratory pathogen, and the 'N' flags suggest a panel member. The `pinfnho` row probably means parainfluenza virus, unspecified type. Specimen type and method are guesses, and a later step should check them against the real candidates."
+}

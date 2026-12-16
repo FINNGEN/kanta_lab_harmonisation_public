@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "row_id": 1928,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1929,
+      "loinc_name_guess": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 1930,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 1931,
+      "loinc_name_guess": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 1932,
+      "loinc_name_guess": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 1933,
+      "loinc_name_guess": "Chlamydia trachomatis IgG Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1934,
+      "loinc_name_guess": "Ethylene glycol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1935,
+      "loinc_name_guess": "Ethylene glycol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1936,
+      "loinc_name_guess": "Choriogonadotropin.beta subunit free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1937,
+      "loinc_name_guess": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1938,
+      "loinc_name_guess": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1939,
+      "loinc_name_guess": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1940,
+      "loinc_name_guess": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1941,
+      "loinc_name_guess": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1942,
+      "loinc_name_guess": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1943,
+      "loinc_name_guess": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1944,
+      "loinc_name_guess": "Rubella virus IgG Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1945,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1946,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1947,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1948,
+      "loinc_name_guess": "Tissue transglutaminase IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1949,
+      "loinc_name_guess": "Tissue transglutaminase IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1950,
+      "loinc_name_guess": "Tissue transglutaminase IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1951,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1952,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1953,
+      "loinc_name_guess": "Thyroglobulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1954,
+      "loinc_name_guess": "Thyroglobulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1955,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1956,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1957,
+      "loinc_name_guess": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "Several codes are cryptic. I guessed s-chglabe and s-rhglabe as Chlamydia and Rubella IgG, and I'm unsure of both. I read the s-hcg-b* family as free beta-hCG. Values in ug/l at 20–130 look odd for free beta-hCG; they may be a different assay or unit. I treated s-tygl-va as thyroglobulin, not its antibody, because of the \"va\" (vapaa) ending. Its values of 6–548 are plausible for thyroglobulin in ug/l, but the unit is u/ml. The a1–b2 globulin values (g/l) look more like total protein fractions than the real fractions. They may be mislabelled, but I named them as globulin fractions."
+}

@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "row_id": 4247,
+      "loinc_name_guess": "Actinomyces sp identified in Specimen by Culture"
+    },
+    {
+      "row_id": 4248,
+      "loinc_name_guess": "Yeast [Presence] in Specimen by Culture"
+    },
+    {
+      "row_id": 4249,
+      "loinc_name_guess": "Corynebacterium diphtheriae [Presence] in Specimen by Culture"
+    },
+    {
+      "row_id": 4250,
+      "loinc_name_guess": "Neisseria gonorrhoeae [Presence] in Specimen by Culture"
+    },
+    {
+      "row_id": 4251,
+      "loinc_name_guess": "Herpes simplex virus [Presence] in Specimen by Shell vial culture"
+    },
+    {
+      "row_id": 4252,
+      "loinc_name_guess": "Legionella sp [Presence] in Specimen"
+    },
+    {
+      "row_id": 4253,
+      "loinc_name_guess": "Legionella sp [Presence] in Specimen by Culture"
+    },
+    {
+      "row_id": 4254,
+      "loinc_name_guess": "Listeria sp [Presence] in Specimen by Culture"
+    },
+    {
+      "row_id": 4255,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 4256,
+      "loinc_name_guess": "Fungus identified in Specimen by Culture"
+    },
+    {
+      "row_id": 4257,
+      "loinc_name_guess": "Mycobacterium sp identified in Specimen by Culture"
+    },
+    {
+      "row_id": 4258,
+      "loinc_name_guess": "Mycobacterium tuberculosis [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 4259,
+      "loinc_name_guess": "Acid-fast bacilli [Presence] in Specimen by Acid fast stain"
+    },
+    {
+      "row_id": 4260,
+      "loinc_name_guess": "Mycobacterium tuberculosis [Presence] in Specimen by Culture"
+    },
+    {
+      "row_id": 4261,
+      "loinc_name_guess": "Virus identified in Specimen by Culture"
+    },
+    {
+      "row_id": 4262,
+      "loinc_name_guess": "Vancomycin resistant Enterococcus [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 4263,
+      "loinc_name_guess": "Mycobacterium sp identified in Blood by Culture"
+    },
+    {
+      "row_id": 4264,
+      "loinc_name_guess": "Mycobacterium tuberculosis [Presence] in Sputum by Organism specific culture"
+    },
+    {
+      "row_id": 4265,
+      "loinc_name_guess": "Mycobacterium tuberculosis [Presence] in Sputum by Culture"
+    },
+    {
+      "row_id": 4266,
+      "loinc_name_guess": "Clostridioides difficile [Presence] in Stool by Culture"
+    },
+    {
+      "row_id": 4267,
+      "loinc_name_guess": "Salmonella sp [Presence] in Stool by Culture"
+    },
+    {
+      "row_id": 4268,
+      "loinc_name_guess": "Shigella sp [Presence] in Stool by Culture"
+    },
+    {
+      "row_id": 4269,
+      "loinc_name_guess": "Virus identified in Stool by Electron microscopy"
+    },
+    {
+      "row_id": 4270,
+      "loinc_name_guess": "Yersinia sp [Presence] in Stool by Culture"
+    },
+    {
+      "row_id": 4271,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (CKD-EPI)"
+    },
+    {
+      "row_id": 4272,
+      "loinc_name_guess": "Bacteria identified in Breast milk by Culture"
+    },
+    {
+      "row_id": 4273,
+      "loinc_name_guess": "Fungus identified in Pus by Culture"
+    },
+    {
+      "row_id": 4274,
+      "loinc_name_guess": "Fungus identified in Specimen by Culture"
+    },
+    {
+      "row_id": 4275,
+      "loinc_name_guess": "Fungus identified in Skin by Culture"
+    },
+    {
+      "row_id": 4276,
+      "loinc_name_guess": "Vancomycin resistant Enterococcus [Presence] in Specimen by Organism specific culture"
+    }
+  ],
+  "reflection": "Most codes here are culture tests with the specimen prefix missing, so I used the generic \"Specimen\" system. Codes like -tbvrvi (stain plus culture) and vrevi (VRE) were read from sibling rows. gfr-e-epi is an eGFR (CKD-EPI) and is the only row with a unit. A decoded system for the bare \"-\" codes would help."
+}

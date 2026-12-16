@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "row_id": 3552,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3553,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3554,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3555,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3556,
+      "loinc_name_guess": "Sodium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 3557,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3558,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3559,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3560,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3561,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 3562,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 3563,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 3564,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3565,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3566,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3567,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3568,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3569,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3570,
+      "loinc_name_guess": "Band neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3571,
+      "loinc_name_guess": "Band neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3572,
+      "loinc_name_guess": "Band neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3573,
+      "loinc_name_guess": "Band neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3574,
+      "loinc_name_guess": "Band neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3575,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Pleural fluid"
+    }
+  ],
+  "reflection": "Mostly white-cell differential codes. I read `l-sauva` and its variants as band neutrophils (sauvat = rods), though they could be segmented neutrophils. `i-statna` is an i-STAT sodium, so I named it blood sodium. `l-eos-hy` and `l-eos-kd` are my guesses at manual or hand-counted eosinophils. `l-eos-m` carries a supine-position suffix, which is probably a decoding error, so I ignored it. Rows without units share the unit of the code's main row, but I did not borrow from siblings."
+}

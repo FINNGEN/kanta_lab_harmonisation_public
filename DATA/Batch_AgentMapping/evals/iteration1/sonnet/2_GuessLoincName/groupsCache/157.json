@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "row_id": 4437,
+      "loinc_name_guess": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 4438,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 4439,
+      "loinc_name_guess": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 4440,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 4441,
+      "loinc_name_guess": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 4442,
+      "loinc_name_guess": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 4443,
+      "loinc_name_guess": "Alpha 1 microglobulin [Mass/time] in Urine"
+    },
+    {
+      "row_id": 4444,
+      "loinc_name_guess": "Alpha 1 microglobulin [Mass/time] in Urine"
+    },
+    {
+      "row_id": 4445,
+      "loinc_name_guess": "Alpha 1 microglobulin [Mass/time] in Urine"
+    },
+    {
+      "row_id": 4446,
+      "loinc_name_guess": "Alpha 1 microglobulin [Mass/time] in Urine"
+    },
+    {
+      "row_id": 4447,
+      "loinc_name_guess": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 4448,
+      "loinc_name_guess": "Beta 2 microglobulin [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 4449,
+      "loinc_name_guess": "Beta 2 microglobulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4450,
+      "loinc_name_guess": "Beta 2 microglobulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4451,
+      "loinc_name_guess": "Alpha 1 microglobulin [Mass/volume] in Urine"
+    },
+    {
+      "row_id": 4452,
+      "loinc_name_guess": "Alpha 1 microglobulin [Mass/volume] in Urine"
+    },
+    {
+      "row_id": 4453,
+      "loinc_name_guess": "Beta 2 microglobulin [Mass/volume] in Urine"
+    },
+    {
+      "row_id": 4454,
+      "loinc_name_guess": "Beta 2 microglobulin [Mass/volume] in Urine"
+    },
+    {
+      "row_id": 4455,
+      "loinc_name_guess": "Beta 2 microglobulin [Mass/volume] in Urine"
+    }
+  ],
+  "reflection": "Globulin fractions (alfa1-glob etc.) have no prefix. I assumed serum protein electrophoresis in g/l. The cU-a1miglo rows are in ug/min, so I used [Mass/time], though the \"collected urine\" label might mean a timed collection. Rows with no unit were given the analyte's usual property. The unit-less u-b2miglo rows take the mg/l property as a guess. Reference ranges and a unit on every row would help."
+}

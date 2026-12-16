@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "row_id": 4128,
+      "loinc_name_guess": "Benzodiazepines [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 4129,
+      "loinc_name_guess": "Amphetamines [Presence] in Urine"
+    },
+    {
+      "row_id": 4130,
+      "loinc_name_guess": "Amphetamines [Presence] in Urine by Confirmatory method"
+    },
+    {
+      "row_id": 4131,
+      "loinc_name_guess": "Benzodiazepines [Presence] in Urine"
+    },
+    {
+      "row_id": 4132,
+      "loinc_name_guess": "Benzodiazepines [Presence] in Urine by Confirmatory method"
+    },
+    {
+      "row_id": 4133,
+      "loinc_name_guess": "Buprenorphine [Presence] in Urine"
+    },
+    {
+      "row_id": 4134,
+      "loinc_name_guess": "Buprenorphine [Presence] in Urine by Confirmatory method"
+    },
+    {
+      "row_id": 4135,
+      "loinc_name_guess": "Propoxyphene [Presence] in Urine"
+    },
+    {
+      "row_id": 4136,
+      "loinc_name_guess": "Phencyclidine [Presence] in Urine"
+    },
+    {
+      "row_id": 4137,
+      "loinc_name_guess": "Drugs of abuse screen [Presence] in Urine"
+    },
+    {
+      "row_id": 4138,
+      "loinc_name_guess": "Drugs of abuse panel - Urine by Confirmatory method"
+    },
+    {
+      "row_id": 4139,
+      "loinc_name_guess": "Cocaine [Presence] in Urine"
+    },
+    {
+      "row_id": 4140,
+      "loinc_name_guess": "3,4-Methylenedioxymethamphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 4141,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 4142,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 4143,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 4144,
+      "loinc_name_guess": "Oligosaccharides [Presence] in Urine"
+    },
+    {
+      "row_id": 4145,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4146,
+      "loinc_name_guess": "Opiates [Presence] in Urine"
+    },
+    {
+      "row_id": 4147,
+      "loinc_name_guess": "Hemoglobin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 4148,
+      "loinc_name_guess": "Hemoglobin [Presence] in Urine by Test strip"
+    }
+  ],
+  "reflection": "u-ominp-h is likely urine specific gravity (values 1.005–1.026, \"omin.paino\"), which I inferred from the values and not from the code text. u-veri-o is urine blood, and I mapped it to hemoglobin by test strip. The confirmatory (-ct) codes are guesses at method wording. u-huumlct is a broad drug panel. The \"estimate\" and \"form\" units are placeholders, not real units."
+}

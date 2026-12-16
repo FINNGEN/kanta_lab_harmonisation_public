@@ -1,0 +1,173 @@
+{
+  "rows": [
+    {
+      "row_id": 314,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "total PSA bcs name without qualifier ; [Mass/volume] bcs ug/l and values 0.2-8 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 315,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "PSA total bcs name; no unit or values, but PSA has one dominant form and reference range 0-5.98 fits ug/l; plasma prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 316,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "PSA bcs name; [Mass/volume] bcs ug/l; plasma bcs p- prefix; (pi) not interpretable as method",
+      "certainty": "high"
+    },
+    {
+      "row_id": 317,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "total PSA bcs 'kokonais'; ug/l mass concentration; plasma prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 318,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "'suhde' ratio free/total bcs % unit and values 10-38; plasma prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 319,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "'suhde' ratio bcs name; reference 26-100 suggests percent; plasma prefix; no unit/values",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 320,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "free PSA bcs 'vapaa'; ug/l mass concentration; plasma prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 321,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "free PSA bcs 'vapaa'; values 0.4-1.6 imply ug/l; plasma prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 322,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "total PSA bcs plain name; ug/l; no specimen stated, serum or plasma default",
+      "certainty": "high"
+    },
+    {
+      "row_id": 323,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "PSA bcs name; no unit or values but reference 0-6.18 fits ug/l; specimen not stated, serum/plasma default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 324,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "total PSA bcs 'kokonais'; ug/l; serum/plasma default",
+      "certainty": "high"
+    },
+    {
+      "row_id": 325,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "total PSA bcs 'totaali'; ug/l; serum/plasma default",
+      "certainty": "high"
+    },
+    {
+      "row_id": 326,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "free PSA bcs 'vapaa'; ug/l; serum/plasma default",
+      "certainty": "high"
+    },
+    {
+      "row_id": 327,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "free PSA bcs 'vapaa'; no unit/values, ug/l is the usual form; serum/plasma default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 328,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "free PSA bcs 'vapaa' and psa-v; ug/l; serum/plasma default",
+      "certainty": "high"
+    },
+    {
+      "row_id": 329,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "free PSA bcs 'vapaa'/psa-v; ug/l unit; serum/plasma default",
+      "certainty": "high"
+    },
+    {
+      "row_id": 330,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "total PSA bcs plain name; ug/l; serum bcs s- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 331,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "PSA bcs name; values 0.3-5 imply ug/l; serum prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 332,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "total PSA bcs 'kokonais'; ug/l; serum prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 333,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "total PSA bcs 'kokonais'; values 0.3-5 imply ug/l; serum prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 334,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "free PSA bcs 'vapaa'; ug/l; serum prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 335,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "free PSA bcs 'vapaa'; no unit/values, ug/l usual; serum prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 336,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "free/total ratio bcs 'vapaa/totaali'; % unit; serum prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 337,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "free/total ratio bcs name; values 10-33 imply %; serum prefix",
+      "certainty": "high"
+    }
+  ],
+  "reflection": "All 24 rows mapped to three concepts: total PSA, free PSA and the free/total ratio, all in Serum or Plasma. The candidate list covered all three. I chose the plain Serum or Plasma concepts, because no row's name states a method such as immunoassay. Rows with no unit or values (315, 319, 323, 327, 335) are medium certainty. For those I relied on the analyte name and, where present, a reference range of about 0–6 for total PSA or about 26–100 for the ratio."
+}

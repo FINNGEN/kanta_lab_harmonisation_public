@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "row_id": 5550,
+      "loinc_name_guess": "Albumin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5551,
+      "loinc_name_guess": "Albumin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5552,
+      "loinc_name_guess": "Albumin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5553,
+      "loinc_name_guess": "Albumin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5554,
+      "loinc_name_guess": "Albumin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5555,
+      "loinc_name_guess": "Albumin [Mass/volume] in Urine"
+    },
+    {
+      "row_id": 5556,
+      "loinc_name_guess": "Albumin [Mass/volume] in Urine"
+    },
+    {
+      "row_id": 5557,
+      "loinc_name_guess": "C peptide [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5558,
+      "loinc_name_guess": "C peptide [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5559,
+      "loinc_name_guess": "Chloride [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5560,
+      "loinc_name_guess": "Albumin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5561,
+      "loinc_name_guess": "Urate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5562,
+      "loinc_name_guess": "Prealbumin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5563,
+      "loinc_name_guess": "Prealbumin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5564,
+      "loinc_name_guess": "Prealbumin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5565,
+      "loinc_name_guess": "Rheumatoid factor [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5566,
+      "loinc_name_guess": "Rheumatoid factor [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5567,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5568,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5569,
+      "loinc_name_guess": "Albumin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5570,
+      "loinc_name_guess": "Albumin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5571,
+      "loinc_name_guess": "Urate [Moles/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "Qualitative albumin rows (kval/osoitus) have unit \"estimate\" and values 0/1/2, which I read as semi-quantitative dipstick. Troponin type (T vs I) is not stated in the code, so I guessed T, and the next step should check it. Rows with no unit and no values were named from the analyte alone."
+}

@@ -1,0 +1,181 @@
+{
+  "rows": [
+    {
+      "row_id": 5300,
+      "loinc_name_guess": "Base excess [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 5301,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5302,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5303,
+      "loinc_name_guess": "Base excess [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 5304,
+      "loinc_name_guess": "Base excess [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 5305,
+      "loinc_name_guess": "Base excess [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 5306,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 5307,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5308,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5309,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 5310,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 5311,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 5312,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5313,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5314,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 5315,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 5316,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 5317,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 5318,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 5319,
+      "loinc_name_guess": "Leukocytes [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 5320,
+      "loinc_name_guess": "Leukocytes [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 5321,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 5322,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5323,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5324,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 5325,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 5326,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5327,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5328,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 5329,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 5330,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 5331,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5332,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5333,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 5334,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 5335,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5336,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5337,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5338,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5339,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5340,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5341,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5342,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5343,
+      "loinc_name_guess": "Base excess [Moles/volume] in Venous blood"
+    }
+  ],
+  "reflection": "Many \"(kval)\" rows lack a prefix but are clearly urine dipstick (acetone, nitrite) given the sibling u- codes; I inferred urine for the unprefixed ones, which is a guess. Rows 5307/5312 (erythrocytes/leukocytes kval) are also assumed urine. Unit \"estimate\" with all-zero deciles indicates ordinal results. Base excess in 5305 has \"valtimoveri\" (arterial blood) in the name but reference ranges are odd (0.7–3); this might be a different quantity, but I kept it as base excess."
+}

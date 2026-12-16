@@ -1,0 +1,110 @@
+{
+  "rows": [
+    {
+      "row_id": 458,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Basic blood count plus platelets in blood; no exact panel candidate; evidence is name only",
+      "certainty": ""
+    },
+    {
+      "row_id": 459,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "CRP bcs name crp ; [Mass/volume] bcs mg/l unit and values 5-42 ; in Serum or Plasma, specimen not stated, routine default ; no high-sensitivity qualifier, floor at 5",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 460,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "CRP but no unit or values, so quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 461,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Thyroid antibody (TG-Ab, TPO-Ab) panel; no candidate panel covers both TPO and TG antibodies",
+      "certainty": ""
+    },
+    {
+      "row_id": 462,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "ALAT bcs 'alat' in name ; [Enzymatic activity/volume] bcs u/l ; Serum or Plasma default for chemistry",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 463,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "glucose bcs 'gluk' ; [Moles/volume] bcs mmol/l, values 5-6.8 ; Serum or Plasma default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 464,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "GGT bcs 'gt' ; enzymatic activity bcs u/l ; Serum or Plasma default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 465,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "HDL cholesterol bcs 'hdl-kol' ; mmol/l values 1-2.3 ; Serum or Plasma default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 466,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "total cholesterol bcs 'kol' ; mmol/l values 4.4-7.2 ; Serum or Plasma default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 467,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "creatinine bcs 'krea' ; umol/l values 66-100 ; Serum or Plasma default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 468,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "low density lipoprotein bcs name ; mmol/l ; Serum or Plasma default; no direct-assay stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 469,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "triglyceride bcs 'trigly' ; mmol/l values 0.6-2.4 ; Serum or Plasma default",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 470,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Basic blood count plus platelets; name only, no exact panel candidate; avoid inventing Automated count method",
+      "certainty": ""
+    },
+    {
+      "row_id": 471,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Erythroblasts / RBC precursors in e9/l; only Nucleated erythrocytes candidate, uncertain match; left unmapped",
+      "certainty": ""
+    },
+    {
+      "row_id": 472,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Erythroblasts, no unit or values; quantity cannot be fixed",
+      "certainty": ""
+    }
+  ],
+  "reflection": "Mapped the perusterveyspaketti (basic health package) rows to common serum/plasma chemistry concepts. Left blood count panels, the thyroid antibody panel, the unit-less CRP row and the erythroblast rows unmapped: no exact panel candidate, or no quantity evidence. Erythroblasts could arguably map to Nucleated erythrocytes in Blood (3001490) but I judged it uncertain."
+}

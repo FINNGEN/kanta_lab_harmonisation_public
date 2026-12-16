@@ -1,0 +1,33 @@
+{
+  "rows": [
+    {
+      "row_id": 473,
+      "loinc_name_guess": "Follitropin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 474,
+      "loinc_name_guess": "Follitropin [Units/volume] in Plasma"
+    },
+    {
+      "row_id": 475,
+      "loinc_name_guess": "Follitropin [Units/volume] in Plasma"
+    },
+    {
+      "row_id": 476,
+      "loinc_name_guess": "Follitropin [Units/volume] in Serum"
+    },
+    {
+      "row_id": 477,
+      "loinc_name_guess": "Follitropin [Units/volume] in Serum"
+    },
+    {
+      "row_id": 478,
+      "loinc_name_guess": "Follitropin [Units/volume] in Serum"
+    },
+    {
+      "row_id": 479,
+      "loinc_name_guess": "Follitropin [Units/volume] in Serum"
+    }
+  ],
+  "reflection": "All rows are FSH (follitropin). Units u/l and iu/l are both arbitrary units per volume. The suffixes (PI), (KO) are probably local qualifiers, so I ignored them. Row 473 has no prefix, so I used Serum or Plasma."
+}

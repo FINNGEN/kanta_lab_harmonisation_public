@@ -1,0 +1,217 @@
+{
+  "rows": [
+    {
+      "row_id": 3662,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3663,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 3664,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3665,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3666,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 3667,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3668,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3669,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3670,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3671,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3672,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Manual count"
+    },
+    {
+      "row_id": 3673,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3674,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 3675,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3676,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3677,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3678,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3679,
+      "loinc_name_guess": "Pseudoneutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3680,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 3681,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3682,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 3683,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 3684,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3685,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3686,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood --supine"
+    },
+    {
+      "row_id": 3687,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood --supine"
+    },
+    {
+      "row_id": 3688,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3689,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 3690,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3691,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 3692,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3693,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3694,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3695,
+      "loinc_name_guess": "Neutrophils+Eosinophils/Leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3696,
+      "loinc_name_guess": "Neutrophils+Eosinophils [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3697,
+      "loinc_name_guess": "Neutrophils+Eosinophils/Leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3698,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3699,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3700,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 3701,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3702,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3703,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3704,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3705,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3706,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3707,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3708,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 3709,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 3710,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 3711,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 3712,
+      "loinc_name_guess": "Neutrophils+Eosinophils/Leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 3713,
+      "loinc_name_guess": "Neutrophils+Eosinophils/Leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 3714,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    }
+  ],
+  "reflection": "Almost all rows are neutrophil counts; the main decision is % (fraction of leukocytes) versus e9/l (absolute count), taken from the unit. Rows with no unit and no values (e.g. b-neut with no unit) were guessed from reference ranges: 1.5–6.7 means an absolute count, 40–80 means a percentage. Several rows are uncertain: `l-neut` and `b-neut` are labelled Leukocyte or Blood by prefix, but both are almost certainly whole-blood differential counts, so I named them Blood. `b-pseutro` is probably a mislabel, with values of 53–263 that fit neither a neutrophil count nor a percentage. `l-neut-m` is a lying-down variant, but LOINC probably has no separate term for it. Unit-less codes with no reference range, such as `neutrof`, are only a guess at percent."
+}

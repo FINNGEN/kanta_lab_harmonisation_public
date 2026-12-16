@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "row_id": 5051,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5052,
+      "loinc_name_guess": "Parathyrin.intact [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5053,
+      "loinc_name_guess": "Parathyrin.intact [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5054,
+      "loinc_name_guess": "Parathyrin.intact [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5055,
+      "loinc_name_guess": "Parathyrin.intact [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5056,
+      "loinc_name_guess": "Parathyrin.intact [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5057,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5058,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5059,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 5060,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5061,
+      "loinc_name_guess": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5062,
+      "loinc_name_guess": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5063,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5064,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5065,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5066,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5067,
+      "loinc_name_guess": "Parathyrin.intact [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5068,
+      "loinc_name_guess": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5069,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5070,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5071,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 5072,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Urine"
+    }
+  ],
+  "reflection": "Mostly creatinine, PTH and CK. Row 5059 has no prefix, but its values (3–18) and mmol/l unit point to urine creatinine, so I named it that. Row 5067 (parathormoni, pmol/l) has no specimen, so I assumed serum or plasma. I treated all PTH as intact PTH. Rows without a unit or values got the usual property for the analyte. The name also fits the 'p-kreatiniini,pika' point-of-care row, which I left without a method."
+}

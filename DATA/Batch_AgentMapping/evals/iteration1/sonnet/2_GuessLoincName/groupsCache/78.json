@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "row_id": 2149,
+      "loinc_name_guess": "Tick-borne encephalitis virus IgG Ab [Presence] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 2150,
+      "loinc_name_guess": "Tick-borne encephalitis virus IgM Ab [Presence] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 2151,
+      "loinc_name_guess": "Glomerular basement membrane Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2152,
+      "loinc_name_guess": "Glomerular basement membrane Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2153,
+      "loinc_name_guess": "Glomerular basement membrane Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2154,
+      "loinc_name_guess": "Glomerular basement membrane Ab [Titer] in Serum by Immunofluorescence"
+    },
+    {
+      "row_id": 2155,
+      "loinc_name_guess": "Glomerular basement membrane Ab [Titer] in Serum by Immunofluorescence"
+    },
+    {
+      "row_id": 2156,
+      "loinc_name_guess": "Hepatitis B virus core Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2157,
+      "loinc_name_guess": "Hepatitis B virus core IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2158,
+      "loinc_name_guess": "Hepatitis B virus e Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2159,
+      "loinc_name_guess": "Hepatitis B virus e Ag [Presence] in Serum"
+    },
+    {
+      "row_id": 2160,
+      "loinc_name_guess": "Hepatitis B virus surface Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2161,
+      "loinc_name_guess": "Hepatitis B virus surface Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2162,
+      "loinc_name_guess": "Hepatitis B virus surface Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2163,
+      "loinc_name_guess": "Hepatitis B virus surface Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2164,
+      "loinc_name_guess": "Hepatitis B virus surface Ag [Presence] in Serum"
+    },
+    {
+      "row_id": 2165,
+      "loinc_name_guess": "Hepatitis B virus surface Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2166,
+      "loinc_name_guess": "Rubella virus IgG Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2167,
+      "loinc_name_guess": "Tick-borne encephalitis virus IgG Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2168,
+      "loinc_name_guess": "Tick-borne encephalitis virus IgM Ab [Presence] in Serum"
+    }
+  ],
+  "reflection": "Most rows have no unit or values, so I defaulted to [Presence] for serology antibodies. s-hbsab has several units (IU/L, mIU/mL, U/L) that all map to Units/volume. s-hbvpak is ambiguous; I guessed anti-HBs. s-rubeab doesn't say IgG, so I assumed it. s-gbmab with no unit could be Presence or Units/volume; I chose Units/volume."
+}

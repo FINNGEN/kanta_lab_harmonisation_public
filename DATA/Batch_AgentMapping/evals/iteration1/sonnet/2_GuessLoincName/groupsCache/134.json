@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "row_id": 3775,
+      "loinc_name_guess": "Protein [Mass/volume] in Peritoneal fluid"
+    },
+    {
+      "row_id": 3776,
+      "loinc_name_guess": "Protein [Mass/volume] in Peritoneal fluid"
+    },
+    {
+      "row_id": 3777,
+      "loinc_name_guess": "Protein [Mass/time] in Urine collection"
+    },
+    {
+      "row_id": 3778,
+      "loinc_name_guess": "Protein [Mass/time] in Urine collection"
+    },
+    {
+      "row_id": 3779,
+      "loinc_name_guess": "Protein [Mass/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 3780,
+      "loinc_name_guess": "Protein [Mass/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 3781,
+      "loinc_name_guess": "Protein [Mass/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 3782,
+      "loinc_name_guess": "Protein [Mass/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 3783,
+      "loinc_name_guess": "Protein [Mass/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 3784,
+      "loinc_name_guess": "Protein fractions panel - 24 hour Urine by Electrophoresis"
+    },
+    {
+      "row_id": 3785,
+      "loinc_name_guess": "Protein [Mass/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 3786,
+      "loinc_name_guess": "Promyelocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3787,
+      "loinc_name_guess": "Promyelocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 3788,
+      "loinc_name_guess": "Protein [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3789,
+      "loinc_name_guess": "Protein [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3790,
+      "loinc_name_guess": "Protein [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3791,
+      "loinc_name_guess": "Protein fractions panel - Cerebral spinal fluid by Electrophoresis"
+    },
+    {
+      "row_id": 3792,
+      "loinc_name_guess": "Protein [Mass/volume] in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 3793,
+      "loinc_name_guess": "Protein [Mass/volume] in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 3794,
+      "loinc_name_guess": "Protein [Mass/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 3795,
+      "loinc_name_guess": "Protein [Mass/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 3796,
+      "loinc_name_guess": "Progesterone [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3797,
+      "loinc_name_guess": "Progesterone [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3798,
+      "loinc_name_guess": "Protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3799,
+      "loinc_name_guess": "Protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3800,
+      "loinc_name_guess": "Protein fractions panel - Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3801,
+      "loinc_name_guess": "Protein [Mass/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 3802,
+      "loinc_name_guess": "Protein [Mass/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 3803,
+      "loinc_name_guess": "Protein [Mass/volume] in Urine"
+    },
+    {
+      "row_id": 3804,
+      "loinc_name_guess": "Protein [Mass/volume] in Urine"
+    },
+    {
+      "row_id": 3805,
+      "loinc_name_guess": "Protein [Mass/volume] in Urine"
+    },
+    {
+      "row_id": 3806,
+      "loinc_name_guess": "Protein fractions panel - Urine by Electrophoresis"
+    },
+    {
+      "row_id": 3807,
+      "loinc_name_guess": "Protein [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 3808,
+      "loinc_name_guess": "Protein [Presence] in Urine by Test strip"
+    }
+  ],
+  "reflection": "Most codes are `<prefix>-prot`, so the specimen is the main variable. `as-` is ascitic fluid, which I mapped to LOINC's Peritoneal fluid. `l-prom` is probably promyelocytes in the leukocyte differential, but that is a guess. `cu-prot` has unit `g` with no time, so I treated it as an amount per collection. The `du-prot` units `mg` and `g` are really per 24 h, so I used `[Mass/time]`. Fraction codes (`-fr`) were named as electrophoresis panels. `u-prot-o` values are semi-quantitative 0–2, so I used `[Presence]` by test strip. Some rows have no unit, and a sibling row's unit does not tell you theirs."
+}

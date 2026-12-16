@@ -1,0 +1,117 @@
+{
+  "rows": [
+    {
+      "row_id": 5197,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 5198,
+      "loinc_name_guess": "Basophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 5199,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 5200,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 5201,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 5202,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 5203,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 5204,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 5205,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood by Automated count"
+    },
+    {
+      "row_id": 5206,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood by Automated count"
+    },
+    {
+      "row_id": 5207,
+      "loinc_name_guess": "Immature granulocytes/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 5208,
+      "loinc_name_guess": "Immature granulocytes/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 5209,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 5210,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 5211,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 5212,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 5213,
+      "loinc_name_guess": "MCH [Entitic mass] by Automated count"
+    },
+    {
+      "row_id": 5214,
+      "loinc_name_guess": "MCH [Entitic mass] by Automated count"
+    },
+    {
+      "row_id": 5215,
+      "loinc_name_guess": "MCHC [Mass/volume] by Automated count"
+    },
+    {
+      "row_id": 5216,
+      "loinc_name_guess": "MCHC [Mass/volume] by Automated count"
+    },
+    {
+      "row_id": 5217,
+      "loinc_name_guess": "MCV [Entitic volume] by Automated count"
+    },
+    {
+      "row_id": 5218,
+      "loinc_name_guess": "MCV [Entitic volume] by Automated count"
+    },
+    {
+      "row_id": 5219,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 5220,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 5221,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 5222,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 5223,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] by Automated count"
+    },
+    {
+      "row_id": 5224,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] by Automated count"
+    }
+  ],
+  "reflection": "Group is a CBC with differential, one code per analyte, split by unit (% vs e9/l). Rows with no unit or values were named like their sibling analyte, as the code makes the analyte clear. Ambiguities: the \"pvk+tkd\" code is a combined count and differential, but each row is a single analyte, so I named single tests, not panels. For MCV, MCH, MCHC and RDW I wrote the LOINC property forms from memory. MCV is probably \"[Entitic volume]\" and MCHC probably \"[Mass/volume]\". Immature granulocytes (ig) is ambiguous between % and absolute count, but the unit here is %."
+}

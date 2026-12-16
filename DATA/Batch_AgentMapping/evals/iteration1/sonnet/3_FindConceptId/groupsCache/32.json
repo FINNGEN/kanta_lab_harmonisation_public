@@ -1,0 +1,166 @@
+{
+  "rows": [
+    {
+      "row_id": 752,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "calcium bcs p-ca/Kalsium ; [Moles/volume] bcs mmol/l, values 2.2-2.5 ; in Serum or Plasma bcs P prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 753,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "calcium bcs p-ca ; reference range 2.15-2.51 implies mmol/l, though no unit/values ; plasma bcs P prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 754,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "CEA bcs p-cea ; [Mass/volume] bcs ug/l ; Serum or Plasma bcs P prefix; no method stated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 755,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "CEA bcs p-cea ; only one common LOINC form, reference range 0-4.7 consistent with ug/l ; plasma bcs P prefix",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 756,
+      "omop_concept_id": "3040491",
+      "omop_concept_name": "Angiotensin converting enzyme [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "ACE bcs pf-ace ; enzymatic activity bcs u/l ; pleural fluid bcs pf prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 757,
+      "omop_concept_id": "3040491",
+      "omop_concept_name": "Angiotensin converting enzyme [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "ACE enzyme in pleural fluid; no unit but enzyme activity is the usual form",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 758,
+      "omop_concept_id": "3036428",
+      "omop_concept_name": "Adenosine deaminase [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "ADA bcs pf-ada ; U/l activity ; pleural fluid bcs pf",
+      "certainty": "high"
+    },
+    {
+      "row_id": 759,
+      "omop_concept_id": "3036428",
+      "omop_concept_name": "Adenosine deaminase [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "ADA in pleural fluid; no unit but enzyme activity is the standard form",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 760,
+      "omop_concept_id": "3009804",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Pleural fluid",
+      "reasoning": "CEA bcs pf-cea ; ug/l mass/volume ; pleural fluid bcs pf",
+      "certainty": "high"
+    },
+    {
+      "row_id": 761,
+      "omop_concept_id": "3009804",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Pleural fluid",
+      "reasoning": "CEA in pleural fluid; no unit, mass/volume is the usual form",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 762,
+      "omop_concept_id": "3015054",
+      "omop_concept_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "LD bcs pf-ld ; U/l activity ; pleural fluid bcs pf ; no method stated so plain concept",
+      "certainty": "high"
+    },
+    {
+      "row_id": 763,
+      "omop_concept_id": "3015054",
+      "omop_concept_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "LD in pleural fluid; no unit but enzyme activity is the usual form; no method stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 764,
+      "omop_concept_id": "3005532",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Pleural fluid",
+      "reasoning": "lymphocytes bcs ly ; fraction bcs % ; pleural fluid bcs pf",
+      "certainty": "high"
+    },
+    {
+      "row_id": 765,
+      "omop_concept_id": "3005532",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Pleural fluid",
+      "reasoning": "lymphocytes in pleural fluid; no unit, differential is reported as a fraction",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 766,
+      "omop_concept_id": "3039528",
+      "omop_concept_name": "Macrophages/Leukocytes in Pleural fluid by Manual count",
+      "reasoning": "macrophages bcs makro ; % unit ; pleural fluid bcs pf ; only pleural macrophage candidate, manual count not stated in code",
+      "certainty": "low"
+    },
+    {
+      "row_id": 767,
+      "omop_concept_id": "3039528",
+      "omop_concept_name": "Macrophages/Leukocytes in Pleural fluid by Manual count",
+      "reasoning": "macrophages bcs makro ; pleural fluid bcs pf ; only pleural macrophage candidate; no unit",
+      "certainty": "low"
+    },
+    {
+      "row_id": 768,
+      "omop_concept_id": "3028029",
+      "omop_concept_name": "Mesothelial cells/Leukocytes in Pleural fluid",
+      "reasoning": "mesothelial cells bcs meso ; % unit ; pleural fluid bcs pf",
+      "certainty": "high"
+    },
+    {
+      "row_id": 769,
+      "omop_concept_id": "3028029",
+      "omop_concept_name": "Mesothelial cells/Leukocytes in Pleural fluid",
+      "reasoning": "mesothelial cells bcs meso ; pleural fluid bcs pf ; no unit, differential fraction assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 770,
+      "omop_concept_id": "3034459",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Pleural fluid",
+      "reasoning": "mononuclear cells bcs mn ; pleural fluid bcs pf ; no unit, differential fraction assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 771,
+      "omop_concept_id": "3000919",
+      "omop_concept_name": "Neutrophils/Leukocytes in Pleural fluid",
+      "reasoning": "pmn (polymorphonuclear) approximated by neutrophils bcs % ; pleural fluid bcs pf ; no PMN concept offered, granulocytes is the alternative",
+      "certainty": "low"
+    },
+    {
+      "row_id": 772,
+      "omop_concept_id": "3000919",
+      "omop_concept_name": "Neutrophils/Leukocytes in Pleural fluid",
+      "reasoning": "pmn approximated by neutrophils fraction in pleural fluid; no unit; no exact PMN concept",
+      "certainty": "low"
+    },
+    {
+      "row_id": 773,
+      "omop_concept_id": "3011363",
+      "omop_concept_name": "Streptococcus pneumoniae Ag [Presence] in Urine",
+      "reasoning": "pneag = pneumococcal antigen bcs name ; urine specimen is not stated in code, inferred from the usual test; presence qualitative ; no rapid method stated",
+      "certainty": "low"
+    },
+    {
+      "row_id": 774,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "pt-ekg = patient ECG investigation; panel with no property ; 12-lead is not stated in the code, so low confidence vs EKG study",
+      "certainty": "low"
+    }
+  ],
+  "reflection": "Most rows mapped cleanly: p-ca, p-cea and the pleural-fluid ACE, ADA, CEA, LD and differential counts. The no-unit twin rows were mapped to the same concept as their unit-bearing sibling, because the analyte and specimen are fixed by the code and by its reference ranges, not because I copied the sibling. Weak spots: pf-pmn has no polymorphonuclear concept in the list, so I used neutrophils. pf-makro was mapped to the \"by Manual count\" concept because it was the only pleural macrophage option. pneag has no specimen in its code, so urine is an inference. pt-ekg could be \"EKG study\" (3013512) rather than the 12-lead panel; I chose the panel, which the guess pointed to."
+}

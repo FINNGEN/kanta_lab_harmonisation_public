@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "row_id": 89,
+      "loinc_name_guess": "Erythroblasts [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 90,
+      "loinc_name_guess": "Erythroblasts [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 91,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 92,
+      "loinc_name_guess": "Basophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 93,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 94,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count"
+    },
+    {
+      "row_id": 95,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count"
+    },
+    {
+      "row_id": 96,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells by Automated count"
+    },
+    {
+      "row_id": 97,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 98,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 99,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 100,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 101,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 102,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 103,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 104,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood by Automated count"
+    }
+  ],
+  "reflection": "Rows are \"osatutkimus\" (sub-test) of a CBC/differential, so I named single tests, not panels. Units (e9/l vs %) decide absolute count vs fraction of leukocytes. The erythroblast row has all-zero values with a ≤0.02 range, so it is an absolute count. Rows 90 and 96 have no unit or values, so I copied the name from the same analyte. RDW as % could also be RDW-SD (fL), but the 12–14 % range fits RDW-CV. The code (p-ca) says plasma, but I used Serum or Plasma."
+}

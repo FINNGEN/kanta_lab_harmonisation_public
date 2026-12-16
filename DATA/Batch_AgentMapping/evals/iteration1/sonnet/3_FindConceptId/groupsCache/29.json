@@ -1,0 +1,138 @@
+{
+  "rows": [
+    {
+      "row_id": 644,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "eosinophils bcs 'eo'; values 1-7 with no unit are ambiguous (could be % or e9/l); count chosen weakly ; specimen blood assumed, not stated",
+      "certainty": "low"
+    },
+    {
+      "row_id": 645,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "eosinophils bcs 'eos' ; fraction [%] bcs unit % and values 0-7 ; blood assumed; no method stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 646,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "eosinophils bcs 'eos' ; #/volume bcs unit e9/l, values 0-0.4 ; blood assumed; no method stated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 647,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only, no unit or values; quantity (% vs count) cannot be fixed, though reference range 0.04-5.96 is ambiguous",
+      "certainty": ""
+    },
+    {
+      "row_id": 648,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "hbov likely human bocavirus but no specimen, no method stated; candidates are specimen-specific, too uncertain",
+      "certainty": ""
+    },
+    {
+      "row_id": 649,
+      "omop_concept_id": "3012030",
+      "omop_concept_name": "MCH [Entitic mass] by Automated count",
+      "reasoning": "MCH bcs 'mch' ; [Entitic mass] bcs unit pg ; red cell specimen implied; automated count concept is only in-target MCH candidate with high use",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 650,
+      "omop_concept_id": "3012030",
+      "omop_concept_name": "MCH [Entitic mass] by Automated count",
+      "reasoning": "MCH bcs 'mch' ; entitic mass bcs values 28-32 (pg range) ; no unit stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 651,
+      "omop_concept_id": "3009744",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count",
+      "reasoning": "MCHC bcs 'mchc' ; mass/volume bcs unit g/l and values 324-349 ; in red blood cells",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 652,
+      "omop_concept_id": "3009744",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count",
+      "reasoning": "MCHC bcs 'mchc' ; values 317-347 match g/l ; in red blood cells",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 653,
+      "omop_concept_id": "3024731",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
+      "reasoning": "MCV bcs 'mcv' ; entitic volume bcs unit fl ; in red blood cells ; no method stated in code so plain concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 654,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "mda5 antibody likely, but the candidates are Presence in serum or plasma vs serum, not stated; MDA5 candidates mostly out-of-target; no specimen or quantity evidence",
+      "certainty": ""
+    },
+    {
+      "row_id": 655,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "monocytes bcs 'mon' ; #/volume bcs unit e9/l, values 0.2-0.5 ; blood assumed",
+      "certainty": "high"
+    },
+    {
+      "row_id": 656,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "monocytes bcs 'mono' ; fraction bcs unit % values 6-14 ; blood assumed",
+      "certainty": "high"
+    },
+    {
+      "row_id": 657,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "monocytes bcs 'mono' ; #/volume bcs unit e9/l values 0.4-1 ; blood assumed",
+      "certainty": "high"
+    },
+    {
+      "row_id": 658,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "name only; no unit or values, so % vs count cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 659,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "monocytes bcs 'monos' ; fraction bcs unit % values 6-12 ; blood assumed",
+      "certainty": "high"
+    },
+    {
+      "row_id": 660,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "monocytes bcs 'monos' ; fraction bcs values 10-15 and reference [2,10] percent-scale ; blood assumed",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 661,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "myelocytes bcs 'myel' ; fraction bcs unit % ; blood assumed",
+      "certainty": "high"
+    },
+    {
+      "row_id": 662,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "promyelocytes bcs 'prom' ; fraction bcs unit % ; blood assumed",
+      "certainty": "high"
+    }
+  ],
+  "reflection": "Most blood-count codes mapped cleanly using unit (% vs e9/l). Rows with no unit and no values (647, 658), the ambiguous hbov (648) and mda5 (654) were left empty. Row 644 (no unit, values 1-7) is a weak count guess. The MCV and MCH choices rely on plain/automated-count candidates since the code states no method."
+}

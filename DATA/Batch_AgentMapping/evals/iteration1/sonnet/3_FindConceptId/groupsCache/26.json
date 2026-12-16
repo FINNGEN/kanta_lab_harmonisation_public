@@ -1,0 +1,229 @@
+{
+  "rows": [
+    {
+      "row_id": 538,
+      "omop_concept_id": "3015235",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Capillary blood",
+      "reasoning": "bicarbonate bcs bikarbonaatti ; [Moles/volume] bcs mmol/l ; in capillary blood bcs kapillaariveri",
+      "certainty": "high"
+    },
+    {
+      "row_id": 539,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "bicarbonate bcs bikarbonaatti ; [Moles/volume] bcs mmol/l ; arterial blood bcs valtimoveri",
+      "certainty": "high"
+    },
+    {
+      "row_id": 540,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Hemoglobin mass conc in red cells (~330 g/l) is MCHC-like; values match MCHC but name says hemoglobin massakonsentraatio; no Hb in RBC candidate; MCHC in RBC plain is plausible but uncertain",
+      "certainty": ""
+    },
+    {
+      "row_id": 541,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 542,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs keskimassakonsentraatio ; [Entitic Mass/volume] bcs g/l ~330 ; in red blood cells bcs e- prefix ; no method stated in code so plain concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 543,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs name keskimassakonsentraatio ; reference range 318-357 supports g/l MCHC ; in RBC bcs e- prefix ; no method stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 544,
+      "omop_concept_id": "3044242",
+      "omop_concept_name": "Glucose [Moles/volume] in Arterial blood",
+      "reasoning": "glucose bcs glukoosi ; mmol/l ; arterial blood bcs valtimoveri",
+      "certainty": "high"
+    },
+    {
+      "row_id": 545,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "hemoglobin bcs name ; g/l mass/volume ; arterial blood bcs valtimoveri",
+      "certainty": "high"
+    },
+    {
+      "row_id": 546,
+      "omop_concept_id": "3023081",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "hemoglobin hiilimonoksidi = carboxyhemoglobin ; % fraction ; blood bcs veri",
+      "certainty": "high"
+    },
+    {
+      "row_id": 547,
+      "omop_concept_id": "3023081",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "carboxyhemoglobin bcs name ; ref range upper 2.3 consistent with % fraction ; blood bcs veri; no unit but name fixes COHb fraction",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 548,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-mchc ; g/l ; RBC bcs e- ; no method stated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 549,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "hemoglobin bcs name ; g/l ; blood bcs veri ; pikatesti has no specific candidate",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 550,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "hemoglobin bcs name ; values 87-143 indicate g/l ; blood bcs veri",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 551,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "mmol/mol HbA1c IFCC is substance ratio; candidates are only % fraction concepts, none with mmol/mol property",
+      "certainty": ""
+    },
+    {
+      "row_id": 552,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit; HbA1c can be % or mmol/mol so quantity unsettled and no matching candidate",
+      "certainty": ""
+    },
+    {
+      "row_id": 553,
+      "omop_concept_id": "3028271",
+      "omop_concept_name": "Lactate [Moles/volume] in Capillary blood",
+      "reasoning": "lactate bcs laktaatti ; mmol/l ; capillary blood bcs kapillaariveri",
+      "certainty": "high"
+    },
+    {
+      "row_id": 554,
+      "omop_concept_id": "3028271",
+      "omop_concept_name": "Lactate [Moles/volume] in Capillary blood",
+      "reasoning": "lactate bcs laktaatti ; blood gas lactate is mmol/l, no unit given ; capillary blood bcs name",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 555,
+      "omop_concept_id": "3008037",
+      "omop_concept_name": "Lactate [Moles/volume] in Venous blood",
+      "reasoning": "lactate bcs laktaatti ; mmol/l ; venous blood bcs laskimoveri",
+      "certainty": "high"
+    },
+    {
+      "row_id": 556,
+      "omop_concept_id": "3008037",
+      "omop_concept_name": "Lactate [Moles/volume] in Venous blood",
+      "reasoning": "lactate bcs laktaatti ; ref range 0.5-2.2 indicates mmol/l ; venous blood bcs laskimoveri",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 557,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "sodium bcs natrium ; mmol/l ; plasma bcs name, Serum or Plasma is nearest (no plasma-only candidate)",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 558,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "PTH bcs parathormoni ; ng/l mass/volume ; plasma bcs plasmasta ; fasting not part of specimen",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 559,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; PTH can be ng/l or pmol/l so quantity unsettled",
+      "certainty": ""
+    },
+    {
+      "row_id": 560,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "triglyceride bcs name ; mmol/l ; plasma bcs plasmasta ; fasting not part of specimen",
+      "certainty": "high"
+    },
+    {
+      "row_id": 561,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "triglyceride bcs name ; mmol/l ; plasma bcs plasmasta",
+      "certainty": "high"
+    },
+    {
+      "row_id": 562,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulos ; unit inr ; plasma coagulation assay standard",
+      "certainty": "high"
+    },
+    {
+      "row_id": 563,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs name ; ratio unitless; standard INR concept",
+      "certainty": "high"
+    },
+    {
+      "row_id": 564,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus ; unit inr",
+      "certainty": "high"
+    },
+    {
+      "row_id": 565,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs name ; ref 0.9-1.2",
+      "certainty": "high"
+    },
+    {
+      "row_id": 566,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs name ; unit inr ; plasma bcs name",
+      "certainty": "high"
+    },
+    {
+      "row_id": 567,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs name ; plasma bcs name",
+      "certainty": "high"
+    },
+    {
+      "row_id": 568,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs name ; unit inr ; plasma bcs plasmasta",
+      "certainty": "high"
+    },
+    {
+      "row_id": 569,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs name ; plasma bcs plasmasta",
+      "certainty": "high"
+    }
+  ],
+  "reflection": "Most rows mapped cleanly (blood gas, INR, triglyceride, lactate). Gaps: no Hb-in-RBC concept, so row 540/541 left empty (values look like MCHC but name says hemoglobin concentration). HbA1c mmol/mol (IFCC) has no mmol/mol candidate, only % concepts, so rows 551/552 were left empty. The candidate list has no plasma-only sodium or PTH concept; I used Serum or Plasma. Rows with no unit and no values were mapped only where the name or reference range fixed the quantity."
+}

@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "row_id": 644,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 645,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 646,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 647,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 648,
+      "loinc_name_guess": "Human bocavirus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 649,
+      "loinc_name_guess": "Hemoglobin [Entitic mass] in Red Blood Cells by Automated count"
+    },
+    {
+      "row_id": 650,
+      "loinc_name_guess": "Hemoglobin [Entitic mass] in Red Blood Cells by Automated count"
+    },
+    {
+      "row_id": 651,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Red Blood Cells by Automated count"
+    },
+    {
+      "row_id": 652,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Red Blood Cells by Automated count"
+    },
+    {
+      "row_id": 653,
+      "loinc_name_guess": "MCV [Entitic mean volume] in Red Blood Cells by Automated count"
+    },
+    {
+      "row_id": 654,
+      "loinc_name_guess": "Melanoma differentiation-associated protein 5 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 655,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 656,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 657,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 658,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 659,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 660,
+      "loinc_name_guess": "Monocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 661,
+      "loinc_name_guess": "Myelocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 662,
+      "loinc_name_guess": "Promyelocytes/Leukocytes in Blood"
+    }
+  ],
+  "reflection": "Codes here are bare hematology abbreviations with no prefix (eo, eos, mono, mch...). I assumed blood. The unit ('%' versus e9/l) decides between a fraction and a count. The 'eos' rows with no unit or values default to a count. The 'mchc' values of about 330 g/l point to a mass concentration. 'hbov' is read as human bocavirus, which is a guess. 'mda5' is read as an anti-MDA5 antibody."
+}

@@ -1,0 +1,180 @@
+{
+  "rows": [
+    {
+      "row_id": 480,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "EPO bcs erytropoietiini; [Units/volume] bcs iu/l; serum bcs seerumista",
+      "certainty": "high"
+    },
+    {
+      "row_id": 481,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs happamuusaste, unit ph, values 7.3-7.4; serum bcs seerumi",
+      "certainty": "high"
+    },
+    {
+      "row_id": 482,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs happamuusaste; urine bcs virtsasta; values 5-7; no method stated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 483,
+      "omop_concept_id": "40758310",
+      "omop_concept_name": "Human epididymis protein 4 [Moles/volume] in Serum or Plasma",
+      "reasoning": "HE4 bcs he4proteiini; [Moles/volume] bcs pmol/l; serum bcs seerumista",
+      "certainty": "high"
+    },
+    {
+      "row_id": 484,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No unit or values; HE4 has mass and molar forms, quantity cannot be fixed",
+      "certainty": ""
+    },
+    {
+      "row_id": 485,
+      "omop_concept_id": "3000081",
+      "omop_concept_name": "cloZAPine [Moles/volume] in Serum or Plasma",
+      "reasoning": "clozapine bcs klotsapiini; [Moles/volume] bcs nmol/l; serum bcs seerumi",
+      "certainty": "high"
+    },
+    {
+      "row_id": 486,
+      "omop_concept_id": "3034739",
+      "omop_concept_name": "Osmolality of Serum or Plasma by calculated by sum of electrolytes",
+      "reasoning": "osmolality bcs osmolaliteetti; calculated bcs estimoitu; specimen not stated, serum/plasma assumed (the calculated serum concept is the only candidate); unit mosm/kgh2o fits mmol/kg",
+      "certainty": "low"
+    },
+    {
+      "row_id": 487,
+      "omop_concept_id": "3008295",
+      "omop_concept_name": "Osmolality of Serum or Plasma",
+      "reasoning": "osmolality bcs osmolaliteetti; serum bcs seerumista; mosm/kg unit, values 246-299",
+      "certainty": "high"
+    },
+    {
+      "row_id": 488,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "osmolality bcs osmolaliteetti; urine bcs virtsa; values 190-600 mosm/kg",
+      "certainty": "high"
+    },
+    {
+      "row_id": 489,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "osmolality of urine bcs name; osmolality has a single quantity form; no unit but property is osmolality",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 490,
+      "omop_concept_id": "3003245",
+      "omop_concept_name": "Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma",
+      "reasoning": "C1 esterase inhibitor bcs c1-esteraasininhibiittori; [Mass/volume] bcs g/l; plasma bcs p- prefix; no functional qualifier",
+      "certainty": "high"
+    },
+    {
+      "row_id": 491,
+      "omop_concept_id": "42870529",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay",
+      "reasoning": "LDL cholesterol bcs ldl-kolesteroli; [Moles/volume] bcs mmol/l; plasma bcs p-; direct assay bcs suoramittaus",
+      "certainty": "high"
+    },
+    {
+      "row_id": 492,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "transferrin receptor bcs transferriinireseptori; [Mass/volume] bcs mg/l; plasma bcs p-",
+      "certainty": "high"
+    },
+    {
+      "row_id": 493,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "transferrin receptor bcs name; no unit but values 2-6 with range 1.5-3.9 fit mg/l; plasma bcs p-",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 494,
+      "omop_concept_id": "44786774",
+      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
+      "reasoning": "adalimumab bcs name; [Mass/volume] bcs mg/l; serum bcs s-; no trough stated",
+      "certainty": "high"
+    },
+    {
+      "row_id": 495,
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "infliximab bcs infliksimabi; [Mass/volume] bcs mg/l; serum bcs s-",
+      "certainty": "high"
+    },
+    {
+      "row_id": 496,
+      "omop_concept_id": "3008295",
+      "omop_concept_name": "Osmolality of Serum or Plasma",
+      "reasoning": "osmolality bcs name; serum bcs s-; mosm/kg unit",
+      "certainty": "high"
+    },
+    {
+      "row_id": 497,
+      "omop_concept_id": "3008295",
+      "omop_concept_name": "Osmolality of Serum or Plasma",
+      "reasoning": "osmolality bcs name; serum bcs s-; reference 280-300 fits osmolality",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 498,
+      "omop_concept_id": "3008295",
+      "omop_concept_name": "Osmolality of Serum or Plasma",
+      "reasoning": "osmolality bcs name; serum bcs seerumi; mosm/kg unit",
+      "certainty": "high"
+    },
+    {
+      "row_id": 499,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "osmolality bcs name; urine bcs u-; mosm/kg unit",
+      "certainty": "high"
+    },
+    {
+      "row_id": 500,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "osmolality bcs name; urine bcs u-; values 243-649 fit osmolality",
+      "certainty": "high"
+    },
+    {
+      "row_id": 501,
+      "omop_concept_id": "3051698",
+      "omop_concept_name": "Osmolality of Urine by calculated by sum of electrolytes",
+      "reasoning": "osmolality bcs name; urine bcs u-; calculated bcs estimoitu; mosm/kg unit",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 502,
+      "omop_concept_id": "3051698",
+      "omop_concept_name": "Osmolality of Urine by calculated by sum of electrolytes",
+      "reasoning": "osmolality bcs name; urine bcs u-; calculated bcs estimoitu; no unit but osmolality is unitary",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 503,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "osmolality bcs name; urine bcs u- and virtsa; mosm/kg unit",
+      "certainty": "high"
+    },
+    {
+      "row_id": 504,
+      "omop_concept_id": "36305790",
+      "omop_concept_name": "Ustekinumab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "ustekinumab bcs name; [Mass/volume] bcs mg/l; serum bcs seerumi; only ustekinumab concentration candidate (immunoassay method not stated in code)",
+      "certainty": "medium"
+    }
+  ],
+  "reflection": "Most rows mapped. Row 484 (HE4, no unit or values) was left empty because the quantity can't be fixed. Row 486 has no specimen, so I assumed serum or plasma, with low certainty. The osmolality rows with no unit were mapped to the plain concept. Their osmolality values fit it, and osmolality has only one common form. Ustekinumab only had an immunoassay-method candidate, so I used it. The guess \"Epididymal secretory protein E4\" was a different name for HE4, but the search still found the right concept."
+}

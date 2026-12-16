@@ -1,0 +1,189 @@
+{
+  "rows": [
+    {
+      "row_id": 2061,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2062,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2063,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2064,
+      "loinc_name_guess": "Adrenal gland Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2065,
+      "loinc_name_guess": "Adrenal gland Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2066,
+      "loinc_name_guess": "Aquaporin 4 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2067,
+      "loinc_name_guess": "Cyclic citrullinated peptide Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2068,
+      "loinc_name_guess": "Cyclic citrullinated peptide Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2069,
+      "loinc_name_guess": "Cyclic citrullinated peptide Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2070,
+      "loinc_name_guess": "Neuronal nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2071,
+      "loinc_name_guess": "Glutamate decarboxylase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2072,
+      "loinc_name_guess": "Glutamate decarboxylase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2073,
+      "loinc_name_guess": "Glutamate decarboxylase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2074,
+      "loinc_name_guess": "Glutamate decarboxylase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2075,
+      "loinc_name_guess": "Islet antigen 2 Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2076,
+      "loinc_name_guess": "Intrinsic factor Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2077,
+      "loinc_name_guess": "Basement membrane zone Ab.IgG [Titer] in Serum"
+    },
+    {
+      "row_id": 2078,
+      "loinc_name_guess": "Basement membrane zone Ab.IgG [Titer] in Serum"
+    },
+    {
+      "row_id": 2079,
+      "loinc_name_guess": "Intercellular substance Ab.IgG [Titer] in Serum"
+    },
+    {
+      "row_id": 2080,
+      "loinc_name_guess": "Intercellular substance Ab.IgG [Titer] in Serum"
+    },
+    {
+      "row_id": 2081,
+      "loinc_name_guess": "JC virus Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2082,
+      "loinc_name_guess": "Liver+Kidney microsome Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2083,
+      "loinc_name_guess": "Liver+Kidney microsome Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2084,
+      "loinc_name_guess": "Myelin associated glycoprotein Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2085,
+      "loinc_name_guess": "Myelin associated glycoprotein Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2086,
+      "loinc_name_guess": "Myelin oligodendrocyte glycoprotein Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2087,
+      "loinc_name_guess": "Myeloperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2088,
+      "loinc_name_guess": "Myeloperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2089,
+      "loinc_name_guess": "Myeloperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2090,
+      "loinc_name_guess": "Myeloperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2091,
+      "loinc_name_guess": "Myositis antibodies panel - Serum"
+    },
+    {
+      "row_id": 2092,
+      "loinc_name_guess": "Plasmodium Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2093,
+      "loinc_name_guess": "Parietal cell Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2094,
+      "loinc_name_guess": "Parietal cell Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2095,
+      "loinc_name_guess": "Smith extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2096,
+      "loinc_name_guess": "Smith extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2097,
+      "loinc_name_guess": "Smith extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2098,
+      "loinc_name_guess": "Smith extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2099,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2100,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2101,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2102,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2103,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2104,
+      "loinc_name_guess": "Thyroperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2105,
+      "loinc_name_guess": "Islet cell Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2106,
+      "loinc_name_guess": "Fine needle aspiration cytology study"
+    }
+  ],
+  "reflection": "Most rows in this group are autoantibody tests, and the abbreviations are readable (TPO, CCP, GAD, MPO, Sm). The ambiguous ones are the following:\n- **`siliab` (row 2105):** I guessed islet cell Ab. It could be something else.\n- **Qualitative, titre and unit rows:** The same code appears with a titre unit, a U/ml unit and no unit. Titre units seem the least certain. I gave `[Titer]` to the titre rows, `[Units/volume]` to the U/ml and IU/ml rows, and `[Presence]` to rows that have no unit and no values.\n- **`s-myosab` (row 2091):** I treated it as a myositis antibody panel, but it may be a single test.\n- **`ts-fnab` (row 2106):** The code is a tissue fine-needle biopsy. I named a cytology study instead of an analyte.\n- **`p-tpoab` (rows 2061–2063):** The prefix says plasma. I used `Serum or Plasma`, which is the usual LOINC system for this test.\n\nA decoded `LongName` or a method note would help on the no-unit rows."
+}

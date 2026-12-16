@@ -1,0 +1,77 @@
+{
+  "rows": [
+    {
+      "row_id": 4229,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4230,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4231,
+      "loinc_name_guess": "Hemoglobin A1c/Hemoglobin.total [Moles/Moles total hemoglobin] in Blood"
+    },
+    {
+      "row_id": 4232,
+      "loinc_name_guess": "Hemoglobin A1c/Hemoglobin.total [Moles/Moles total hemoglobin] in Blood"
+    },
+    {
+      "row_id": 4233,
+      "loinc_name_guess": "Hemoglobin A1c/Hemoglobin.total [Moles/Moles total hemoglobin] in Blood"
+    },
+    {
+      "row_id": 4234,
+      "loinc_name_guess": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    },
+    {
+      "row_id": 4235,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 4236,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 4237,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4238,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4239,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4240,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4241,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4242,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4243,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4244,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4245,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4246,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "The group is \"vieri\" (Finnish for \"foreign/other\"?) variants. I read it as a suffix on routine tests. The prefix is unclear, so I used the usual system for each analyte. Row 4230 (crpvieri, no unit) has values of 1.3–9, which suggests a different CRP assay, and 4234 and 4236 have almost no values. A unit-less INR is a ratio, so I added no property. Names without a unit or values are guesses at the analyte's usual property."
+}

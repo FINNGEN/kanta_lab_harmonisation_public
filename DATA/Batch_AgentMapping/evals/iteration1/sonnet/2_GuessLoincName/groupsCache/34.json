@@ -1,0 +1,153 @@
+{
+  "rows": [
+    {
+      "row_id": 813,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 814,
+      "loinc_name_guess": "Blasts/Leukocytes in Blood"
+    },
+    {
+      "row_id": 815,
+      "loinc_name_guess": "Blasts/Leukocytes in Blood"
+    },
+    {
+      "row_id": 816,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 817,
+      "loinc_name_guess": "Neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 818,
+      "loinc_name_guess": "Neutrophils.band form/Leukocytes in Blood"
+    },
+    {
+      "row_id": 819,
+      "loinc_name_guess": "Neutrophils.band form/Leukocytes in Blood"
+    },
+    {
+      "row_id": 820,
+      "loinc_name_guess": "Angiotensin I converting enzyme [Enzymatic activity/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 821,
+      "loinc_name_guess": "Angiotensin I converting enzyme [Enzymatic activity/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 822,
+      "loinc_name_guess": "Adenosine deaminase [Enzymatic activity/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 823,
+      "loinc_name_guess": "Adenosine deaminase [Enzymatic activity/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 824,
+      "loinc_name_guess": "Albumin [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 825,
+      "loinc_name_guess": "Albumin [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 826,
+      "loinc_name_guess": "Albumin [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 827,
+      "loinc_name_guess": "Beta amyloid 40 [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 828,
+      "loinc_name_guess": "Beta amyloid 40 [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 829,
+      "loinc_name_guess": "Beta amyloid 42 [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 830,
+      "loinc_name_guess": "Beta amyloid 42 [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 831,
+      "loinc_name_guess": "IgG [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 832,
+      "loinc_name_guess": "IgG [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 833,
+      "loinc_name_guess": "IgG [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 834,
+      "loinc_name_guess": "IgM [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 835,
+      "loinc_name_guess": "Tau protein [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 836,
+      "loinc_name_guess": "Tau protein [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 837,
+      "loinc_name_guess": "HLA class I and II antigens in Lymphocytes"
+    },
+    {
+      "row_id": 838,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 839,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 840,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 841,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 842,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 843,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 844,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 845,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 846,
+      "loinc_name_guess": "Lymphocytes/Leukocytes in Blood"
+    },
+    {
+      "row_id": 847,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 848,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 849,
+      "loinc_name_guess": "Temperature of Specimen"
+    }
+  ],
+  "reflection": "Most rows are leukocyte differentials and CSF markers. The `-lymph` and `lymf` rows have no prefix, so I assumed blood. The `%` rows are read as fractions of leukocytes and the `e9/l` rows as counts. The CSF rows with no unit appear to mix units: li-alb and li-igg have values in both mg/l and g/l ranges, so I named them mass concentration. `lämpöt.` is a temperature with no specimen, so it is a guess. The same code often appears with and without a unit, and the no-unit rows only carry the name."
+}

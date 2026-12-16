@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "row_id": 5344,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5345,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5346,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5347,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5348,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5349,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5350,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5351,
+      "loinc_name_guess": "Cholesterol/Cholesterol in HDL [Molar ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5352,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5353,
+      "loinc_name_guess": "Cholesterol/Cholesterol in HDL [Molar ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5354,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 5355,
+      "loinc_name_guess": "Cholesterol in VLDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5356,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5357,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5358,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5359,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "Group is mostly total cholesterol in mmol/l. Ratio rows (kolesteroli/hdl-suhde) were treated as total cholesterol/HDL ratio. 'kolesteroli/lipidit' looked like total cholesterol from the lipid panel, given values and range. Rows without a unit got the same name as their sibling because the analyte is unambiguous."
+}

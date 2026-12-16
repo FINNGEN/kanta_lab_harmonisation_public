@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "row_id": 1608,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1609,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1610,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1611,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --pre dose glucose"
+    },
+    {
+      "row_id": 1612,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1613,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1614,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1615,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1616,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1617,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1618,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1619,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --pre dose glucose"
+    },
+    {
+      "row_id": 1620,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1621,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1622,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1623,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --pre dose glucose"
+    },
+    {
+      "row_id": 1624,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1625,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1626,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1627,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1628,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1629,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1630,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1631,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    }
+  ],
+  "reflection": "Group is glucose variants. Main ambiguity is the sampling time (fasting, 0 h, 2 h OGTT) and whether the fasting qualifier belongs in the name. I used \"--fasting\", \"--pre dose glucose\" and \"--2 hours post dose glucose\" challenge forms. The `nmol/l` row is almost certainly a typo for mmol/l. `u-glukoosi(kval)` with the unit `estimate` and with no unit are the same qualitative or semi-quantitative test, so I gave both the urine `[Presence]` name. Prefix `fp` (fasting plasma) maps to Serum or Plasma. Knowing which rows come from OGTT panels would help."
+}

@@ -1,0 +1,278 @@
+{
+  "rows": [
+    {
+      "row_id": 27,
+      "omop_concept_id": "40770973",
+      "omop_concept_name": "Glomerular basement membrane Ab [Presence] in Serum",
+      "reasoning": "GBM Ab bcs glomerulustyvikalvo,vasta-aineet ; presence assumed, no unit ; specimen not stated, serum assumed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 28,
+      "omop_concept_id": "3035544",
+      "omop_concept_name": "Cardiolipin IgG Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "cardiolipin IgG bcs name ; units/volume bcs u/ml ; plasma prefix P, serum or plasma",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 29,
+      "omop_concept_id": "3028333",
+      "omop_concept_name": "Cardiolipin IgG Ab [Presence] in Serum",
+      "reasoning": "cardiolipin IgG bcs name ; presence bcs no unit/values, N flags ; Serum only candidate for presence (plasma version absent)",
+      "certainty": "low"
+    },
+    {
+      "row_id": 30,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "C. herbarum IgE bcs name ; units/volume bcs u/ml ; serum bcs s- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 31,
+      "omop_concept_id": "3016278",
+      "omop_concept_name": "Endomysium IgA Ab [Presence] in Serum",
+      "reasoning": "endomysium IgA bcs name ; presence bcs no unit, qualitative N flags ; serum bcs s-",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 32,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "deamidated gliadin peptide IgA; candidates only include Gliadin peptide IgA Presence by Immunoassay (3048403) - could fit but quantity unknown; leaving unmapped",
+      "certainty": ""
+    },
+    {
+      "row_id": 33,
+      "omop_concept_id": "40770973",
+      "omop_concept_name": "Glomerular basement membrane Ab [Presence] in Serum",
+      "reasoning": "GBM Ab bcs name ; presence bcs no unit, N flags ; serum bcs s-",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 34,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "hevosenhilse = horse dander IgE ; u/ml ; serum bcs s-",
+      "certainty": "high"
+    },
+    {
+      "row_id": 35,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "koiranhilse = dog dander IgE ; u/ml ; serum bcs s-",
+      "certainty": "high"
+    },
+    {
+      "row_id": 36,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "koivunsiitepöly = birch pollen IgE ; u/ml ; serum bcs s-; silver birch is the standard birch allergen",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 37,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pollen mix IgE panel; no pollen mix concept in candidates",
+      "certainty": ""
+    },
+    {
+      "row_id": 38,
+      "omop_concept_id": "3042239",
+      "omop_concept_name": "Centromere protein B Ab [Presence] in Serum",
+      "reasoning": "CENP-B Ab bcs name ; presence bcs no unit ; serum bcs s-",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 39,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "centromere Ab bcs name ; units/volume bcs u/ml ; serum bcs s-",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 40,
+      "omop_concept_id": "3014825",
+      "omop_concept_name": "Centromere Ab [Presence] in Serum",
+      "reasoning": "centromere Ab ; presence bcs no unit ; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 41,
+      "omop_concept_id": "3042239",
+      "omop_concept_name": "Centromere protein B Ab [Presence] in Serum",
+      "reasoning": "centromere-B Ab ; presence no unit ; serum s-",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 42,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "centromere Ab ; u/ml ; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 43,
+      "omop_concept_id": "3014825",
+      "omop_concept_name": "Centromere Ab [Presence] in Serum",
+      "reasoning": "centromere Ab ; presence no unit ; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 44,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "CCP Ab (sitrulliinipeptidi) ; u/ml ; serum s-",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 45,
+      "omop_concept_id": "3041391",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Presence] in Serum",
+      "reasoning": "CCP Ab ; presence no unit ; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 46,
+      "omop_concept_id": "3041391",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Presence] in Serum",
+      "reasoning": "citrulline Ab ; presence no unit ; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 47,
+      "omop_concept_id": "3010645",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "scleroderma 70 = Scl-70 ; u/ml ; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 48,
+      "omop_concept_id": "3014568",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Scl-70 ; presence no unit ; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 49,
+      "omop_concept_id": "3016921",
+      "omop_concept_name": "Smith extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sm (Smith) Ab ; u/ml ; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 50,
+      "omop_concept_id": "3023428",
+      "omop_concept_name": "Smith extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Sm Ab ; presence no unit ; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 51,
+      "omop_concept_id": "3041391",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Presence] in Serum",
+      "reasoning": "cyclic citrullinated peptide Ab ; presence no unit ; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 52,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "T. pallidum Ab ; presence no unit ; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 53,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "TSH receptor Ab ; IU/L ; serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 54,
+      "omop_concept_id": "42528824",
+      "omop_concept_name": "Thyrotropin receptor Ab [Presence] in Serum",
+      "reasoning": "TSH receptor Ab ; presence no unit ; serum; concept has 0 records, but fits",
+      "certainty": "low"
+    },
+    {
+      "row_id": 55,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "tuma = ANA ; titre unit, values 80-1280 ; serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 56,
+      "omop_concept_id": "3004616",
+      "omop_concept_name": "Nuclear Ab [Presence] in Serum",
+      "reasoning": "ANA ; presence no unit ; serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 57,
+      "omop_concept_id": "3042239",
+      "omop_concept_name": "Centromere protein B Ab [Presence] in Serum",
+      "reasoning": "CENP-B Ab ; presence no unit ; specimen not stated, serum assumed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 58,
+      "omop_concept_id": "3014825",
+      "omop_concept_name": "Centromere Ab [Presence] in Serum",
+      "reasoning": "centromere Ab ; presence no unit ; specimen not stated",
+      "certainty": "low"
+    },
+    {
+      "row_id": 59,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "CCP Ab ; u/ml ; specimen not stated, serum assumed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 60,
+      "omop_concept_id": "3041391",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Presence] in Serum",
+      "reasoning": "CCP Ab ; presence no unit ; specimen assumed serum",
+      "certainty": "low"
+    },
+    {
+      "row_id": 61,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "CCP Ab ; u/ml ; seerumista names serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 62,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "T. pallidum Ab ; presence no unit ; specimen assumed serum",
+      "certainty": "low"
+    },
+    {
+      "row_id": 63,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "TSH receptor Ab ; iu/l ; specimen assumed serum",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 64,
+      "omop_concept_id": "42528824",
+      "omop_concept_name": "Thyrotropin receptor Ab [Presence] in Serum",
+      "reasoning": "TSH receptor Ab ; presence no unit ; serum assumed",
+      "certainty": "low"
+    },
+    {
+      "row_id": 65,
+      "omop_concept_id": "3015171",
+      "omop_concept_name": "Extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "ENA Ab (liukoiset antigeenit) ; u/ml ; specimen assumed serum",
+      "certainty": "low"
+    }
+  ],
+  "reflection": "Most rows are autoantibody or allergen IgE tests that map cleanly to Presence or Units/volume concepts. The unit (u/ml or none) chose the property. I left two rows unmapped. Row 32 (deamidated gliadin peptide IgA) had only a method-qualified candidate. Row 37 (pollen mix IgE) had no pollen mix concept. Rows with no stated specimen are low certainty, because I assumed serum. Row 36 (birch pollen) maps to the Silver Birch concept, which is an assumption."
+}

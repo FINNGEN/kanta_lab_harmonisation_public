@@ -1,0 +1,205 @@
+{
+  "rows": [
+    {
+      "row_id": 663,
+      "loinc_name_guess": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 664,
+      "loinc_name_guess": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 665,
+      "loinc_name_guess": "Corticotropin [Mass/volume] in Plasma"
+    },
+    {
+      "row_id": 666,
+      "loinc_name_guess": "Corticotropin [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 667,
+      "loinc_name_guess": "aPTT in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 668,
+      "loinc_name_guess": "aPTT in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 669,
+      "loinc_name_guess": "aPTT in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 670,
+      "loinc_name_guess": "aPTT in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 671,
+      "loinc_name_guess": "Antithrombin III activity/normal [Units/volume] in Platelet poor plasma by Chromogenic method"
+    },
+    {
+      "row_id": 672,
+      "loinc_name_guess": "Antithrombin III activity/normal [Units/volume] in Platelet poor plasma by Chromogenic method"
+    },
+    {
+      "row_id": 673,
+      "loinc_name_guess": "Antithrombin III activity/normal [Units/volume] in Platelet poor plasma by Chromogenic method"
+    },
+    {
+      "row_id": 674,
+      "loinc_name_guess": "Antithrombin III activity/normal [Units/volume] in Platelet poor plasma by Chromogenic method"
+    },
+    {
+      "row_id": 675,
+      "loinc_name_guess": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 676,
+      "loinc_name_guess": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 677,
+      "loinc_name_guess": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method"
+    },
+    {
+      "row_id": 678,
+      "loinc_name_guess": "Protein C activity/normal in Platelet poor plasma by Chromogenic method"
+    },
+    {
+      "row_id": 679,
+      "loinc_name_guess": "Protein C activity/normal in Platelet poor plasma by Chromogenic method"
+    },
+    {
+      "row_id": 680,
+      "loinc_name_guess": "Procalcitonin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 681,
+      "loinc_name_guess": "Procalcitonin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 682,
+      "loinc_name_guess": "Procalcitonin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 683,
+      "loinc_name_guess": "Procalcitonin [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 684,
+      "loinc_name_guess": "Parathyrin-related peptide [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 685,
+      "loinc_name_guess": "Parathyrin-related peptide [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 686,
+      "loinc_name_guess": "Transferrin receptor [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 687,
+      "loinc_name_guess": "Transferrin receptor [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 688,
+      "loinc_name_guess": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 689,
+      "loinc_name_guess": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 690,
+      "loinc_name_guess": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 691,
+      "loinc_name_guess": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 692,
+      "loinc_name_guess": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 693,
+      "loinc_name_guess": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 694,
+      "loinc_name_guess": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method"
+    },
+    {
+      "row_id": 695,
+      "loinc_name_guess": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method"
+    },
+    {
+      "row_id": 696,
+      "loinc_name_guess": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 697,
+      "loinc_name_guess": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 698,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 699,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 700,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 701,
+      "loinc_name_guess": "Thrombin time in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 702,
+      "loinc_name_guess": "Thrombin time in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 703,
+      "loinc_name_guess": "Thrombin time in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 704,
+      "loinc_name_guess": "Thrombin time in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 705,
+      "loinc_name_guess": "Thrombin time in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 706,
+      "loinc_name_guess": "Thrombin time in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 707,
+      "loinc_name_guess": "Transthyretin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 708,
+      "loinc_name_guess": "Transthyretin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 709,
+      "loinc_name_guess": "Procalcitonin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 710,
+      "loinc_name_guess": "Procalcitonin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 711,
+      "loinc_name_guess": "Transferrin receptor [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 712,
+      "loinc_name_guess": "Transferrin receptor [Mass/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "Ambiguities: p-tt (% unit) is likely the Owren-type thrombin-time/PT-like \"Tromboplastiiniaika\" in % — it could be PT INR-related (Quick), but the long name says tromboplastin time, so I guessed thrombin time; a search for prothrombin time activity may be better. p-tnl/p-tni/p-tnt/p-tnih are troponin I/T variants with mixed ng/l and ug/l units; high-sensitivity status is unclear. p-ttr is probably transthyretin (prealbumin), but % is odd. Dotted/dashed suffix variants (p-aptt., p-tt-) are legacy local codes. Rows without units were given the plain analyte property."
+}

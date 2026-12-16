@@ -1,0 +1,236 @@
+{
+  "rows": [
+    {
+      "row_id": 505,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative billing add-on code (lisävastauslaskutus), not a lab test; no concept",
+      "certainty": ""
+    },
+    {
+      "row_id": 506,
+      "omop_concept_id": "3043323",
+      "omop_concept_name": "Complement C3 [Mass/volume] in Pleural fluid",
+      "reasoning": "Complement C3 bcs komplementtic3 ; [Mass/volume] bcs g/l ; pleural fluid bcs 'pleuranesteestä'",
+      "certainty": "high"
+    },
+    {
+      "row_id": 507,
+      "omop_concept_id": "3044416",
+      "omop_concept_name": "Complement C4 [Mass/volume] in Pleural fluid",
+      "reasoning": "Complement C4 bcs komplementtic4 ; [Mass/volume] bcs g/l ; pleural fluid bcs 'pleuranesteestä'",
+      "certainty": "high"
+    },
+    {
+      "row_id": 508,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs laktaatti ; [Moles/volume] bcs mmol/l ; blood bcs 'verestä'",
+      "certainty": "high"
+    },
+    {
+      "row_id": 509,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs e9/l ; blood bcs 'verestä' ; no method stated",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 510,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs e9/l ; blood bcs 'veri'",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 511,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes count in blood; only one plausible form, though no unit; same code as other rows",
+      "certainty": "low"
+    },
+    {
+      "row_id": 512,
+      "omop_concept_id": "3042810",
+      "omop_concept_name": "Amyloid beta 42 peptide [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Amyloid beta 42 bcs beeta-amyloidi42 ; [Mass/volume] bcs ng/l ; CSF bcs li- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 513,
+      "omop_concept_id": "43055225",
+      "omop_concept_name": "Phosphorylated tau 181 [Mass/volume] in Cerebral spinal fluid by Immunoassay",
+      "reasoning": "Phospho-tau bcs fosfo-tauproteiini; CSF bcs li-; ng/l; the 181 site and immunoassay not stated, closest available, low confidence",
+      "certainty": "low"
+    },
+    {
+      "row_id": 514,
+      "omop_concept_id": "3000242",
+      "omop_concept_name": "Tau protein [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Tau protein bcs tauproteiini ; [Mass/volume] bcs ng/l ; CSF bcs li- and likvor",
+      "certainty": "high"
+    },
+    {
+      "row_id": 515,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs natrium ; mmol/l ; blood bcs 'veri'",
+      "certainty": "high"
+    },
+    {
+      "row_id": 516,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium in blood bcs name; no unit but sodium is reported as moles/volume",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 517,
+      "omop_concept_id": "3034739",
+      "omop_concept_name": "Osmolality of Serum or Plasma by calculated by sum of electrolytes",
+      "reasoning": "Calculated osmolality bcs laskennallinen ; mosm/kgh2o ; serum/plasma assumed, no specimen stated; sum of electrolytes method is an assumption",
+      "certainty": "low"
+    },
+    {
+      "row_id": 518,
+      "omop_concept_id": "3020059",
+      "omop_concept_name": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma",
+      "reasoning": "Calcium albumin-corrected bcs ca-alb ; mmol/l ; plasma bcs p- prefix",
+      "certainty": "high"
+    },
+    {
+      "row_id": 519,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs glukoosi ; mmol/l ; 60 min in load test bcs 60min-näyterasituksessa",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 520,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi ; mmol/l ; plasma bcs p- ; point-of-care method not certain so plain concept",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 521,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose in plasma bcs p-glukoosi ; no unit but ref range 4.2-6 mmol/l",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 522,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose in plasma bcs p-glukoosi; no unit, glucose normally mmol/l; meter method not mapped",
+      "certainty": "low"
+    },
+    {
+      "row_id": 523,
+      "omop_concept_id": "3038988",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by calculation",
+      "reasoning": "LDL cholesterol bcs ldl ; calculated bcs laskennallinen ; mmol/l ; plasma/serum-or-plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 524,
+      "omop_concept_id": "3023383",
+      "omop_concept_name": "Lactate [Moles/volume] in Pleural fluid",
+      "reasoning": "Lactate bcs laktaatti ; mmol/l ; pf- prefix = pleural fluid",
+      "certainty": "high"
+    },
+    {
+      "row_id": 525,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "PAPP-A bcs raskauteenliittyvä plasmaproteiini ; mU/l is units/volume ; serum or plasma",
+      "certainty": "high"
+    },
+    {
+      "row_id": 526,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12-lead resting EKG bcs ekg,12kytkentää levossa ; patient-level study",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 527,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "EKG with computer analysis; 12-lead panel closest, lead count not stated so medium-low",
+      "certainty": "low"
+    },
+    {
+      "row_id": 528,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander allergen bcs koira(hilse) ; IgE allergen test ; U/ml units/volume ; serum bcs s-",
+      "certainty": "high"
+    },
+    {
+      "row_id": 529,
+      "omop_concept_id": "3000423",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum by Immunofluorescence",
+      "reasoning": "ANCA perinuclear bcs perinukleaarinen ; staining pattern is immunofluorescence ; serum bcs s-; qualitative",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 530,
+      "omop_concept_id": "3016193",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Presence] in Serum by Immunofluorescence",
+      "reasoning": "ANCA cytoplasmic (classic C-ANCA) bcs sytoplasminen värjäytymiskuvio ; serum; IF pattern",
+      "certainty": "medium"
+    },
+    {
+      "row_id": 531,
+      "omop_concept_id": "40758310",
+      "omop_concept_name": "Human epididymis protein 4 [Moles/volume] in Serum or Plasma",
+      "reasoning": "HE4 bcs he4 ihmisen epididymaalinen proteiini 4 ; pmol/l moles/volume ; serum",
+      "certainty": "high"
+    },
+    {
+      "row_id": 532,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "CEA bcs karsinoembryonaalinen antigeeni ; ug/l mass/volume ; serum bcs s-",
+      "certainty": "high"
+    },
+    {
+      "row_id": 533,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "PAPP-A bcs name ; mU/l units/volume ; serum bcs s-",
+      "certainty": "high"
+    },
+    {
+      "row_id": 534,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Time in therapeutic range for INR; no candidate concept for it in list",
+      "certainty": ""
+    },
+    {
+      "row_id": 535,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Time in therapeutic range for INR; no candidate concept for it in list",
+      "certainty": ""
+    },
+    {
+      "row_id": 536,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T bcs tnt ; ug/l mass/volume ; point-of-care test; specimen not stated, serum/plasma plain chosen",
+      "certainty": "low"
+    },
+    {
+      "row_id": 537,
+      "omop_concept_id": "3052931",
+      "omop_concept_name": "Troponin T.cardiac [Presence] in Blood",
+      "reasoning": "Troponin T POC rapid test bcs vieritesti ; no unit, values all missing, qualitative likely ; blood",
+      "certainty": "low"
+    }
+  ],
+  "reflection": "Most rows mapped from the name and unit. Rows 534 and 535 (time in therapeutic range) had no matching candidate. Row 505 is a billing code, so I left it unmapped. The specimen and property are uncertain for the unit-less rows (511, 516, 521, 522, 537). The phospho-tau, ANCA pattern and EKG rows are approximate matches. The guess-based search missed some concepts, for example TTR and a phospho-tau concept without a site number."
+}

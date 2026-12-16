@@ -1,0 +1,177 @@
+{
+  "rows": [
+    {
+      "row_id": 4515,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4516,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 4517,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 4518,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 4519,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 4520,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4521,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4522,
+      "loinc_name_guess": "Porphyrins [Mass/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 4523,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4524,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4525,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4526,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4527,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4528,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4529,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4530,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4531,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4532,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4533,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4534,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4535,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4536,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4537,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4538,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4539,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4540,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4541,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4542,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4543,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4544,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4545,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4546,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4547,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method"
+    },
+    {
+      "row_id": 4548,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method"
+    },
+    {
+      "row_id": 4549,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4550,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4551,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method"
+    },
+    {
+      "row_id": 4552,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method"
+    },
+    {
+      "row_id": 4553,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method"
+    },
+    {
+      "row_id": 4554,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method"
+    },
+    {
+      "row_id": 4555,
+      "loinc_name_guess": "Thyrotropin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4556,
+      "loinc_name_guess": "Wheat IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 4557,
+      "loinc_name_guess": "Wheat IgE Ab [Units/volume] in Serum"
+    }
+  ],
+  "reflection": "Most of this group is CRP with varied local suffixes (hoi, hy, vt, oma, poc, p). These are site tags, not methods, so I gave them all plain CRP in Serum or Plasma. The -O codes have mg/l values, so I treated them as quantitative. tth-screen is ambiguous (possibly TSH screening); I guessed thyrotropin. du-6c-porf is a guess at 6-carboxyl porphyrin, and I named urine porphyrins. For the vehnä (wheat) rows, I assumed IgE from the u/ml unit. Items that would have helped: a LongName for the local codes, and values for the rows that have none."
+}

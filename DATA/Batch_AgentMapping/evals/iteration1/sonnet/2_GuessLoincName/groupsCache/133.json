@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "row_id": 3741,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3742,
+      "loinc_name_guess": "Leukocytes [Presence] in Blood"
+    },
+    {
+      "row_id": 3743,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3744,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3745,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3746,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3747,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3748,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3749,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3750,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3751,
+      "loinc_name_guess": "Leukocytes [#/volume] in Capillary blood"
+    },
+    {
+      "row_id": 3752,
+      "loinc_name_guess": "Leukocytes [#/volume] in Capillary blood"
+    },
+    {
+      "row_id": 3753,
+      "loinc_name_guess": "Leukocytes [#/volume] in Capillary blood"
+    },
+    {
+      "row_id": 3754,
+      "loinc_name_guess": "Leukocytes [#/volume] in Capillary blood"
+    },
+    {
+      "row_id": 3755,
+      "loinc_name_guess": "Leukocytes [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3756,
+      "loinc_name_guess": "Leukocytes [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3757,
+      "loinc_name_guess": "Other cells/100 cells in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3758,
+      "loinc_name_guess": "Eosinophils [Presence] in Serum"
+    },
+    {
+      "row_id": 3759,
+      "loinc_name_guess": "Other cells/100 leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 3760,
+      "loinc_name_guess": "Other cells/100 leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 3761,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 3762,
+      "loinc_name_guess": "Leukocytes [#/area] in Urine sediment by Microscopy high power field"
+    },
+    {
+      "row_id": 3763,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 3764,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine by Automated count"
+    },
+    {
+      "row_id": 3765,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine by Automated count"
+    },
+    {
+      "row_id": 3766,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 3767,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 3768,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 3769,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 3770,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 3771,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine by Automated count"
+    },
+    {
+      "row_id": 3772,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine by Automated count"
+    },
+    {
+      "row_id": 3773,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine by Automated count"
+    },
+    {
+      "row_id": 3774,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine by Automated count"
+    }
+  ],
+  "reflection": "Most codes are leukocyte variants. Suffixes such as -pt, -vt, -pä, -hy, -bv and -la are local and ambiguous. I read -vt as point-of-care (vieritutkimus, per the LongName), but I still named it as an ordinary automated count. I read -bv as a automated urine count and guessed -la. Several u-leuk-o rows have `estimate` units or small integer values, so they are probably semi-quantitative strip grades. I named those as [Presence] by test strip. `s-leu-eo` is unclear. I guessed serum eosinophils, but it may be a different analyte. For `li-leukmuu` and `sy-leukmuu` I guessed a differential of other cells. The `-muu` suffix probably means \"other cells\", and the `%` unit supports a fraction."
+}

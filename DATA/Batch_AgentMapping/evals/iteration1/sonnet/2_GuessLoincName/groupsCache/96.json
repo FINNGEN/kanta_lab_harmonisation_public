@@ -1,0 +1,197 @@
+{
+  "rows": [
+    {
+      "row_id": 2618,
+      "loinc_name_guess": "Phosphatidylethanol [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 2619,
+      "loinc_name_guess": "Phosphatidylethanol [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 2620,
+      "loinc_name_guess": "Reticulocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 2621,
+      "loinc_name_guess": "Reticulocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 2622,
+      "loinc_name_guess": "Immature reticulocyte fraction [Ratio] in Blood"
+    },
+    {
+      "row_id": 2623,
+      "loinc_name_guess": "Immature reticulocyte fraction [Ratio] in Blood"
+    },
+    {
+      "row_id": 2624,
+      "loinc_name_guess": "C peptide [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2625,
+      "loinc_name_guess": "Erythrocyte phenotype in Blood"
+    },
+    {
+      "row_id": 2626,
+      "loinc_name_guess": "Hemoglobin [Entitic mass] in Reticulocytes"
+    },
+    {
+      "row_id": 2627,
+      "loinc_name_guess": "Hemoglobin [Entitic mass] in Reticulocytes"
+    },
+    {
+      "row_id": 2628,
+      "loinc_name_guess": "Reticulocytes/Erythrocytes in Blood"
+    },
+    {
+      "row_id": 2629,
+      "loinc_name_guess": "Reticulocytes/Erythrocytes in Blood"
+    },
+    {
+      "row_id": 2630,
+      "loinc_name_guess": "Ethanol [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2631,
+      "loinc_name_guess": "Ethanol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2632,
+      "loinc_name_guess": "Thyrotropin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2633,
+      "loinc_name_guess": "Beta-1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 2634,
+      "loinc_name_guess": "Beta-2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 2635,
+      "loinc_name_guess": "Beta-1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 2636,
+      "loinc_name_guess": "Beta-1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 2637,
+      "loinc_name_guess": "Beta-2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 2638,
+      "loinc_name_guess": "Beta-2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 2639,
+      "loinc_name_guess": "Beta-1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 2640,
+      "loinc_name_guess": "Beta-2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 2641,
+      "loinc_name_guess": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2642,
+      "loinc_name_guess": "Ethanol [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2643,
+      "loinc_name_guess": "Ethanol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2644,
+      "loinc_name_guess": "Ethosuximide [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2645,
+      "loinc_name_guess": "Phenobarbital [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2646,
+      "loinc_name_guess": "Phenobarbital [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2647,
+      "loinc_name_guess": "Phenytoin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2648,
+      "loinc_name_guess": "Phenytoin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2649,
+      "loinc_name_guess": "Methanol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2650,
+      "loinc_name_guess": "Methanol [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 2651,
+      "loinc_name_guess": "Centromere Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2652,
+      "loinc_name_guess": "Centromere Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2653,
+      "loinc_name_guess": "Centromere B Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2654,
+      "loinc_name_guess": "Centromere B Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2655,
+      "loinc_name_guess": "Certolizumab pegol [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2656,
+      "loinc_name_guess": "Certolizumab pegol [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2657,
+      "loinc_name_guess": "Certolizumab pegol Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2658,
+      "loinc_name_guess": "Certolizumab pegol Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2659,
+      "loinc_name_guess": "Sertraline [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2660,
+      "loinc_name_guess": "Sertraline [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2661,
+      "loinc_name_guess": "Theophylline [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2662,
+      "loinc_name_guess": "Theophylline [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2663,
+      "loinc_name_guess": "Vedolizumab [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2664,
+      "loinc_name_guess": "Vedolizumab [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2665,
+      "loinc_name_guess": "Vedolizumab Ab [Presence] in Serum or Plasma"
+    }
+  ],
+  "reflection": "Several codes were non-obvious. `b-peth` is phosphatidylethanol (PEth). Its unit is labelled umol/l but the values and the 0.3 limit suggest mg/l or umol/l, so I used Mass/volume. The `s-sertoab` and `s-vedolpa` codes are drug antibody tests. Their names are guesses. The `s-ceakym` code was read as CEA, but the \"kym\" part is unclear. I assumed `s-beta-1` and `s-beta-2` are beta-1 and beta-2 globulin fractions from electrophoresis. They could instead be complement C3 and C4, since values near 3.5 g/l and 3.2 g/l are plausible for those. The `b-retind` row may be the immature reticulocyte fraction, which is an assumption. `p-pegtsh` is probably TSH measured after PEG precipitation, which looks like a macro-TSH check. The `e-retik` row is in % and `b-retik` is in E9/l, but the `b-retik` deciles (37–131) look like reticulocyte counts. A no-unit sibling row could mean the unit was dropped."
+}

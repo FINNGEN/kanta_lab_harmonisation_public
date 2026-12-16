@@ -1,0 +1,149 @@
+{
+  "rows": [
+    {
+      "row_id": 3321,
+      "loinc_name_guess": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3322,
+      "loinc_name_guess": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3323,
+      "loinc_name_guess": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3324,
+      "loinc_name_guess": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3325,
+      "loinc_name_guess": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3326,
+      "loinc_name_guess": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3327,
+      "loinc_name_guess": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3328,
+      "loinc_name_guess": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3329,
+      "loinc_name_guess": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3330,
+      "loinc_name_guess": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3331,
+      "loinc_name_guess": "Other cells/100 cells counted in Peritoneal fluid"
+    },
+    {
+      "row_id": 3332,
+      "loinc_name_guess": "Other cells/100 cells counted in Peritoneal fluid"
+    },
+    {
+      "row_id": 3333,
+      "loinc_name_guess": "Cells counted [#/volume] in Peritoneal fluid"
+    },
+    {
+      "row_id": 3334,
+      "loinc_name_guess": "3-Hydroxybutyrate [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 3335,
+      "loinc_name_guess": "3-Hydroxybutyrate [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 3336,
+      "loinc_name_guess": "3-Hydroxybutyrate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3337,
+      "loinc_name_guess": "Cells counted [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3338,
+      "loinc_name_guess": "3-Hydroxybutyrate [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 3339,
+      "loinc_name_guess": "3-Hydroxybutyrate [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 3340,
+      "loinc_name_guess": "3-Hydroxybutyrate [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 3341,
+      "loinc_name_guess": "3-Hydroxybutyrate [Moles/volume] in Plasma"
+    },
+    {
+      "row_id": 3342,
+      "loinc_name_guess": "Cells counted [#/volume] in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 3343,
+      "loinc_name_guess": "Other cells/100 cells counted in Pleural fluid"
+    },
+    {
+      "row_id": 3344,
+      "loinc_name_guess": "Other cells/100 cells counted in Pleural fluid"
+    },
+    {
+      "row_id": 3345,
+      "loinc_name_guess": "Cells counted [#/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 3346,
+      "loinc_name_guess": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum"
+    },
+    {
+      "row_id": 3347,
+      "loinc_name_guess": "Alkaline phosphatase.bone [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 3348,
+      "loinc_name_guess": "Other cells/100 cells counted in Synovial fluid"
+    },
+    {
+      "row_id": 3349,
+      "loinc_name_guess": "Other cells/100 cells counted in Synovial fluid"
+    },
+    {
+      "row_id": 3350,
+      "loinc_name_guess": "Cells counted [#/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 3351,
+      "loinc_name_guess": "Leukocytes [#/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 3352,
+      "loinc_name_guess": "Cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 3353,
+      "loinc_name_guess": "Cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 3354,
+      "loinc_name_guess": "Cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 3355,
+      "loinc_name_guess": "Cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 3356,
+      "loinc_name_guess": "Cells [#/volume] in Urine"
+    }
+  ],
+  "reflection": "Many codes here are body-fluid cell counts (-solut = cells, -muutsol = other cells) with no unit, so the property is a guess. The ALP isoenzyme codes (luu = bone, maksa = liver, suoli = intestine) were readable from the abbreviations. Row 3347's ug/l unit is a different property from U/l for the same code, so I named it Mass/volume. The U-solut codes could be urine sediment cell counts, such as erythrocytes or leukocytes. I could not tell which, so I used a generic \"Cells\" component."
+}
