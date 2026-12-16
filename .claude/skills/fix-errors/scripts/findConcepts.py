@@ -1,13 +1,13 @@
 #
 # Evidence (steps 2 and 3 of the fix-errors skill): candidate concepts in targetTable.tsv (what can be mapped),
 # by words of the concept name or component, the property and the system, with their Groups, target unit and how
-# many APPROVED pairs (and records) already use them. Search with Hecate (hecate.py) when nothing fits here.
+# many MAPPED pairs (and records) already use them. Search with Hecate (hecate.py) when nothing fits here.
 #
 # Usage: python3 .claude/skills/fix-errors/scripts/findConcepts.py <word> [...] [--property P] [--system S]
 #                                                                  [--scale Qn] [--limit N]
 #
 # Every word must be in concept_name or has_component (case insensitive); --property, --system and --scale
-# match a part of has_property, has_system and has_scale_type. The concepts used by approved pairs come first.
+# match a part of has_property, has_system and has_scale_type. The concepts used by mapped pairs come first.
 #
 
 #
@@ -42,7 +42,7 @@ evaluated = readTable(EVALUATED_FILE)
 #
 used = collections.defaultdict(lambda: [0, 0.0])
 for r in evaluated:
-    if r["mapping_status"] == "APPROVED":
+    if r["mapping_status"] == "MAPPED":
         used[r["concept_id"]][0] += 1
         used[r["concept_id"]][1] += number(r["n"])
 
@@ -69,7 +69,7 @@ found = sorted(concepts.values(), key=lambda c: (-used[c["concept_id"]][1], c["c
 # --- Output -------------------------------------------------------------
 #
 print(f"\n## Concepts ({len(found)}, showing {min(len(found), args.limit)})\n")
-print("| concept_id | code | vocabulary | concept_name | property | system | scale | method | target unit (source) | Groups | approved pairs (records) |")
+print("| concept_id | code | vocabulary | concept_name | property | system | scale | method | target unit (source) | Groups | mapped pairs (records) |")
 print("|" + "---|" * 11)
 for c in found[: args.limit]:
     pairs, records = used[c["concept_id"]]

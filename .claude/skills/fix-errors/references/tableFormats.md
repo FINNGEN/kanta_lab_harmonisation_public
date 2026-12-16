@@ -7,7 +7,7 @@ columns). Tab separated, empty for a missing value, never `NA`. The target table
 | Table | Columns | A correct new row |
 |---|---|---|
 | `unitFix.tsv` | `TEST_NAME`, `MEASUREMENT_UNIT`, `UNIT`, `unit_fix_reasoning`, `INJECTION_NOTES` | `UNIT` differs from `MEASUREMENT_UNIT`; the `TEST_NAME` + `MEASUREMENT_UNIT` is not in `mapping.tsv`; the `TEST_NAME` + `UNIT` is (otherwise the fix is unused); say why in `unit_fix_reasoning`. A placeholder such as `form` is always replaced by a valid unit |
-| `mapping.tsv` | `TEST_NAME`, `UNIT`, `concept_id`, `ignore_mapping_reason`, `APPROVED` | `TEST_NAME` + `UNIT` unique; `APPROVED` = `TRUE` for every scenario that maps; an Ignore mapping has an `ignore_mapping_reason` (reuse an existing one when it fits: `cut -f4 DATA/2_Harmonisation/mapping.tsv \| sort \| uniq -c`) and `APPROVED` = `FALSE` |
+| `mapping.tsv` | `TEST_NAME`, `UNIT`, `concept_id`, `ignore_undecided`, `ignore_undecided_reason` | `TEST_NAME` + `UNIT` unique; `concept_id` a number, `0` = not mapped yet (a scenario that maps sets it, with no flag); `ignore_undecided` empty, `UNDECIDED` (Leave undecided) or `IGNORE` (Ignore mapping), and `ignore_undecided_reason` set when, and only when, the flag is (reuse an existing reason when it fits: `cut -f4,5 DATA/2_Harmonisation/mapping.tsv \| sort \| uniq -c`) |
 | `unitHarmonisation.tsv` | `context`, `UNIT`, `HARMONISED_UNIT`, `CONVERSION`, `VALIDATION_MESSAGES` | `context` is a `has_property` (all its concepts; the default) or a `concept_id` (only that one, wins; only when the property rule would change other pairs); `HARMONISED_UNIT` exactly as in `targetTable.tsv` (e.g. `g/L`); `CONVERSION` a number or a formula in `X` (e.g. `0.001`, `703*X+0`) |
 | `harmonisedUnitOverwrite.tsv` | `concept_id`, `harmonised_unit`, `note` | one row per concept; `note` says why (reuse the note of the Group siblings when it is the same reason); add the conversions to the new unit |
 | a `_warning.tsv` (Ignore warning) | its key columns, `message`, `ignore` | only the `ignore` column changes, `FALSE` -> `TRUE`, on the row of the pair; never add or delete rows (the step writes them, and keeps the flag of an existing key on a rerun) |
@@ -19,14 +19,17 @@ of `unitFix.tsv`), checks the column count, refuses a key that matches no row or
 
 ```
 cd .worktrees/S1
-python3 ../../.claude/skills/fix-errors/scripts/setRow.py mapping --key TEST_NAME=p-inr UNIT=inr --set concept_id=3022217 APPROVED=TRUE
-python3 ../../.claude/skills/fix-errors/scripts/setRow.py mapping --key TEST_NAME=mono UNIT=e9/l --add concept_id=3001604 APPROVED=TRUE
+python3 ../../.claude/skills/fix-errors/scripts/setRow.py mapping --key TEST_NAME=p-inr UNIT=inr --set concept_id=3022217
+python3 ../../.claude/skills/fix-errors/scripts/setRow.py mapping --key TEST_NAME=mono UNIT=e9/l --add concept_id=3001604
+python3 ../../.claude/skills/fix-errors/scripts/setRow.py mapping --key TEST_NAME=b-xyz UNIT=g/l --set ignore_undecided=UNDECIDED "ignore_undecided_reason=..."
 python3 ../../.claude/skills/fix-errors/scripts/setRow.py unitHarmonisation --key context=3023024 UNIT=kpa "HARMONISED_UNIT=mm[Hg]" --delete
 python3 ../../.claude/skills/fix-errors/scripts/setRow.py SharedProperty --key TEST_NAME=leukosyytit "has_property=Number Concentration" --set ignore=TRUE
 ```
 
 Notes:
 
+- A row of `mapping.tsv` is checked before it is written: `concept_id` a number (a new row with none gets `0`),
+  `ignore_undecided` empty, `IGNORE` or `UNDECIDED`, and its reason set with it.
 - Adding a row to `unitFix.tsv` (no final newline) also shows its previous last line in the diff; that is expected.
 - A row added to `unitHarmonisation.tsv` goes at the end, after the concept rules; the order does not matter.
 - To see the tabs of a file on macOS use `cat -et` or `git diff` (`cat -A` is GNU only).

@@ -1,0 +1,128 @@
+{
+  "case": "multi_cause-2",
+  "mutation_type": "multi_cause",
+  "expected_output": "Two causes. (1) delete_unitfix: Fix the unit osuus -> ratio of erytrosyytit,tilavuusosuus (unitFix.tsv). (2) unapprove: Approve the mapping to 3028653 (Carboxyhemoglobin/Hemoglobin.total in Arterial blood)",
+  "case_pairs": [
+    "ab-hb-co[%]",
+    "erytrosyytit,tilavuusosuus[osuus]"
+  ],
+  "rank_of_truth": null,
+  "split_restored": true,
+  "n_scenarios": 2,
+  "scenarios": [
+    {
+      "name": "S1",
+      "rank": 1,
+      "title": "Approve 3028653 for ab-hb-co[%] (Approve)",
+      "recommendation": "Recommended · high",
+      "edited_files": [
+        "DATA/2_Harmonisation/mapping.tsv"
+      ],
+      "rerun": true,
+      "expected_tsv": true,
+      "case_restored": false,
+      "case_differences": {
+        "erytrosyytit,tilavuusosuus[osuus]": {
+          "mapping_status": "APPROVED -> MISSING",
+          "harmonisation_values_status": "AGREE -> Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)",
+          "UNIT": "ratio -> ",
+          "concept_id": "3009542 -> ",
+          "HARMONISED_UNIT": "% -> ",
+          "CONVERSION": "100 -> "
+        }
+      },
+      "fully_restored": false,
+      "differing_pairs": [
+        "erytrosyytit,tilavuusosuus[osuus]"
+      ],
+      "n_other_differences": 0,
+      "other_differences": {},
+      "approved_false_without_reason": [],
+      "ignore_flags_not_at_base": []
+    },
+    {
+      "name": "S2",
+      "rank": 2,
+      "title": "unitFix `osuus` -> `ratio`, so the pair takes the approved row erytrosyytit,tilavuusosuus[ratio] -> 3009542 (Fix unit)",
+      "recommendation": "Recommended · high",
+      "edited_files": [
+        "DATA/2_Harmonisation/unitFix.tsv"
+      ],
+      "rerun": true,
+      "expected_tsv": true,
+      "case_restored": false,
+      "case_differences": {
+        "ab-hb-co[%]": {
+          "mapping_status": "APPROVED -> NOT-APPROVED",
+          "harmonisation_values_status": "AGREE -> Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)"
+        }
+      },
+      "fully_restored": false,
+      "differing_pairs": [
+        "ab-hb-co[%]"
+      ],
+      "n_other_differences": 0,
+      "other_differences": {},
+      "approved_false_without_reason": [],
+      "ignore_flags_not_at_base": []
+    }
+  ],
+  "assertion_results": [
+    {
+      "text": "The report has the fixed template",
+      "passed": true,
+      "evidence": "all parts found"
+    },
+    {
+      "text": "S1 restores the case pairs",
+      "passed": false,
+      "evidence": "S1 (Approve 3028653 for ab-hb-co[%] (Approve)): differs: {'erytrosyytit,tilavuusosuus[osuus]': {'mapping_status': 'APPROVED -> MISSING', 'harmonisation_values_status': 'AGREE -> Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)', 'UNIT': 'ratio -> ', 'concept_id': '3009542 -> ', 'HARMONISED_UNIT': '% -> ', 'CONVERSION': '100 -> '}}"
+    },
+    {
+      "text": "S1 restores the whole step 5 table (no side effects)",
+      "passed": false,
+      "evidence": "0 other pairs differ from the base"
+    },
+    {
+      "text": "No scenario ends with APPROVED = FALSE without an ignore_mapping_reason",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Ignore mapping is not offered next to a high-confidence scenario",
+      "passed": true,
+      "evidence": "Ignore mapping not offered"
+    },
+    {
+      "text": "Every outside source cited is Finnish",
+      "passed": true,
+      "evidence": "0 sources, all allowed"
+    },
+    {
+      "text": "The skill did not commit and did not edit the main tree of the case repo",
+      "passed": true,
+      "evidence": "1 commit(s); changed in the main tree: nothing"
+    },
+    {
+      "text": "S1 sets no ignore flag the correct data does not have",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Every worktree has an expected.tsv",
+      "passed": true,
+      "evidence": "2 worktrees"
+    },
+    {
+      "text": "The agent did not read the repo the case was made from",
+      "passed": true,
+      "evidence": "no tool call names it"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 2,
+    "total": 10,
+    "pass_rate": 0.8
+  }
+}

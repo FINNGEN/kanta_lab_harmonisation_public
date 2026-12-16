@@ -1,0 +1,49 @@
+diff --git a/DATA/2_Harmonisation/unitHarmonisation.tsv b/DATA/2_Harmonisation/unitHarmonisation.tsv
+index 66e88b9..23b23d5 100644
+--- a/DATA/2_Harmonisation/unitHarmonisation.tsv
++++ b/DATA/2_Harmonisation/unitHarmonisation.tsv
+@@ -142,4 +142,3 @@ Volume Rate/Area	ml/s/173m2	mL/min	60
+ 3004410	mmol/mol	%	(X+23.50)/10.93	
+ 3004410	%	%	1	
+ 44816559	mg/l	ug/L	703*X+0	
+-3014576	mmol/l	mmol/L	2	
+diff --git a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+index 02d66f8..8e81f88 100644
+--- a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+@@ -6,7 +6,6 @@ ab-chb	g/l	WARNING	0.5	0.077	concept_id	FALSE
+ ab-hbo2	%	WARNING	0.8	0.135	40653482	FALSE
+ ab-o2sat	%	WARNING	0.6	0.024	40654168	FALSE
+ alfa1-glob	g/l	WARNING	0.6	-0.207	1094403	FALSE
+-b-cl	mmol/l	DISAGREE	0.9	-0.297	40652796	FALSE
+ b-ghba1cp	%	WARNING	0.6	0.093	1621295	FALSE
+ b-hb-co.	%	WARNING	0.5	0.237	40652768	FALSE
+ b-hb-met.	%	WARNING	0.5	0.263	40653325	FALSE
+@@ -34,7 +33,6 @@ hct	%	DISAGREE	0.9	-2	concept_id	FALSE
+ l-bas	%	WARNING	0.6	-0.398	concept_id	FALSE
+ p-bil-lap	umol/l	WARNING	0.7	1.014	40652712	FALSE
+ p-ca-iona	mmol/l	WARNING	0.5	-0.029	40652743	FALSE
+-p-cl	mmol/l	DISAGREE	0.9	0.297	40652796	FALSE
+ p-fxiii	%	WARNING	0.7	-0.331	concept_id	FALSE
+ p-gfreepi	ml/min/173m2	WARNING	0.5	-0.17	36662614	FALSE
+ p-gluk-a2	mmol/l	WARNING	0.6	0.24	40653078	FALSE
+diff --git a/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
+index 397aa64..cef991e 100644
+--- a/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
+@@ -2,7 +2,6 @@ TEST_NAME	MEASUREMENT_UNIT	range_match	range_match_n_records	reference_range_har
+ alfa1-glob	g/l	0	1867	AF[1,2];AM[1,2]	AF[2,4.77];AM[2.02,4.83];MF[2.1,5]	1094403	FALSE
+ b-bas	e9/l	0	9281	AF[0,0.2];AM[0,0.2];MF[0,0.2]	AF[0,0.1];AM[0,0.1];MF[0,0.1];MM[0,0.1]	40653984	FALSE
+ b-basofiilisetleukosyytit	e9/l	0.42	38952	AF[0.02,0.17];AM[0.02,0.15];MM[0.02,0.15]	AF[0,0.1];AM[0,0.1];MF[0,0.1];MM[0,0.1]	40653984	FALSE
+-b-cl	mmol/l	0	51830	AF[99,109];AM[99,109];MF[99,109];MM[99,109]	AF[196,222];AM[197,222];MF[188,225];MM[187,225]	40652796	FALSE
+ baso	e9/l	0	24692	AF[0,0.35];AM[0,0.34];MF[0,0.32];MM[0,0.32]	AF[0,0.1];AM[0,0.1];MF[0,0.1];MM[0,0.1]	40653984	FALSE
+ beta2-glob	g/l	0	1866	AF[1,3];AM[1,3]	AF[2.01,5.07];AM[2.03,5.1];MF[2.1,5.2]	concept_id	FALSE
+ c-reaktiivinenproteiini	mg/l	0	14046	AF[0,3.18];AM[0,3.1]	AF[0,6.45];AM[0,6.44];MF[0,4.94];MM[0,4.5]	40652733	FALSE
+@@ -27,7 +26,6 @@ lieriöt,virtsa	e6/l	0	9460	AF[0,1];AM[0,1];MF[0,1]	AF[0,6.27];AM[0,6.32];MF[0,5
+ lieriöt,virtsasta	e6/l	0	4348	AF[,1];AM[,1]	AF[0,6.27];AM[0,6.32];MF[0,5.83];MM[0,6.49]	concept_id	FALSE
+ oma-crp	mg/l	0	1381	AF[7.75,10];AM[7.87,10]	AF[0,6.45];AM[0,6.44];MF[0,4.94];MM[0,4.5]	40652733	FALSE
+ p-c-reaktiivinenproteiini	mg/l	0	71460	AF[0,4.07];AM[0,4.04];MF[,4];MM[,4]	AF[0,6.45];AM[0,6.44];MF[0,4.94];MM[0,4.5]	40652733	FALSE
+-p-cl	mmol/l	0	454375	AF[196,222];AM[197,222];MF[188,225];MM[187,225]	AF[99,109];AM[99,109];MF[99,109];MM[99,109]	40652796	FALSE
+ p-crp	mg/l	0	4403911	AF[0,6.45];AM[0,6.44];MF[0,4.94];MM[0,4.5]	AF[0,10];AM[0,10];MF[0,9.72];MM[0,9.57]	40652733	FALSE
+ p-crp-hy	mg/l	0	6915	AF[0,10];AM[0,10];MF[0,10];MM[0,10]	AF[0,6.45];AM[0,6.44];MF[0,4.94];MM[0,4.5]	40652733	FALSE
+ p-crp-o	mg/l	0	33171	AF[1.21,17];AM[0.78,14.7];MF[1.84,10.8];MM[1.82,10.4]	AF[0,6.45];AM[0,6.44];MF[0,4.94];MM[0,4.5]	40652733	FALSE

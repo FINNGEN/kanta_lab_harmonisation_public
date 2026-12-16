@@ -10,14 +10,14 @@
 #     return to the state before the error, not a side effect);
 #   - the rows added to or removed from the warning tables (also of mapped rows with no Kanta records, which are
 #     not in the evaluated table) and the ERROR / WARNING lines of the step 4 validation that are new;
-#   - the records newly approved and the change of the counts of mapping_status and harmonisation_values_status.
+#   - the records newly MAPPED and the change of the counts of mapping_status and harmonisation_values_status.
 #
 # Usage: python3 ../../.claude/skills/fix-errors/scripts/compareWithHead.py [<commit>] [--expected FILE]
 #                                                                [--case <TEST_NAME[UNIT]|pattern|concept_id> ...]
 # (--case last: everything after it is a case term, also a TEST_NAME that starts with "-")
 #
-# The problem of a pair is its mapping_status when it is ERROR:<reason>, MISSING or NOT-APPROVED, else, for an
-# APPROVED pair, its values status when it is WARNING, DISAGREE or Error. IGNORE and the informative values
+# The problem of a pair is its mapping_status when it is ERROR:<reason>, MISSING, NOT-MAPPED or UNDECIDED (work left),
+# else, for a MAPPED pair, its values status when it is WARNING, DISAGREE or Error. IGNORE and the informative values
 # statuses (Not compared, No value) are no problem. A values WARNING or DISAGREE whose row of ks_test_warning.tsv
 # has ignore = TRUE is accepted: shown as "<status> (ignored)", and no problem. The case terms are those of
 # _common.py (exact pairs in any unitFix form, /regex/, parts of TEST_NAME); a concept_id or group_concept_id adds
@@ -26,9 +26,12 @@
 #
 # expected.tsv (default: expected.tsv in the current directory, the root of the worktree), tab separated:
 #   pair	mapping_status	values_status
-#   p-inr[inr]	APPROVED	AGREE
+#   p-inr[inr]	MAPPED	AGREE
 # pair is TEST_NAME[UNIT] in any unitFix form (p-tsh[mlu/l], p-tsh[mlu/l->miu/l]); a status matches when the result
 # starts with it (a prefix: "No value" matches "No value: fewer than ..."); empty = any.
+#
+# The commit may still have the old mapping model (APPROVED, NOT-APPROVED, ignore_mapping_reason): its statuses are
+# read in the current names (_common.normaliseRow), so only real changes show.
 #
 
 #
@@ -43,7 +46,9 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import EVALUATED_FILE, WARNING_FILES, Selection, groupIds, number, readTable, validationLines  # noqa: E402
+from _common import (  # noqa: E402
+    EVALUATED_FILE, WARNING_FILES, Selection, groupIds, number, readTable, readText, validationLines,
+)
 
 #
 # --- Configuration -------------------------------------------------------------
@@ -63,7 +68,7 @@ COMPARED_COLUMNS = [
     "mapping_status", "harmonisation_values_status", "UNIT", "concept_id", "target_unit", "HARMONISED_UNIT",
     "CONVERSION", "KS", "log10_D5", "range_match",
 ]
-MAPPING_PROBLEMS = ("ERROR", "MISSING", "NOT-APPROVED")
+MAPPING_PROBLEMS = ("ERROR", "MISSING", "NOT-MAPPED", "UNDECIDED")
 VALUES_PROBLEMS = ("WARNING", "DISAGREE", "Error")
 print(f"Configuration: revision = {revision}, expected = {args.expected}, case = {caseTerms}")
 
@@ -72,8 +77,7 @@ print(f"Configuration: revision = {revision}, expected = {args.expected}, case =
 # --- Input -------------------------------------------------------------
 #
 def readPairs(text: str) -> dict:
-    rows = csv.DictReader(io.StringIO(text), delimiter="\t")
-    return {(r["TEST_NAME"], r["MEASUREMENT_UNIT"]): r for r in rows}
+    return {(r["TEST_NAME"], r["MEASUREMENT_UNIT"]): r for r in readText(text)}
 
 
 before = readPairs(
@@ -112,7 +116,7 @@ def problem(r: dict, ignored: set = None) -> str:
     if status.startswith(MAPPING_PROBLEMS):
         return status
     values = r["harmonisation_values_status"].split(":")[0]
-    if status == "APPROVED" and values.startswith(VALUES_PROBLEMS):
+    if status == "MAPPED" and values.startswith(VALUES_PROBLEMS):
         if ignored is not None and (r["TEST_NAME"], r["MEASUREMENT_UNIT"], values) in ignored:
             return ""
         return values
@@ -129,8 +133,8 @@ def problemBefore(key: tuple) -> str:
 
 changed = [k for k in after if k not in before or any(before[k][c] != after[k][c] for c in COMPARED_COLUMNS)]
 changed.sort(key=lambda k: -number(after[k]["n"]))
-newlyApproved = [
-    k for k in changed if after[k]["mapping_status"] == "APPROVED" and before.get(k, {}).get("mapping_status") != "APPROVED"
+newlyMapped = [
+    k for k in changed if after[k]["mapping_status"] == "MAPPED" and before.get(k, {}).get("mapping_status") != "MAPPED"
 ]
 
 
@@ -254,7 +258,7 @@ print("" if anyRow else "none")
 newValidation = sorted(validationLines() - validationLines(revision))
 print("\nValidation (step 4): " + ("no new ERROR or WARNING" if not newValidation else "NEW lines:\n  " + "\n  ".join(newValidation)))
 
-print(f'\nNewly APPROVED: {len(newlyApproved)} pairs, {sum(int(number(after[k]["n"])) for k in newlyApproved):,} records')
+print(f'\nNewly MAPPED: {len(newlyMapped)} pairs, {sum(int(number(after[k]["n"])) for k in newlyMapped):,} records')
 for column in ["mapping_status", "harmonisation_values_status"]:
     old, new = counts(before, column), counts(after, column)
     diff = {k: (old[k], new[k]) for k in sorted(set(old) | set(new)) if old[k] != new[k]}

@@ -23,8 +23,11 @@ python3 .claude/skills/fix-errors/evals/scripts/grade.py <case-id> --cases <scra
 # the retro round 2, with the grade
 ```
 
-Mutation types: iteration 1 has one case per basic type (specimen_remap, property_remap, delete_mapping, unapprove,
-delete_rule, scale_conversion, delete_unitfix, unignore_warning, unignore_mapping, delete_overwrite). Iteration 2 adds
+Mutation types: iteration 1 has one case per basic type (specimen_remap, property_remap, delete_mapping, unmap
+(`concept_id` set to 0: NOT-MAPPED), delete_rule, scale_conversion, delete_unitfix, unignore_warning, unignore_mapping
+(the IGNORE flag and reason removed), delete_overwrite). The iteration 1 and 2 runs were made with the old
+`mapping.tsv` (`APPROVED`, `ignore_mapping_reason`; their case `unapprove-1`): the mutations of `evals.json` now write
+the `ignore_undecided` columns, so the base must be a commit with them (`pickCases.py` refuses an older one). Iteration 2 adds
 harder types, 3 cases each (`pickCases.py --add`): split_concept (two concepts that differ only in method),
 fragile_reference (a wrong factor on the largest pair of a 2-3 pair reference; the prompt names only the pairs it
 drags), multi_cause (two causes in one prompt) and real_difference (no mutation: a real specimen difference that

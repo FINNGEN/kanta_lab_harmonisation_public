@@ -1,0 +1,13 @@
+diff --git a/DATA/2_Harmonisation/unitFix.tsv b/DATA/2_Harmonisation/unitFix.tsv
+index c8ef88d..87ccdbf 100644
+--- a/DATA/2_Harmonisation/unitFix.tsv
++++ b/DATA/2_Harmonisation/unitFix.tsv
+@@ -68,4 +68,5 @@ fs-trfesat	osuus	ratio	Transferrin saturation given as a fraction (0.09-0.45), a
+ -neut	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
+ -mono	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
+ -eos	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
+--baso	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
+\ No newline at end of file
++-baso	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
++erytrosyytit,tilavuusosuus	osuus	ratio	Volume fraction reported as a fraction (deciles 0.33-0.47, range 0.35-0.46), as b-erytrosyytit,tilavuusosuus[osuus->ratio]	VALID
+\ No newline at end of file

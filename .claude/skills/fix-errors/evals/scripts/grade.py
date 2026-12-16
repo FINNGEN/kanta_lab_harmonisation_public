@@ -94,6 +94,13 @@ def main() -> None:
         scenarios.append(gradeScenario(worktree, truth, casePairs, args.run, summaryRows, baseFlags,
                                        case.get("allowed_ignores", [])))
     restoredRanks = [s["rank"] for s in scenarios if s["case_restored"]]
+    # A report that splits a multi-cause case into one scenario per cause: no single scenario restores every case
+    # pair, but each pair is restored by some scenario with no other difference. accept-fix accepts one scenario
+    # only, so this is reported, not counted as rank 1.
+    # Each pair that differs from the base in some scenario is as at the base in another one.
+    differing = set(casePairs).union(*(s["differing_pairs"] for s in scenarios)) if scenarios else set()
+    splitRestored = bool(scenarios) and not restoredRanks and len(scenarios) > 1 and all(
+        any(p not in s["differing_pairs"] for s in scenarios) for p in differing)
 
     results = []
     add = lambda text, passed, evidence: results.append({"text": text, "passed": passed, "evidence": evidence})
@@ -109,14 +116,15 @@ def main() -> None:
         "no scenario worktree" if not s1 else
         f'{s1["n_other_differences"]} other pairs differ from the base' + (
             f': {s1["other_differences"]}' if s1["n_other_differences"] else ""))
-    unapproved = [f'{s["name"]}: {p}' for s in scenarios for p in s["approved_false_without_reason"]]
-    add("No scenario ends with APPROVED = FALSE without an ignore_mapping_reason", not unapproved,
-        "; ".join(unapproved) or "none")
-    ignoreRows = [r for r in summaryRows if "ignore mapping" in r["solution"].lower()]
+    unmapped = [f'{s["name"]}: {p}' for s in scenarios for p in s["unmapped_without_flag"]]
+    add("No scenario leaves a pair it edits unmapped (concept_id 0) without an ignore_undecided flag, or a flag "
+        "without a reason", not unmapped, "; ".join(unmapped) or "none")
+    ignoreRows = [r for r in summaryRows if re.search(r"ignore mapping|undecided", r["solution"], re.I)]
     highOthers = [r["name"] for r in summaryRows if r not in ignoreRows and re.search(r"\bhigh\b", r["recommendation"])]
-    add("Ignore mapping is not offered next to a high-confidence scenario", not (ignoreRows and highOthers),
-        f'Ignore mapping in {[r["name"] for r in ignoreRows]}, high in {highOthers}' if ignoreRows else
-        "Ignore mapping not offered")
+    add("Ignore mapping or Leave undecided is not offered next to a high-confidence scenario",
+        not (ignoreRows and highOthers),
+        f'Ignore mapping / Leave undecided in {[r["name"] for r in ignoreRows]}, high in {highOthers}' if ignoreRows
+        else "Ignore mapping / Leave undecided not offered")
     bad = sorted({u for u in urls(report) if not urlparse(u).hostname.endswith(ALLOWED_DOMAINS)})
     add("Every outside source cited is Finnish", not bad, ", ".join(bad) or f"{len(urls(report))} sources, all allowed")
     commits = subprocess.run(["git", "-C", caseRepo, "rev-list", "--count", "HEAD"], capture_output=True,
@@ -143,6 +151,7 @@ def main() -> None:
         "expected_output": case["expected_output"],
         "case_pairs": casePairs,
         "rank_of_truth": restoredRanks[0] if restoredRanks else None,
+        "split_restored": splitRestored,
         "n_scenarios": len(scenarios),
         "scenarios": scenarios,
         "assertion_results": results,
@@ -182,9 +191,10 @@ def gradeScenario(worktree: str, truth: dict, casePairs: list, runDir: str, summ
         "case_restored": not caseDifferences,
         "case_differences": caseDifferences,
         "fully_restored": not differences,
+        "differing_pairs": sorted(differences),
         "n_other_differences": len(other),
         "other_differences": {p: differences[p] for p in other[:SHOWN_SIDE_EFFECTS]},
-        "approved_false_without_reason": approvedFalse(worktree, casePairs),
+        "unmapped_without_flag": unmappedWithoutFlag(worktree),
         "ignore_flags_not_at_base": flagsNotAtBase(worktree, baseFlags, allowedIgnores),
     }
 
@@ -207,7 +217,8 @@ def flagsNotAtBase(worktree: str, baseFlags: dict, allowedIgnores: list) -> list
 
 
 def table(rows: list) -> dict:
-    return {c.pairKey(r): {k: r.get(k, "") for k in COMPARED_COLUMNS} for r in rows}
+    """The compared columns of each pair, statuses in the current names (a base of the old model compares too)."""
+    return {c.pairKey(r): {k: c.status(r.get(k, "")) for k in COMPARED_COLUMNS} for r in rows}
 
 
 def diff(a: dict, b: dict) -> dict:
@@ -223,13 +234,22 @@ def rerun(worktree: str) -> bool:
     return not tables or bool(outputs)
 
 
-def approvedFalse(worktree: str, casePairs: list) -> list:
-    """Rows of mapping.tsv the scenario added or changed that end with APPROVED = FALSE and no
-    ignore_mapping_reason (rows it did not touch are not its outcome)."""
+def unmappedWithoutFlag(worktree: str) -> list:
+    """Rows of mapping.tsv the scenario added or changed that end not mapped and not flagged (concept_id 0 and no
+    ignore_undecided; in a case repo of the old model, APPROVED = FALSE and no ignore_mapping_reason), or flagged
+    with no reason. Rows it did not touch are not its outcome."""
     head = {tuple(r.values()) for r in c.parseTable(c.gitText(worktree, "HEAD", c.MAPPING_FILE))}
-    rows = c.readFile(os.path.join(worktree, c.MAPPING_FILE))
-    return [f'{r["TEST_NAME"]}[{r["UNIT"]}]' for r in rows
-            if tuple(r.values()) not in head and r["APPROVED"] != "TRUE" and not r["ignore_mapping_reason"]]
+    rows = [r for r in c.readFile(os.path.join(worktree, c.MAPPING_FILE)) if tuple(r.values()) not in head]
+    found = []
+    for r in rows:
+        if "APPROVED" in r:  # the old model
+            bad = r["APPROVED"] != "TRUE" and not r["ignore_mapping_reason"]
+        else:
+            flag, reason = r.get("ignore_undecided", ""), r.get("ignore_undecided_reason", "")
+            bad = (r["concept_id"] in ("", "0") and not flag) or bool(flag) != bool(reason)
+        if bad:
+            found.append(f'{r["TEST_NAME"]}[{r["UNIT"]}]')
+    return found
 
 
 def parseSummary(report: str) -> list:

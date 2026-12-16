@@ -1,0 +1,79 @@
+diff --git a/DATA/2_Harmonisation/unitHarmonisation.tsv b/DATA/2_Harmonisation/unitHarmonisation.tsv
+index 3a14aa5..23b23d5 100644
+--- a/DATA/2_Harmonisation/unitHarmonisation.tsv
++++ b/DATA/2_Harmonisation/unitHarmonisation.tsv
+@@ -142,4 +142,3 @@ Volume Rate/Area	ml/s/173m2	mL/min	60
+ 3004410	mmol/mol	%	(X+23.50)/10.93	
+ 3004410	%	%	1	
+ 44816559	mg/l	ug/L	703*X+0	
+-3013650	e9/l	10*9/L	1000	
+diff --git a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+index 831547a..8e81f88 100644
+--- a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+@@ -13,17 +13,7 @@ b-hba1cp	%	WARNING	0.5	0.062	1621295	FALSE
+ b-hba1cp	mmol/mol	WARNING	0.5	0.081	1621295	FALSE
+ b-hba1cvt	%	WARNING	0.5	0.075	1621295	FALSE
+ b-hba1cvt	mmol/mol	WARNING	0.6	0.098	1621295	FALSE
+-b-konedif,neuttot	e9/l	DISAGREE	0.9	-2.996	40654088	FALSE
+-b-neu/abs	e9/l	DISAGREE	0.9	-3.046	40654088	FALSE
+-b-neut	e9/l	DISAGREE	0.9	2.989	40654088	FALSE
+-b-neutabs	e9/l	DISAGREE	0.9	-2.996	40654088	FALSE
+-b-neutr	e9/l	DISAGREE	0.9	-2.989	40654088	FALSE
+-b-neutrof	e9/l	DISAGREE	0.9	-2.974	40654088	FALSE
+-b-neutrofiilit	e9/l	DISAGREE	0.9	-2.992	40654088	FALSE
+-b-neutrofiilit,b-diffiosatutkimus	e9/l	DISAGREE	0.9	-2.996	40654088	FALSE
+-b-neutrofiilit,erillistutkimuksena	e9/l	DISAGREE	0.9	-2.989	40654088	FALSE
+ b-pvk+tkd,baso	%	WARNING	0.6	-0.398	concept_id	FALSE
+-b-pvk+tkd,neut	e9/l	DISAGREE	0.9	-2.963	40654088	FALSE
+ b-vthba1c	mmol/mol	WARNING	0.7	0.108	1621295	FALSE
+ basof	%	WARNING	0.5	-0.301	concept_id	FALSE
+ beta2-glob	g/l	WARNING	0.5	-0.157	concept_id	FALSE
+@@ -40,13 +30,7 @@ fb-folaat	nmol/l	DISAGREE	0.9	1.327	40652996	FALSE
+ fp-ca-ion.	mmol/l	WARNING	0.5	-0.026	40652743	FALSE
+ hba1c-pika		WARNING	0.5	0.069	1621295	FALSE
+ hct	%	DISAGREE	0.9	-2	concept_id	FALSE
+-konediffi,neuttot	e9/l	DISAGREE	0.9	-3.008	40654088	FALSE
+ l-bas	%	WARNING	0.6	-0.398	concept_id	FALSE
+-l-neut	e9/l	DISAGREE	0.9	-2.985	40654088	FALSE
+-neut	e9/l	DISAGREE	0.9	-2.974	40654088	FALSE
+-neutrofiilit	e9/l	DISAGREE	0.9	-2.988	40654088	FALSE
+-neutrofiilit,absol.arvot	e9/l	DISAGREE	0.9	-2.983	40654088	FALSE
+-neutrofiilit.absol.arvot	e9/l	DISAGREE	0.9	-3.011	40654088	FALSE
+ p-bil-lap	umol/l	WARNING	0.7	1.014	40652712	FALSE
+ p-ca-iona	mmol/l	WARNING	0.5	-0.029	40652743	FALSE
+ p-fxiii	%	WARNING	0.7	-0.331	concept_id	FALSE
+diff --git a/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
+index 47a911a..cef991e 100644
+--- a/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
+@@ -2,14 +2,6 @@ TEST_NAME	MEASUREMENT_UNIT	range_match	range_match_n_records	reference_range_har
+ alfa1-glob	g/l	0	1867	AF[1,2];AM[1,2]	AF[2,4.77];AM[2.02,4.83];MF[2.1,5]	1094403	FALSE
+ b-bas	e9/l	0	9281	AF[0,0.2];AM[0,0.2];MF[0,0.2]	AF[0,0.1];AM[0,0.1];MF[0,0.1];MM[0,0.1]	40653984	FALSE
+ b-basofiilisetleukosyytit	e9/l	0.42	38952	AF[0.02,0.17];AM[0.02,0.15];MM[0.02,0.15]	AF[0,0.1];AM[0,0.1];MF[0,0.1];MM[0,0.1]	40653984	FALSE
+-b-neut	e9/l	0	2506298	AF[1540,6670];AM[1540,6660];MF[1520,6840];MM[1530,6780]	AF[1.6,6.62];AM[1.6,6.61];MF[1.53,6.91];MM[1.52,6.68]	40654088	FALSE
+-b-neutabs	e9/l	0	3243	AF[1.7,7];AM[1.7,7]	AF[1540,6670];AM[1540,6660];MF[1520,6840];MM[1530,6780]	40654088	FALSE
+-b-neutr	e9/l	0	27549	AF[1.5,6.7];AM[1.5,6.7];MF[1.53,6.92]	AF[1540,6670];AM[1540,6660];MF[1520,6840];MM[1530,6780]	40654088	FALSE
+-b-neutrof	e9/l	0	11184	AF[1.5,6.7];AM[1.5,6.7];MF[1.5,6.7];MM[1.5,6.7]	AF[1540,6670];AM[1540,6660];MF[1520,6840];MM[1530,6780]	40654088	FALSE
+-b-neutrofiilit	e9/l	0	110712	AF[1.55,6.62];AM[1.55,6.61];MF[1.51,6.91];MM[1.52,6.68]	AF[1540,6670];AM[1540,6660];MF[1520,6840];MM[1530,6780]	40654088	FALSE
+-b-neutrofiilit,b-diffiosatutkimus	e9/l	0	169	AF[1.6,6.3];AM[1.6,6.3]	AF[1540,6670];AM[1540,6660];MF[1520,6840];MM[1530,6780]	40654088	FALSE
+-b-neutrofiilit,erillistutkimuksena	e9/l	0	1613	AF[1.5,6.7];AM[1.5,6.7]	AF[1540,6670];AM[1540,6660];MF[1520,6840];MM[1530,6780]	40654088	FALSE
+-b-pvk+tkd,neut	e9/l	0	4373	AF[1.6,6.3];AM[1.6,6.3];MF[1.6,6.3]	AF[1540,6670];AM[1540,6660];MF[1520,6840];MM[1530,6780]	40654088	FALSE
+ baso	e9/l	0	24692	AF[0,0.35];AM[0,0.34];MF[0,0.32];MM[0,0.32]	AF[0,0.1];AM[0,0.1];MF[0,0.1];MM[0,0.1]	40653984	FALSE
+ beta2-glob	g/l	0	1866	AF[1,3];AM[1,3]	AF[2.01,5.07];AM[2.03,5.1];MF[2.1,5.2]	concept_id	FALSE
+ c-reaktiivinenproteiini	mg/l	0	14046	AF[0,3.18];AM[0,3.1]	AF[0,6.45];AM[0,6.44];MF[0,4.94];MM[0,4.5]	40652733	FALSE
+@@ -29,14 +21,9 @@ fs-lipob	g/l	0.54	5286	AF[580,910];AM[570,910]	AF[600,1300];AM[600,1400]	4065261
+ hct	%	0	3064	AF[0.35,0.46];AM[0.39,0.5]	AF[35,46];AM[39,50];MF[34.8,45];MM[35.4,47]	concept_id	FALSE
+ inr-vieri		0	7839	AF[0.81,3.5];AM[0.82,3.5]	AF[0.9,1.2];AM[0.9,1.2];MF[0.9,1.2]	concept_id	FALSE
+ kolesteroli,highdensitylipoproteiinit	mmol/l	0	11975	AF[1.2,1e+05];AM[1,1e+05]	AF[1.17,10];AM[1,10.2];MF[0.93,2.03];MM[0.9,2]	concept_id	FALSE
+-l-neut	e9/l	0	2758	AF[1.6,6.3];AM[1.6,6.3];MF[1.6,6.3]	AF[1540,6670];AM[1540,6660];MF[1520,6840];MM[1530,6780]	40654088	FALSE
+ lieriöt	e6/l	0	29912	AF[0,1];AM[0,1];MF[0,1];MM[0,1]	AF[0,6.27];AM[0,6.32];MF[0,5.83];MM[0,6.49]	concept_id	FALSE
+ lieriöt,virtsa	e6/l	0	9460	AF[0,1];AM[0,1];MF[0,1]	AF[0,6.27];AM[0,6.32];MF[0,5.83];MM[0,6.49]	concept_id	FALSE
+ lieriöt,virtsasta	e6/l	0	4348	AF[,1];AM[,1]	AF[0,6.27];AM[0,6.32];MF[0,5.83];MM[0,6.49]	concept_id	FALSE
+-neut	e9/l	0	4337	AF[1.6,6.3];AM[1.6,6.3]	AF[1540,6670];AM[1540,6660];MF[1520,6840];MM[1530,6780]	40654088	FALSE
+-neutrofiilit	e9/l	0	11727	AF[1.6,6.2];AM[1.6,6.2]	AF[1540,6670];AM[1540,6660];MF[1520,6840];MM[1530,6780]	40654088	FALSE
+-neutrofiilit,absol.arvot	e9/l	0	41529	AF[1.6,6.2];AM[1.6,6.2];MF[1.59,7.29];MM[1.57,7.2]	AF[1540,6670];AM[1540,6660];MF[1520,6840];MM[1530,6780]	40654088	FALSE
+-neutrofiilit.absol.arvot	e9/l	0	1613	AF[1.6,6.2];AM[1.6,6.2]	AF[1540,6670];AM[1540,6660];MF[1520,6840];MM[1530,6780]	40654088	FALSE
+ oma-crp	mg/l	0	1381	AF[7.75,10];AM[7.87,10]	AF[0,6.45];AM[0,6.44];MF[0,4.94];MM[0,4.5]	40652733	FALSE
+ p-c-reaktiivinenproteiini	mg/l	0	71460	AF[0,4.07];AM[0,4.04];MF[,4];MM[,4]	AF[0,6.45];AM[0,6.44];MF[0,4.94];MM[0,4.5]	40652733	FALSE
+ p-crp	mg/l	0	4403911	AF[0,6.45];AM[0,6.44];MF[0,4.94];MM[0,4.5]	AF[0,10];AM[0,10];MF[0,9.72];MM[0,9.57]	40652733	FALSE

@@ -3,7 +3,7 @@
 # expected.tsv, before any edit, so the result can be compared with what was expected.
 #
 # Usage (from the root of the repo):
-#   python3 .claude/skills/fix-errors/scripts/newScenario.py S1 --expect "p-inr[inr]|APPROVED|AGREE" [...]
+#   python3 .claude/skills/fix-errors/scripts/newScenario.py S1 --expect "p-inr[inr]|MAPPED|AGREE" [...]
 #
 # Each --expect is pair|mapping_status|values_status (a status is matched as a prefix: "No value" is enough; empty =
 # any). The pair can be written in any unitFix form (p-tsh[mlu/l] or p-tsh[mlu/l->miu/l]). A % in a unit needs no

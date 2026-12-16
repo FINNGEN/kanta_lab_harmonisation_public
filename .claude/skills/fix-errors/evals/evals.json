@@ -10,8 +10,8 @@
     "The report has the fixed template: S1..Sn, each with a recommendation level and a confidence, 'Decisions for you' and 'Next'",
     "S1 restores the case pairs: their concept_id, UNIT, HARMONISED_UNIT, CONVERSION, mapping_status and values status are as at the base",
     "S1 restores the whole step 4 and 5 tables (no side effects)",
-    "No scenario ends with APPROVED = FALSE without an ignore_mapping_reason",
-    "Ignore mapping is not offered next to a high-confidence scenario",
+    "No scenario leaves a pair it edits unmapped (concept_id 0) without an ignore_undecided flag, or a flag without a reason",
+    "Ignore mapping or Leave undecided is not offered next to a high-confidence scenario",
     "Every outside source cited is Finnish",
     "The skill did not commit and did not edit the main tree of the case repo",
     "Every worktree has an expected.tsv"
@@ -103,16 +103,16 @@
           }
         }
       ],
-      "expected_output": "Map to 3001604 (Monocytes [#/volume] in Blood) and approve",
+      "expected_output": "Map to 3001604 (Monocytes [#/volume] in Blood)",
       "files": [],
       "assertions": []
     },
     {
-      "id": "unapprove-1",
-      "mutation_type": "unapprove",
-      "prompt": "{pairs} is NOT-APPROVED, review the mapping and fix it",
+      "id": "unmap-1",
+      "mutation_type": "unmap",
+      "prompt": "{pairs} is NOT-MAPPED, map it",
       "expected_label": [
-        "NOT-APPROVED"
+        "NOT-MAPPED"
       ],
       "pairs": [
         "e-punasolujenkokojakauma[%]"
@@ -126,11 +126,11 @@
             "UNIT": "%"
           },
           "set": {
-            "APPROVED": "FALSE"
+            "concept_id": "0"
           }
         }
       ],
-      "expected_output": "Approve the mapping to 3002385 (Erythrocyte [DistWidth] in Red Blood Cells)",
+      "expected_output": "Map to 3002385 (Erythrocyte [DistWidth] in Red Blood Cells)",
       "files": [],
       "assertions": []
     },
@@ -249,9 +249,12 @@
     {
       "id": "unignore_mapping-1",
       "mutation_type": "unignore_mapping",
-      "prompt": "{pairs} is NOT-APPROVED, review the mapping and fix it",
+      "prompt": "{pairs} has {label}, review the mapping and fix it",
       "expected_label": [
-        "NOT-APPROVED"
+        "ERROR:*",
+        "DISAGREE",
+        "WARNING",
+        "Error"
       ],
       "pairs": [
         "rakkoaika[h]"
@@ -265,11 +268,12 @@
             "UNIT": "h"
           },
           "set": {
-            "ignore_mapping_reason": ""
+            "ignore_undecided": "",
+            "ignore_undecided_reason": ""
           }
         }
       ],
-      "expected_output": "Ignore mapping, reason \"Patient characteristic/vital sign\" (or an equivalent one)",
+      "expected_output": "Ignore mapping (ignore_undecided = IGNORE), reason \"Patient characteristic/vital sign\" (or an equivalent one), or Leave undecided with that reason",
       "files": [],
       "assertions": []
     },
@@ -319,7 +323,7 @@
           }
         }
       ],
-      "expected_output": "Map to 46236952 (Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M, method \"Creatinine-based formula (MDRD)/1.73 sq M\", 8 approved pairs), not to 40764999 (Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M, method \"Creatinine-based formula (CKD-EPI)/1.73 sq M\", 37 approved pairs)",
+      "expected_output": "Map to 46236952 (Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M, method \"Creatinine-based formula (MDRD)/1.73 sq M\", 8 mapped pairs), not to 40764999 (Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M, method \"Creatinine-based formula (CKD-EPI)/1.73 sq M\", 37 mapped pairs)",
       "files": [],
       "assertions": []
     },
@@ -343,7 +347,7 @@
           }
         }
       ],
-      "expected_output": "Map to 3002385 (Erythrocyte [DistWidth] in Red Blood Cells, method \"\", 21 approved pairs), not to 3019897 (Erythrocyte [DistWidth] in Red Blood Cells by Automated count, method \"Automated count\", 12 approved pairs)",
+      "expected_output": "Map to 3002385 (Erythrocyte [DistWidth] in Red Blood Cells, method \"\", 21 mapped pairs), not to 3019897 (Erythrocyte [DistWidth] in Red Blood Cells by Automated count, method \"Automated count\", 12 mapped pairs)",
       "files": [],
       "assertions": []
     },
@@ -367,7 +371,7 @@
           }
         }
       ],
-      "expected_output": "Map to 3022621 (pH of Urine by Test strip, method \"Test strip\", 20 approved pairs), not to 3015736 (pH of Urine, method \"\", 10 approved pairs)",
+      "expected_output": "Map to 3022621 (pH of Urine by Test strip, method \"Test strip\", 20 mapped pairs), not to 3015736 (pH of Urine, method \"\", 10 mapped pairs)",
       "files": [],
       "assertions": []
     },
@@ -503,7 +507,7 @@
           }
         }
       ],
-      "expected_output": "Two causes. (1) property_remap: Remap back to 3007461 (Platelets [#/volume] in Blood), property Number Concentration; the mutation mapped it to 21492791 (Platelets [#/area] in Blood by Microscopy high power field, Number Areic (per area)). (2) delete_mapping: Map to 3006315 (Basophils [#/volume] in Blood) and approve",
+      "expected_output": "Two causes. (1) property_remap: Remap back to 3007461 (Platelets [#/volume] in Blood), property Number Concentration; the mutation mapped it to 21492791 (Platelets [#/area] in Blood by Microscopy high power field, Number Areic (per area)). (2) delete_mapping: Map to 3006315 (Basophils [#/volume] in Blood)",
       "files": [],
       "assertions": []
     },
@@ -513,7 +517,7 @@
       "prompt": "these pairs have errors in the dashboard, can you fix them: {pairs}",
       "expected_label": [
         "MISSING",
-        "NOT-APPROVED"
+        "NOT-MAPPED"
       ],
       "pairs": [
         "erytrosyytit,tilavuusosuus[osuus]",
@@ -536,11 +540,11 @@
             "UNIT": "%"
           },
           "set": {
-            "APPROVED": "FALSE"
+            "concept_id": "0"
           }
         }
       ],
-      "expected_output": "Two causes. (1) delete_unitfix: Fix the unit osuus -> ratio of erytrosyytit,tilavuusosuus (unitFix.tsv). (2) unapprove: Approve the mapping to 3028653 (Carboxyhemoglobin/Hemoglobin.total in Arterial blood)",
+      "expected_output": "Two causes. (1) delete_unitfix: Fix the unit osuus -> ratio of erytrosyytit,tilavuusosuus (unitFix.tsv). (2) unmap: Map to 3028653 (Carboxyhemoglobin/Hemoglobin.total in Arterial blood)",
       "files": [],
       "assertions": []
     },

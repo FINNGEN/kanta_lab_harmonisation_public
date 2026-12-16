@@ -1,0 +1,13 @@
+diff --git a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+index 8e81f88..69ab3a5 100644
+--- a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+@@ -63,7 +63,7 @@ s-dnanab.	kiu/l	WARNING	0.4	-0.786	40652934	FALSE
+ s-probnp	ng/l	WARNING	0.5	-0.784	40653381	FALSE
+ s-tyglab	u/ml	WARNING	0.5	-0.182	40653829	FALSE
+ u-bakteerit	e6/l	WARNING	0.2	0.539	1761301	FALSE
+-u-epipien	e6/l	WARNING	0.5		concept_id	FALSE
++u-epipien	e6/l	WARNING	0.5		concept_id	TRUE
+ vb-hbo2	%	WARNING	0.8	-0.135	40653482	FALSE
+ vb-hbo2sat	%	DISAGREE	0.9	-0.206	40654168	FALSE
+ vb-o2sat	%	WARNING	0.8	-0.141	40654168	FALSE

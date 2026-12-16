@@ -1,0 +1,34 @@
+diff --git a/DATA/2_Harmonisation/unitHarmonisation.tsv b/DATA/2_Harmonisation/unitHarmonisation.tsv
+index 5646791..23b23d5 100644
+--- a/DATA/2_Harmonisation/unitHarmonisation.tsv
++++ b/DATA/2_Harmonisation/unitHarmonisation.tsv
+@@ -142,4 +142,3 @@ Volume Rate/Area	ml/s/173m2	mL/min	60
+ 3004410	mmol/mol	%	(X+23.50)/10.93	
+ 3004410	%	%	1	
+ 44816559	mg/l	ug/L	703*X+0	
+-3027238	iu/ml	10*3.[iU]/L	2	
+diff --git a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+index c7d4fbe..8e81f88 100644
+--- a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+@@ -61,8 +61,6 @@ s-dnaab	iu/ml	WARNING	0.7	1.161	40652934	FALSE
+ s-dnanab	iu/ml	WARNING	0.4	0.786	40652934	FALSE
+ s-dnanab.	kiu/l	WARNING	0.4	-0.786	40652934	FALSE
+ s-probnp	ng/l	WARNING	0.5	-0.784	40653381	FALSE
+-s-tpoab	iu/ml	WARNING	0.3	0.449	40653832	FALSE
+-s-tpoab	u/ml	WARNING	0.3	-0.449	40653832	FALSE
+ s-tyglab	u/ml	WARNING	0.5	-0.182	40653829	FALSE
+ u-bakteerit	e6/l	WARNING	0.2	0.539	1761301	FALSE
+ u-epipien	e6/l	WARNING	0.5		concept_id	FALSE
+diff --git a/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
+index 492da62..cef991e 100644
+--- a/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
+@@ -45,7 +45,6 @@ p-pct	ug/l	0	19883	AF[0,0.11];AM[0,0.11];MF[0,0.08];MM[0,0.26]	AF[0,0.05];AM[0,0
+ p-probnp	ng/l	0	345064	AF[0,550];AM[0,440];MF[0,164];MM[0,100]	AF[0,204];AM[0,223]	40653381	FALSE
+ p-tnt-o	ng/l	0	1244	AF[0,0.0408];AM[0,0.0405]	AF[0,0.0155];AM[0,0.016];MF[0,0.0152];MM[0,0.0158]	40653874	FALSE
+ p-tnt-vt	ng/l	0	1103	AF[0,0.05];AM[0,0.05]	AF[0,0.0155];AM[0,0.016];MF[0,0.0152];MM[0,0.0158]	40653874	FALSE
+-p-tpoab	u/ml	0	2696	AF[0,33.5];AM[0,33.8];MF[0,34]	AF[0,66.2];AM[0,66.6];MF[,55.9];MM[,52.5]	40653832	FALSE
+ p-transferriinireseptori	mg/l	0	2366	AF[0,1.2];AM[0,1.4]	AF[1.36,3.58];AM[1.41,3.85];MF[0.34,2.55];MM[0.11,2.38]	concept_id	FALSE
+ p-uraat	mmol/l	0	2860	AF[155000,397000];AM[230000,480000]	AF[155,389];AM[230,480];MF[120,330];MM[125,337]	concept_id	FALSE
+ pika-crp	mg/l	0	1415	AF[0,10];AM[0,10];MF[0,10]	AF[0,6.45];AM[0,6.44];MF[0,4.94];MM[0,4.5]	40652733	FALSE

@@ -15,7 +15,7 @@ anything, and ask when it is not clear:
 | Mode | What changes | Rules |
 |---|---|---|
 | **1. Development** | the code: `SCRIPTS/`, the READMEs, `development/` | `development/STRUCTURE.md`, `development/STYLE.md` |
-| **2. Data** | the mapping: the hand-edited tables of `DATA/2_Harmonisation/` and the `ignore` flags of the warning tables | `README.md` (Working mode: Error fixing skill, Errors and suggested fixes, Rerunning after an edit) |
+| **2. Data** | the mapping: the hand-edited tables of `DATA/2_Harmonisation/` and the `ignore` flags of the warning tables | `README.md` (Action: fix-errors, Errors and suggested fixes, Rerunning after an edit) |
 
 Both modes end by rerunning the affected steps, so the files under `DATA/` always match the code and the
 tables that produced them.
@@ -51,8 +51,8 @@ Work on the steps of the pipeline: their scripts, `run.sh`, validations, reports
 Map Kanta codes and fix the errors the pipeline reports, by editing only these tables:
 
 - `DATA/2_Harmonisation/unitFix.tsv` — the right `UNIT` of a `TEST_NAME[MEASUREMENT_UNIT]`;
-- `DATA/2_Harmonisation/mapping.tsv` — the `concept_id` of a `TEST_NAME[UNIT]`, `APPROVED`,
-  `ignore_mapping_reason`;
+- `DATA/2_Harmonisation/mapping.tsv` — the `concept_id` of a `TEST_NAME[UNIT]` (`0` when not mapped
+  yet), and `ignore_undecided` (`UNDECIDED` or `IGNORE`) with its `ignore_undecided_reason`;
 - `DATA/2_Harmonisation/unitHarmonisation.tsv` — the conversion from a `UNIT` to the target unit;
 - `DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv` — the target unit of a concept;
 - `DATA/2_Harmonisation/specimenSystems.tsv` — the `has_system` values each `TEST_NAME` prefix can map to;
@@ -60,10 +60,11 @@ Map Kanta codes and fix the errors the pipeline reports, by editing only these t
   `DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv` and `range_test_warning.tsv`, to accept a reviewed
   finding.
 
-The statuses of an unapproved mapping say what is left to do: `MISSING`, the abbreviation has no suggested
-`concept_id` yet; `NOT-APPROVED`, there is a candidate `concept_id` not yet tested in the pipeline (test it first,
-then fix the errors it shows); `IGNORE`, all possibilities were tried and no correct `concept_id` can be concluded
-(`README.md`, "Mapping").
+The `mapping_status` of a pair says what is left to do (`README.md`, "Harmonisation workflow"): `MISSING`, the
+pair is not in `mapping.tsv` (add it); `NOT-MAPPED`, `concept_id` is `0` (map it); `ERROR:<reason>`, the pipeline
+finds an error (fix it); `MAPPED`, done; `UNDECIDED`, its errors could not be fixed yet, with the explanation;
+`IGNORE`, left out on purpose. `UNDECIDED` and `IGNORE` are the flag `ignore_undecided` of `mapping.tsv`; an agent
+may propose `UNDECIDED`, but `IGNORE` is always set by a person.
 
 How to work:
 
@@ -74,7 +75,8 @@ How to work:
 3. **Suggest** fixes (the `fix-errors` skill): it evaluates the error type, gathers the evidence, tests each
    scenario in its own git worktree (`.worktrees/S1`, `S2`, ...) with the pair as accepted, evaluates the real
    effects against `HEAD`, side effects included, and presents ranked suggestions in a fixed case report.
-   Every `APPROVED` = `TRUE`, Ignore warning and Ignore mapping it sets is listed under "Decisions for you".
+   Every `concept_id` it gives a pair, `ignore_undecided` it sets and warning `ignore` = `TRUE` it sets is
+   listed under "Decisions for you".
 4. **Accept or reject** (the `accept-fix` skill, only when the user picks): copies the chosen scenario to the
    main tree, reruns, checks the result is the one reviewed, and removes the worktrees.
 5. **Commit** when the user asks (the `commit` skill): the case report becomes the body of the commit, and the

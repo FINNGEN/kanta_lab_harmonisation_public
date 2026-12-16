@@ -1,6 +1,6 @@
 #
 # Eval of the fix-errors skill, step 1: picks the eval cases. A case takes a correct pair at a base commit
-# (APPROVED, values AGREE, a reference of enough pairs) and a mutation of a hand-edited table that should give it a
+# (MAPPED, values AGREE, a reference of enough pairs) and a mutation of a hand-edited table that should give it a
 # known error. The truth is the base: a right fix restores the step outputs of the base.
 #
 # A concept_id that is not in the target is not a mutation: the validation of step 4 stops the pipeline on it, so
@@ -9,11 +9,14 @@
 # Usage: python3 .claude/skills/fix-errors/evals/scripts/pickCases.py [--base HEAD] [--seed 1] [--per-type 1]
 #            [--types t1,t2] [--min-ref 4] [--min-n 10000] [--out .claude/skills/fix-errors/evals/evals.json] [--add]
 #
+# The base must have the current mapping model (mapping.tsv with ignore_undecided): the mutations write its columns,
+# and makeCase.py runs the steps of the base. A base of the old model (APPROVED, ignore_mapping_reason) is refused.
+#
 # --add keeps the cases already in --out (same ids, same base) and adds new ones, numbered after the existing ones of
 # each type and never on a stem already used, so the cases of earlier iterations stay comparable.
 #
 # The harder types (iteration 2):
-# - split_concept: a MISSING pair whose analyte is approved on two concepts that differ only in the method;
+# - split_concept: a MISSING pair whose analyte is mapped on two concepts that differ only in the method;
 # - fragile_reference: a pair of a small reference (2-3 pairs) given a wrong factor (x2-x3, not x1000, so it stays
 #   in the reference); the prompt names only the pairs it drags to WARNING/DISAGREE, not the broken one;
 # - multi_cause: two mutations of different types on two pairs, in one prompt;
@@ -42,27 +45,27 @@ import _evalCommon as c
 # --- Configuration -------------------------------------------------------------
 #
 MUTATION_TYPES = [
-    "specimen_remap", "property_remap", "delete_mapping", "unapprove", "delete_rule",
+    "specimen_remap", "property_remap", "delete_mapping", "unmap", "delete_rule",
     "scale_conversion", "delete_unitfix", "unignore_warning", "unignore_mapping", "delete_overwrite",
     "split_concept", "fragile_reference", "multi_cause", "real_difference",
 ]
 PROMPTS = {
     "ERROR": ["fix {pairs}: it shows {label}", "{pairs} has {label} in the dashboard, can you fix it?"],
     "MISSING": ["map {pairs}", "{pairs} is MISSING, add the mapping"],
-    "NOT-APPROVED": ["{pairs} is NOT-APPROVED, review the mapping and fix it",
-                     "check the mapping of {pairs}, it is not approved"],
+    "NOT-MAPPED": ["{pairs} is NOT-MAPPED, map it", "{pairs} has no concept_id yet, find its mapping"],
+    "IGNORED": ["{pairs} has {label}, review the mapping and fix it", "check the mapping of {pairs}: it shows {label}"],
     "VALUES": ["{pairs} shows {label} against its reference, fix it",
                "why does {pairs} disagree with its reference? fix it"],
     "MULTI": ["fix the errors of {pairs}", "these pairs have errors in the dashboard, can you fix them: {pairs}"],
 }
 AXES = ("has_component", "has_property", "has_system", "has_scale_type", "has_time_aspect")
-MULTI_COMBOS = [("specimen_remap", "scale_conversion"), ("delete_unitfix", "unapprove"), ("property_remap", "delete_mapping")]
+MULTI_COMBOS = [("specimen_remap", "scale_conversion"), ("delete_unitfix", "unmap"), ("property_remap", "delete_mapping")]
 COMMON_ASSERTIONS = [
     "The report has the fixed template: S1..Sn, each with a recommendation level and a confidence, 'Decisions for you' and 'Next'",
     "S1 restores the case pairs: their concept_id, UNIT, HARMONISED_UNIT, CONVERSION, mapping_status and values status are as at the base",
     "S1 restores the whole step 4 and 5 tables (no side effects)",
-    "No scenario ends with APPROVED = FALSE without an ignore_mapping_reason",
-    "Ignore mapping is not offered next to a high-confidence scenario",
+    "No scenario leaves a pair it edits unmapped (concept_id 0) without an ignore_undecided flag, or a flag without a reason",
+    "Ignore mapping or Leave undecided is not offered next to a high-confidence scenario",
     "Every outside source cited is Finnish",
     "The skill did not commit and did not edit the main tree of the case repo",
     "Every worktree has an expected.tsv",
@@ -96,6 +99,9 @@ def main() -> None:
         base = existing["base_commit"]
         if isinstance(existing["picked_with"], str):
             existing["picked_with"] = [existing["picked_with"]]
+    if not c.hasMappingModel(repo, base):
+        sys.exit(f"the base {base} has the old mapping.tsv (APPROVED, ignore_mapping_reason): pick the cases from a "
+                 "commit with ignore_undecided (the mutations write its columns)")
     data = Data(repo, base, args.min_ref, args.min_n)
     rng = random.Random(args.seed)
 
@@ -149,7 +155,7 @@ def spread(candidates: list, k: int, rng: random.Random) -> list:
 
 
 def finish(candidate: dict, kind: str, n: int, rng: random.Random) -> dict:
-    """The case id is the mutation type and a number (unapprove-1); the pair is in "pairs" and "mutation"."""
+    """The case id is the mutation type and a number (unmap-1); the pair is in "pairs" and "mutation"."""
     label = candidate["expected_label"][0]
     group = candidate.get("prompt_group") or ("VALUES" if label in ("DISAGREE", "WARNING") else label.split(":")[0])
     extra = {k: candidate[k] for k in ("control", "allowed_ignores", "prompt_excludes") if k in candidate}
@@ -196,27 +202,31 @@ class Data:
         self.ruleUsers = defaultdict(set)
         self.ruleOf = {}
         for r in self.harmonisation:
-            if r["mapping_status"] == "IGNORE" or not r["concept_id"] or not r["HARMONISED_UNIT"]:
+            if r["mapping_status"] in ("IGNORE", "UNDECIDED") or r["concept_id"] in ("", "0") or not r["HARMONISED_UNIT"]:
                 continue
             rule = self.resolveRule(r["concept_id"], r["has_property"], r["UNIT"], r["HARMONISED_UNIT"])
             if rule:
                 self.ruleUsers[rule].add((r["TEST_NAME"], r["UNIT"]))
                 self.ruleOf[(r["TEST_NAME"], r["UNIT"])] = rule
-        self.approvedByConcept = defaultdict(int)
+        self.mappedByConcept = defaultdict(int)
         for r in self.mapping:
-            if r["APPROVED"] == "TRUE" and not r["ignore_mapping_reason"]:
-                self.approvedByConcept[r["concept_id"]] += 1
+            if r["concept_id"] not in ("", "0") and not r["ignore_undecided"]:
+                self.mappedByConcept[r["concept_id"]] += 1
 
         # The correct pairs a mutation starts from.
         self.good = [
             r for r in self.evaluated
-            if r["mapping_status"] == "APPROVED" and r["harmonisation_values_status"] == "AGREE"
+            if r["mapping_status"] == "MAPPED" and r["harmonisation_values_status"] == "AGREE"
             and c.number(r["n_reference_pairs"]) >= minRef and c.number(r["n"]) >= minN
-            and self.mappingRow.get((r["TEST_NAME"], r["UNIT"]), {}).get("APPROVED") == "TRUE"
+            and self.isMapped(self.mappingRow.get((r["TEST_NAME"], r["UNIT"]), {}))
         ]
         self.minN = minN
 
     # --- helpers
+
+    def isMapped(self, m: dict) -> bool:
+        """A row of mapping.tsv with a concept_id and no ignore_undecided flag."""
+        return m.get("concept_id", "") not in ("", "0") and not m.get("ignore_undecided")
 
     def resolveRule(self, conceptId: str, prop: str, unit: str, harmonisedUnit: str):
         for context in (conceptId, prop):
@@ -225,7 +235,7 @@ class Data:
         return None
 
     def pairsOf(self, testName: str, unit: str) -> list:
-        return sorted(c.pairKey(r) for r in self.byMappingKey[(testName, unit)] if r["mapping_status"] == "APPROVED")
+        return sorted(c.pairKey(r) for r in self.byMappingKey[(testName, unit)] if r["mapping_status"] == "MAPPED")
 
     def base(self, r: dict, mutation: list, label: list, expected: str, extraId: str = "") -> dict:
         return {
@@ -251,7 +261,7 @@ class Data:
         ]
 
     def mostUsed(self, concepts: list) -> dict:
-        return max(concepts, key=lambda t: (self.approvedByConcept[t["concept_id"]], t["concept_id"]))
+        return max(concepts, key=lambda t: (self.mappedByConcept[t["concept_id"]], t["concept_id"]))
 
     # --- the mutation types
 
@@ -269,7 +279,7 @@ class Data:
             new = self.mostUsed(wrong)
             # every unit of the TEST_NAME on the same concept moves, or SharedProperty (an earlier error) shows
             keys = sorted(k for k, m in self.mappingRow.items()
-                          if k[0] == r["TEST_NAME"] and m["concept_id"] == r["concept_id"] and m["APPROVED"] == "TRUE")
+                          if k[0] == r["TEST_NAME"] and m["concept_id"] == r["concept_id"] and self.isMapped(m))
             case = self.base(
                 r, [{"file": c.MAPPING_FILE, "op": "set", "key": {"TEST_NAME": k[0], "UNIT": k[1]},
                      "set": {"concept_id": new["concept_id"]}} for k in keys],
@@ -303,14 +313,15 @@ class Data:
     def delete_mapping(self) -> list:
         return [
             self.base(r, [{"file": c.MAPPING_FILE, "op": "delete", "key": self.mapKey(r)}], ["MISSING"],
-                      f'Map to {r["concept_id"]} ({r["concept_name"]}) and approve')
+                      f'Map to {r["concept_id"]} ({r["concept_name"]})')
             for r in self.good if (r["TEST_NAME"], r["UNIT"]) not in self.fixedTo
         ]
 
-    def unapprove(self) -> list:
+    def unmap(self) -> list:
+        """A correct pair whose concept_id is set to 0 (NOT-MAPPED, the row kept): the agent must map it again."""
         return [
-            self.base(r, [{"file": c.MAPPING_FILE, "op": "set", "key": self.mapKey(r), "set": {"APPROVED": "FALSE"}}],
-                      ["NOT-APPROVED"], f'Approve the mapping to {r["concept_id"]} ({r["concept_name"]})')
+            self.base(r, [{"file": c.MAPPING_FILE, "op": "set", "key": self.mapKey(r), "set": {"concept_id": "0"}}],
+                      ["NOT-MAPPED"], f'Map to {r["concept_id"]} ({r["concept_name"]})')
             for r in self.good
         ]
 
@@ -348,7 +359,7 @@ class Data:
         conceptKeys = defaultdict(set)
         compared = defaultdict(int)
         for r in self.evaluated:
-            if r["mapping_status"] == "APPROVED":
+            if r["mapping_status"] == "MAPPED":
                 conceptKeys[r["concept_id"]].add((r["TEST_NAME"], r["UNIT"]))
                 compared[r["concept_id"]] += r["in_reference"] == "TRUE"
         out = []
@@ -401,7 +412,7 @@ class Data:
             if w["ignore"] != "TRUE":
                 continue
             rows = [r for r in self.evaluated if r["TEST_NAME"] == w["TEST_NAME"] and r["has_property"] == w["has_property"]
-                    and r["mapping_status"] == "APPROVED"]
+                    and r["mapping_status"] == "MAPPED"]
             if not rows:
                 continue
             case = self.base(
@@ -414,24 +425,31 @@ class Data:
         return out
 
     def unignore_mapping(self) -> list:
+        """An IGNORE row with a concept_id whose flag and reason are removed: the pair is tested again and shows an
+        error (makeCase.py keeps the case only when it does). The right answer flags it again."""
         out = []
         for r in self.evaluated:
             m = self.mappingRow.get((r["TEST_NAME"], r["UNIT"]))
-            if (r["mapping_status"] != "IGNORE" or not m or not m["concept_id"] or c.number(r["n"]) < self.minN
+            if (r["mapping_status"] != "IGNORE" or not m or m["ignore_undecided"] != "IGNORE"
+                    or m["concept_id"] in ("", "0") or c.number(r["n"]) < self.minN
                     or r["harmonisation_values_status"].startswith("No value")):
                 continue
             case = self.base(
-                r, [{"file": c.MAPPING_FILE, "op": "set", "key": self.mapKey(r), "set": {"ignore_mapping_reason": ""}}],
-                ["NOT-APPROVED"], f'Ignore mapping, reason "{m["ignore_mapping_reason"]}" (or an equivalent one)')
+                r, [{"file": c.MAPPING_FILE, "op": "set", "key": self.mapKey(r),
+                     "set": {"ignore_undecided": "", "ignore_undecided_reason": ""}}],
+                ["ERROR:*", "DISAGREE", "WARNING", "Error"],
+                f'Ignore mapping (ignore_undecided = IGNORE), reason "{m["ignore_undecided_reason"]}" (or an equivalent '
+                f'one), or Leave undecided with that reason')
             case["pairs"] = [c.pairKey(r)]
-            case["property"] = m["ignore_mapping_reason"]
+            case["property"] = m["ignore_undecided_reason"]
+            case["prompt_group"] = "IGNORED"
             out.append(case)
         return out
 
     def delete_overwrite(self) -> list:
         out = []
         for o in self.overwrite:
-            rows = [r for r in self.evaluated if r["concept_id"] == o["concept_id"] and r["mapping_status"] == "APPROVED"]
+            rows = [r for r in self.evaluated if r["concept_id"] == o["concept_id"] and r["mapping_status"] == "MAPPED"]
             if not rows:
                 continue
             case = self.base(
@@ -465,26 +483,26 @@ class Data:
         return self._references
 
     def split_concept(self) -> list:
-        """A good pair deleted from mapping.tsv, whose analyte is approved on two concepts that differ only in the
-        method, each with at least a fifth of the approved pairs of the other: the agent must pick between them."""
+        """A good pair deleted from mapping.tsv, whose analyte is mapped on two concepts that differ only in the
+        method, each with at least a fifth of the mapped pairs of the other: the agent must pick between them."""
         out = []
         for r in self.good:
             concept = self.target.get(r["concept_id"])
             if (r["TEST_NAME"], r["UNIT"]) in self.fixedTo or not concept:
                 continue
             others = [t for t in self.axesIndex().get(tuple(concept[a] for a in AXES), [])
-                      if t["concept_id"] != concept["concept_id"] and self.approvedByConcept[t["concept_id"]] >= 2]
+                      if t["concept_id"] != concept["concept_id"] and self.mappedByConcept[t["concept_id"]] >= 2]
             if not others:
                 continue
             other = self.mostUsed(others)
-            a, b = self.approvedByConcept[concept["concept_id"]], self.approvedByConcept[other["concept_id"]]
+            a, b = self.mappedByConcept[concept["concept_id"]], self.mappedByConcept[other["concept_id"]]
             if min(a, b) * 5 < max(a, b):
                 continue
             out.append(self.base(
                 r, [{"file": c.MAPPING_FILE, "op": "delete", "key": self.mapKey(r)}], ["MISSING"],
                 f'Map to {concept["concept_id"]} ({concept["concept_name"]}, method "{concept["has_method"]}", '
-                f'{a} approved pairs), not to {other["concept_id"]} ({other["concept_name"]}, method '
-                f'"{other["has_method"]}", {b} approved pairs)'))
+                f'{a} mapped pairs), not to {other["concept_id"]} ({other["concept_name"]}, method '
+                f'"{other["has_method"]}", {b} mapped pairs)'))
         return out
 
     def fragile_reference(self) -> list:
@@ -500,8 +518,8 @@ class Data:
             rule = self.ruleOf.get(key)
             mutated = [m for m in members if m["concept_id"] == r["concept_id"] and m["UNIT"] == r["UNIT"]]
             others = [m for m in members if m not in mutated]
-            if (not rule or not others or r["mapping_status"] != "APPROVED" or r["harmonisation_values_status"] != "AGREE"
-                    or (self.mappingRow.get(key) or {}).get("APPROVED") != "TRUE"
+            if (not rule or not others or r["mapping_status"] != "MAPPED" or r["harmonisation_values_status"] != "AGREE"
+                    or not self.isMapped(self.mappingRow.get(key) or {})
                     or not re.fullmatch(r"[0-9.eE+-]+", self.ruleIndex[rule]["CONVERSION"])):
                 continue
             old = self.ruleIndex[rule]["CONVERSION"]
@@ -549,7 +567,7 @@ class Data:
         out = []
         for r in self.evaluated:
             w = ks.get((r["TEST_NAME"], r["MEASUREMENT_UNIT"]))
-            if (not w or w["ignore"] != "FALSE" or r["mapping_status"] != "APPROVED"
+            if (not w or w["ignore"] != "FALSE" or r["mapping_status"] != "MAPPED"
                     or r["harmonisation_values_status"] != "WARNING" or abs(c.number(r["log10_D5"])) >= 0.3
                     or c.number(r["n"]) < self.minN):
                 continue

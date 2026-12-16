@@ -1,14 +1,14 @@
 #
 # Lists the open errors of the pipeline as candidate cases for the fix-errors skill: the pairs with a problem,
 # grouped by label and concept (pairs mapped to the same concept with the same error usually share a cause),
-# in the order of work: the errors of approved mappings (README order), then the values, then NOT-APPROVED and
-# MISSING; largest (records) first within each label.
+# in the order of work: the errors of mapped pairs (README order), then the values, then NOT-MAPPED and MISSING,
+# and last UNDECIDED (pairs left undecided, to retry with new evidence); largest (records) first within each label.
 #
 # Usage: python3 .claude/skills/next-errors/scripts/listErrors.py [--label L] [--min-n N] [--top K]
 #
 # --label keeps the labels that contain L (e.g. SpecimenMismatch, DISAGREE, MISSING); --min-n drops the pairs
-# with fewer records; --top shows the K largest groups per label (default 10). MISSING pairs have no concept and
-# are grouped by TEST_NAME.
+# with fewer records; --top shows the K largest groups per label (default 10). MISSING and NOT-MAPPED pairs have no
+# concept and are grouped by TEST_NAME. IGNORE is no problem and is not listed.
 #
 
 #
@@ -25,7 +25,7 @@ EVALUATED_FILE = "DATA/5_EvaluateHarmonisedData/evaluatedHarmonisedKantaAgregate
 ORDER = [
     "ERROR:MissingConceptId", "ERROR:PropertyUnitMismatch", "ERROR:SharedProperty", "ERROR:MissingConversion",
     "ERROR:LoincGroupUnitsMissmatch", "ERROR:SpecimenMismatch",
-    "Error: values with missing units", "DISAGREE", "WARNING", "NOT-APPROVED", "MISSING",
+    "Error: values with missing units", "DISAGREE", "WARNING", "NOT-MAPPED", "MISSING", "UNDECIDED",
 ]
 parser = argparse.ArgumentParser()
 parser.add_argument("--label", default="")
@@ -46,10 +46,10 @@ with open(EVALUATED_FILE, newline="", encoding="utf-8") as f:
 #
 def problem(r: dict) -> str:
     status = r["mapping_status"]
-    if status.startswith(("ERROR", "MISSING", "NOT-APPROVED")):
+    if status.startswith(("ERROR", "MISSING", "NOT-MAPPED", "UNDECIDED")):
         return status
     values = r["harmonisation_values_status"]
-    if status == "APPROVED":
+    if status == "MAPPED":
         if values.startswith("Error"):
             return "Error: values with missing units"
         if values.startswith(("WARNING", "DISAGREE")):
@@ -63,7 +63,7 @@ for r in evaluated:
     n = float(r["n"] or 0)
     if not label or n < args.min_n or args.label.lower() not in label.lower():
         continue
-    key = (label, r["TEST_NAME"] if label == "MISSING" else f'{r["concept_id"]} {r["concept_name"][:60]}')
+    key = (label, r["TEST_NAME"] if label in ("MISSING", "NOT-MAPPED") else f'{r["concept_id"]} {r["concept_name"][:60]}')
     groups[key].append(r)
 
 #

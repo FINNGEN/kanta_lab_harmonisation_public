@@ -48,7 +48,7 @@ The search compares names, so write the query the way LOINC names a test:
 
 Prefer a LOINC concept: LOINC is the vocabulary of lab tests, its six axes (component, property, system,
 scale, time, method) say exactly what was measured, the target unit and the LOINC Groups of `targetTable.tsv`
-come from it, and most of the approved mappings use it. But do not search LOINC only: sometimes a concept of
+come from it, and most of the mapped pairs use it. But do not search LOINC only: sometimes a concept of
 another vocabulary fits the test better, e.g. a SNOMED or OMOP Extension concept for a calculated or
 derived measurement, a score or an index that LOINC does not have, or that has no LOINC concept for the
 specimen of the test. Take a non-LOINC concept only when no LOINC concept has the right axes, say why in

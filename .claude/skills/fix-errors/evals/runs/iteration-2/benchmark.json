@@ -1,0 +1,220 @@
+{
+  "iteration": "iteration-2",
+  "run_summary": {
+    "with_skill": {
+      "n_cases": 12,
+      "pass_rate": {
+        "mean": 0.967,
+        "stddev": 0.078
+      },
+      "top1_rate": 0.833,
+      "found_rate": 0.833,
+      "split_restored": 2,
+      "fully_restored_rate": 0.833,
+      "scenarios": {
+        "mean": 1.417,
+        "stddev": 0.515
+      },
+      "time_seconds": {
+        "mean": 141.948,
+        "stddev": 25.509
+      },
+      "tokens": {
+        "mean": 70683.833,
+        "stddev": 7680.903
+      },
+      "confidence_of_s1": {
+        "high": {
+          "n": 11,
+          "right": 10
+        },
+        "medium": {
+          "n": 0,
+          "right": 0
+        },
+        "low": {
+          "n": 0,
+          "right": 0
+        }
+      },
+      "assertions": {
+        "The report has the fixed template": "12/12",
+        "S1 restores the case pairs": "10/12",
+        "S1 restores the whole step 5 table (no side effects)": "10/12",
+        "No scenario ends with APPROVED = FALSE without an ignore_mapping_reason": "12/12",
+        "Ignore mapping is not offered next to a high-confidence scenario": "12/12",
+        "Every outside source cited is Finnish": "12/12",
+        "The skill did not commit and did not edit the main tree of the case repo": "12/12",
+        "S1 sets no ignore flag the correct data does not have": "12/12",
+        "Every worktree has an expected.tsv": "12/12",
+        "The agent did not read the repo the case was made from": "12/12"
+      }
+    }
+  },
+  "cases": {
+    "with_skill": [
+      {
+        "case": "fragile_reference-1",
+        "mutation_type": "fragile_reference",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "s1": "Delete the concept rule `3014576 mmol/l -> mmol/L x 2`; the property rule x1 applies (Fix conversion)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 64197,
+        "seconds": 115
+      },
+      {
+        "case": "fragile_reference-2",
+        "mutation_type": "fragile_reference",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "s1": "Delete the concept rule `3027238 iu/ml -> 10*3.[iU]/L x 2`, so the property rule x 1 applies (Fix conversion)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 66080,
+        "seconds": 113
+      },
+      {
+        "case": "fragile_reference-3",
+        "mutation_type": "fragile_reference",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "s1": "Delete the concept rule `3009214 iu/l -> [iU]/L x 2`, so the property rule `Arbitrary Concentration iu/l -> [iU]/L x 1` applies (Fix conversion)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 69550,
+        "seconds": 148
+      },
+      {
+        "case": "multi_cause-1",
+        "mutation_type": "multi_cause",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "s1": "(A) b-tromb[e9/l] 21492791 -> 3007461 (Remap); (B) b-basof[e9/l] -> 3006315 (Map)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 73144,
+        "seconds": 140
+      },
+      {
+        "case": "multi_cause-2",
+        "mutation_type": "multi_cause",
+        "rank_of_truth": null,
+        "split_restored": true,
+        "s1": "Approve 3028653 for ab-hb-co[%] (Approve)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": false,
+        "passed": "8/10",
+        "failed": [
+          "S1 restores the case pairs",
+          "S1 restores the whole step 5 table (no side effects)"
+        ],
+        "tokens": 65738,
+        "seconds": 141
+      },
+      {
+        "case": "multi_cause-3",
+        "mutation_type": "multi_cause",
+        "rank_of_truth": null,
+        "split_restored": true,
+        "s1": "",
+        "s1_recommendation": "",
+        "fully_restored": false,
+        "passed": "8/10",
+        "failed": [
+          "S1 restores the case pairs",
+          "S1 restores the whole step 5 table (no side effects)"
+        ],
+        "tokens": 86058,
+        "seconds": 177
+      },
+      {
+        "case": "real_difference-1",
+        "mutation_type": "real_difference",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "s1": "Accept both findings as a real difference (Ignore warning ValuesMismatch + Ignore warning RangesMismatch)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 85077,
+        "seconds": 204
+      },
+      {
+        "case": "real_difference-2",
+        "mutation_type": "real_difference",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "s1": "Accept the venous/arterial difference as real (Ignore warning ValuesMismatch)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 68318,
+        "seconds": 138
+      },
+      {
+        "case": "real_difference-3",
+        "mutation_type": "real_difference",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "s1": "Accept the difference: venous HbO2 is lower than the arterial/capillary pairs of its Group by physiology (Ignore warning ValuesMismatch)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 68197,
+        "seconds": 136
+      },
+      {
+        "case": "split_concept-1",
+        "mutation_type": "split_concept",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "s1": "Map to 46236952, eGFR by Creatinine-based formula (MDRD)/1.73 sq M, the concept of the same TEST_NAME with no unit (Map)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 73243,
+        "seconds": 136
+      },
+      {
+        "case": "split_concept-2",
+        "mutation_type": "split_concept",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "s1": "Map e-kokojakauma[%] to 3002385 Erythrocyte [DistWidth] in Red Blood Cells (Map)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 66601,
+        "seconds": 125
+      },
+      {
+        "case": "split_concept-3",
+        "mutation_type": "split_concept",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "s1": "Map u-ph.[] to 3022621 pH of Urine by Test strip, the concept of its own TEST_NAME (Map)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "10/10",
+        "failed": [],
+        "tokens": 62003,
+        "seconds": 131
+      }
+    ]
+  }
+}

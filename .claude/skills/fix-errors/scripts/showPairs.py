@@ -10,9 +10,10 @@
 # The terms are described in _common.py (an exact pair, a /regex/, a concept_id, or a part of TEST_NAME; put "--"
 # before a term that starts with "-"). Pairs with fewer than --min-n records (default 0) are left out of the pairs
 # table. Besides the pairs it prints the evidence most cases turn on:
-#   - the approved pairs and records of each concept of these pairs (sibling consensus: an outlier concept);
+#   - the MAPPED pairs and records of each concept of these pairs (sibling consensus: an outlier concept);
 #   - the same stem (TEST_NAME without its prefix) mapped by unit, across all TEST_NAMEs;
-#   - the rows of mapping.tsv and unitFix.tsv, with a note on a row that looks like a lost ignore;
+#   - the rows of mapping.tsv and unitFix.tsv, with a note on a row that looks like a lost ignore (NOT-MAPPED with
+#     no flag, while rows of the same TEST_NAME or concept are IGNORE or UNDECIDED);
 #   - for a MISSING pair, the unitFix.tsv rows of other tests with the same MEASUREMENT_UNIT (e.g. every `form`).
 # The deciles are the raw values (decile_value, before conversion). The target units of a property are in
 # showUnitRules.py, the warning rows in showWarnings.py.
@@ -133,27 +134,27 @@ for r in pairs:
 
 selection.warnIfEmpty(pairs)
 
-# Sibling consensus: the approved pairs (and records) of each concept of these pairs and of their stems.
-approved = collections.defaultdict(lambda: [0, 0.0])
+# Sibling consensus: the MAPPED pairs (and records) of each concept of these pairs and of their stems.
+mapped = collections.defaultdict(lambda: [0, 0.0])
 for r in evaluated:
-    if r["mapping_status"] == "APPROVED" and r["concept_id"]:
-        approved[r["concept_id"]][0] += 1
-        approved[r["concept_id"]][1] += number(r["n"])
+    if r["mapping_status"] == "MAPPED" and r["concept_id"]:
+        mapped[r["concept_id"]][0] += 1
+        mapped[r["concept_id"]][1] += number(r["n"])
 nameOf = {r["concept_id"]: r["concept_name"] for r in target}
 stemConcepts = {r["concept_id"] for r in mapping if stem(r["TEST_NAME"]) in stems and r["concept_id"]}
-print("\n## Approved pairs per concept (these pairs and their stems)\n")
-for cid in sorted(conceptIds | stemConcepts, key=lambda x: -approved[x][0]):
+print("\n## Mapped pairs per concept (these pairs and their stems)\n")
+for cid in sorted(conceptIds | stemConcepts, key=lambda x: -mapped[x][0]):
     if cid in ("", "0"):
         continue
-    n, records = approved[cid]
-    print(f"{cid}\t{n} approved pairs ({records / 1e6:.2f} M records)\t{nameOf.get(cid, '')[:70]}")
+    n, records = mapped[cid]
+    print(f"{cid}\t{n} mapped pairs ({records / 1e6:.2f} M records)\t{nameOf.get(cid, '')[:70]}")
 
 print("\n## Same stem, mapping by unit (all TEST_NAMEs whose stem is one of these)\n")
 byUnit = collections.defaultdict(collections.Counter)
 for r in mapping:
     if stem(r["TEST_NAME"]) in stems:
-        state = r["ignore_mapping_reason"] and f'IGNORE: {r["ignore_mapping_reason"]}' or (
-            r["concept_id"] + ("" if r["APPROVED"] == "TRUE" else " (not approved)"))
+        state = r["ignore_undecided"] and f'{r["ignore_undecided"]} ({r["concept_id"]}): {r["ignore_undecided_reason"]}' or (
+            r["concept_id"] if r["concept_id"] not in ("", "0") else "0 (not mapped)")
         byUnit[r["UNIT"] or "(no unit)"][state] += 1
 for unit, states in sorted(byUnit.items()):
     print(f"{unit}\t" + "; ".join(f"{s} x{n}" for s, n in states.most_common()))
@@ -162,11 +163,11 @@ print("\n## mapping.tsv rows of these TEST_NAMEs or concepts\n")
 rows = [r for r in mapping if r["TEST_NAME"] in testNames or r["concept_id"] in conceptIds]
 for r in rows:
     print("\t".join(v or "" for v in r.values()))
-reasons = {r["ignore_mapping_reason"] for r in rows if r["ignore_mapping_reason"]}
-lost = [r for r in rows if r["APPROVED"] != "TRUE" and not r["ignore_mapping_reason"]]
+reasons = {f'{r["ignore_undecided"]}: {r["ignore_undecided_reason"]}' for r in rows if r["ignore_undecided"]}
+lost = [r for r in rows if r["concept_id"] in ("", "0") and not r["ignore_undecided"]]
 if reasons and lost:
-    print(f"\nNote: {', '.join(r['TEST_NAME'] + '[' + r['UNIT'] + ']' for r in lost)} not approved with no reason, while "
-          f"rows of the same TEST_NAME or concept are ignored ({'; '.join(sorted(reasons))}): a lost ignore?")
+    print(f"\nNote: {', '.join(r['TEST_NAME'] + '[' + r['UNIT'] + ']' for r in lost)} not mapped (concept_id 0) with no "
+          f"flag, while rows of the same TEST_NAME or concept are flagged ({'; '.join(sorted(reasons))}): a lost ignore?")
 
 print("\n## unitFix.tsv rows of these TEST_NAMEs\n")
 for r in unitFix:

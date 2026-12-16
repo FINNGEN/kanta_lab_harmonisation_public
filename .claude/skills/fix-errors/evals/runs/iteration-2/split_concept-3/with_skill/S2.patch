@@ -1,0 +1,18 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index 322a463..dfe0fff 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -7758,3 +7758,4 @@ e-mchp	pg	3035941		TRUE
+ p-inr-vt		3032080		TRUE
+ s-nt	mm	3005033		TRUE
+ -niskaturvotus	mm	3005033		TRUE
++u-ph.		3015736		TRUE
+diff --git a/DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv
+index 097c1d3..adcaf78 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv
+@@ -7,3 +7,4 @@ kreatiniini	Substance Concentration	a TEST_NAME with the same has_property maps
+ leukosyytit	Number Concentration	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Concentration' maps to different concept ids: 3010813 (Leukocytes [#/volume] in Blood) | 3018095 (Leukocytes [#/volume] in Urine)	TRUE
+ pt-paino	Mass	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Mass' maps to different concept ids: 3013762 (Body weight Measured) | 3025315 (Body weight)	TRUE
+ s-igd	Arbitrary Concentration	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Arbitrary Concentration' maps to different concept ids: 3017895 (Helicobacter pylori Ab [Units/volume] in Serum) | 3047387 (IgG [Units/volume] in Serum)	FALSE
++u-ph.	Log molar concentration	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Log molar concentration' maps to different concept ids: 3015736 (pH of Urine) | 3022621 (pH of Urine by Test strip)	FALSE

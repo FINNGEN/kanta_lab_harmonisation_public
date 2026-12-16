@@ -1,0 +1,13 @@
+diff --git a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+index 8e81f88..ff1773d 100644
+--- a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+@@ -66,7 +66,7 @@ u-bakteerit	e6/l	WARNING	0.2	0.539	1761301	FALSE
+ u-epipien	e6/l	WARNING	0.5		concept_id	FALSE
+ vb-hbo2	%	WARNING	0.8	-0.135	40653482	FALSE
+ vb-hbo2sat	%	DISAGREE	0.9	-0.206	40654168	FALSE
+-vb-o2sat	%	WARNING	0.8	-0.141	40654168	FALSE
++vb-o2sat	%	WARNING	0.8	-0.141	40654168	TRUE
+ virtsamäärä	ml	WARNING	0.8	0.45	40656452	FALSE
+ zb-hbo2sat	%	DISAGREE	0.9	-0.136	40654168	FALSE
+ zb-pco2	kpa	WARNING	0.5	0.069	40652759	FALSE

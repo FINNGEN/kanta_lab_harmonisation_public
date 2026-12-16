@@ -1,0 +1,41 @@
+## 1. Time lost
+- Outside evidence: 3 web searches and 1 fetch, and none gave a Finnish page for vB-O2Sat / vB-HbO2Sat. Two searches returned risteys.finngen.fi as top hits, which the skill forbids. The one Finnish hit, a Fimlab bulletin PDF (`fimlab.fi/wp-content/uploads/laboratoriotiedote_19_kemia_pohjanmaa_verikaasumuutos-30.1.2024-alkaen.pdf`), returned 404. The case was already decided by the repo data before I searched.
+- Logs: "Keep your own logs out of `.worktrees/`" made me think I had to give `rerunWorktrees.py` a log folder. I created one outside the repo (`../../logs_rd2`), found the script takes no log argument, and removed the folder.
+- `showWarnings.py 40654168` (a Group id) printed "No row matches", although SKILL.md says every script takes "a `concept_id` or Group id". That cost one extra call.
+
+## 2. Unclear instructions
+- SKILL.md: "Every script takes the same terms: ... a `concept_id` or Group id". `showWarnings.py` and `showHistory.py` do not take a Group id. I used `showPairs.py 40654168` to get the Group, then read the warning table with grep.
+- SKILL.md step 4.3: "Keep your own logs out of `.worktrees/`". It does not say where `rerunWorktrees.py` writes the step logs, or whether I need to do anything. I did nothing, which turned out to be right.
+- `newScenario.py --expect "pair|APPROVED|WARNING"`: for an Ignore warning I can't write the expected "(ignored)" state. I expected WARNING (a prefix match), and "Fixed: yes" carried the meaning. The README section should say what to expect for an Ignore warning.
+- errors.md, Values mismatch: "Ignore warning ValuesMismatch (a real difference: specimen, population, assay, a rapid test, with evidence)" and "only with evidence that the difference is real (a Finnish source, or a comparison the data supports), never from background knowledge alone". It doesn't say whether the lab-reported `reference_range` in the Kanta records (65-80 % venous vs 95-99 % arterial) counts as a Finnish source. I treated it as Finnish evidence from the labs and still said that no catalogue page was found.
+- tableFormats.md shows the name for `setRow.py` only for SharedProperty. I guessed `ValuesMismatch` for `ks_test_warning.tsv` from the header of `showWarnings.py` ("## ValuesMismatch: ..."), and it worked. A list of the table names `setRow.py` accepts would remove the guess.
+
+## 3. Missing scripts
+- A list of precedents: I ran `awk -F'\t' '$NF=="TRUE"' ks_test_warning.tsv` by hand to find accepted values warnings (there were none). `showWarnings.py --precedents <table>` (or a section in `showWarnings.py`) should do this.
+- `showReference.py` lists the pairs in the reference but not the Group pairs left out of it as DISAGREE. Here the venous siblings were left out, which is the core of the explanation. I had to read `showPairs.py 40654168` to see it.
+- `showHistory.py` with an exact pair that has no commits printed "No row matches ['vb-o2sat[%]']. ... give an exact pair". That reads as a wrong term, but I did give an exact pair. It should say "0 commits".
+
+## 4. Gotchas
+- errors.md (Values mismatch): "In a mixed-specimen Group (e.g. 40654168), the `reference_range` the Finnish labs send with the results (venous 65-80 % vs arterial 95-99 %) is evidence that the difference is real; with `range_match` = 1, Ignore warning ValuesMismatch needs no catalogue page."
+- errors.md (Values mismatch): "Ignoring a WARNING pair (not DISAGREE) moves no other pair: WARNING pairs already stay in the references. Ignoring a DISAGREE pair puts it back and moves its whole Group, so test the DISAGREE pairs of a Group in their own case."
+- errors.md (Values mismatch): "In a mixed-specimen Group, the DISAGREE pairs of the minority specimen are left out, so the remaining pair of that specimen is compared with a reference of only the other specimen: check `showPairs.py <group>` for the pairs that were left out."
+- errors.md (Report): "A Group that mixes specimens (40654168 Oxygen saturation) gives warnings to every pair: report the structural fix (compare by concept for this Group, a step 5 code change) under Left out / reported."
+- outsideEvidence.md: "Searches for blood gas codes (vB-O2Sat, vB-HbO2Sat) return mostly risteys.finngen.fi and US labs; Finnish labs rarely have a separate page for a blood gas component (it sits in the vB -Verikaasut panel page). Search the panel, or skip the search when the lab-reported ranges decide."
+
+## 5. Evidence
+- Helped: `showPairs.py <pair>` and `showPairs.py 40654168` (specimen OK, venous siblings, raw deciles, the lab `reference_range` per pair, the DISAGREE venous siblings), `showReference.py` (FRAGILE, 2 arterial + 1 capillary), `showWarnings.py`, and `compareWithHead.py` (no side effects).
+- Did not help: all web searches. `site:fimlab.fi OR site:huslab.fi OR site:diagnostiikka.hus.fi vB-HbO2Sat` gave only the Fimlab bulletin PDF, which returned 404. Plain searches returned risteys.finngen.fi, labmed.uw.edu, pennstatehealth.org, skane.se (Swedish) and statpearls, none of them usable. `showHistory.py` returned nothing (no history).
+- Missed: I didn't try the Kuntaliitto Laboratoriotutkimusnimikkeistö (the national code number of vB-HbO2Sat / vB-O2Sat), or a search for the panel page (`"vB -Verikaasut"` on fimlab.fi or nordlab.fi), which might have had the venous reference range.
+
+## 6. First change
+- In errors.md, Values mismatch, add the rule for mixed-specimen Groups: the pair's own lab-reported `reference_range` and `range_match` = 1 count as Finnish evidence for Ignore warning ValuesMismatch; ignoring a WARNING pair has no side effects; and the DISAGREE siblings of the same specimen are a separate case. This would have decided the case without the fruitless web searches.
+
+## 7. After the grade
+- What led me there fastest: the line in errors.md, Values mismatch, "A Group that mixes specimens (e.g. Oxygen saturation 40654168: arterial, capillary, venous) has specimen-driven warnings that are not mapping errors". It named this exact Group. Together with `showPairs.py` (prefix `vb` OK on the venous concept, `%` x 1, raw deciles 40-95 %, lab range 65-80 %) and `showReference.py` (2 arterial + 1 capillary), it settled the case in three calls. A short "real difference" check before the scenario list would make this the default path: same specimen as the concept, conversion x 1 with a non-10^n `log10_D5`, `range_match` = 1 against the pair's own lab range, and a reference of another specimen. When all four hold, go straight to Ignore warning ValuesMismatch.
+- What I could have skipped safely: all the web searches. No catalogue page could have changed the answer, because the lab-reported range of the pair is already Finnish evidence of the specimen and its normal values. outsideEvidence.md says "Search when the case turns on ... a real difference (an Ignore warning)". That pushed me to search. It should add "unless the pair's own `reference_range` and `range_match` = 1 already show it". `showHistory.py` and the precedent awk were also cheap but carried nothing.
+- Confidence and evidence: high was right. Writing "no Finnish source found" in the report undersold the evidence, since the Kanta reference ranges come from Finnish labs. The evidence table, with five reference and sibling pairs, was a bit more than needed. The case pair plus the reference deciles and ranges would have done.
+- What kept me from a wrong answer, and should be written as a rule:
+  - Check `log10_D5` before any conversion change. -0.14 is not a 10^n, molar mass or factor-2 shift, so Fix conversion or Fix unit would only rescale real venous values toward arterial ones and hide the difference.
+  - Check `range_match` = 1 against the pair's own lab range. A pair that agrees with its own labs' limits is not mis-converted.
+  - Check the prefix against `has_system` and the concept's system. A Remap to the arterial or capillary concept would make the KS agree, but it would put venous values on an arterial concept, which is wrong for every user downstream.
+  - Suggested rule for errors.md: "Never Remap or change a conversion only to make the KS agree: if the prefix matches the concept's system, the conversion is x 1 with a non-10^n `log10_D5`, and `range_match` = 1, the difference is real (Ignore warning ValuesMismatch or report)."

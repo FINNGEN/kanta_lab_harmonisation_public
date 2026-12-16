@@ -113,7 +113,7 @@ DATA (Harmonisation): Convert eGFR ml/min/173m2 to mL/min
 - Checked: deciles 39-107 and reference ranges AF[69.39,] are eGFR in mL/min/1.73 m2; lab2clean
   names the unit of the Volume Rate/Area concepts mL/min, and ml/s -> mL/min was already a rule
 - Decided: a rule for the property, not a target-unit overwrite (one row per concept of the Group)
-- Result: 24 pairs ERROR:PropertyUnitMismatch -> APPROVED (6.15 M records); 12 AGREE, 4 WARNING
+- Result: 24 pairs ERROR:PropertyUnitMismatch -> MAPPED (6.15 M records); 12 AGREE, 4 WARNING
   (pt-gfrekys, pt-gfre-3, pt-gfrekce, p-gfreepi), 8 too few values
 ```
 

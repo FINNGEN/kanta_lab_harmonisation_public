@@ -3,7 +3,8 @@
 # changes of every TEST_NAME + MEASUREMENT_UNIT pair whose harmonisation the commit changed. A pair is changed
 # when one of COMPARED_COLUMNS of its row of evaluatedHarmonisedKantaAgregatedTable.tsv differs between the
 # commit and its parent, or when it is new and mapped (not MISSING). A change of the KS alone (e.g. its
-# reference changed) is not logged.
+# reference changed) is not logged. A commit before the change of the mapping model (APPROVED, NOT-APPROVED) has
+# its statuses read in the current names (MAPPED, NOT-MAPPED), so the renaming alone is not a change.
 #
 # Usage: python3 .claude/skills/commit/scripts/logChanges.py <commit> [<issue_number>]
 #
@@ -37,6 +38,11 @@ COMPARED_COLUMNS = [
     "CONVERSION",
     "mapping_warning_messages",
 ]
+OLD_STATUS = {
+    "APPROVED": "MAPPED",
+    "NOT-APPROVED": "NOT-MAPPED",
+    "Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)": "Not mapped (MISSING, NOT-MAPPED, ERROR, UNDECIDED or IGNORE)",
+}
 print(f"Configuration: commit = {commit}, entry = {entry}")
 
 
@@ -53,7 +59,7 @@ def readPairs(revision: str) -> dict:
     # Commits before the rename of PREPROCESED_UNIT to MEASUREMENT_UNIT have the old name.
     return {
         (r["TEST_NAME"], r.get("MEASUREMENT_UNIT", r.get("PREPROCESED_UNIT", ""))): tuple(
-            r.get(c, "") for c in COMPARED_COLUMNS
+            OLD_STATUS.get(r.get(c, ""), r.get(c, "")) for c in COMPARED_COLUMNS
         )
         for r in rows
     }

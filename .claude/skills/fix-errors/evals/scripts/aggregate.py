@@ -85,6 +85,7 @@ def summarise(runs: list) -> dict:
         "pass_rate": meanSd([g["summary"]["pass_rate"] for g in gradings]),
         "top1_rate": rate([r == 1 for r in ranks]),
         "found_rate": rate([r is not None for r in ranks]),
+        "split_restored": sum(bool(g.get("split_restored")) for g in gradings),
         "fully_restored_rate": rate([s.get("fully_restored", False) for s in s1]),
         "scenarios": meanSd([g["n_scenarios"] for g in gradings]),
         "time_seconds": meanSd([r["timing"]["duration_ms"] / 1000 for r in runs if r["timing"]]),
@@ -99,6 +100,7 @@ def caseRow(run: dict) -> dict:
     s1 = g["scenarios"][0] if g["scenarios"] else {}
     return {
         "case": run["case"], "mutation_type": g.get("mutation_type", ""), "rank_of_truth": g["rank_of_truth"],
+        "split_restored": g.get("split_restored", False),
         "s1": s1.get("title", ""), "s1_recommendation": s1.get("recommendation", ""),
         "fully_restored": s1.get("fully_restored", False), "passed": f'{g["summary"]["passed"]}/{g["summary"]["total"]}',
         "failed": [a["text"] for a in g["assertion_results"] if not a["passed"]],

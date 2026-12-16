@@ -26,8 +26,17 @@ CHANGES_FILE = "DATA/6_TrackChanges/TestCodeUnitChanges.tsv"
 SHARED_PROPERTY_FILE = "DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv"
 EVALS_FILE = ".claude/skills/fix-errors/evals/evals.json"
 SKILL_DIR = ".claude/skills/fix-errors"
-# Values statuses that are a problem of an APPROVED pair.
+# Values statuses that are a problem of a MAPPED pair.
 VALUE_PROBLEMS = ("WARNING", "DISAGREE", "Error")
+# mapping_status values that are work left (ERROR:<reason> too).
+MAPPING_PROBLEMS = ("MISSING", "NOT-MAPPED", "UNDECIDED")
+# The statuses of the mapping model before ignore_undecided (APPROVED column), in the current names, so a base
+# commit made before the change compares with a run made after it.
+OLD_STATUS = {
+    "APPROVED": "MAPPED",
+    "NOT-APPROVED": "NOT-MAPPED",
+    "Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)": "Not mapped (MISSING, NOT-MAPPED, ERROR, UNDECIDED or IGNORE)",
+}
 
 
 #
@@ -58,12 +67,22 @@ def pairKey(row: dict) -> str:
     return f'{row["TEST_NAME"]}[{row.get("MEASUREMENT_UNIT", row.get("UNIT", ""))}]'
 
 
+def status(value: str) -> str:
+    """A mapping_status or values status in the current names (an old APPROVED is MAPPED)."""
+    return OLD_STATUS.get(value, value)
+
+
+def hasMappingModel(repo: str, ref: str) -> bool:
+    """mapping.tsv at ref has the current columns (ignore_undecided), not APPROVED / ignore_mapping_reason."""
+    return "ignore_undecided" in gitText(repo, ref, MAPPING_FILE).split("\n", 1)[0].split("\t")
+
+
 def problem(row: dict) -> str:
-    """The problem of a pair of the evaluated table, or "" when it has none."""
-    status = row["mapping_status"]
-    if status.startswith("ERROR") or status in ("MISSING", "NOT-APPROVED"):
-        return status
-    if status == "APPROVED" and row["harmonisation_values_status"].startswith(VALUE_PROBLEMS):
+    """The problem of a pair of the evaluated table, or "" when it has none (IGNORE is none)."""
+    mapping = status(row["mapping_status"])
+    if mapping.startswith("ERROR") or mapping in MAPPING_PROBLEMS:
+        return mapping
+    if mapping == "MAPPED" and row["harmonisation_values_status"].startswith(VALUE_PROBLEMS):
         return row["harmonisation_values_status"]
     return ""
 

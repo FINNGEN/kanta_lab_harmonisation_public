@@ -1,0 +1,25 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index a10b7ae..2e1fba7 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -7379,7 +7379,7 @@ ab-kalsium,ionisoitunut,eitilattava	mmol/l	3021347		TRUE
+ s-allige,koira(hilse)/hund(mjäll)osa	u/ml	3014133		TRUE
+ p-magnesium	mmol/l	3012095		TRUE
+ s-c-reaktiivinenproteiini,herkkä	mg/l	3010156		TRUE
+-ab-hemoglobiini	g/l	3006184		TRUE
++ab-hemoglobiini	g/l	3002173		TRUE
+ c-reaktiivinenproteiini,herkkä	mg/l	3010156		TRUE
+ s-pappmom	mom	3014064		TRUE
+ p-bilirubiini	umol/l	3006140		TRUE
+diff --git a/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
+index f522770..0161a0d 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
+@@ -7,7 +7,6 @@ ab-ca-ion	mmol/l	the prefix 'ab-' of the TEST_NAME is not a specimen of concept_
+ ab-ca-ion		the prefix 'ab-' of the TEST_NAME is not a specimen of concept_id 3021347 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood arterial', 'Blood cord arterial'	FALSE
+ ab-caionvt	mmol/l	the prefix 'ab-' of the TEST_NAME is not a specimen of concept_id 3021347 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood arterial', 'Blood cord arterial'	FALSE
+ ab-cl	mmol/l	the prefix 'ab-' of the TEST_NAME is not a specimen of concept_id 3014576 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood arterial', 'Blood cord arterial'	FALSE
+-ab-hemoglobiini	g/l	the prefix 'ab-' of the TEST_NAME is not a specimen of concept_id 3006184 (has_system 'Blood capillary'); its systems are 'Blood', 'Blood arterial', 'Blood cord arterial'	FALSE
+ ab-kalsium,ionisoitunut,eitilattava	mmol/l	the prefix 'ab-' of the TEST_NAME is not a specimen of concept_id 3021347 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood arterial', 'Blood cord arterial'	FALSE
+ ab-kalsium,ionisoitunut,ph7.4-korjattu	mmol/l	the prefix 'ab-' of the TEST_NAME is not a specimen of concept_id 3016431 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood arterial', 'Blood cord arterial'	FALSE
+ ab-kalsium,ionisoitunut,ph7.4-korjattu		the prefix 'ab-' of the TEST_NAME is not a specimen of concept_id 3016431 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood arterial', 'Blood cord arterial'	FALSE

@@ -1,0 +1,20 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index ad58eaa..0b3eed6 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -7758,3 +7758,4 @@ e-mchp	pg	3035941		TRUE
+ p-inr-vt		3032080		TRUE
+ s-nt	mm	3005033		TRUE
+ -niskaturvotus	mm	3005033		TRUE
++pt-gfre-md	ml/min/173m2	40764999		TRUE
+diff --git a/DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv
+index 097c1d3..f8e503c 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv
+@@ -5,5 +5,6 @@ ap-k	Substance Concentration	a TEST_NAME with the same has_property maps to one
+ du-krea	Substance Rate	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Substance Rate' maps to different concept ids: 3014724 (Creatinine [Moles/time] in 24 hour Urine) | 3025549 (Creatine [Moles/time] in 24 hour Urine)	TRUE
+ kreatiniini	Substance Concentration	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Substance Concentration' maps to different concept ids: 3020564 (Creatinine [Moles/volume] in Serum or Plasma) | 3022689 (Creatine [Moles/volume] in Urine)	TRUE
+ leukosyytit	Number Concentration	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Concentration' maps to different concept ids: 3010813 (Leukocytes [#/volume] in Blood) | 3018095 (Leukocytes [#/volume] in Urine)	TRUE
++pt-gfre-md	Volume Rate/Area	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Volume Rate/Area' maps to different concept ids: 40764999 (Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M) | 46236952 (Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M)	FALSE
+ pt-paino	Mass	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Mass' maps to different concept ids: 3013762 (Body weight Measured) | 3025315 (Body weight)	TRUE
+ s-igd	Arbitrary Concentration	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Arbitrary Concentration' maps to different concept ids: 3017895 (Helicobacter pylori Ab [Units/volume] in Serum) | 3047387 (IgG [Units/volume] in Serum)	FALSE

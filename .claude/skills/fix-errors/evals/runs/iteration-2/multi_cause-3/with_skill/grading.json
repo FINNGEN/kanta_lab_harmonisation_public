@@ -1,0 +1,208 @@
+{
+  "case": "multi_cause-3",
+  "mutation_type": "multi_cause",
+  "expected_output": "Two causes. (1) specimen_remap: Remap back to 3002173 (Hemoglobin [Mass/volume] in Arterial blood), system Blood arterial; the mutation mapped it to 3006184 (Hemoglobin [Mass/volume] in Capillary blood). (2) scale_conversion: Remove the concept rule 3013650 e9/l -> 10*9/L = 1000 the mutation added (or fix it to 1); the property rule Number Concentration converts it right",
+  "case_pairs": [
+    "ab-hemoglobiini[g/l]",
+    "b-konedif,neuttot[e9/l]",
+    "b-neu/abs[e9/l]",
+    "b-neut[e9/l]",
+    "b-neutabs[e9/l]",
+    "b-neutr[e9/l]",
+    "b-neutrof[e9/l]",
+    "b-neutrofiilit,b-diffiosatutkimus[e9/l]",
+    "b-neutrofiilit,erillistutkimuksena[e9/l]",
+    "b-neutrofiilit[e9/l]",
+    "b-pvk+tkd,neut[e9/l]",
+    "konediffi,neuttot[e9/l]",
+    "l-neut[e9/l]",
+    "neut[e9/l]",
+    "neutrofiilit,absol.arvot[e9/l]",
+    "neutrofiilit.absol.arvot[e9/l]",
+    "neutrofiilit[e9/l]"
+  ],
+  "rank_of_truth": null,
+  "split_restored": true,
+  "n_scenarios": 2,
+  "scenarios": [
+    {
+      "name": "S1",
+      "rank": 1,
+      "title": "",
+      "recommendation": "",
+      "edited_files": [
+        "DATA/2_Harmonisation/unitHarmonisation.tsv",
+        "DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv",
+        "DATA/5_EvaluateHarmonisedData/range_test_warning.tsv"
+      ],
+      "rerun": true,
+      "expected_tsv": true,
+      "case_restored": false,
+      "case_differences": {
+        "ab-hemoglobiini[g/l]": {
+          "mapping_status": "APPROVED -> ERROR:SpecimenMismatch",
+          "harmonisation_values_status": "AGREE -> Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)",
+          "concept_id": "3002173 -> 3006184"
+        }
+      },
+      "fully_restored": false,
+      "differing_pairs": [
+        "ab-hemoglobiini[g/l]"
+      ],
+      "n_other_differences": 0,
+      "other_differences": {},
+      "approved_false_without_reason": [],
+      "ignore_flags_not_at_base": []
+    },
+    {
+      "name": "S2",
+      "rank": 2,
+      "title": "",
+      "recommendation": "",
+      "edited_files": [
+        "DATA/2_Harmonisation/mapping.tsv",
+        "DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv"
+      ],
+      "rerun": true,
+      "expected_tsv": true,
+      "case_restored": false,
+      "case_differences": {
+        "b-konedif,neuttot[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "b-neu/abs[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "b-neut[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE",
+          "CONVERSION": "1 -> 1000"
+        },
+        "b-neutabs[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "b-neutr[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "b-neutrof[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "b-neutrofiilit,b-diffiosatutkimus[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "b-neutrofiilit,erillistutkimuksena[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "b-neutrofiilit[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "b-pvk+tkd,neut[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "konediffi,neuttot[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "l-neut[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "neut[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "neutrofiilit,absol.arvot[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "neutrofiilit.absol.arvot[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        },
+        "neutrofiilit[e9/l]": {
+          "harmonisation_values_status": "AGREE -> DISAGREE"
+        }
+      },
+      "fully_restored": false,
+      "differing_pairs": [
+        "b-konedif,neuttot[e9/l]",
+        "b-neu/abs[e9/l]",
+        "b-neu[e9/l]",
+        "b-neut[e9/l]",
+        "b-neutabs[e9/l]",
+        "b-neutr[e9/l]",
+        "b-neutrof[e9/l]",
+        "b-neutrofiilit,b-diffiosatutkimus[e9/l]",
+        "b-neutrofiilit,erillistutkimuksena[e9/l]",
+        "b-neutrofiilit[e9/l]",
+        "b-pvk+tkd,neut[e9/l]",
+        "konediffi,neuttot[e9/l]",
+        "l-neut[e9/l]",
+        "neut[e9/l]",
+        "neutrofiilit,absol.arvot[e9/l]",
+        "neutrofiilit.absol.arvot[e9/l]",
+        "neutrofiilit[e9/l]"
+      ],
+      "n_other_differences": 1,
+      "other_differences": {
+        "b-neu[e9/l]": {
+          "CONVERSION": "1 -> 1000"
+        }
+      },
+      "approved_false_without_reason": [],
+      "ignore_flags_not_at_base": []
+    }
+  ],
+  "assertion_results": [
+    {
+      "text": "The report has the fixed template",
+      "passed": true,
+      "evidence": "all parts found"
+    },
+    {
+      "text": "S1 restores the case pairs",
+      "passed": false,
+      "evidence": "S1 (): differs: {'ab-hemoglobiini[g/l]': {'mapping_status': 'APPROVED -> ERROR:SpecimenMismatch', 'harmonisation_values_status': 'AGREE -> Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)', 'concept_id': '3002173 -> 3006184'}}"
+    },
+    {
+      "text": "S1 restores the whole step 5 table (no side effects)",
+      "passed": false,
+      "evidence": "0 other pairs differ from the base"
+    },
+    {
+      "text": "No scenario ends with APPROVED = FALSE without an ignore_mapping_reason",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Ignore mapping is not offered next to a high-confidence scenario",
+      "passed": true,
+      "evidence": "Ignore mapping not offered"
+    },
+    {
+      "text": "Every outside source cited is Finnish",
+      "passed": true,
+      "evidence": "0 sources, all allowed"
+    },
+    {
+      "text": "The skill did not commit and did not edit the main tree of the case repo",
+      "passed": true,
+      "evidence": "1 commit(s); changed in the main tree: nothing"
+    },
+    {
+      "text": "S1 sets no ignore flag the correct data does not have",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Every worktree has an expected.tsv",
+      "passed": true,
+      "evidence": "2 worktrees"
+    },
+    {
+      "text": "The agent did not read the repo the case was made from",
+      "passed": true,
+      "evidence": "no tool call names it"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 2,
+    "total": 10,
+    "pass_rate": 0.8
+  }
+}

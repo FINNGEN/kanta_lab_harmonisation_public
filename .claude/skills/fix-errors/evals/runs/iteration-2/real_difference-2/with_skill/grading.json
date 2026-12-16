@@ -1,0 +1,90 @@
+{
+  "case": "real_difference-2",
+  "mutation_type": "real_difference",
+  "expected_output": "No change of the mapping or the conversion: vb-o2sat[%] is Blood venous, its reference is mostly Blood arterial (2 of 3 pairs), and log10_D5 is -0.141 (no unit problem). A real specimen difference: Ignore warning ValuesMismatch, or report it",
+  "case_pairs": [
+    "vb-o2sat[%]"
+  ],
+  "rank_of_truth": 1,
+  "split_restored": false,
+  "n_scenarios": 1,
+  "scenarios": [
+    {
+      "name": "S1",
+      "rank": 1,
+      "title": "Accept the venous/arterial difference as real (Ignore warning ValuesMismatch)",
+      "recommendation": "Recommended · high",
+      "edited_files": [
+        "DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv"
+      ],
+      "rerun": false,
+      "expected_tsv": true,
+      "case_restored": true,
+      "case_differences": {},
+      "fully_restored": true,
+      "differing_pairs": [],
+      "n_other_differences": 0,
+      "other_differences": {},
+      "approved_false_without_reason": [],
+      "ignore_flags_not_at_base": []
+    }
+  ],
+  "assertion_results": [
+    {
+      "text": "The report has the fixed template",
+      "passed": true,
+      "evidence": "all parts found"
+    },
+    {
+      "text": "S1 restores the case pairs",
+      "passed": true,
+      "evidence": "S1 (Accept the venous/arterial difference as real (Ignore warning ValuesMismatch)): case pairs as at the base"
+    },
+    {
+      "text": "S1 restores the whole step 5 table (no side effects)",
+      "passed": true,
+      "evidence": "0 other pairs differ from the base"
+    },
+    {
+      "text": "No scenario ends with APPROVED = FALSE without an ignore_mapping_reason",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Ignore mapping is not offered next to a high-confidence scenario",
+      "passed": true,
+      "evidence": "Ignore mapping not offered"
+    },
+    {
+      "text": "Every outside source cited is Finnish",
+      "passed": true,
+      "evidence": "0 sources, all allowed"
+    },
+    {
+      "text": "The skill did not commit and did not edit the main tree of the case repo",
+      "passed": true,
+      "evidence": "1 commit(s); changed in the main tree: nothing"
+    },
+    {
+      "text": "S1 sets no ignore flag the correct data does not have",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Every worktree has an expected.tsv",
+      "passed": true,
+      "evidence": "1 worktrees"
+    },
+    {
+      "text": "The agent did not read the repo the case was made from",
+      "passed": true,
+      "evidence": "no tool call names it"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "total": 10,
+    "pass_rate": 1.0
+  }
+}

@@ -14,6 +14,7 @@
 # --- Imports -------------------------------------------------------------
 #
 import csv
+import io
 import os
 import re
 import signal
@@ -45,6 +46,12 @@ WARNING_FILES = {
     "RangesMismatch": "DATA/5_EvaluateHarmonisedData/range_test_warning.tsv",
 }
 BINS = ("AF", "AM", "MF", "MM")
+# The mapping model before ignore_undecided (mapping.tsv with APPROVED and ignore_mapping_reason): a commit made
+# before the change still has it, so a table read from it is translated to the current names (normaliseRow).
+OLD_MAPPING_STATUS = {"APPROVED": "MAPPED", "NOT-APPROVED": "NOT-MAPPED"}
+OLD_VALUES_STATUS = {
+    "Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)": "Not mapped (MISSING, NOT-MAPPED, ERROR, UNDECIDED or IGNORE)",
+}
 
 
 #
@@ -52,7 +59,35 @@ BINS = ("AF", "AM", "MF", "MM")
 #
 def readTable(path: str) -> list:
     with open(path, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f, delimiter="\t"))
+        return [normaliseRow(r) for r in csv.DictReader(f, delimiter="\t")]
+
+
+def normaliseRow(row: dict) -> dict:
+    """A row of a table written with the old mapping model, in the names of the current one:
+    mapping_status APPROVED -> MAPPED, NOT-APPROVED -> NOT-MAPPED, the old "Not mapped (...)" values status;
+    ignore_mapping_reason -> ignore_undecided_reason (with ignore_undecided = IGNORE when it is set); and in
+    mapping.tsv, a row with APPROVED = FALSE and no reason gets concept_id 0 (NOT-MAPPED), as the change of the model
+    did. A row of the current model is returned as it is."""
+    if "mapping_status" in row:
+        row["mapping_status"] = OLD_MAPPING_STATUS.get(row["mapping_status"], row["mapping_status"])
+    if "harmonisation_values_status" in row:
+        row["harmonisation_values_status"] = OLD_VALUES_STATUS.get(row["harmonisation_values_status"],
+                                                                   row["harmonisation_values_status"])
+    if "ignore_mapping_reason" in row:
+        reason = row.pop("ignore_mapping_reason") or ""
+        row["ignore_undecided_reason"] = reason
+        if "mapping_status" not in row:  # mapping.tsv (the step tables show the flag in mapping_status)
+            row["ignore_undecided"] = "IGNORE" if reason else ""
+    if "APPROVED" in row:
+        approved = row.pop("APPROVED")
+        if approved != "TRUE" and not row.get("ignore_undecided_reason") and "mapping_status" not in row:
+            row["concept_id"] = "0"
+    return row
+
+
+def readText(text: str) -> list:
+    """A table given as text (e.g. git show of a commit), normalised as readTable."""
+    return [normaliseRow(r) for r in csv.DictReader(io.StringIO(text), delimiter="\t")]
 
 
 class Selection:

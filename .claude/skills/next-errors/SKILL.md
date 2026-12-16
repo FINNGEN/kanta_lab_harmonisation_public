@@ -14,22 +14,24 @@ its label. Choosing is here; fixing is in `fix-errors`; applying the chosen fix 
 python3 .claude/skills/next-errors/scripts/listErrors.py [--label L] [--min-n N] [--top K]
 ```
 
-It lists the pairs with a problem (`mapping_status` `ERROR:<reason>`, `MISSING`, `NOT-APPROVED`, or an `APPROVED`
-pair whose values are `WARNING`, `DISAGREE` or `Error`), grouped by label and concept (by `TEST_NAME` for
-`MISSING`), with their records.
+It lists the pairs with work left (`mapping_status` `ERROR:<reason>`, `MISSING`, `NOT-MAPPED`, `UNDECIDED`, or a
+`MAPPED` pair whose values are `WARNING`, `DISAGREE` or `Error`), grouped by label and concept (by `TEST_NAME` for
+`MISSING` and `NOT-MAPPED`), with their records. `IGNORE` is a decision of a person and is not listed.
 
 ## 2. Order them
 
 When the user names no label or pair:
 
-- **The errors of approved mappings first**, in the order of `README.md` ("Errors of the mappings"):
+- **The errors of mapped pairs first**, in the order of `README.md` ("Errors of the mappings"):
   `MissingConceptId`, `PropertyUnitMismatch`, `SharedProperty`, `MissingConversion`,
-  `LoincGroupUnitsMissmatch`, `SpecimenMismatch`. They block pairs someone already approved, and a pair shows only
-  its first error.
+  `LoincGroupUnitsMissmatch`, `SpecimenMismatch`. They block pairs that already have a concept, and a pair shows
+  only its first error.
 - **Then the values**: `Error: values with missing units`, `DISAGREE`, `WARNING`. A wrong pair in a reference can
   make the others disagree: a `DISAGREE` before the `WARNING`s of its Group.
-- **Then the pairs to test or map**: `NOT-APPROVED` (a candidate concept not yet tested: fix-errors tests it first),
-  then `MISSING` (no suggested concept yet).
+- **Then the pairs to map**: `NOT-MAPPED` (in `mapping.tsv` with `concept_id` 0), then `MISSING` (not in
+  `mapping.tsv` yet).
+- **Last, `UNDECIDED`**: pairs left with errors that could not be fixed, with the reason. Only when there is new
+  evidence for them, or the user asks.
 - **Largest first** within each label: the records of the group.
 
 The user may ask for another order (e.g. by records only, or one label).

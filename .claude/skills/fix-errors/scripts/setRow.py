@@ -13,8 +13,11 @@
 # (PropertyUnitMismatch, SharedProperty, MissingConversion, LoincGroupUnitsMissmatch, SpecimenMismatch,
 # ValuesMismatch, RangesMismatch), for which only --set ignore=TRUE|FALSE is allowed (the steps write those rows).
 # The key must match exactly one row for --set and --delete, and none for --add (the new row is the key + --add
-# columns). COL= (no value) is an empty cell. Examples:
-#   setRow.py mapping --key TEST_NAME=rakkoaika UNIT=h --set "ignore_mapping_reason=Patient characteristic/vital sign"
+# columns). COL= (no value) is an empty cell. A row of mapping is checked as step 4 does: concept_id is a number (0 =
+# not mapped yet; a new row with no concept_id gets 0), ignore_undecided is empty, IGNORE or UNDECIDED, and
+# ignore_undecided_reason is set when, and only when, ignore_undecided is. Examples:
+#   setRow.py mapping --key TEST_NAME=p-inr UNIT=inr --set concept_id=3022217
+#   setRow.py mapping --key TEST_NAME=rakkoaika UNIT=h --set ignore_undecided=IGNORE "ignore_undecided_reason=Patient characteristic/vital sign"
 #   setRow.py unitFix --key TEST_NAME=pt-gfreepi MEASUREMENT_UNIT=form --add UNIT=ml/min/173m2 "unit_fix_reasoning=..."
 #   setRow.py ValuesMismatch --key TEST_NAME=vb-o2sat MEASUREMENT_UNIT=% --set ignore=TRUE
 #
@@ -118,6 +121,29 @@ else:
 bad = [i + 1 for i, line in enumerate(lines) if len(line.split("\t")) != len(header)]
 if bad:
     sys.exit(f"not written: lines {bad[:10]} would not have {len(header)} columns")
+
+
+def mappingProblem(line: str) -> str:
+    """The rules of a row of mapping.tsv (the ignore_undecided model), or "" when it follows them."""
+    row = dict(zip(header, line.split("\t")))
+    flag, reason = row.get("ignore_undecided", ""), row.get("ignore_undecided_reason", "")
+    if not row.get("concept_id", "").isdigit():
+        return f"concept_id must be a number (0 = not mapped yet), not {row.get('concept_id')!r}"
+    if flag not in ("", "IGNORE", "UNDECIDED"):
+        return f"ignore_undecided must be empty, IGNORE or UNDECIDED, not {flag!r}"
+    if bool(flag) != bool(reason):
+        return "ignore_undecided and ignore_undecided_reason go together: set both, or neither"
+    return ""
+
+
+if args.table == "mapping" and not args.delete and "ignore_undecided" in index:
+    if args.add is not None and not added.get("concept_id"):
+        cells = lines[-1].split("\t")
+        cells[index["concept_id"]] = "0"
+        lines[-1] = "\t".join(cells)
+    edited = lines[-1] if args.add is not None else lines[matches[0]]
+    if mappingProblem(edited):
+        sys.exit(f"not written: {mappingProblem(edited)}")
 
 #
 # --- Output -------------------------------------------------------------

@@ -4,29 +4,38 @@ The errors of `README.md`, "Errors and suggested fixes", written for this skill:
 **first check** that usually decides it, its fix scenarios as table edits, and what to watch for. The README
 explains them to people; this file says what to do. When the code changes an error, update both.
 
-Every fix scenario tests the pair **as accepted**: `APPROVED` = `TRUE` in `mapping.tsv`, and `ignore` = `TRUE`
-for an Ignore warning. The rows are written in the format of `references/tableFormats.md` (`scripts/setRow.py`).
+Every fix scenario tests the pair **as accepted**: a `concept_id` (not `0`) with no `ignore_undecided` flag in
+`mapping.tsv` is tested by the pipeline (there is no separate approval), and `ignore` = `TRUE` for an Ignore
+warning. The rows are written in the format of `references/tableFormats.md` (`scripts/setRow.py`).
 
-## Statuses of an unapproved mapping
+## Statuses of a pair
 
-- `NOT-APPROVED`: a candidate `concept_id` that has not been tested in the pipeline. The first scenario is always
-  **Approve**: test it, see what happens, then fix the errors it shows, if any.
-- `MISSING`: the abbreviation has no suggested `concept_id` yet: **Map** (or **Fix unit** first).
-- `IGNORE`: all possibilities were tried and no correct `concept_id` can be concluded (**Ignore mapping**).
+`mapping_status`, the first that applies (`README.md`, "Harmonisation workflow"):
+
+- `IGNORE` / `UNDECIDED`: the `ignore_undecided` flag of `mapping.tsv`, set with an `ignore_undecided_reason`,
+  whatever errors the pair has. `UNDECIDED`: errors that could not be fixed yet (**Leave undecided**); `IGNORE`: a
+  person decided to leave the pair out (**Ignore mapping**).
+- `NOT-MAPPED`: `concept_id` = `0`, no concept yet: **Map** (or **Fix unit** first).
+- `ERROR:<reason>`: a `concept_id` in which the pipeline finds an error: the scenarios of the reason, below.
+- `MAPPED`: a `concept_id` and no error. Its values are compared (and may be a case: "Value").
+- `MISSING` (step 5 only): the Kanta pair is not in `mapping.tsv`: **Map** (or **Fix unit** first).
+
+The warnings of step 4 only look at the pairs with a `concept_id` and no flag, and only `MAPPED` pairs are compared
+and used as references.
 
 ## Names of the scenarios
 
 | Scenario | Edit | Means | Pair ends |
 |---|---|---|---|
-| **Remap** | `mapping.tsv`: another `concept_id`, `APPROVED` = `TRUE` | the concept was wrong | `APPROVED` |
-| **Map** | `mapping.tsv`: a new row, `APPROVED` = `TRUE` | the pair had no concept | `APPROVED` |
-| **Approve** | `mapping.tsv`: `APPROVED` `FALSE` -> `TRUE` | the candidate concept holds when tested | `APPROVED` |
-| **Fix unit** | `unitFix.tsv`: the right `UNIT` of the `TEST_NAME[MEASUREMENT_UNIT]` | the reported unit is wrong (or a placeholder such as `form`) | the `UNIT` changes; when `TEST_NAME[UNIT]` is already mapped and approved, the pair takes that mapping with no edit of `mapping.tsv` |
+| **Remap** | `mapping.tsv`: another `concept_id` | the concept was wrong | `MAPPED` |
+| **Map** | `mapping.tsv`: a new row, or `concept_id` `0` -> a concept | the pair had no concept | `MAPPED` |
+| **Fix unit** | `unitFix.tsv`: the right `UNIT` of the `TEST_NAME[MEASUREMENT_UNIT]` | the reported unit is wrong (or a placeholder such as `form`) | the `UNIT` changes; when `TEST_NAME[UNIT]` is already mapped, the pair takes that mapping with no edit of `mapping.tsv` |
 | **Add conversion** | `unitHarmonisation.tsv`: a rule `context` + `UNIT` -> `HARMONISED_UNIT` | the unit is right, no rule converts it | converted |
 | **Fix conversion** | `unitHarmonisation.tsv`: change the `CONVERSION` of a rule, or delete a concept rule that overrides a right property rule | the factor is wrong | converted right |
 | **Overwrite target unit** | `harmonisedUnitOverwrite.tsv`: one row per concept (and its conversions) | the target unit of the concept is missing or wrong | converted to the new unit |
-| **Ignore warning `<label>`** | `ignore` = `TRUE` in the `_warning.tsv` of the finding | the finding was reviewed and the mapping is right | `APPROVED`, compared |
-| **Ignore mapping** | `mapping.tsv`: `ignore_mapping_reason` (reuse an existing reason when it fits), `APPROVED` = `FALSE` | no correct mapping exists | `IGNORE`, not compared |
+| **Ignore warning `<label>`** | `ignore` = `TRUE` in the `_warning.tsv` of the finding | the finding was reviewed and the mapping is right | `MAPPED`, compared |
+| **Leave undecided** | `mapping.tsv`: `ignore_undecided` = `UNDECIDED` and an `ignore_undecided_reason` (what is wrong, what was tried); the `concept_id` stays | the errors cannot be fixed with the evidence at hand | `UNDECIDED`, not compared |
+| **Ignore mapping** | `mapping.tsv`: `ignore_undecided` = `IGNORE` and an `ignore_undecided_reason` (reuse an existing reason when it fits) | no correct mapping exists, or not a lab test (a decision of a person) | `IGNORE`, not compared |
 
 - **Rules go to the property first.** A conversion is added to the property (`context` = `has_property`), so it
   holds for all its concepts. Only when the property rule would have side effects (it changes other pairs of the
@@ -34,13 +43,16 @@ for an Ignore warning. The rows are written in the format of `references/tableFo
   deleted.
 - **Ignore warning** only for the warning of the case, and only with evidence that the difference is real (a
   Finnish source, or a comparison the data supports), never from background knowledge alone.
-- **Ignore mapping** when no other scenario is reliable, or when the evidence points to it (a lost ignore, below).
-  Never leave a pair at `APPROVED` = `FALSE` as an outcome.
+- **Leave undecided** when no other scenario is reliable; **Ignore mapping** when the evidence points to it (a lost
+  ignore, below; a code that is not a lab test). Never leave a pair the scenario edits at `concept_id` = `0` with no
+  flag (`NOT-MAPPED`) as an outcome, and never set a flag without its reason.
+- **Decisions for you**: every new `concept_id` (Map, Remap), every `ignore_undecided` set (Leave undecided, Ignore
+  mapping) and every Ignore warning.
 - **Report** (no edit): the problem is in the input data or in the code. Say what and where, and stop the case.
 
 ## Scope
 
-Fix the error of the case. A fix can bring out other errors: an approved pair is compared for the first time and
+Fix the error of the case. A fix can bring out other errors: a newly mapped pair is compared for the first time and
 disagrees with its reference, or a pair joining a small reference moves the others. Those may need new evidence:
 report them under "Left out / reported" (a new case through next-errors), and do not fix or accept them here. The
 confidence of a scenario is about the error of the case.
@@ -49,15 +61,16 @@ confidence of a scenario is about the error of the case.
 
 `compareWithHead.py` uses this to decide **Fixed**:
 
-- the `mapping_status` when it is `ERROR:<reason>`, `MISSING` or `NOT-APPROVED`;
-- else, for an `APPROVED` pair, the values status when it is `WARNING`, `DISAGREE` or `Error`, unless its row of
+- the `mapping_status` when it is `ERROR:<reason>`, `MISSING`, `NOT-MAPPED` or `UNDECIDED` (Leave undecided does
+  not fix the error: it parks it);
+- else, for a `MAPPED` pair, the values status when it is `WARNING`, `DISAGREE` or `Error`, unless its row of
   `ks_test_warning.tsv` has `ignore` = `TRUE` (shown "(ignored)");
 - `IGNORE`, "Not compared" and "No value" are no problem.
 
 A pair shows only its **first** mapping error, in this order: `MissingConceptId`, `PropertyUnitMismatch`,
 `SharedProperty`, `MissingConversion`, `LoincGroupUnitsMissmatch`, `SpecimenMismatch`. Fixing one can show the
 next: check every warning of the pair (`showWarnings.py`), not only the one in its status. The values are
-compared only once the mapping is `APPROVED`.
+compared only once the pair is `MAPPED`.
 
 **References.** A pair is compared with the other pairs of its LOINC Group with the same `HARMONISED_UNIT`; a
 concept with no Group is compared with the other pairs of the same concept (`reference_type` `concept_id`). It is
@@ -65,8 +78,8 @@ concept with no Group is compared with the other pairs of the same concept (`ref
 `harmonisation_values_status` as it is; WARNING pairs stay in the references, only DISAGREE pairs are left out
 (unless ignored).
 
-**Precedents.** Earlier decisions are evidence: the `TRUE` rows of a warning table, the ignore reasons of the same
-`TEST_NAME` or concept, the mapping of the siblings. Check that a precedent fits the case before following it: a
+**Precedents.** Earlier decisions are evidence: the `TRUE` rows of a warning table, the `ignore_undecided_reason`s
+of the same `TEST_NAME` or concept, the mapping of the siblings. Check that a precedent fits the case before following it: a
 precedent can itself be wrong.
 
 ## Reading a unit
@@ -83,43 +96,46 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 
 ### MISSING
 - Flagged in: `mapping_status` = `MISSING` (only in the step 5 table: step 4 builds its rows from `mapping.tsv`).
-- First check: how the same stem is mapped, by unit (`showPairs.py`, "Same stem, mapping by unit" and "Approved
+- First check: how the same stem is mapped, by unit (`showPairs.py`, "Same stem, mapping by unit" and "Mapped
   pairs per concept"). When the pairs of the analyte and unit sit on one concept and the deciles match, **Map** to
-  it. When the `TEST_NAME` has an approved unit whose deciles match, **Fix unit** to that unit (e.g.
+  it. When the `TEST_NAME` has a mapped unit whose deciles match, **Fix unit** to that unit (e.g.
   `pt-gfreepi[form]` -> `ml/min/173m2`): `mapping.tsv` needs no edit.
 - Scenarios: **Map**; **Fix unit** (+ **Map** when the fixed unit is not mapped); **Ignore mapping** (not a lab test,
-  a panel, a procedure, sample metadata such as bladder time).
+  a panel, a procedure, sample metadata such as bladder time); **Leave undecided** (a row with `concept_id` `0` and
+  the reason, when no concept can be concluded).
 - Before mapping, check that the row was not there before (`git log -S '<TEST_NAME>	<UNIT>' -- DATA/2_Harmonisation/mapping.tsv`
   and `unitFix.tsv`): a plain Map can silently reverse an earlier Ignore mapping.
 - If `unitFix.tsv` already fixes it (validation WARNING "TEST_NAME + UNIT is used downstream"), map the fixed
   `UNIT`.
-- Pitfalls: two concepts that differ only in the method can both have approved pairs (e.g. RDW 3002385 and 3019897
+- Pitfalls: two concepts that differ only in the method can both have mapped pairs (e.g. RDW 3002385 and 3019897
   "by Automated count"): take the one most siblings of the same stem use, and say so. Keep the pair in the same
   Group as its siblings when it is the same test.
 
-### NOT-APPROVED
-- Flagged in: `mapping_status` = `NOT-APPROVED`: a candidate concept not yet tested.
-- First check: **test Approve**. The siblings on the same concept, the other units of the same `TEST_NAME`, and the
-  specimen check say how likely it is to hold; the test settles it.
-- Lost ignore: a NOT-APPROVED row with an empty `ignore_mapping_reason`, whose `TEST_NAME` or concept has other rows
-  ignored with a reason (`showPairs.py` notes it), is usually an ignore that was lost. **Ignore mapping** with that
-  reason is then the recommended scenario, when the reason fits the pair.
-- Scenarios: **Approve**; **Remap**; **Ignore mapping**.
-- Pitfalls: approving makes the pair compared, and it may show a values problem. If the mapping is right, report the
-  values problem (another case) rather than fixing it here. Approving a concept that can never be compared (no
+### NOT-MAPPED
+- Flagged in: `mapping_status` = `NOT-MAPPED`: the row of `mapping.tsv` has `concept_id` = `0`.
+- First check: as for MISSING (the same stem by unit, the mapped pairs per concept). A row that had a candidate
+  concept before the change of the mapping model (`APPROVED` = `FALSE`) lost it: find it in the history
+  (`git log -S '<TEST_NAME>	<UNIT>' -- DATA/2_Harmonisation/mapping.tsv`, then `git show <hash>:DATA/2_Harmonisation/mapping.tsv`)
+  and test it as a candidate, never assume it.
+- Lost ignore: a NOT-MAPPED row with no flag, whose `TEST_NAME` or concept has other rows flagged with a reason
+  (`showPairs.py` notes it), is usually an ignore that was lost. **Ignore mapping** with that reason is then the
+  recommended scenario, when the reason fits the pair.
+- Scenarios: **Map**; **Fix unit**; **Ignore mapping**; **Leave undecided**.
+- Pitfalls: mapping makes the pair compared, and it may show a values problem. If the mapping is right, report the
+  values problem (another case) rather than fixing it here. Mapping to a concept that can never be compared (no
   target unit, no Group, e.g. a SNOMED observation) needs a reason to be worth it.
 
 ### ERROR:MissingConceptId
 - Flagged in: `mapping_status`; the `concept_id` of `mapping.tsv` is not in `targetTable.tsv`.
 - Scenarios: **Remap** (the replacement: `hecate.py concept <id>`, "Concept replaced by" / "Maps to");
-  **Ignore mapping**.
+  **Leave undecided**; **Ignore mapping**.
 - Note: the validation of step 4 stops the pipeline on a `concept_id` that is not in the target, so this status does
   not reach the step outputs today (it is to be created upstream).
 
 ### ERROR:SharedProperty
 - Flagged in: `testname_property_shared_warning.tsv` (`ignore` = `FALSE`), keyed `TEST_NAME` + `has_property`.
-- First check: when every pair of the warning is already `APPROVED` = `TRUE` in `mapping.tsv`, the mapping was
-  reviewed: compare the deciles and ranges of each unit with its prefixed siblings (`showPairs.py <concept_id>`).
+- First check: when every pair of the warning has long been mapped (`showHistory.py`), the mapping was reviewed:
+  compare the deciles and ranges of each unit with its prefixed siblings (`showPairs.py <concept_id>`).
   A prefix-less name used for two specimens (`leukosyytit` e9/l blood, e6/l urine; `albumiini`, `kreatiniini`) is
   told apart by the unit: **Ignore warning SharedProperty**.
 - Scenarios: **Remap** (one of the units is on the wrong concept); **Fix unit**; **Ignore warning SharedProperty**
@@ -145,7 +161,7 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 ### ERROR:PropertyUnitMismatch
 - Flagged in: `testname_unit_property_missmatch_warning.tsv`; no rule of `unitHarmonisation.tsv` for the
   property (or concept) + `UNIT`.
-- First check: how the other pairs of the same analyte and unit are mapped (`showPairs.py`, approved pairs per
+- First check: how the other pairs of the same analyte and unit are mapped (`showPairs.py`, mapped pairs per
   concept). When they use another concept that has a rule for this unit (e.g. HbA1c in mmol/mol on 3004410 with the
   concept rule `(X+23.50)/10.93`), **Remap** to it. The unit alone can point to the current concept and still be
   the wrong choice.
@@ -161,7 +177,7 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
   - "has no target unit": look at the Group siblings (`showUnitRules.py <concept>`). When they all have the same
     `harmonisedUnitOverwrite.tsv` row and only this concept lacks it, copy the row with the same note. A concept with
     no unit from anywhere (SNOMED, not in lab2clean) also needs a concept rule `<concept_id> <UNIT> <unit> 1`.
-  - no rule: many approved pairs of several tests with the same missing unit means one missing property rule. Find
+  - no rule: many mapped pairs of several tests with the same missing unit means one missing property rule. Find
     the analogous rule (`showUnitRules.py <property> --unit <UNIT>`, e.g. `mu/l -> 10*-3.[iU]/L x 1` for a missing
     `miu/l`).
 - Scenarios: **Add conversion** (property context first; concept context only when the property rule would change
@@ -173,19 +189,19 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
   out is reported, not fixed here.
 
 ### Error: values with missing units
-- Flagged in: values status "Error: values with missing units" (an `APPROVED` pair with no `UNIT`, not of a
+- Flagged in: values status "Error: values with missing units" (a `MAPPED` pair with no `UNIT`, not of a
   no-unit property).
-- Scenarios: **Fix unit** (the unit the deciles and ranges show); **Ignore mapping** when no unit fits.
+- Scenarios: **Fix unit** (the unit the deciles and ranges show); **Leave undecided** when no unit fits.
 
 ## LOINC Group
 
 ### ERROR:LoincGroupUnitsMissmatch
-- Flagged in: `test_unit_loinc_group_unit_mismatch_warning.tsv`; the approved pairs of a Group have more than
-  one target unit.
+- Flagged in: `test_unit_loinc_group_unit_mismatch_warning.tsv`; the mapped pairs (a `concept_id`, no flag) of a
+  Group have more than one target unit.
 - Scenarios: **Overwrite target unit** (same quantity, one unit; a row per concept of the Group with another
   unit, and the conversions); **Remap** (a pair of another quantity); **Ignore warning
   LoincGroupUnitsMissmatch** (the Group mixes quantities on purpose).
-- Pitfalls: every approved pair of the Group gets the warning; the case is the Group, not one pair.
+- Pitfalls: every mapped pair of the Group gets the warning; the case is the Group, not one pair.
 
 ## Value
 
@@ -220,7 +236,8 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 ## Not errors
 
 `IGNORE`, "Not compared: only one pair per group", "No value: ..." are informative. They are a case only when the
-caller asks (e.g. to reopen an ignored mapping).
+caller asks (e.g. to reopen an ignored mapping). `UNDECIDED` is work left, but a case only with new evidence or when
+the caller asks.
 
 ## Input errors
 

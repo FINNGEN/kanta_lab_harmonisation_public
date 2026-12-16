@@ -1,0 +1,13 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index 45d21d8..2e1fba7 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -107,7 +107,7 @@ s-hcvab		3017143		TRUE
+ ab-hb	g/l	3002173		TRUE
+ u-albkre	mg/mmol	3020682		TRUE
+ ab-hbo2	%	3014007		TRUE
+-ab-hb-co	%	3028653		FALSE
++ab-hb-co	%	3028653		TRUE
+ pu-baktvi2		3007853		TRUE
+ u-alb	mg/l	3012516		TRUE
+ s-crp	mg/l	3020460		TRUE

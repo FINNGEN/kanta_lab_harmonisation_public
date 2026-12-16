@@ -6,8 +6,8 @@ description: Use when the user (or the next-errors skill) gives one or more Kant
 # Fix errors
 
 **Given an error, or a group of errors with the same cause, return ranked, tested fix suggestions in a fixed
-format for a reviewer.** The aim is to **approve as many correct pairs as possible**: every scenario tests what
-happens if the pair is accepted. Tools suggest, the user decides (`README.md`, "Working mode").
+format for a reviewer.** The aim is to **map as many correct pairs as possible** (`MAPPED`): every scenario tests
+what happens if the pair is accepted. Tools suggest, the user decides (`README.md`, "Harmonisation workflow").
 
 **Fix the error you were given.** A fix can bring out other errors (a pair that is compared for the first time can
 disagree with its reference, or move other pairs). Those may need new evidence to be decided: report them under
@@ -27,12 +27,18 @@ next-errors (or the user) -> fix-errors: 1 evaluate, 2 evidence, 3 suggest, 4 te
 - **Output instructions (optional):** where or how to give the report (e.g. a file, a short batch summary), or a
   step to skip (e.g. step 7). By default, in the chat, with every step.
 
-**The statuses of an unapproved mapping** (`README.md`, "Mapping") say where to start:
+**The statuses of a pair** (`mapping_status`, first that applies; `README.md`, "Harmonisation workflow" and
+"Mapping") say where to start. A pair with a `concept_id` (not `0`) and no flag is always tested: there is no
+separate approval.
 
-- `NOT-APPROVED`: a candidate `concept_id` not yet tested in the pipeline. **Test it first** (Approve), then fix
-  the errors it shows, if any.
-- `MISSING`: no suggested `concept_id` yet. Find one (Map), or fix the unit first.
-- `IGNORE`: all possibilities were tried and no correct `concept_id` can be concluded. A case only when the
+- `MISSING`: not in `mapping.tsv` (set by step 5). Add the row and **Map** it, or **Fix unit** first.
+- `NOT-MAPPED`: in `mapping.tsv` with `concept_id` = `0`. **Map** it (its earlier candidate, if any, may be in the
+  history of `mapping.tsv`).
+- `ERROR:<reason>`: has a `concept_id`, and the pipeline finds an error: the scenarios of the reason.
+- `MAPPED`: has a `concept_id` and no error; a case only for a values problem (`WARNING`, `DISAGREE`, `Error`).
+- `UNDECIDED`: `ignore_undecided` = `UNDECIDED`: errors no one could fix yet, with the reason. A case only with new
+  evidence or when the caller reopens it.
+- `IGNORE`: `ignore_undecided` = `IGNORE`: a person decided to leave it out, with the reason. A case only when the
   caller reopens it.
 
 **Preconditions** — stop and say so when one fails:
@@ -48,13 +54,17 @@ next-errors (or the user) -> fix-errors: 1 evaluate, 2 evidence, 3 suggest, 4 te
   worktrees (`scripts/setRow.py` refuses the main tree). The main tree stays at `HEAD`. Never edit a step output
   or `3_Target` by hand.
 - A problem in the code or the input data is reported, not fixed (mode 1 or the user).
-- Two kinds of ignore, always named like this (`references/errors.md`):
+- Three ways to set a finding aside, always named like this (`references/errors.md`):
   - **Ignore warning `<label>`**: `ignore` = `TRUE` in a `_warning.tsv`. The mapping is right; the pair ends
-    `APPROVED`. Only for the warning of the case, and only with evidence that the difference is real.
-  - **Ignore mapping**: `ignore_mapping_reason` in `mapping.tsv`. No correct mapping exists; the pair ends
-    `IGNORE`.
-- Never leave a pair at `APPROVED` = `FALSE` as an outcome. Every `APPROVED` = `TRUE`, Ignore warning and Ignore
-  mapping is listed under **Decisions for you**; it is final only through `accept-fix`.
+    `MAPPED`. Only for the warning of the case, and only with evidence that the difference is real.
+  - **Leave undecided**: `ignore_undecided` = `UNDECIDED` and an `ignore_undecided_reason` in `mapping.tsv`. The
+    errors cannot be fixed with the evidence at hand; the pair ends `UNDECIDED`, to be retried.
+  - **Ignore mapping**: `ignore_undecided` = `IGNORE` and an `ignore_undecided_reason`. No correct mapping exists,
+    or the code is not a lab test; the pair ends `IGNORE`. A decision of a person: suggest it, never assume it.
+- Never leave a pair it edits at `concept_id` = `0` with no flag (`NOT-MAPPED`) as an outcome: map it, or Leave
+  undecided. `ignore_undecided` always goes with a reason.
+- **Decisions for you** lists every new `concept_id` given to a pair (Map, Remap), every `ignore_undecided` set
+  (`IGNORE` or `UNDECIDED`) and every warning `ignore` = `TRUE`; each is final only through `accept-fix`.
 - Never commit, and never commit in a worktree.
 
 ## 1. Evaluate the error type
@@ -83,19 +93,19 @@ Scripts run from the root of the repo, or inside a worktree to read that scenari
 
 | Tool | Gives |
 |---|---|
-| `scripts/showPairs.py <terms> [--min-n N]` | the pairs: statuses, units, `n`, concept, specimen (prefix against `has_system`: OK / MISMATCH / not checked), target unit, conversion, KS, `log10_D5` (and shift), `range_match`, reference, ranges, outcomes, raw deciles; **approved pairs per concept** (sibling consensus); **the same stem mapped by unit**; their rows of `mapping.tsv` (with a note on a lost ignore) and `unitFix.tsv`; for a MISSING pair, the `unitFix.tsv` rows of other tests with its unit (e.g. every `form`); their concepts and Groups |
+| `scripts/showPairs.py <terms> [--min-n N]` | the pairs: statuses, units, `n`, concept, specimen (prefix against `has_system`: OK / MISMATCH / not checked), target unit, conversion, KS, `log10_D5` (and shift), `range_match`, reference, ranges, outcomes, raw deciles; **mapped pairs per concept** (sibling consensus); **the same stem mapped by unit**; their rows of `mapping.tsv` (with a note on a lost ignore) and `unitFix.tsv`; for a MISSING pair, the `unitFix.tsv` rows of other tests with its unit (e.g. every `form`); their concepts and Groups |
 | `scripts/showWarnings.py <terms> [--open]` | the rows of every warning table (steps 4 and 5) of the pairs, with `message` and `ignore` |
 | `scripts/showHistory.py <terms>` | the commits that changed the pairs, with their subjects |
 | `scripts/showReference.py <terms>` | the pairs that make up each pair's reference, their deciles and ranges; FRAGILE when 2-3 pairs |
-| `scripts/findConcepts.py <word> ... [--property P] [--system S] [--scale Qn]` | candidate concepts in `targetTable.tsv`, with Groups, target unit and the approved pairs using them |
+| `scripts/findConcepts.py <word> ... [--property P] [--system S] [--scale Qn]` | candidate concepts in `targetTable.tsv`, with Groups, target unit and the mapped pairs using them |
 | `scripts/showUnitRules.py <has_property\|concept_id> [--unit U]` | the rules of `unitHarmonisation.tsv` of a property or its concepts; with `--unit`, the **analogous rules** (same targets, other units); **CONFLICTs** (a concept rule with another factor than the property rule); the target units of its concepts; the overwrites |
 | `scripts/hecate.py` (read `references/hecate.md`) | concepts outside `targetTable.tsv`, replacements, "Maps to" |
 | web search (read `references/outsideEvidence.md`) | what the lab code is: specimen, method, unit, ranges, from **Finnish** lab catalogues only; cite only pages you opened |
 
 | Error type | Usual evidence |
 |---|---|
-| `NOT-APPROVED` | test it first (Approve); `showPairs.py` (siblings on the same concept, other units of the `TEST_NAME`, specimen), outside |
-| `MISSING` | `showPairs.py` (the same stem by unit, approved pairs per concept), `findConcepts.py`, `hecate.py`, outside |
+| `NOT-MAPPED` | `showPairs.py` (the same stem by unit, mapped pairs per concept, other units of the `TEST_NAME`), the earlier candidate (`git log -S '<TEST_NAME>	<UNIT>' -- DATA/2_Harmonisation/mapping.tsv`), `findConcepts.py`, `hecate.py`, outside |
+| `MISSING` | `showPairs.py` (the same stem by unit, mapped pairs per concept), `findConcepts.py`, `hecate.py`, outside |
 | `MissingConceptId` | `showPairs.py`, `hecate.py concept <id>` (replacement), outside |
 | `PropertyUnitMismatch` | `showPairs.py` (other pairs of the analyte and unit, per concept), `findConcepts.py` (the property of the unit), `showUnitRules.py`, outside |
 | `SharedProperty` | `showPairs.py` (deciles per unit), `showWarnings.py` (precedents: other `TRUE` rows), `findConcepts.py`, outside |
@@ -119,9 +129,10 @@ confidence when the repo evidence is strong.
 - Each kept scenario is concrete: the exact rows of each table.
 - **Scope:** a scenario fixes the error of the case. It does not accept or fix other errors it brings out (report
   them), and an Ignore warning is a scenario only for the warning of the case, with its own evidence.
-- **Ignore mapping** when no other scenario is reliable, or when the evidence points to it (e.g. a lost ignore: the
-  same `TEST_NAME` or concept is already ignored with a reason that fits). Not next to a high-confidence scenario
-  that maps the pair.
+- **Leave undecided** when no other scenario is reliable: the errors stay, with the reason, for another round or a
+  person. **Ignore mapping** when the evidence points to it (e.g. a lost ignore: the same `TEST_NAME` or concept
+  is already ignored with a reason that fits; a code that is not a lab test). Neither next to a high-confidence
+  scenario that maps the pair.
 - Test what is worth testing: **one scenario is enough at high confidence**. Don't test scenarios that are
   equivalent by construction (e.g. deleting a wrong concept rule vs setting it to the property rule's factor): list
   them as equivalent. The ones ruled out go in the report.
@@ -133,13 +144,13 @@ rename with `git worktree move` before presenting. For each scenario:
 
 1. Create the worktree and write what it is expected to do, **before** the edit:
    ```
-   python3 .claude/skills/fix-errors/scripts/newScenario.py S1 --expect "p-inr[inr]|APPROVED|AGREE"
+   python3 .claude/skills/fix-errors/scripts/newScenario.py S1 --expect "p-inr[inr]|MAPPED|AGREE"
    ```
    (`expected.tsv`: a status is matched as a prefix, empty = any; the pair in any unitFix form.)
-2. Write the rows in the worktree, every scenario tested **as accepted** (`APPROVED` = `TRUE`; `ignore` = `TRUE`
-   for an Ignore warning):
+2. Write the rows in the worktree, every scenario tested **as accepted** (the `concept_id` set, with no flag;
+   `ignore` = `TRUE` for an Ignore warning; `ignore_undecided` and its reason for Leave undecided or Ignore mapping):
    ```
-   cd .worktrees/S1 && python3 ../../.claude/skills/fix-errors/scripts/setRow.py mapping --key TEST_NAME=p-inr UNIT=inr --set concept_id=3022217 APPROVED=TRUE
+   cd .worktrees/S1 && python3 ../../.claude/skills/fix-errors/scripts/setRow.py mapping --key TEST_NAME=p-inr UNIT=inr --set concept_id=3022217
    ```
    Formats and the rules of each table: `references/tableFormats.md`.
 3. Rerun, all worktrees in parallel: from step 4 for `2_Harmonisation` and step 4 `ignore` flags, from 5 for step 5
@@ -177,7 +188,7 @@ Give the exact pairs of the case; a concept or Group id adds its pairs to the on
   one line, not a side effect.
 - **Warning rows added or removed**, also of mapped rows with no Kanta records (not in the evaluated table), and
   the new validation lines.
-- The records newly approved and the change of the status counts.
+- The records newly `MAPPED` and the change of the status counts.
 
 **Rank** the scenarios: the ones that fix the error of the case first; among those, the one with the fewest changes
 and the fewest Decisions for you first (a scenario that also accepts or fixes other things needs more evidence),
@@ -185,7 +196,7 @@ then no unwanted side effects, then strength of evidence. Give each a recommenda
 **Alternative**; **Not recommended (tested for completeness)**) and a **confidence** (**high / medium / low**).
 
 **Confidence is about the error the case aims to fix.** If the scenario fixes it (e.g. the mapping is right and
-approved), the confidence can be high even when a less problematic error appears, such as a values disagreement:
+`MAPPED`), the confidence can be high even when a less problematic error appears, such as a values disagreement:
 that one is reported and left to another fix-errors round, which may gather more evidence.
 
 ## 6. Present
@@ -237,7 +248,7 @@ of the `DATA (Harmonisation)` commit. The worktrees stay for `accept-fix`.
 **Expected -> Result:** <pairs before -> after; matches / differs, why>
 **Side effects:** <none | each pair and why> (reference changes only: <one line>)
 **Dashboard counts:** <before -> after>
-**Decisions for you:** <each APPROVED = TRUE, Ignore warning, Ignore mapping; each approval through an existing row; each choice between concepts or between equivalent scenarios>
+**Decisions for you:** <each new concept_id (Map, Remap), each ignore_undecided set (Leave undecided, Ignore mapping), each Ignore warning; each pair mapped through an existing row (e.g. a Fix unit to a mapped UNIT); each choice between concepts or between equivalent scenarios>
 
 ### S2 — <title> — .worktrees/S2
 <same blocks>
