@@ -48,8 +48,9 @@ Rscript SCRIPTS/Batch_AgentMapping/evals/scripts/aggregate.R SCRIPTS/Batch_Agent
 `expected_in_candidates` says whether the expected concept was among the Hecate candidates of the pair's group: a
 miss without it is lost in retrieval (step 2 guess or Hecate), a miss with it in the step 3 choice.
 
-`grading.json` has the rate of each match (over the pairs and weighted by `n`), the misses by retrieval and choice,
-the exact rate by `confidence`, `evidence_level` and `harmonisation_values_status`, the cost of steps 2 and 3 (from
+`grading.json` has the rate of each match (every rate is a share of the pairs), `exact` and `same_group` apart, the
+misses by retrieval and choice, the exact and same_group rates by `confidence`, `evidence_level`,
+`harmonisation_values_status` and `concept_source`, the cost of steps 2 and 3 (from
 their logs) and the time of each step.
 
 ## Sets
@@ -62,3 +63,22 @@ their logs) and the time of each step.
 - `iteration-1/sonnet`: all 198 groups of `mapped-1`. Step 3 ran twice: 139 groups failed on a `claude` CLI limit
   the first time and were sent again (cost and time of both passes in `grading.json` and `timing.json`).
 - `iteration-1/gemini-2.5-pro`: 50 groups (1423 pairs), 10 workers.
+- `iteration-2/gemini-2.5-flash`: all 198 groups, 10 workers. Changes from iteration 1: the method rule (a method
+  only when stated or clear from the values), fasting and challenge times as concepts, a concept for name-only rows
+  instead of none, `analyte_meaning` from the national code list, and pairs with no unit taking the concept of
+  their `TEST_NAME` with a unit.
+- `iteration-3/gemini-2.5-flash`: the same 50 groups as `iteration-1/gemini-2.5-pro`. Changes from iteration 2: a
+  row with no unit and no values takes `[Presence]` when the code reads as qualitative (`-O`, an immunoblot `bl`, only
+  `N`/`A` flags), and a pair with no unit keeps the LLM's concept when it needs no unit (qualitative, panel) instead of
+  taking the concept of its `TEST_NAME` with a unit.
+- `iteration-3/gemini-3-flash-preview`: the same code and 50 groups, Gemini 3 Flash on the `global` endpoint
+  (`--location global`; no EU data residency).
+- `iteration-3/gemini-4-hydrogen`: the same code and 50 groups, Gemini 4 Hydrogen on the `global` endpoint.
+- `iteration-3/gemini-4-neon`: the same code and 50 groups, Gemini 4 Neon on the `global` endpoint (the cost in its
+  logs is the Billing Catalog price).
+- `iteration-4/gemini-4-hydrogen`: the same 50 groups. Changes from iteration 3: for a code that reads as
+  qualitative (`-O`, an immunoblot `bl`), the share of values decides (at most 80% missing: the quantitative form;
+  more: `[Presence]`), and the flags alone no longer make a test qualitative; step 3 adds `alternative_mapping`.
+- `iteration-5/gemini-4-hydrogen`: iteration 4 with step 3 rerun from its cache (no LLM call). Change: a pair with no
+  unit keeps the LLM's qualitative concept instead of the concept of its `TEST_NAME` with a unit only when the code
+  reads as qualitative (`-O`, an immunoblot `bl` ending, `kval` in the `LongName`).

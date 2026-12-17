@@ -22,7 +22,7 @@ Everything is under `DATA/Batch_AgentMapping/`:
 
 - `settings.yaml` — the settings of the three steps: the codes file and how many of its pairs to take, the
   LLM (`provider`: `claude_code` for the `claude` CLI, `google_vertex` for Gemini on Vertex AI, ...; `model`;
-  `workers`), the group size and how many groups to send (`n_groups`, for a test on part of the pairs), and the
+  `location`, the Vertex location, e.g. `global` for the models served only there; `workers`), the group size and how many groups to send (`n_groups`, for a test on part of the pairs), and the
   Hecate search.
 - `codesToMap.tsv` — the pairs to map (`TEST_NAME`, `MEASUREMENT_UNIT`), in priority order.
 - `1_GroupCodes/`, `2_GuessLoincName/`, `3_FindConceptId/` — the results of each step, with its `log.txt`.
@@ -33,7 +33,7 @@ The current mappings are never shown to the LLM: each pair is decided from its o
 
 ## Data of the scripts
 
-`1_GroupCodes/sourceLabelingData/` holds data from outside the repo that step 1 reads (it is part of the method, not
+`0_SourceLabelingData/` holds data from outside the repo that step 1 reads (it is part of the method, not
 of the mapping, so it is under `SCRIPTS/`): the national lab code list (`lab_codes_kodistopalvely.tsv`,
 Kodistopalvelu), the meanings of the prefixes and suffixes of the codes (`code_prefixes.tsv`, `code_suffixes.tsv`).
 Copied from the previous version of the project (commit `1912eb6`, `DATA_v4/SourceLabelingData`).
@@ -47,6 +47,10 @@ Copied from the previous version of the project (commit `1912eb6`, `DATA_v4/Sour
   exact prompt in `<group_id>_prompt.md` and a hash of the prompt, the schema, the provider and the model in
   `<group_id>.hash`: a group is sent again only when that hash changes, so a rerun is free and an edited
   prompt or another model is never answered from an old cache.
+  For `google_vertex`, the price of the model is fetched from Google's Cloud Billing Catalog when a step starts (the
+  online text SKUs, Global or Regional by the endpoint) and replaces ellmer's own price for it: ellmer's table lags
+  behind Google (no price for the newest models, which then cost 0 in the log, and introductory prices kept after
+  they end). The log has the price taken, and per step the cost and the input and output tokens (thinking included).
 - `claudeClient.R` — the `claude` CLI wrapped as an ellmer client: one model turn with no tools
   (`--tools ""`), the step's own system prompt (`--system-prompt`), no local configuration (`--safe-mode`), and
   the answer constrained by `--json-schema`, translated from the same ellmer type the other providers use.

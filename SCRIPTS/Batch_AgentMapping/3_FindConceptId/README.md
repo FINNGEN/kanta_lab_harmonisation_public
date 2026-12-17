@@ -22,12 +22,14 @@ for each pair, one of the real concepts found, with the reason and a confidence.
 | Column | Description |
 |---|---|
 | `concept_id` | the chosen concept; empty when no candidate is right |
+| `concept_source` | `llm`, or `test_name_with_unit` when the pair has no unit and took the concept of its `TEST_NAME` with a unit (step 5 of Action) |
 | `concept_name` | its name: of `targetTable.tsv` for a concept of the target, else of Hecate |
 | `vocabulary_id` | its vocabulary |
 | `in_target` | `TRUE` when the concept is in `targetTable.tsv` |
 | `target_gap` | `TRUE` when the chosen concept is not in the target: the right concept for the pair is missing from `3_Target` |
 | `target_unit` | the target unit of the concept (`harmonised_unit` of `targetTable.tsv`) |
 | `confidence` | `high`, `medium` or `low`; empty when there is no concept |
+| `alternative_mapping` | when the LLM is not sure: at most 3 alternatives or doubts separated by `; `, each `<concept_id> <concept_name>: <reason>` (a candidate of the group) or `doubt: <reason>`; for a pair that took the concept of its `TEST_NAME` with a unit, the LLM's own answer for it comes first |
 | `reason` | why each part of the concept is right (component, property, system, method), one clause each separated by ` ; `; when there is no concept, what blocked it |
 | `n_candidates` | how many candidates the group was shown |
 
@@ -51,14 +53,26 @@ for each pair, one of the real concepts found, with the reason and a confidence.
    `target_gap` = `TRUE`.
 3. **Choice.** One LLM call per group with the candidates and the rows (with the guess). The prompt has the
    same evidence rules as `2_GuessLoincName`, and says that the guess only fetched the candidates and has no
-   authority (the row is read again first); that precision must be earned by the name (a method, a challenge or
-   a narrower specimen only when the code states it); that the `record_count` only breaks ties; that a concept of
-   the target is preferred, and one outside the target is chosen only when nothing in the target fits as well;
-   and that no concept is better than a wrong one, with the reason of what blocked it.
+   authority (the row is read again first); that precision must be earned by the name (a narrower specimen only
+   when the code states it; a method only when the code states it or the values make it clear, otherwise the
+   candidate with no method); that the `f` prefix takes a `--fasting` concept and a time point in the code
+   (`-0`, `-60`, `-120`, `-Dj`) its challenge concept, when among the candidates; that a row with no unit and no
+   values still gets a concept, `[Presence]` when the code reads as qualitative (`-O`, an immunoblot `bl`, only
+   `N`/`A` flags), otherwise the form Finnish laboratories report the analyte in, with a lower certainty; that
+   the `record_count` only breaks ties; that a concept of the target is preferred, and one outside the target is
+   chosen only when nothing in the target fits as well; and that the id is left empty only when no candidate has
+   the right analyte, with the reason of what blocked it.
 4. **Validation.** An id that was not among the candidates of its group is discarded (logged); the name,
    vocabulary, `in_target` and target unit come from the candidates, not from the model; an answer whose name
    is not that of its id is logged. `confidence` other than `high`, `medium` or `low`, or with no concept, is
    left empty. Unknown, repeated or missing `row_id`s are handled as in `2_GuessLoincName`.
+5. **Pairs with no unit.** A pair with no `UNIT` takes the concept (and confidence) of the same `TEST_NAME` with a
+   unit, the one with the most records when there are several (`concept_source` = `test_name_with_unit`): it is
+   the same test, and the missing unit is a gap of the extract. The answer of the LLM for it is replaced, also when most of its
+   values are missing (in the evals, 288 of 291 such pairs with more than 80% missing values are quantitative in the
+   reference). Unless the code reads as qualitative (the `-O` suffix, an immunoblot `bl` ending, `kval` in the
+   `LongName`) and the LLM chose a concept that needs no unit (no target unit: a qualitative concept or a panel),
+   which the pair then keeps.
 
 ## How to run
 

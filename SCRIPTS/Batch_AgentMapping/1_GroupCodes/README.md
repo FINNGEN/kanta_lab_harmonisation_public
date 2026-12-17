@@ -12,7 +12,7 @@ truncated or run-together name).
   priority order.
 - `DATA/1_Input/1_BuildKantaAgregatedTable/kantaAgregatedTable.tsv` — the Kanta summary of each pair.
 - `DATA/2_Harmonisation/unitFix.tsv` — the corrected `UNIT` of a pair whose `MEASUREMENT_UNIT` is wrong.
-- `SCRIPTS/Batch_AgentMapping/1_GroupCodes/sourceLabelingData/` (data the step reads, not an output) — `lab_codes_kodistopalvely.tsv`, `code_prefixes.tsv`,
+- `SCRIPTS/Batch_AgentMapping/0_SourceLabelingData/` (data the step reads, not an output) — `lab_codes_kodistopalvely.tsv`, `code_prefixes.tsv`,
   `code_suffixes.tsv`.
 
 ## Outputs
@@ -33,6 +33,7 @@ truncated or run-together name).
 | `reference_ranges` | the mean reference range per demographic bin, e.g. `AF[3.5,5.1] AM[3.5,5.1]` |
 | `test_outcome` | the counts of the abnormality flags, e.g. `N[94];A[37]` |
 | `LongName` | the long name of the national lab code list, joined on the abbreviation in lower case with no spaces (the distinct names of an abbreviation joined with `; `) |
+| `analyte_meaning` | only when `LongName` is empty: the analyte part of the code (without its specimen prefix, e.g. `ab-k` -> `k`) looked up in the analyte parts of the national abbreviations, with the analyte part of their LongName (`Kalium`); from the national list only, never from the mappings |
 | `prefix_meaning` | the meaning of the 1 or 2 letters before the first `-` (the longer wins) |
 | `suffix_meaning` | the meaning of the longest suffix of `code_suffixes.tsv` that ends the `TEST_NAME` |
 | `group_path` | the path of the group in the dendrogram (see Action) |

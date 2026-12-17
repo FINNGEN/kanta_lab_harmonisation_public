@@ -34,8 +34,10 @@ The prompt asks for a name whenever the code gives anything to work with: a near
 concepts, an empty name retrieves nothing. Its evidence rules: the name is the source of truth (the prefix and
 suffix meanings are derived from it); missing values say nothing about the scale; nothing is borrowed from
 another row of the group; with values and a unit that disagree, the unit is distrusted first; some units are
-ratios (`mmol/mol`, `mg/mmol`, `ml/min/173m2`); a repeated lowest decile is a detection limit; no method,
-challenge or narrower specimen the code does not state; a bundle is named as a panel.
+ratios (`mmol/mol`, `mg/mmol`, `ml/min/173m2`); a repeated lowest decile is a detection limit; no method unless
+the code states it or the values make it clear, no challenge or narrower specimen the code does not state; the `f`
+prefix and a time point in the code (`-0`, `-60`, `-120`, `-Dj`) are written after a double dash (`--fasting`,
+`--baseline`, `--2 hours post dose glucose`, ...); a bundle is named as a panel.
 
 The calls run in parallel (`workers`); the cache makes a rerun free, and a changed prompt, schema, provider or
 model sends the groups again (see `../README.md`).
