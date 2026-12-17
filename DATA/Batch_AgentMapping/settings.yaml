@@ -9,7 +9,8 @@ llm: # The backend and model of steps 2 and 3
   workers: 10 # LLM calls in parallel (one call per group)
   timeout_seconds: 900 # Give up on one call of the claude CLI after this
 1_GroupCodes:
-  group_size: 30 # At most this many TEST_NAMEs per group, one LLM call per group
+  group_size: 60 # At most this many TEST_NAMEs per group, one LLM call per group (see designChoices.md)
+  max_rows: 150 # At most this many pairs (rows of the LLM table) per group; step 3 gets no answer for much longer tables; empty (~) for no limit
   n_groups: ~ # Send only this many groups, evenly spaced over all of them (a test on part of the pairs); empty (~) for all
 3_FindConceptId:
   hecate_candidate_limit: 10 # Candidates asked to Hecate per guessed name
