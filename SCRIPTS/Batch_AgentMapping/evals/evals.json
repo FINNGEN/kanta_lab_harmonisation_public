@@ -7,6 +7,18 @@
       "source": "DATA/5_EvaluateHarmonisedData/evaluatedHarmonisedKantaAgregatedTable.tsv",
       "selection": "mapping_status == MAPPED",
       "description": "Every MAPPED pair of the step 5 table (so every pair is in the Kanta summary), with its current concept_id as the expected answer."
+    },
+    {
+      "id": "groupsize-1",
+      "base_commit": "7be172d",
+      "source": "DATA/5_EvaluateHarmonisedData/evaluatedHarmonisedKantaAgregatedTable.tsv",
+      "selection": "mapping_status == MAPPED",
+      "sample": {
+        "pairs": 600,
+        "by": "analyte",
+        "seed": 1
+      },
+      "description": "A sample of mapped-1 for the group size experiment: whole analytes (the TEST_NAME without its specimen prefix and -o) drawn at random until 600 pairs, so each pair keeps the codes of its analyte as neighbours."
     }
   ]
 }

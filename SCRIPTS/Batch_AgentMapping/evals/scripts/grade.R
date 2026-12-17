@@ -42,6 +42,7 @@ expected <- readChr(setFile)
 result <- readChr(file.path(runDir, "3_FindConceptId", "codesWithConceptIds.tsv"))
 guesses <- readChr(file.path(runDir, "2_GuessLoincName", "codesWithLoincNames.tsv"))
 hecate <- readChr(file.path(runDir, "3_FindConceptId", "hecateCandidates.tsv"))
+grouped <- readChr(file.path(runDir, "1_GroupCodes", "codesGrouped.tsv"))
 targetTable <- readChr(targetTableFile)
 # A concept can be in more than one group of the target: its groups are kept apart, one row per concept here.
 target <- targetTable |> dplyr::distinct(concept_id, has_component, has_property, has_system) |>
@@ -116,6 +117,25 @@ graded <- expected |>
     expected_concept_id, expected_concept_name, concept_id, concept_name, expected_in_candidates, n_candidates,
     loinc_name_guess, reason
   )
+# Where the pair sits in the table of its group (rows in row_id order): the first, middle or last third; a group of
+# fewer than 6 rows is `small group`. It shows whether the answers get worse down a long table.
+positions <- grouped |>
+  dplyr::mutate(row_id = as.numeric(row_id)) |>
+  dplyr::arrange(row_id) |>
+  dplyr::mutate(
+    group_rows = dplyr::n(), position = dplyr::row_number(),
+    position_in_group = dplyr::case_when(
+      group_rows < 6 ~ "small group",
+      position <= group_rows / 3 ~ "1 first third",
+      position <= 2 * group_rows / 3 ~ "2 middle third",
+      TRUE ~ "3 last third"
+    ),
+    .by = group_id
+  ) |>
+  dplyr::select(TEST_NAME, MEASUREMENT_UNIT, group_rows, position_in_group)
+graded <- graded |>
+  dplyr::left_join(positions, by = c("TEST_NAME", "MEASUREMENT_UNIT"), na_matches = "na") |>
+  dplyr::relocate(group_rows, position_in_group, .after = group_id)
 nMissing <- sum(is.na(graded$group_id))
 if (nMissing > 0) ParallelLogger::logWarn(nMissing, " pairs of the set are not in the run's result")
 
@@ -141,6 +161,11 @@ logCost <- function(step) {
   hits <- regmatches(logText(step), regexpr("cost USD [0-9.]+", logText(step)))
   sum(as.numeric(sub("cost USD ", "", hits)))
 }
+logTokens <- function(step) {
+  hits <- regmatches(logText(step), regexpr("tokens: [0-9,]+ input, [0-9,]+ output", logText(step)))
+  numbers <- lapply(regmatches(hits, gregexpr("[0-9][0-9,]*", hits)), function(x) as.numeric(gsub(",", "", x)))
+  list(input = sum(vapply(numbers, `[`, 0, 1)), output = sum(vapply(numbers, `[`, 0, 2)))
+}
 misses <- graded |> dplyr::filter(match != "exact")
 metrics <- list(
   run = basename(runDir),
@@ -150,6 +175,7 @@ metrics <- list(
   n_pairs = nrow(graded),
   n_pairs_in_set = nSet,
   n_groups = dplyr::n_distinct(graded$group_id),
+  group_size = settings[["1_GroupCodes"]]$group_size,
   exact_rate = round(mean(graded$match == "exact"), 4),
   same_group_rate = round(mean(graded$match == "same_group"), 4),
   match = shareTable(graded),
@@ -163,9 +189,14 @@ metrics <- list(
   by_concept_source = if ("concept_source" %in% names(graded)) byColumn("concept_source") else NULL,
   by_evidence_level = byColumn("evidence_level"),
   by_harmonisation_values_status = byColumn("harmonisation_values_status"),
+  by_position_in_group = byColumn("position_in_group"),
   cost_usd = list(
     `2_GuessLoincName` = logCost("2_GuessLoincName"),
     `3_FindConceptId` = logCost("3_FindConceptId")
+  ),
+  tokens = list(
+    `2_GuessLoincName` = logTokens("2_GuessLoincName"),
+    `3_FindConceptId` = logTokens("3_FindConceptId")
   ),
   timing = timing
 )

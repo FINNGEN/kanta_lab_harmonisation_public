@@ -1,0 +1,181 @@
+{
+  "run": "group-size-30-repeat",
+  "set": "groupsize-1",
+  "provider": "google_vertex",
+  "model": "gemini-4-hydrogen",
+  "n_pairs": 600,
+  "n_pairs_in_set": 600,
+  "n_groups": 22,
+  "group_size": 30,
+  "exact_rate": 0.7417,
+  "same_group_rate": 0.0383,
+  "match": {
+    "exact": {
+      "n": 445,
+      "rate": 0.7417
+    },
+    "same_group": {
+      "n": 23,
+      "rate": 0.0383
+    },
+    "other_detail": {
+      "n": 28,
+      "rate": 0.0467
+    },
+    "other_specimen": {
+      "n": 16,
+      "rate": 0.0267
+    },
+    "other_property": {
+      "n": 24,
+      "rate": 0.04
+    },
+    "other_component": {
+      "n": 56,
+      "rate": 0.0933
+    },
+    "out_of_target": {
+      "n": 2,
+      "rate": 0.0033
+    },
+    "not_found": {
+      "n": 6,
+      "rate": 0.01
+    }
+  },
+  "expected_in_candidates_rate": 0.9317,
+  "misses": {
+    "n": 155,
+    "retrieval": 41,
+    "choice": 114
+  },
+  "by_confidence": {
+    "high": {
+      "n": 404,
+      "exact": 0.8317,
+      "same_group": 0.0297
+    },
+    "low": {
+      "n": 33,
+      "exact": 0.5152,
+      "same_group": 0
+    },
+    "medium": {
+      "n": 157,
+      "exact": 0.586,
+      "same_group": 0.0701
+    },
+    "(none)": {
+      "n": 6,
+      "exact": 0,
+      "same_group": 0
+    }
+  },
+  "by_concept_source": {
+    "llm": {
+      "n": 411,
+      "exact": 0.7324,
+      "same_group": 0.0389
+    },
+    "test_name_with_unit": {
+      "n": 183,
+      "exact": 0.7869,
+      "same_group": 0.0383
+    },
+    "(none)": {
+      "n": 6,
+      "exact": 0,
+      "same_group": 0
+    }
+  },
+  "by_evidence_level": {
+    "name": {
+      "n": 214,
+      "exact": 0.6636,
+      "same_group": 0.0327
+    },
+    "name+unit": {
+      "n": 79,
+      "exact": 0.8734,
+      "same_group": 0.0253
+    },
+    "name+unit+values": {
+      "n": 252,
+      "exact": 0.7579,
+      "same_group": 0.0476
+    },
+    "name+values": {
+      "n": 55,
+      "exact": 0.7818,
+      "same_group": 0.0364
+    }
+  },
+  "by_harmonisation_values_status": {
+    "AGREE": {
+      "n": 86,
+      "exact": 0.7674,
+      "same_group": 0.0465
+    },
+    "DISAGREE": {
+      "n": 1,
+      "exact": 1,
+      "same_group": 0
+    },
+    "Error: values with missing units": {
+      "n": 1,
+      "exact": 1,
+      "same_group": 0
+    },
+    "No value: fewer than 1000 values or 60 subjects": {
+      "n": 453,
+      "exact": 0.7417,
+      "same_group": 0.0375
+    },
+    "Not compared: only one pair per group": {
+      "n": 52,
+      "exact": 0.7308,
+      "same_group": 0.0192
+    },
+    "WARNING": {
+      "n": 7,
+      "exact": 0.4286,
+      "same_group": 0.1429
+    }
+  },
+  "by_position_in_group": {
+    "1 first third": {
+      "n": 193,
+      "exact": 0.6943,
+      "same_group": 0.0518
+    },
+    "2 middle third": {
+      "n": 199,
+      "exact": 0.7236,
+      "same_group": 0.0302
+    },
+    "3 last third": {
+      "n": 208,
+      "exact": 0.8029,
+      "same_group": 0.0337
+    }
+  },
+  "cost_usd": {
+    "2_GuessLoincName": 1.6175,
+    "3_FindConceptId": 3.2762
+  },
+  "tokens": {
+    "2_GuessLoincName": {
+      "input": 189208,
+      "output": 177824
+    },
+    "3_FindConceptId": {
+      "input": 342438,
+      "output": 368345
+    }
+  },
+  "timing": {
+    "1_GroupCodes_seconds": 3,
+    "2_GuessLoincName_seconds": 122,
+    "3_FindConceptId_seconds": 557
+  }
+}

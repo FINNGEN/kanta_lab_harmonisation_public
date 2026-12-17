@@ -43,6 +43,19 @@ codes <- table |>
     expected_concept_id = concept_id, expected_concept_name = concept_name
   ) |>
   dplyr::arrange(dplyr::desc(n), TEST_NAME, MEASUREMENT_UNIT)
+# A sample (`sample` of the set): whole analytes drawn at random (seed) until `pairs` pairs, so a pair keeps the codes
+# of its analyte, its natural neighbours in a group. The analyte is the TEST_NAME without a 1-3 letter specimen
+# prefix and without `-o`.
+if (!is.null(set$sample)) {
+  if (set$sample$by != "analyte") stop("Unknown sample by: ", set$sample$by)
+  analyteOf <- function(x) sub("-o$", "", sub("^[a-z]{1,3}-", "", x))
+  analytes <- codes |> dplyr::count(analyte = analyteOf(TEST_NAME), name = "n_pairs")
+  set.seed(set$sample$seed)
+  analytes <- analytes[sample(nrow(analytes)), ]
+  keep <- analytes$analyte[seq_len(which(cumsum(analytes$n_pairs) >= set$sample$pairs)[1])]
+  codes <- codes |> dplyr::filter(analyteOf(TEST_NAME) %in% keep)
+  ParallelLogger::logInfo("Sampled ", length(keep), " analytes: ", nrow(codes), " pairs")
+}
 dup <- codes |> dplyr::count(TEST_NAME, MEASUREMENT_UNIT) |> dplyr::filter(n > 1)
 if (nrow(dup) > 0) stop(nrow(dup), " pairs have more than one row after distinct")
 

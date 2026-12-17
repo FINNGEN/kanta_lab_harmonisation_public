@@ -1,0 +1,601 @@
+TEST_NAME	MEASUREMENT_UNIT	UNIT	n	harmonisation_values_status	expected_concept_id	expected_concept_name
+p-k	mmol/l	mmol/l	8010147	AGREE	3023103	Potassium [Moles/volume] in Serum or Plasma
+p-na	mmol/l	mmol/l	7876560	AGREE	3019550	Sodium [Moles/volume] in Serum or Plasma
+b-hba1c	mmol/mol	mmol/mol	2160569	AGREE	3004410	Hemoglobin A1c/Hemoglobin.total in Blood
+p-tsh	mu/l	mu/l	1802992	AGREE	3009201	Thyrotropin [Units/volume] in Serum or Plasma
+b-la	mm/h	mm/h	1479880	Not compared: only one pair per group	3013707	Erythrocyte sedimentation rate [Velocity] in Red Blood Cells by Westergren method
+b-tvk			495921	No value: fewer than 1000 values or 60 subjects	40760892	CBC W Ordered Manual Differential panel - Blood
+p-ca	mmol/l	mmol/l	460902	AGREE	3015377	Calcium [Moles/volume] in Serum or Plasma
+u-albkre	mg/mmol	mg/mmol	328695	AGREE	3020682	Albumin/Creatinine [Ratio] in Urine
+s-tsh	mu/l	mu/l	305661	AGREE	3009201	Thyrotropin [Units/volume] in Serum or Plasma
+p-uraat	umol/l	umol/l	277115	AGREE	3026493	Urate [Moles/volume] in Serum or Plasma
+hdl/kol	%	%	229219	Not compared: only one pair per group	42868674	Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma
+u-albkre			224218	No value: fewer than 1000 values or 60 subjects	3020682	Albumin/Creatinine [Ratio] in Urine
+p-urea	mmol/l	mmol/l	184105	AGREE	3020779	Urea [Moles/volume] in Serum or Plasma
+e-erytrosyytit,keskitilavuus	fl	fl	171940	AGREE	3024731	MCV [Entitic mean volume] in Red Blood Cells
+s-k	mmol/l	mmol/l	158734	AGREE	3023103	Potassium [Moles/volume] in Serum or Plasma
+p-aptt	s	s	152220	Not compared: only one pair per group	3018677	aPTT in Platelet poor plasma by Coagulation assay
+l-myelos			149001	No value: fewer than 1000 values or 60 subjects	3017181	Myelocytes/Leukocytes in Blood
+fp-pth	ng/l	ng/l	143203	Not compared: only one pair per group	3000067	Parathyrin.intact [Mass/volume] in Serum or Plasma
+s-na	mmol/l	mmol/l	141108	AGREE	3019550	Sodium [Moles/volume] in Serum or Plasma
+b-hba1c			140698	No value: fewer than 1000 values or 60 subjects	3004410	Hemoglobin A1c/Hemoglobin.total in Blood
+fp-urea	mmol/l	mmol/l	140204	AGREE	3020779	Urea [Moles/volume] in Serum or Plasma
+p-bil-kj	umol/l	umol/l	137438	AGREE	3005772	Bilirubin.conjugated [Moles/volume] in Serum or Plasma
+ca++/7.40	mmol/l	mmol/l	126654	AGREE	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+l-lymfosyytit	%	%	119564	AGREE	3002030	Lymphocytes/Leukocytes in Blood
+p-k			106074	No value: fewer than 1000 values or 60 subjects	3023103	Potassium [Moles/volume] in Serum or Plasma
+l-eosin	%	%	103921	AGREE	3006504	Eosinophils/Leukocytes in Blood
+-chtrnho			102786	No value: fewer than 1000 values or 60 subjects	3006093	Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection
+s-ttgaba			101695	No value: fewer than 1000 values or 60 subjects	3019050	Tissue transglutaminase IgA Ab [Units/volume] in Serum
+s-cea	ug/l	ug/l	95573	AGREE	3003785	Carcinoembryonic Ag [Mass/volume] in Serum or Plasma
+s-tsh	miu/l	miu/l	95437	AGREE	3009201	Thyrotropin [Units/volume] in Serum or Plasma
+p-bnp	ng/l	ng/l	94632	Not compared: only one pair per group	3011960	Natriuretic peptide B [Mass/volume] in Serum or Plasma
+p-na			89310	No value: fewer than 1000 values or 60 subjects	3019550	Sodium [Moles/volume] in Serum or Plasma
+u-osmole	mosm/kgh2o	mosm/kgh2o	84024	AGREE	3026782	Osmolality of Urine
+b-lymfosyytit	e9/l	e9/l	78599	AGREE	3019198	Lymphocytes [#/volume] in Blood
+p-c-reaktiivinenproteiini	mg/l	mg/l	71911	WARNING	3020460	C reactive protein [Mass/volume] in Serum or Plasma
+fp-ca	mmol/l	mmol/l	64672	AGREE	3015377	Calcium [Moles/volume] in Serum or Plasma
+p-kysc	mg/l	mg/l	61163	Not compared: only one pair per group	3030366	Cystatin C [Mass/volume] in Serum or Plasma
+p-tsh			59520	No value: fewer than 1000 values or 60 subjects	3009201	Thyrotropin [Units/volume] in Serum or Plasma
+p-korsol	nmol/l	nmol/l	58830	Not compared: only one pair per group	3036481	Cortisol [Moles/volume] in Serum or Plasma
+p-cea	ug/l	ug/l	57328	AGREE	3003785	Carcinoembryonic Ag [Mass/volume] in Serum or Plasma
+s-kalsium,ionisoitunut	mmol/l	mmol/l	52615	AGREE	3021347	Calcium.ionized [Moles/volume] in Serum or Plasma
+p-cmvnh			52104	No value: fewer than 1000 values or 60 subjects	43055120	Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+ap-na	mmol/l	mmol/l	50288	AGREE	3019550	Sodium [Moles/volume] in Serum or Plasma
+b-tacro	ug/l	ug/l	50082	Not compared: only one pair per group	3026250	Tacrolimus [Mass/volume] in Blood
+s-ttgaba	u/ml	u/ml	49126	AGREE	3019050	Tissue transglutaminase IgA Ab [Units/volume] in Serum
+s-korsol	nmol/l	nmol/l	49018	Not compared: only one pair per group	3036481	Cortisol [Moles/volume] in Serum or Plasma
+s-ca19-9	u/ml	u/ml	47105	Not compared: only one pair per group	3022914	Cancer Ag 19-9 [Units/volume] in Serum or Plasma
+u-bupre-o			46676	No value: fewer than 1000 values or 60 subjects	1001926	Buprenorphine [Presence] in Urine by Screen method
+p-igm	g/l	g/l	44276	Not compared: only one pair per group	3028026	IgM [Mass/volume] in Serum or Plasma
+s-li	mmol/l	mmol/l	41410	Not compared: only one pair per group	3024666	Lithium [Moles/volume] in Serum or Plasma
+p-rf			40266	No value: fewer than 1000 values or 60 subjects	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+s-kipa			39615	No value: fewer than 1000 values or 60 subjects	3001019	Free T4 and TSH panel - Serum or Plasma
+s-uraat	umol/l	umol/l	39564	AGREE	3026493	Urate [Moles/volume] in Serum or Plasma
+p-c-reaktiivinenproteiini			39160	No value: fewer than 1000 values or 60 subjects	3020460	C reactive protein [Mass/volume] in Serum or Plasma
+infbnho			35422	No value: fewer than 1000 values or 60 subjects	46235759	Influenza virus B RNA [Presence] in Nasopharynx by NAA with probe detection
+b-eosin	e9/l	e9/l	33276	AGREE	3013115	Eosinophils [#/volume] in Blood
+fp-pth	pmol/l	pmol/l	33183	Not compared: only one pair per group	3010566	Parathyrin.intact [Moles/volume] in Serum or Plasma
+lymfosyytit	%	%	32905	AGREE	3002030	Lymphocytes/Leukocytes in Blood
+p-tsh	miu/l	miu/l	32583	AGREE	3009201	Thyrotropin [Units/volume] in Serum or Plasma
+s-borrabm			31812	No value: fewer than 1000 values or 60 subjects	3008230	Borrelia burgdorferi IgM Ab [Units/volume] in Serum
+p-ca19-9	u/ml	u/ml	29661	Not compared: only one pair per group	42529201	Cancer Ag 19-9 [Units/volume] in Serum or Plasma by Immunoassay
+l-monosyytit,automaatio	%	%	27343	AGREE	3019069	Monocytes/Leukocytes in Blood
+s-rf			26737	No value: fewer than 1000 values or 60 subjects	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+s-cea			25748	No value: fewer than 1000 values or 60 subjects	3003785	Carcinoembryonic Ag [Mass/volume] in Serum or Plasma
+p-antifxa	iu/ml	iu/ml	25470	Not compared: only one pair per group	3020427	Coagulation factor X inhibitor [Units/volume] in Platelet poor plasma by Coagulation assay
+s-ca	mmol/l	mmol/l	24988	AGREE	3015377	Calcium [Moles/volume] in Serum or Plasma
+b-la			24062	No value: fewer than 1000 values or 60 subjects	3013707	Erythrocyte sedimentation rate [Velocity] in Red Blood Cells by Westergren method
+p-ca(7.4)	mmol/l	mmol/l	23254	AGREE	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+l-myelos	%	%	23040	AGREE	3017181	Myelocytes/Leukocytes in Blood
+s-kalsium,ionisoitunut,ph7.4-korjattu	mmol/l	mmol/l	22806	AGREE	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+hdl/kol.	%	%	20997	Not compared: only one pair per group	42868674	Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma
+f-baktnho			19535	No value: fewer than 1000 values or 60 subjects	37019628	Gastrointestinal bacterial pathogens panel - Stool by NAA with probe detection
+p-rf	iu/ml	iu/ml	18603	AGREE	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+eosin	%	%	18343	AGREE	3006504	Eosinophils/Leukocytes in Blood
+vb-methemoglobiini	%	%	17874	WARNING	3024889	Methemoglobin/Hemoglobin.total in Venous blood
+p-kalsium,ionisoitunut	mmol/l	mmol/l	17656	WARNING	3021347	Calcium.ionized [Moles/volume] in Serum or Plasma
+b-diffi-kd			16103	No value: fewer than 1000 values or 60 subjects	40760892	CBC W Ordered Manual Differential panel - Blood
+-cv19ag5			15536	No value: fewer than 1000 values or 60 subjects	36033641	SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay
+-tbvr			15205	No value: fewer than 1000 values or 60 subjects	3042631	Mycobacterium sp identified in Specimen
+tromboplastiiniaika,inr-tulostus	inr	inr	14781	WARNING	3032080	INR in Blood by Coagulation assay
+f-yersvi			14747	No value: fewer than 1000 values or 60 subjects	3014765	Yersinia sp identified in Stool by Organism specific culture
+du-ca	mmol	mmol/24h	14429	Not compared: only one pair per group	3010838	Calcium [Moles/time] in 24 hour Urine
+pt-ekghoi			14150	No value: fewer than 1000 values or 60 subjects	3013512	EKG study
+p-bil-kj			13749	No value: fewer than 1000 values or 60 subjects	3005772	Bilirubin.conjugated [Moles/volume] in Serum or Plasma
+u-ominp-h			13503	AGREE	3019150	Specific gravity of Urine by Refractometry
+-bokanho			13458	No value: fewer than 1000 values or 60 subjects	40765161	Human bocavirus DNA [Presence] in Specimen by NAA with probe detection
+p-troponiinit	ng/l	ng/l	13376	AGREE	3019800	Troponin T.cardiac [Mass/volume] in Serum or Plasma
+s-rf	iu/ml	iu/ml	12892	AGREE	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+p-antifxa			12120	No value: fewer than 1000 values or 60 subjects	3020427	Coagulation factor X inhibitor [Units/volume] in Platelet poor plasma by Coagulation assay
+s-igm	g/l	g/l	11497	Not compared: only one pair per group	3028026	IgM [Mass/volume] in Serum or Plasma
+p-antifxa	u/ml	u/ml	11380	Not compared: only one pair per group	3020427	Coagulation factor X inhibitor [Units/volume] in Platelet poor plasma by Coagulation assay
+p-cea			10954	No value: fewer than 1000 values or 60 subjects	3003785	Carcinoembryonic Ag [Mass/volume] in Serum or Plasma
+fs-ca++/7.40			10907	Error: values with missing units	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+vp-na	mmol/l	mmol/l	10895	AGREE	3019550	Sodium [Moles/volume] in Serum or Plasma
+p-cmvnh	iu/ml	iu/ml	10470	Not compared: only one pair per group	43055120	Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+u-na	mmol/l	mmol/l	9746	Not compared: only one pair per group	3003181	Sodium [Moles/volume] in Urine
+s-tygl-va			9327	No value: fewer than 1000 values or 60 subjects	3025547	Thyroglobulin Ab [Units/volume] in Serum or Plasma
+u-osmole			9240	No value: fewer than 1000 values or 60 subjects	3026782	Osmolality of Urine
+ts-pad-ev			9104	No value: fewer than 1000 values or 60 subjects	40768804	Tissue Pathology biopsy report
+campnho			8483	No value: fewer than 1000 values or 60 subjects	3012568	Campylobacter sp identified in Specimen by Organism specific culture
+s-ca19-9			8440	No value: fewer than 1000 values or 60 subjects	3022914	Cancer Ag 19-9 [Units/volume] in Serum or Plasma
+b-hba1c,tk		mmol/mol	7907	AGREE	3004410	Hemoglobin A1c/Hemoglobin.total in Blood
+s-toxoab			7714	No value: fewer than 1000 values or 60 subjects	3014959	Toxoplasma gondii IgG Ab [Units/volume] in Serum
+p-pc	%	%	7499	Not compared: only one pair per group	3020287	Protein C actual/normal in Platelet poor plasma by Coagulation assay
+p-gluk,tk		mmol/l	7423	AGREE	3013826	Glucose [Moles/volume] in Serum or Plasma
+s-treponemapallidum,vasta-aineet			7185	No value: fewer than 1000 values or 60 subjects	3019832	Treponema pallidum Ab [Presence] in Serum
+fs-kalsium,ionisoitunut		mmol/l	7101	No value: fewer than 1000 values or 60 subjects	3021347	Calcium.ionized [Moles/volume] in Serum or Plasma
+l-lymf-m	%	%	6722	AGREE	3002030	Lymphocytes/Leukocytes in Blood
+b-hb-vt	g/l	g/l	6685	AGREE	3006184	Hemoglobin [Mass/volume] in Capillary blood
+s-toxoabg			6512	No value: fewer than 1000 values or 60 subjects	3014959	Toxoplasma gondii IgG Ab [Units/volume] in Serum
+u-kemseul,prot			6363	No value: fewer than 1000 values or 60 subjects	4211845	Urine protein measurement
+s-b2miglo	mg/l	mg/l	6171	Not compared: only one pair per group	3013201	Beta-2-Microglobulin [Mass/volume] in Serum or Plasma
+fp-na	mmol/l	mmol/l	6047	AGREE	3019550	Sodium [Moles/volume] in Serum or Plasma
+p-ps-agv	%	%	6028	Not compared: only one pair per group	3020629	Protein S Free Ag actual/normal in Platelet poor plasma by Immunoassay
+s-kysc	mg/l	mg/l	6022	Not compared: only one pair per group	3030366	Cystatin C [Mass/volume] in Serum or Plasma
+s-rf	kiu/l	kiu/l	6015	AGREE	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+p-ca			5915	No value: fewer than 1000 values or 60 subjects	3015377	Calcium [Moles/volume] in Serum or Plasma
+li-borrabm			5689	No value: fewer than 1000 values or 60 subjects	3014973	Borrelia burgdorferi IgM Ab [Units/volume] in Cerebral spinal fluid
+p-bnp			5670	No value: fewer than 1000 values or 60 subjects	3011960	Natriuretic peptide B [Mass/volume] in Serum or Plasma
+s-tsh			5350	No value: fewer than 1000 values or 60 subjects	3009201	Thyrotropin [Units/volume] in Serum or Plasma
+s-caion7.4	mmol/l	mmol/l	5309	AGREE	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+ab-ph(t)			5275	AGREE	3019977	pH of Arterial blood
+l-neutrofiilit,liuskatumaiset	%	%	5173	AGREE	3017354	Segmented neutrophils/Leukocytes in Blood
+s-kalsium,ionisoitunut			5004	No value: fewer than 1000 values or 60 subjects	3021347	Calcium.ionized [Moles/volume] in Serum or Plasma
+s-mtx	umol/l	umol/l	4974	Not compared: only one pair per group	3017115	Methotrexate [Moles/volume] in Serum or Plasma
+p-at3.	%	%	4852	Not compared: only one pair per group	3000515	Antithrombin actual/normal in Platelet poor plasma by Chromogenic method
+s-bil-kj	umol/l	umol/l	4825	AGREE	3005772	Bilirubin.conjugated [Moles/volume] in Serum or Plasma
+p-uraat			4785	No value: fewer than 1000 values or 60 subjects	3026493	Urate [Moles/volume] in Serum or Plasma
+s-hevohie			4753	No value: fewer than 1000 values or 60 subjects	3010726	Horse dander IgE Ab [Units/volume] in Serum
+s-c-ancif			4710	No value: fewer than 1000 values or 60 subjects	3046294	Neutrophil cytoplasmic Ab.classic [Titer] in Serum
+p-tsh	mlu/l	miu/l	4706	AGREE	3009201	Thyrotropin [Units/volume] in Serum or Plasma
+s-mg-ion	mmol/l	mmol/l	4664	Not compared: only one pair per group	3021197	Magnesium Ionized [Moles/volume] in Serum or Plasma
+l-liuska	%	%	4519	Not compared: only one pair per group	3013727	Leukocytes other/Leukocytes in Blood
+fp-k	mmol/l	mmol/l	4399	AGREE	3023103	Potassium [Moles/volume] in Serum or Plasma
+pin3nho			4139	No value: fewer than 1000 values or 60 subjects	3006262	Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection
+fp-pth			4086	No value: fewer than 1000 values or 60 subjects	3000067	Parathyrin.intact [Mass/volume] in Serum or Plasma
+b-leuc	e9/l	e9/l	4051	AGREE	3010813	Leukocytes [#/volume] in Blood
+cd4/cd8		ratio	3956	Not compared: only one pair per group	40757349	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood
+s-borrabm	au/ml	au/ml	3953	Not compared: only one pair per group	3008230	Borrelia burgdorferi IgM Ab [Units/volume] in Serum
+fs-rf			3875	No value: fewer than 1000 values or 60 subjects	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+u-k	mmol/l	mmol/l	3795	Not compared: only one pair per group	3016038	Potassium [Moles/volume] in Urine
+s-pinp	ug/l	ug/l	3765	Not compared: only one pair per group	3049714	Procollagen type I.N-terminal propeptide [Mass/volume] in Serum
+s-hevohie	u/ml	u/ml	3754	Not compared: only one pair per group	3010726	Horse dander IgE Ab [Units/volume] in Serum
+e-rdw,osatutkimus(e-rdw)	%	%	3731	AGREE	3019897	Erythrocyte [DistWidth] in Red Blood Cells by Automated count
+s-hevabg			3728	No value: fewer than 1000 values or 60 subjects	3029023	Hepatitis E virus IgG Ab [Presence] in Serum by Immunoassay
+s-hsvab			3704	No value: fewer than 1000 values or 60 subjects	3028679	Herpes simplex virus Ab [Presence] in Serum
+s-ihotab			3383	No value: fewer than 1000 values or 60 subjects	40760847	Basement membrane Ab [Titer] in Serum by Immunofluorescence
+sa-korsol	nmol/l	nmol/l	3322	Not compared: only one pair per group	3039429	Cortisol [Moles/volume] in Saliva (oral fluid)
+p-aptt			3262	No value: fewer than 1000 values or 60 subjects	3018677	aPTT in Platelet poor plasma by Coagulation assay
+b-b-cd19	e9/l	e9/l	3236	Not compared: only one pair per group	3000060	B lymphocytes [#/volume] in Blood
+mrsaperin			3199	No value: fewer than 1000 values or 60 subjects	3050898	Methicillin resistant Staphylococcus aureus [Presence] in Genital specimen by Organism specific culture
+fp-urea			3149	No value: fewer than 1000 values or 60 subjects	3020779	Urea [Moles/volume] in Serum or Plasma
+l-sauvat	%	%	3143	AGREE	3004809	Band form neutrophils/Leukocytes in Blood
+b-hlakeli			3115	No value: fewer than 1000 values or 60 subjects	3045683	HLA typing for celiac disease panel - Blood or Tissue
+u-na			2974	No value: fewer than 1000 values or 60 subjects	3003181	Sodium [Moles/volume] in Urine
+p-uraat	mmol/l	mmol/l	2952	DISAGREE	3026493	Urate [Moles/volume] in Serum or Plasma
+du-na	mmol	mmol/24h	2947	Not compared: only one pair per group	3002079	Sodium [Moles/time] in 24 hour Urine
+s-chpnabg	u/ml	u/ml	2940	Not compared: only one pair per group	3038769	Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay
+alfa1-glob	g/l	g/l	2875	WARNING	3015322	Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis
+b-trombos	e9/l	e9/l	2826	AGREE	3007461	Platelets [#/volume] in Blood
+p-krea-vt	umol/l	umol/l	2816	AGREE	3020564	Creatinine [Moles/volume] in Serum or Plasma
+s-ttgaba	eliau/ml	eliau/ml	2716	AGREE	3019050	Tissue transglutaminase IgA Ab [Units/volume] in Serum
+s-plasmaproteiinia,raskauteenliittyvä	mu/l	mu/l	2705	Not compared: only one pair per group	3021584	Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma
+s-prlrec	%	%	2667	Not compared: only one pair per group	3031309	Prolactin monomeric/Prolactin.total in Serum or Plasma
+s-munavae			2620	No value: fewer than 1000 values or 60 subjects	3014599	Egg white IgE Ab [Units/volume] in Serum
+s-anaabbl			2609	No value: fewer than 1000 values or 60 subjects	40760543	Extractable nuclear Ab [Presence] in Serum by Immunoblot
+nu-albkre			2493	No value: fewer than 1000 values or 60 subjects	3020682	Albumin/Creatinine [Ratio] in Urine
+p-ca19-9			2472	No value: fewer than 1000 values or 60 subjects	42529201	Cancer Ag 19-9 [Units/volume] in Serum or Plasma by Immunoassay
+kreatiniini(4600p-krea)	umol/l	umol/l	2462	AGREE	3020564	Creatinine [Moles/volume] in Serum or Plasma
+konediffi,lym	%	%	2407	AGREE	3002030	Lymphocytes/Leukocytes in Blood
+konediffi,neuttot	e9/l	e9/l	2378	AGREE	3017732	Neutrophils [#/volume] in Blood
+s-korsol			2353	No value: fewer than 1000 values or 60 subjects	3036481	Cortisol [Moles/volume] in Serum or Plasma
+l-monosyytit,mikroskopointi	%	%	2231	AGREE	3019069	Monocytes/Leukocytes in Blood
+u-ca	mmol/l	mmol/l	2229	Not compared: only one pair per group	3018133	Calcium [Moles/volume] in Urine
+l-leukosyytit,basofiiliset,mikroskopointi	%	%	2222	AGREE	3022096	Basophils/Leukocytes in Blood
+hdl/kol			2193	No value: fewer than 1000 values or 60 subjects	42868674	Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma
+tromboplastiiniaika,inr-tulostus			2187	No value: fewer than 1000 values or 60 subjects	3032080	INR in Blood by Coagulation assay
+li-fostau	ng/l	ng/l	2142	Not compared: only one pair per group	43055225	Phosphorylated tau 181 [Mass/volume] in Cerebral spinal fluid by Immunoassay
+li-bam42	ng/l	ng/l	2111	Not compared: only one pair per group	3042810	Amyloid beta 42 peptide [Mass/volume] in Cerebral spinal fluid
+sy-mononuk	%	%	2080	Not compared: only one pair per group	3003329	Lymphocytes/Leukocytes in Synovial fluid
+s-tuma,vasta-aineet			2000	No value: fewer than 1000 values or 60 subjects	3037522	Nuclear Ab [Titer] in Serum
+s-aspeag			1992	No value: fewer than 1000 values or 60 subjects	3008536	Aspergillus sp Ab [Presence] in Serum
+u-buprect			1905	No value: fewer than 1000 values or 60 subjects	3007463	Buprenorphine [Presence] in Urine
+s-tymidk	u/l	u/l	1895	Not compared: only one pair per group	3045066	Thymidine kinase [Enzymatic activity/volume] in Serum
+du-ca			1843	No value: fewer than 1000 values or 60 subjects	3010838	Calcium [Moles/time] in 24 hour Urine
+p-gluk120	mmol/l	mmol/l	1796	AGREE	3012413	Glucose [Moles/volume] in Serum or Plasma --2 hours post meal
+fp-gluk0	mmol/l	mmol/l	1777	AGREE	3018251	Fasting glucose [Moles/volume] in Serum or Plasma
+s-li			1773	No value: fewer than 1000 values or 60 subjects	3024666	Lithium [Moles/volume] in Serum or Plasma
+ph,seerumista,osatutk			1767	AGREE	3018418	pH of Serum or Plasma
+p-mypa	mg/l	mg/l	1749	Not compared: only one pair per group	3027653	Mycophenolate [Mass/volume] in Serum or Plasma
+p-prostataspesifinenantigeeni,suhde	%	%	1671	AGREE	3001784	Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma
+s-kardabm			1671	No value: fewer than 1000 values or 60 subjects	3006441	Cardiolipin IgM Ab [Presence] in Serum by Immunoassay
+transf-sat	%	%	1644	AGREE	3000185	Iron saturation [Mass Fraction] in Serum or Plasma
+beeta-2	g/l	g/l	1631	AGREE	3043747	Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis
+p-prostataspesifinenantigeeni,suhde			1621	No value: fewer than 1000 values or 60 subjects	3001784	Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma
+u-leukosyytit,virtsatieinfektionseulonta	e6/l	e6/l	1619	AGREE	3018095	Leukocytes [#/volume] in Urine
+s-k			1609	No value: fewer than 1000 values or 60 subjects	3023103	Potassium [Moles/volume] in Serum or Plasma
+treponemapallidum,vasta-aineet			1599	No value: fewer than 1000 values or 60 subjects	3019832	Treponema pallidum Ab [Presence] in Serum
+s-ch100al	%	%	1598	Not compared: only one pair per group	44817194	Complement alternate pathway AH50 actual/normal in Serum by Immunoassay
+fs-ca	mmol/l	mmol/l	1580	AGREE	3015377	Calcium [Moles/volume] in Serum or Plasma
+s-testo-vl	pmol/l	pmol/l	1580	AGREE	36032269	Testosterone Free [Moles/volume] in Serum or Plasma by calculation
+kreapika	umol/l	umol/l	1572	AGREE	3006442	Creatine [Moles/volume] in Serum or Plasma
+ly-b-cd19	%	%	1523	Not compared: only one pair per group	3006245	CD3-CD19+ cells/cells in Blood
+p-cmvnh	u/ml	u/ml	1466	Not compared: only one pair per group	43055120	Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+2hgluk	mmol/l	mmol/l	1465	AGREE	3012413	Glucose [Moles/volume] in Serum or Plasma --2 hours post meal
+fp-triglyseriditplasmasta	mmol/l	mmol/l	1454	AGREE	3048773	Triglyceride [Moles/volume] in Serum or Plasma --fasting
+pt-fvspio			1419	No value: fewer than 1000 values or 60 subjects	3000492	Spirometry study
+s-igm			1415	No value: fewer than 1000 values or 60 subjects	3028026	IgM [Mass/volume] in Serum or Plasma
+s-sjögreninsyndroma,a(ro60)-vasta-aineet			1411	No value: fewer than 1000 values or 60 subjects	3041423	Sjogrens syndrome-A extractable nuclear 60kD Ab [Units/volume] in Serum
+s-sjögreninsyndroma,a(ro52)-vasta-aineet			1404	No value: fewer than 1000 values or 60 subjects	3041067	Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum
+sy-mononuk			1403	No value: fewer than 1000 values or 60 subjects	3003329	Lymphocytes/Leukocytes in Synovial fluid
+p-igm			1396	No value: fewer than 1000 values or 60 subjects	3028026	IgM [Mass/volume] in Serum or Plasma
+s-hbvnho			1384	No value: fewer than 1000 values or 60 subjects	3022058	Hepatitis B virus DNA [Presence] in Serum or Plasma by NAA with probe detection
+erytrosyytit,keskitilavuus	fl	fl	1360	AGREE	3024731	MCV [Entitic mean volume] in Red Blood Cells
+120mgluk	mmol/l	mmol/l	1309	AGREE	3012413	Glucose [Moles/volume] in Serum or Plasma --2 hours post meal
+e-mchp	pg	pg	1279	AGREE	3035941	MCH [Entitic mass]
+u-levyepi	u/field	u/field	1272	Not compared: only one pair per group	3047166	Epithelial cells [#/area] in Urine sediment by Automated count
+p-ca(7.4)			1269	No value: fewer than 1000 values or 60 subjects	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+fp-kolhdl	mmol/l	mmol/l	1223	AGREE	3023602	Cholesterol in HDL [Moles/volume] in Serum or Plasma
+s-munavae	u/ml	u/ml	1217	Not compared: only one pair per group	3014599	Egg white IgE Ab [Units/volume] in Serum
+s-tygl-va	u/ml	u/ml	1189	AGREE	3025547	Thyroglobulin Ab [Units/volume] in Serum or Plasma
+-pin2ag			1186	No value: fewer than 1000 values or 60 subjects	3021578	Parainfluenza virus 2 Ag [Presence] in Specimen
+-pin3ag			1186	No value: fewer than 1000 values or 60 subjects	3005880	Parainfluenza virus 3 Ag [Presence] in Specimen
+b-vthba1c	mmol/mol	mmol/mol	1184	WARNING	3004410	Hemoglobin A1c/Hemoglobin.total in Blood
+b-tacro			1167	No value: fewer than 1000 values or 60 subjects	3026250	Tacrolimus [Mass/volume] in Blood
+ca-ionpika	mmol/l	mmol/l	1162	AGREE	3013784	Calcium.ionized [Moles/volume] in Serum or Plasma by Ion-selective membrane electrode (ISE)
+ab-k	mmol/l	mmol/l	1089	AGREE	3043409	Potassium [Moles/volume] in Arterial blood
+u-sakka,leuk	u/field	u/field	1089	WARNING	3051014	Leukocytes [#/area] in Urine sediment by Automated count
+fs-rf	iu/ml	iu/ml	1088	AGREE	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+-ebvnh			1078	No value: fewer than 1000 values or 60 subjects	1001833	Epstein Barr virus DNA [Units/volume] (viral load) in Blood by NAA with probe detection
+li-mononuk			1049	No value: fewer than 1000 values or 60 subjects	3033306	Mononuclear cells/Leukocytes in Cerebral spinal fluid
+s-b12-vitamiini	pmol/l	pmol/l	1030	AGREE	3009035	Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma
+p-gluk60	mmol/l	mmol/l	1023	Not compared: only one pair per group	3015024	Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose
+b-neutrofiilit,b-diffiosatutkimus	e9/l	e9/l	1017	AGREE	3017732	Neutrophils [#/volume] in Blood
+s-na			1010	No value: fewer than 1000 values or 60 subjects	3019550	Sodium [Moles/volume] in Serum or Plasma
+ly-b-cd19			1000	No value: fewer than 1000 values or 60 subjects	3006245	CD3-CD19+ cells/cells in Blood
+s-chlaab			981	No value: fewer than 1000 values or 60 subjects	3005011	Chlamydia sp Ab [Titer] in Serum
+pt-kalsium,ionisoitunut	mmol/l	mmol/l	978	No value: fewer than 1000 values or 60 subjects	3021347	Calcium.ionized [Moles/volume] in Serum or Plasma
+pd-urea	mmol/l	mmol/l	969	No value: fewer than 1000 values or 60 subjects	3040661	Urea [Moles/volume] in Peritoneal dialysis fluid
+s-hepsid	nmol/l	nmol/l	946	No value: fewer than 1000 values or 60 subjects	42870325	Hepcidin 25 amino acid peptide [Moles/volume] in Serum or Plasma
+p-korsol			934	No value: fewer than 1000 values or 60 subjects	3036481	Cortisol [Moles/volume] in Serum or Plasma
+u-kreintp	mmol/l	mmol/l	913	No value: fewer than 1000 values or 60 subjects	3009508	Creatinine [Moles/volume] in Urine
+s-toxoabg	iu/ml	iu/ml	895	No value: fewer than 1000 values or 60 subjects	3014959	Toxoplasma gondii IgG Ab [Units/volume] in Serum
+du-urea			876	No value: fewer than 1000 values or 60 subjects	3036525	Urea [Moles/time] in 24 hour Urine
+glukoosi(verikaasulaite),valtimoveri	mmol/l	mmol/l	870	No value: fewer than 1000 values or 60 subjects	3044242	Glucose [Moles/volume] in Arterial blood
+s-kysc			869	No value: fewer than 1000 values or 60 subjects	3030366	Cystatin C [Mass/volume] in Serum or Plasma
+li-bam42			852	No value: fewer than 1000 values or 60 subjects	3042810	Amyloid beta 42 peptide [Mass/volume] in Cerebral spinal fluid
+b-hba1c	%	%	848	No value: fewer than 1000 values or 60 subjects	3004410	Hemoglobin A1c/Hemoglobin.total in Blood
+du-k			840	No value: fewer than 1000 values or 60 subjects	3016330	Potassium [Moles/time] in 24 hour Urine
+pf-mononuk	%	%	836	No value: fewer than 1000 values or 60 subjects	3005532	Lymphocytes/Leukocytes in Pleural fluid
+p-rf	u/ml	u/ml	823	No value: fewer than 1000 values or 60 subjects	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+p-urea			821	No value: fewer than 1000 values or 60 subjects	3020779	Urea [Moles/volume] in Serum or Plasma
+fs-urea	mmol/l	mmol/l	819	No value: fewer than 1000 values or 60 subjects	3020779	Urea [Moles/volume] in Serum or Plasma
+pf-cea	ug/l	ug/l	816	No value: fewer than 1000 values or 60 subjects	3009804	Carcinoembryonic Ag [Mass/volume] in Pleural fluid
+s-c-reaktiivinenproteiini	mg/l	mg/l	806	No value: fewer than 1000 values or 60 subjects	3020460	C reactive protein [Mass/volume] in Serum or Plasma
+li-fostau			802	No value: fewer than 1000 values or 60 subjects	43055225	Phosphorylated tau 181 [Mass/volume] in Cerebral spinal fluid by Immunoassay
+p-pc			802	No value: fewer than 1000 values or 60 subjects	3020287	Protein C actual/normal in Platelet poor plasma by Coagulation assay
+p-kardabm			796	No value: fewer than 1000 values or 60 subjects	44806071	Cardiolipin IgM antibody measurement
+vb-hb-vt	g/l	g/l	789	No value: fewer than 1000 values or 60 subjects	3004119	Hemoglobin [Mass/volume] in Venous blood
+p-pthrp			788	No value: fewer than 1000 values or 60 subjects	3033670	Parathyrin related protein [Moles/volume] in Serum or Plasma
+sa-korsol			778	No value: fewer than 1000 values or 60 subjects	3039429	Cortisol [Moles/volume] in Saliva (oral fluid)
+p-krea-vt			776	No value: fewer than 1000 values or 60 subjects	3020564	Creatinine [Moles/volume] in Serum or Plasma
+u-urea	mmol/l	mmol/l	768	No value: fewer than 1000 values or 60 subjects	3012898	Urea [Moles/volume] in Urine
+l-lymf-m			767	No value: fewer than 1000 values or 60 subjects	3002030	Lymphocytes/Leukocytes in Blood
+p-crp.	mg/l	mg/l	761	No value: fewer than 1000 values or 60 subjects	3020460	C reactive protein [Mass/volume] in Serum or Plasma
+pf-cea			749	No value: fewer than 1000 values or 60 subjects	3009804	Carcinoembryonic Ag [Mass/volume] in Pleural fluid
+fl-gyn-hoi			722	No value: fewer than 1000 values or 60 subjects	3025378	Microscopic observation [Identifier] in Cervix by Cyto stain
+li-hsvab			709	No value: fewer than 1000 values or 60 subjects	3043525	Herpes simplex virus Ab [Presence] in Cerebral spinal fluid
+ab-artkaas			698	No value: fewer than 1000 values or 60 subjects	3019060	Gas panel - Arterial blood
+s-meoh			690	No value: fewer than 1000 values or 60 subjects	3008402	Methanol [Moles/volume] in Serum or Plasma
+s-mtx			684	No value: fewer than 1000 values or 60 subjects	3017115	Methotrexate [Moles/volume] in Serum or Plasma
+laktaatti(verikaasulaite),kapillaariveri	mmol/l	mmol/l	660	No value: fewer than 1000 values or 60 subjects	3028271	Lactate [Moles/volume] in Capillary blood
+b-hb-pt	g/l	g/l	651	No value: fewer than 1000 values or 60 subjects	3000963	Hemoglobin [Mass/volume] in Blood
+koivu			647	No value: fewer than 1000 values or 60 subjects	3027300	Silver Birch IgE Ab [Units/volume] in Serum
+s-sjögreninsyndroma,b(la)-vasta-aineet			644	No value: fewer than 1000 values or 60 subjects	3027450	Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum
+b-hbpoc	g/l	g/l	639	No value: fewer than 1000 values or 60 subjects	3000963	Hemoglobin [Mass/volume] in Blood
+li-mononuk	%	%	632	No value: fewer than 1000 values or 60 subjects	3033306	Mononuclear cells/Leukocytes in Cerebral spinal fluid
+s-ribonukleoproteiini,nukleaarinen,vasta-aineet			630	No value: fewer than 1000 values or 60 subjects	3006999	Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum
+p-gluk:	mmol/l	mmol/l	627	No value: fewer than 1000 values or 60 subjects	3013826	Glucose [Moles/volume] in Serum or Plasma
+s-enaabse			627	No value: fewer than 1000 values or 60 subjects	3039162	Centromere protein B Ab [Units/volume] in Serum
+s-borabmv	au/ml	au/ml	622	No value: fewer than 1000 values or 60 subjects	3008230	Borrelia burgdorferi IgM Ab [Units/volume] in Serum
+s-teofy	umol/l	umol/l	621	No value: fewer than 1000 values or 60 subjects	3018851	Theophylline [Moles/volume] in Serum or Plasma
+p-cl:	mmol/l	mmol/l	616	No value: fewer than 1000 values or 60 subjects	3014576	Chloride [Moles/volume] in Serum or Plasma
+s-dnan-ab			612	No value: fewer than 1000 values or 60 subjects	3007916	DNA double strand Ab [Titer] in Serum
+s-tyreoglobuliini,vasta-aineet			612	No value: fewer than 1000 values or 60 subjects	3025547	Thyroglobulin Ab [Units/volume] in Serum or Plasma
+du-tilavu	ml	ml	611	No value: fewer than 1000 values or 60 subjects	3012565	Volume of 24 hour Urine
+afosmaksa2	u/l	u/l	604	No value: fewer than 1000 values or 60 subjects	3036185	Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma
+s-sjögreninsyndroma,a(ro)-vasta-aineet			588	No value: fewer than 1000 values or 60 subjects	3023939	Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum
+b-lymfosyytit	%	%	585	No value: fewer than 1000 values or 60 subjects	3002030	Lymphocytes/Leukocytes in Blood
+b-b-cd19			572	No value: fewer than 1000 values or 60 subjects	3000060	B lymphocytes [#/volume] in Blood
+ca++/7.40			570	No value: fewer than 1000 values or 60 subjects	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+s-ranao3e	u/ml	u/ml	549	No value: fewer than 1000 values or 60 subjects	42528717	Cashew nut recombinant (rAna o) 3 IgE Ab [Units/volume] in Serum
+kalsium,ionisoitunut,ph7.4-korjattu	mmol/l	mmol/l	545	No value: fewer than 1000 values or 60 subjects	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+c-reaktiivinenproteiini,vieritutkimus	mg/l	mg/l	528	No value: fewer than 1000 values or 60 subjects	3010156	C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method
+s-stpn23f	mg/l	mg/l	526	No value: fewer than 1000 values or 60 subjects	36204094	Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum
+li-hsv2abg			524	No value: fewer than 1000 values or 60 subjects	3007695	Herpes simplex virus 2 IgG Ab [Presence] in Cerebral spinal fluid
+se-urea	mmol/l	mmol/l	511	No value: fewer than 1000 values or 60 subjects	3020779	Urea [Moles/volume] in Serum or Plasma
+b-ghba1c/p	%	%	506	No value: fewer than 1000 values or 60 subjects	3004410	Hemoglobin A1c/Hemoglobin.total in Blood
+p-krea+gfr,pt-gfre-md	ml/min/173m2	ml/min/173m2	501	No value: fewer than 1000 values or 60 subjects	40764999	Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M
+eosin			495	No value: fewer than 1000 values or 60 subjects	3006504	Eosinophils/Leukocytes in Blood
+u-k			489	No value: fewer than 1000 values or 60 subjects	3016038	Potassium [Moles/volume] in Urine
+p-larvvva			486	No value: fewer than 1000 values or 60 subjects	3019174	dRVVT (LA screen)
+p-psa-i			486	No value: fewer than 1000 values or 60 subjects	3001784	Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma
+p-ps-agv			478	No value: fewer than 1000 values or 60 subjects	3020629	Protein S Free Ag actual/normal in Platelet poor plasma by Immunoassay
+l-lymfosyytit			477	No value: fewer than 1000 values or 60 subjects	3002030	Lymphocytes/Leukocytes in Blood
+b-kdiffi,mono	%	%	472	No value: fewer than 1000 values or 60 subjects	3019069	Monocytes/Leukocytes in Blood
+s-stpn1	mg/l	mg/l	468	No value: fewer than 1000 values or 60 subjects	36203821	Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum
+pd-mononuk	%	%	443	No value: fewer than 1000 values or 60 subjects	3022764	Mononuclear cells/Leukocytes in Peritoneal fluid
+nu-albkre	mg/mmol	mg/mmol	438	No value: fewer than 1000 values or 60 subjects	3020682	Albumin/Creatinine [Ratio] in Urine
+s-tuma,vasta-aineet	titre	titre	437	No value: fewer than 1000 values or 60 subjects	3037522	Nuclear Ab [Titer] in Serum
+s-chpnabg	titre	titre	435	No value: fewer than 1000 values or 60 subjects	3012741	Chlamydophila pneumoniae IgA Ab [Titer] in Serum
+s-b2miglo			425	No value: fewer than 1000 values or 60 subjects	3013201	Beta-2-Microglobulin [Mass/volume] in Serum or Plasma
+s-ihotab	titre	titre	423	No value: fewer than 1000 values or 60 subjects	40760847	Basement membrane Ab [Titer] in Serum by Immunofluorescence
+fp-ca			417	No value: fewer than 1000 values or 60 subjects	3015377	Calcium [Moles/volume] in Serum or Plasma
+us-tsh	mu/l	mu/l	417	No value: fewer than 1000 values or 60 subjects	42870560	Thyrotropin [Units/volume] in Cord blood
+vb-hb-vt			417	No value: fewer than 1000 values or 60 subjects	3004119	Hemoglobin [Mass/volume] in Venous blood
+hemoglobiini,pikatesti,veri	g/l	g/l	402	No value: fewer than 1000 values or 60 subjects	3000963	Hemoglobin [Mass/volume] in Blood
+vb-be-vt	mmol/l	mmol/l	399	No value: fewer than 1000 values or 60 subjects	3002032	Base excess in Venous blood by calculation
+f-calpro2	ug/g	ug/g	395	No value: fewer than 1000 values or 60 subjects	3048689	Calprotectin [Mass/mass] in Stool
+fp-gluk-p	mmol/l	mmol/l	391	No value: fewer than 1000 values or 60 subjects	3018251	Fasting glucose [Moles/volume] in Serum or Plasma
+b-inr-pt	inr	inr	390	No value: fewer than 1000 values or 60 subjects	3032080	INR in Blood by Coagulation assay
+s-legiabm			386	No value: fewer than 1000 values or 60 subjects	21494567	Legionella sp IgM Ab [Presence] in Serum
+vb-he-tase,vb-ph			385	No value: fewer than 1000 values or 60 subjects	3012544	pH of Venous blood
+s-testo-vl			381	No value: fewer than 1000 values or 60 subjects	36032269	Testosterone Free [Moles/volume] in Serum or Plasma by calculation
+paastoseeruminkalsium-ioni.aktuaali	mmol/l	mmol/l	371	No value: fewer than 1000 values or 60 subjects	3021347	Calcium.ionized [Moles/volume] in Serum or Plasma
+u-erytdys			362	No value: fewer than 1000 values or 60 subjects	40761545	Erythrocytes.dysmorphic [Presence] in Urine sediment by Light microscopy
+plasmaproteiinia,raskauteenliittyvä	mu/l	mu/l	352	No value: fewer than 1000 values or 60 subjects	3021584	Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma
+s-estdio	nmol/l	nmol/l	344	No value: fewer than 1000 values or 60 subjects	43534046	Estradiol (E2) [Moles/volume] in Serum or Plasma by High sensitivity method
+s-uraat			344	No value: fewer than 1000 values or 60 subjects	3026493	Urate [Moles/volume] in Serum or Plasma
+as-mononuk	%	%	343	No value: fewer than 1000 values or 60 subjects	3004437	Lymphocytes/Leukocytes in Peritoneal fluid
+s-bil-kj			340	No value: fewer than 1000 values or 60 subjects	3005772	Bilirubin.conjugated [Moles/volume] in Serum or Plasma
+u-osmoie			323	No value: fewer than 1000 values or 60 subjects	3026782	Osmolality of Urine
+s-stpn1			321	No value: fewer than 1000 values or 60 subjects	36203821	Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum
+kalium,kokoveren	mmol/l	mmol/l	310	No value: fewer than 1000 values or 60 subjects	3023103	Potassium [Moles/volume] in Serum or Plasma
+cp-na	mmol/l	mmol/l	305	No value: fewer than 1000 values or 60 subjects	3019550	Sodium [Moles/volume] in Serum or Plasma
+l-eosin			303	No value: fewer than 1000 values or 60 subjects	3006504	Eosinophils/Leukocytes in Blood
+cb-kalsium,ionisoitunut,ph7.4-korjattu	mmol/l	mmol/l	302	No value: fewer than 1000 values or 60 subjects	3039602	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Capillary blood
+b-hb-ief			298	No value: fewer than 1000 values or 60 subjects	3032868	Hemoglobin electrophoresis panel in Blood
+sjögreninsyndroma,b(la)vasta-aineet,seerumista			285	No value: fewer than 1000 values or 60 subjects	3027450	Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum
+l-monosyytit,automaatio			283	No value: fewer than 1000 values or 60 subjects	3019069	Monocytes/Leukocytes in Blood
+u-osmoie	mosm/kgh2o	mosm/kgh2o	281	No value: fewer than 1000 values or 60 subjects	3026782	Osmolality of Urine
+b-everoli	ug/l	ug/l	275	No value: fewer than 1000 values or 60 subjects	3030703	Everolimus [Mass/volume] in Blood
+p-crp.			275	No value: fewer than 1000 values or 60 subjects	3020460	C reactive protein [Mass/volume] in Serum or Plasma
+s-rf	u/ml	u/ml	275	No value: fewer than 1000 values or 60 subjects	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+e-erytrosyytit,keskitilavuus			274	No value: fewer than 1000 values or 60 subjects	3024731	MCV [Entitic mean volume] in Red Blood Cells
+s-beeta-2	g/l	g/l	273	No value: fewer than 1000 values or 60 subjects	3043747	Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis
+p-at3.			272	No value: fewer than 1000 values or 60 subjects	3000515	Antithrombin actual/normal in Platelet poor plasma by Chromogenic method
+b-lymfosyytit			267	No value: fewer than 1000 values or 60 subjects	3019198	Lymphocytes [#/volume] in Blood
+s-tyreoglobuliini,vasta-aineet	iu/ml	iu/ml	267	No value: fewer than 1000 values or 60 subjects	3025547	Thyroglobulin Ab [Units/volume] in Serum or Plasma
+reuma			264	No value: fewer than 1000 values or 60 subjects	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+u-sakka,leuk			261	No value: fewer than 1000 values or 60 subjects	3051014	Leukocytes [#/area] in Urine sediment by Automated count
+perusterveyspakettikol	mmol/l	mmol/l	259	No value: fewer than 1000 values or 60 subjects	3019900	Cholesterol [Moles/volume] in Serum or Plasma
+pd-mononuk			253	No value: fewer than 1000 values or 60 subjects	3022764	Mononuclear cells/Leukocytes in Peritoneal fluid
+s-dengab			249	No value: fewer than 1000 values or 60 subjects	3009677	Dengue virus Ab [Presence] in Serum
+p-mypa			247	No value: fewer than 1000 values or 60 subjects	3027653	Mycophenolate [Mass/volume] in Serum or Plasma
+b12-vitamiini	pmol/l	pmol/l	245	No value: fewer than 1000 values or 60 subjects	3009035	Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma
+p-krea+gfr,pt-gfre-md			245	No value: fewer than 1000 values or 60 subjects	40764999	Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M
+s-ribonukleoproteiinit,nukleaarinen,vasta-ainee			244	No value: fewer than 1000 values or 60 subjects	3006999	Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum
+s-stpn23f			244	No value: fewer than 1000 values or 60 subjects	36204094	Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum
+fs-c-reaktiivinenproteiini	mg/l	mg/l	241	No value: fewer than 1000 values or 60 subjects	3020460	C reactive protein [Mass/volume] in Serum or Plasma
+ap-na			240	No value: fewer than 1000 values or 60 subjects	3019550	Sodium [Moles/volume] in Serum or Plasma
+ts-igh-d			238	No value: fewer than 1000 values or 60 subjects	3017312	HC gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method
+cb-kalsium,ionisoitunut	mmol/l	mmol/l	234	No value: fewer than 1000 values or 60 subjects	3039602	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Capillary blood
+p-kysc			233	No value: fewer than 1000 values or 60 subjects	3030366	Cystatin C [Mass/volume] in Serum or Plasma
+s-hivab			231	No value: fewer than 1000 values or 60 subjects	3011325	HIV 1+2 Ab [Presence] in Serum
+p-lakthoi			228	No value: fewer than 1000 values or 60 subjects	3014111	Lactate [Moles/volume] in Serum or Plasma
+ab-hb-vt	g/l	g/l	225	No value: fewer than 1000 values or 60 subjects	3002173	Hemoglobin [Mass/volume] in Arterial blood
+fp-glukoosi(gluk.ras2h)	mmol/l	mmol/l	225	No value: fewer than 1000 values or 60 subjects	3016701	Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose
+l-sauvat			224	No value: fewer than 1000 values or 60 subjects	3004809	Band form neutrophils/Leukocytes in Blood
+pf-rf			218	No value: fewer than 1000 values or 60 subjects	3042552	Rheumatoid factor [Units/volume] in Pleural fluid
+s-tymidk			218	No value: fewer than 1000 values or 60 subjects	3045066	Thymidine kinase [Enzymatic activity/volume] in Serum
+as-mononuk			217	No value: fewer than 1000 values or 60 subjects	3004437	Lymphocytes/Leukocytes in Peritoneal fluid
+afosmaksa2			216	No value: fewer than 1000 values or 60 subjects	3036185	Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma
+b-ghba1c/p			214	No value: fewer than 1000 values or 60 subjects	3004410	Hemoglobin A1c/Hemoglobin.total in Blood
+du-ca	mmol/24h	mmol/24h	208	No value: fewer than 1000 values or 60 subjects	3010838	Calcium [Moles/time] in 24 hour Urine
+p-c1qabg			207	No value: fewer than 1000 values or 60 subjects	3042951	Complement C1q Ab [Units/volume] in Serum
+p-traika			206	No value: fewer than 1000 values or 60 subjects	3036489	Thrombin time
+p-gluk0	mmol/l	mmol/l	205	No value: fewer than 1000 values or 60 subjects	3007821	Glucose [Moles/volume] in Serum or Plasma --baseline
+koivu	u/ml	u/ml	204	No value: fewer than 1000 values or 60 subjects	3027300	Silver Birch IgE Ab [Units/volume] in Serum
+s-leppäe	u/ml	u/ml	204	No value: fewer than 1000 values or 60 subjects	3014591	Smooth Alder IgE Ab [Units/volume] in Serum
+pf-mononuk			202	No value: fewer than 1000 values or 60 subjects	3005532	Lymphocytes/Leukocytes in Pleural fluid
+b-hlabdt			200	No value: fewer than 1000 values or 60 subjects	40760410	HLA-B [Type] by High resolution
+p-probnp(k	ng/l	ng/l	199	No value: fewer than 1000 values or 60 subjects	3029187	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma
+s-kalsium,ionisoitunut,ph7.4-korjattu			199	No value: fewer than 1000 values or 60 subjects	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+xxbaso	%	%	199	No value: fewer than 1000 values or 60 subjects	3022096	Basophils/Leukocytes in Blood
+lymfosyytit-osuus(diffi)	%	%	197	No value: fewer than 1000 values or 60 subjects	3002030	Lymphocytes/Leukocytes in Blood
+p-psa-i	%	%	188	No value: fewer than 1000 values or 60 subjects	3001784	Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma
+u-ca			188	No value: fewer than 1000 values or 60 subjects	3018133	Calcium [Moles/volume] in Urine
+s-c-ancif	titre	titre	186	No value: fewer than 1000 values or 60 subjects	3046294	Neutrophil cytoplasmic Ab.classic [Titer] in Serum
+fp-gluk0			179	No value: fewer than 1000 values or 60 subjects	3018251	Fasting glucose [Moles/volume] in Serum or Plasma
+hdl/kol.			175	No value: fewer than 1000 values or 60 subjects	42868674	Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma
+b-sop.koe			174	No value: fewer than 1000 values or 60 subjects	3029396	Erythrocyte agglutination [Presence] in Blood
+vp-na			174	No value: fewer than 1000 values or 60 subjects	3019550	Sodium [Moles/volume] in Serum or Plasma
+fe-folaatt	nmol/l	nmol/l	173	No value: fewer than 1000 values or 60 subjects	3019309	Folate [Moles/volume] in Red Blood Cells
+fp-kalsium,ionisoitunut	mmol/l	mmol/l	172	No value: fewer than 1000 values or 60 subjects	3021347	Calcium.ionized [Moles/volume] in Serum or Plasma
+s-hepsid			172	No value: fewer than 1000 values or 60 subjects	42870325	Hepcidin 25 amino acid peptide [Moles/volume] in Serum or Plasma
+fp-gluk-2	mmol/l	mmol/l	168	No value: fewer than 1000 values or 60 subjects	3016701	Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose
+b-hb-pt			166	No value: fewer than 1000 values or 60 subjects	3000963	Hemoglobin [Mass/volume] in Blood
+fs-jc-pept	nmol/l	nmol/l	166	No value: fewer than 1000 values or 60 subjects	3032836	C peptide [Moles/volume] in Serum or Plasma --fasting
+oma-na+epoc			166	No value: fewer than 1000 values or 60 subjects	3000285	Sodium [Moles/volume] in Blood
+u-b2miglo	mg/l	mg/l	158	No value: fewer than 1000 values or 60 subjects	3018081	Beta-2-Microglobulin [Mass/volume] in Urine
+p-traika	s	s	153	No value: fewer than 1000 values or 60 subjects	3036489	Thrombin time
+p-tnt-poc			152	No value: fewer than 1000 values or 60 subjects	3019800	Troponin T.cardiac [Mass/volume] in Serum or Plasma
+basofiilit,absoluuttiset	e9/l	e9/l	148	No value: fewer than 1000 values or 60 subjects	3006315	Basophils [#/volume] in Blood
+s-estdio			146	No value: fewer than 1000 values or 60 subjects	43534046	Estradiol (E2) [Moles/volume] in Serum or Plasma by High sensitivity method
+gluk0	mmol/l	mmol/l	143	No value: fewer than 1000 values or 60 subjects	3048522	Glucose [Moles/volume] in Serum or Plasma --pre dose glucose
+s-tsh	u/l	u/l	142	No value: fewer than 1000 values or 60 subjects	3009201	Thyrotropin [Units/volume] in Serum or Plasma
+p-pctpika	ug/l	ug/l	141	No value: fewer than 1000 values or 60 subjects	3046279	Procalcitonin [Mass/volume] in Serum or Plasma
+ly-hla			137	No value: fewer than 1000 values or 60 subjects	3034614	HLA Ag [Interpretation]
+fp-uraat	umol/l	umol/l	136	No value: fewer than 1000 values or 60 subjects	3026493	Urate [Moles/volume] in Serum or Plasma
+p-gluk0			136	No value: fewer than 1000 values or 60 subjects	3007821	Glucose [Moles/volume] in Serum or Plasma --baseline
+-ebvnh	u/ml	u/ml	135	No value: fewer than 1000 values or 60 subjects	1001833	Epstein Barr virus DNA [Units/volume] (viral load) in Blood by NAA with probe detection
+s-c-reaktiivinenproteiini			134	No value: fewer than 1000 values or 60 subjects	3020460	C reactive protein [Mass/volume] in Serum or Plasma
+s-pinp			134	No value: fewer than 1000 values or 60 subjects	3049714	Procollagen type I.N-terminal propeptide [Mass/volume] in Serum
+s-ampise	u/ml	u/ml	133	No value: fewer than 1000 values or 60 subjects	3018688	Ampicillin IgE Ab [Units/volume] in Serum
+p-gfr-kre			132	No value: fewer than 1000 values or 60 subjects	40764999	Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M
+b-lymf-m	%	%	131	No value: fewer than 1000 values or 60 subjects	3002030	Lymphocytes/Leukocytes in Blood
+fp-rf			130	No value: fewer than 1000 values or 60 subjects	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+igehevonen	u/ml	u/ml	129	No value: fewer than 1000 values or 60 subjects	3010726	Horse dander IgE Ab [Units/volume] in Serum
+p-b12-bc	pmol/l	pmol/l	129	No value: fewer than 1000 values or 60 subjects	3009035	Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma
+p-pthrp	pmol/l	pmol/l	128	No value: fewer than 1000 values or 60 subjects	3033670	Parathyrin related protein [Moles/volume] in Serum or Plasma
+pf-rf	iu/ml	iu/ml	127	No value: fewer than 1000 values or 60 subjects	3042552	Rheumatoid factor [Units/volume] in Pleural fluid
+s-ranao3e			125	No value: fewer than 1000 values or 60 subjects	42528717	Cashew nut recombinant (rAna o) 3 IgE Ab [Units/volume] in Serum
+s-prlrec			123	No value: fewer than 1000 values or 60 subjects	3031309	Prolactin monomeric/Prolactin.total in Serum or Plasma
+u-uraat	mmol/l	mmol/l	123	No value: fewer than 1000 values or 60 subjects	3027874	Urate [Moles/volume] in Urine
+lymfosyytit	e9/l	e9/l	120	No value: fewer than 1000 values or 60 subjects	3019198	Lymphocytes [#/volume] in Blood
+s-dnan-ab	iu/ml	iu/ml	120	No value: fewer than 1000 values or 60 subjects	3023420	DNA double strand Ab [Units/volume] in Serum
+s-paprike	u/ml	u/ml	115	No value: fewer than 1000 values or 60 subjects	3003843	Paprika IgE Ab [Units/volume] in Serum
+l-neutrofiilit,liuskatumaiset			113	No value: fewer than 1000 values or 60 subjects	3017354	Segmented neutrophils/Leukocytes in Blood
+s-bupre			113	No value: fewer than 1000 values or 60 subjects	3004982	Buprenorphine [Mass/volume] in Serum or Plasma
+s-tsh	mlu/l	mu/l	113	No value: fewer than 1000 values or 60 subjects	3009201	Thyrotropin [Units/volume] in Serum or Plasma
+l-liuska			112	No value: fewer than 1000 values or 60 subjects	3013727	Leukocytes other/Leukocytes in Blood
+cldinho			111	No value: fewer than 1000 values or 60 subjects	3051552	Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection
+u-hg	nmol/l	nmol/l	110	No value: fewer than 1000 values or 60 subjects	3044316	Mercury [Moles/volume] in Urine
+cb-glukr	mmol/l	mmol/l	107	No value: fewer than 1000 values or 60 subjects	3040151	Glucose [Moles/volume] in Capillary blood
+hemoglobiini,pikatesti,veri			106	No value: fewer than 1000 values or 60 subjects	3000963	Hemoglobin [Mass/volume] in Blood
+s-aspvere	u/ml	u/ml	106	No value: fewer than 1000 values or 60 subjects	3011951	Aspergillus fumigatus IgE Ab [Units/volume] in Serum
+s-mansike	u/ml	u/ml	105	No value: fewer than 1000 values or 60 subjects	3017958	Strawberry IgE Ab [Units/volume] in Serum
+fb-leukosyytit/ima	e9/l	e9/l	104	No value: fewer than 1000 values or 60 subjects	3010813	Leukocytes [#/volume] in Blood
+l-lylymfosyytit,absoluuttiset/tvk	%	%	104	No value: fewer than 1000 values or 60 subjects	3002030	Lymphocytes/Leukocytes in Blood
+s-bupre	ug/l	ug/l	103	No value: fewer than 1000 values or 60 subjects	3004982	Buprenorphine [Mass/volume] in Serum or Plasma
+b-diffi,l-eos	%	%	100	No value: fewer than 1000 values or 60 subjects	3006504	Eosinophils/Leukocytes in Blood
+p-c1qabg	u/ml	u/ml	99	No value: fewer than 1000 values or 60 subjects	3042951	Complement C1q Ab [Units/volume] in Serum
+fs-rf	kiu/l	kiu/l	98	No value: fewer than 1000 values or 60 subjects	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+glukras-0	mmol/l	mmol/l	97	No value: fewer than 1000 values or 60 subjects	3048522	Glucose [Moles/volume] in Serum or Plasma --pre dose glucose
+p-kreatiinikinaasi,mb-alayksikkö,massa	ug/l	ug/l	97	No value: fewer than 1000 values or 60 subjects	3005785	Creatine kinase.MB [Mass/volume] in Serum or Plasma
+alfa-2-glo	g/l	g/l	96	No value: fewer than 1000 values or 60 subjects	3005229	Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis
+du-uraat			94	No value: fewer than 1000 values or 60 subjects	3028714	Urate [Moles/time] in 24 hour Urine
+0mgluk-r1	mmol/l	mmol/l	93	No value: fewer than 1000 values or 60 subjects	3048522	Glucose [Moles/volume] in Serum or Plasma --pre dose glucose
+s-tyreoglobuliini,vasta-aineet	u/ml	u/ml	91	No value: fewer than 1000 values or 60 subjects	3025547	Thyroglobulin Ab [Units/volume] in Serum or Plasma
+s-hstesvl	pmol/l	pmol/l	86	No value: fewer than 1000 values or 60 subjects	3018301	Testosterone Free [Moles/volume] in Serum or Plasma
+pölyerittely,ige:vat(s-)	u/ml	u/ml	83	No value: fewer than 1000 values or 60 subjects	3023351	European house dust mite IgE Ab [Units/volume] in Serum
+basofiilit,absol.arvot,osatutkimus(b-baso)	e9/l	e9/l	82	No value: fewer than 1000 values or 60 subjects	3006315	Basophils [#/volume] in Blood
+u-leukosyytit,virtsatieinfektionseulonta			81	No value: fewer than 1000 values or 60 subjects	3018095	Leukocytes [#/volume] in Urine
+fp-rf-o			80	No value: fewer than 1000 values or 60 subjects	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+us-tsh			79	No value: fewer than 1000 values or 60 subjects	42870560	Thyrotropin [Units/volume] in Cord blood
+li-b2miglo	mg/l	mg/l	78	No value: fewer than 1000 values or 60 subjects	3009385	Beta-2-Microglobulin [Mass/volume] in Cerebral spinal fluid
+u-urea			76	No value: fewer than 1000 values or 60 subjects	3012898	Urea [Moles/volume] in Urine
+b-hg	nmol/l	nmol/l	73	No value: fewer than 1000 values or 60 subjects	3035060	Mercury [Moles/volume] in Blood
+pd-urea			73	No value: fewer than 1000 values or 60 subjects	3040661	Urea [Moles/volume] in Peritoneal dialysis fluid
+b-eosin			72	No value: fewer than 1000 values or 60 subjects	3013115	Eosinophils [#/volume] in Blood
+p-b12-bc			72	No value: fewer than 1000 values or 60 subjects	3009035	Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma
+fp-renin-m	mu/l	mu/l	71	No value: fewer than 1000 values or 60 subjects	37019676	Renin [Units/volume] in Plasma --supine
+s-mansike			70	No value: fewer than 1000 values or 60 subjects	3017958	Strawberry IgE Ab [Units/volume] in Serum
+u-uraat			68	No value: fewer than 1000 values or 60 subjects	3027874	Urate [Moles/volume] in Urine
+-kalsium,ionisoitunut,korjattuph7,40	mmol/l	mmol/l	62	No value: fewer than 1000 values or 60 subjects	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+du-na	mmol/24h	mmol/24h	62	No value: fewer than 1000 values or 60 subjects	3002079	Sodium [Moles/time] in 24 hour Urine
+basofiilisetleukosyytit(b-baso)	e9/l	e9/l	61	No value: fewer than 1000 values or 60 subjects	3006315	Basophils [#/volume] in Blood
+cb-k	mmol/l	mmol/l	61	No value: fewer than 1000 values or 60 subjects	3040893	Potassium [Moles/volume] in Capillary blood
+lymfosyytit(b-ly)	e9/l	e9/l	61	No value: fewer than 1000 values or 60 subjects	3019198	Lymphocytes [#/volume] in Blood
+-caio7.4	mmol/l	mmol/l	60	No value: fewer than 1000 values or 60 subjects	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+p-amyl.	u/l	u/l	60	No value: fewer than 1000 values or 60 subjects	3016771	Amylase [Enzymatic activity/volume] in Serum or Plasma
+p-caion7.4	mmol/l	mmol/l	58	No value: fewer than 1000 values or 60 subjects	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+s-psolab	titre	titre	58	No value: fewer than 1000 values or 60 subjects	3008717	Parietal cell Ab [Titer] in Serum
+cb-na	mmol/l	mmol/l	57	No value: fewer than 1000 values or 60 subjects	3038702	Sodium [Moles/volume] in Capillary blood
+p-gluk-2	mmol/l	mmol/l	57	No value: fewer than 1000 values or 60 subjects	3016701	Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose
+s-caion7.4			57	No value: fewer than 1000 values or 60 subjects	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+b-hg			56	No value: fewer than 1000 values or 60 subjects	3035060	Mercury [Moles/volume] in Blood
+s-dnan-ab	titre	titre	55	No value: fewer than 1000 values or 60 subjects	3007916	DNA double strand Ab [Titer] in Serum
+y.pse3aba			55	No value: fewer than 1000 values or 60 subjects	3042341	Yersinia pseudotuberculosis Ab [Presence] in Serum
+s-osteoca	ug/l	ug/l	53	No value: fewer than 1000 values or 60 subjects	3028772	Osteocalcin [Mass/volume] in Serum or Plasma
+b12-vitamiini,transkobalamiiniii:eens	pmol/l	pmol/l	51	No value: fewer than 1000 values or 60 subjects	43054903	Holo-transcobalamin II [Moles/volume] in Serum
+fiddpika			51	No value: fewer than 1000 values or 60 subjects	3051714	Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma
+fp-gluk-p			51	No value: fewer than 1000 values or 60 subjects	3018251	Fasting glucose [Moles/volume] in Serum or Plasma
+s-b12-vitamiini(ko)	pmol/l	pmol/l	51	No value: fewer than 1000 values or 60 subjects	3009035	Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma
+s-meoh	mmol/l	mmol/l	50	No value: fewer than 1000 values or 60 subjects	3008402	Methanol [Moles/volume] in Serum or Plasma
+p-caion7.4			49	No value: fewer than 1000 values or 60 subjects	3016431	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma
+rf			49	No value: fewer than 1000 values or 60 subjects	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+b-inr-pt			47	No value: fewer than 1000 values or 60 subjects	3032080	INR in Blood by Coagulation assay
+s-testosteroni,vapaa,laskettu,seerumista	pmol/l	pmol/l	47	No value: fewer than 1000 values or 60 subjects	36032269	Testosterone Free [Moles/volume] in Serum or Plasma by calculation
+s-b12-vitamiini			46	No value: fewer than 1000 values or 60 subjects	3009035	Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma
+s-bupre	ng/ml	ng/ml	46	No value: fewer than 1000 values or 60 subjects	3004982	Buprenorphine [Mass/volume] in Serum or Plasma
+s-psolab	u/ml	u/ml	46	No value: fewer than 1000 values or 60 subjects	3014178	Parietal cell Ab [Units/volume] in Serum
+sy-uraat			46	No value: fewer than 1000 values or 60 subjects	3042301	Urate [Moles/volume] in Synovial fluid
+p-gluk60			43	No value: fewer than 1000 values or 60 subjects	3015024	Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose
+b-inr	inr	inr	41	No value: fewer than 1000 values or 60 subjects	3032080	INR in Blood by Coagulation assay
+b-hb-p			40	No value: fewer than 1000 values or 60 subjects	3000963	Hemoglobin [Mass/volume] in Blood
+s-enaabl			40	No value: fewer than 1000 values or 60 subjects	3029075	Extractable nuclear Ab panel - Serum
+s-ch100al			39	No value: fewer than 1000 values or 60 subjects	44817194	Complement alternate pathway AH50 actual/normal in Serum by Immunoassay
+sy-uraat	umol/l	umol/l	39	No value: fewer than 1000 values or 60 subjects	3042301	Urate [Moles/volume] in Synovial fluid
+p-kreapika	umol/l	umol/l	38	No value: fewer than 1000 values or 60 subjects	3020564	Creatinine [Moles/volume] in Serum or Plasma
+s-kalsium,ionisoitunut,aktuaalisessaph:ssa	mmol/l	mmol/l	38	No value: fewer than 1000 values or 60 subjects	3021347	Calcium.ionized [Moles/volume] in Serum or Plasma
+li-borabmv			37	No value: fewer than 1000 values or 60 subjects	3014973	Borrelia burgdorferi IgM Ab [Units/volume] in Cerebral spinal fluid
+p-pctpika			37	No value: fewer than 1000 values or 60 subjects	3046279	Procalcitonin [Mass/volume] in Serum or Plasma
+pf-dnan-ab			37	No value: fewer than 1000 values or 60 subjects	40765955	DNA double strand Ab [Titer] in Pleural fluid by Immunofluorescence
+se-urea			37	No value: fewer than 1000 values or 60 subjects	3020779	Urea [Moles/volume] in Serum or Plasma
+-transferriini	g/l	g/l	36	No value: fewer than 1000 values or 60 subjects	3004789	Transferrin [Mass/volume] in Serum or Plasma
+laktaatti(verikaasulaite),kapillaariveri			36	No value: fewer than 1000 values or 60 subjects	3028271	Lactate [Moles/volume] in Capillary blood
+s-paprike			36	No value: fewer than 1000 values or 60 subjects	3003843	Paprika IgE Ab [Units/volume] in Serum
+s-tiosyan	umol/l	umol/l	36	No value: fewer than 1000 values or 60 subjects	3014171	Thiocyanate [Moles/volume] in Serum or Plasma
+fp-rf	iu/ml	iu/ml	35	No value: fewer than 1000 values or 60 subjects	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+l-monosyytit,mikroskopointi			35	No value: fewer than 1000 values or 60 subjects	3019069	Monocytes/Leukocytes in Blood
+fp-glukgr0	mmol/l	mmol/l	33	No value: fewer than 1000 values or 60 subjects	3018251	Fasting glucose [Moles/volume] in Serum or Plasma
+s-uraat	mmol/l	mmol/l	33	No value: fewer than 1000 values or 60 subjects	3026493	Urate [Moles/volume] in Serum or Plasma
+tyreoglobuliini,vasta-aineet			33	No value: fewer than 1000 values or 60 subjects	3025547	Thyroglobulin Ab [Units/volume] in Serum or Plasma
+p-gluk-p	mmol/l	mmol/l	31	No value: fewer than 1000 values or 60 subjects	3013826	Glucose [Moles/volume] in Serum or Plasma
+p-lakthoi	mmol/l	mmol/l	31	No value: fewer than 1000 values or 60 subjects	3014111	Lactate [Moles/volume] in Serum or Plasma
+p-na-pika	mmol/l	mmol/l	31	No value: fewer than 1000 values or 60 subjects	3019550	Sodium [Moles/volume] in Serum or Plasma
+u-hg			30	No value: fewer than 1000 values or 60 subjects	3044316	Mercury [Moles/volume] in Urine
+cb-hba1c	mmol/mol	mmol/mol	29	No value: fewer than 1000 values or 60 subjects	3004410	Hemoglobin A1c/Hemoglobin.total in Blood
+fiddpika	mg/l	mg/l	29	No value: fewer than 1000 values or 60 subjects	3051714	Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma
+s-chpnabg	au/ml	au/ml	29	No value: fewer than 1000 values or 60 subjects	3038769	Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay
+sy-rf			29	No value: fewer than 1000 values or 60 subjects	3003095	Rheumatoid factor [Units/volume] in Synovial fluid
+bm-igh-d			28	No value: fewer than 1000 values or 60 subjects	40763629	HC gene rearrangements [Presence] in Bone marrow by Molecular genetics method
+fp-kalsium,ionisoitunut			28	No value: fewer than 1000 values or 60 subjects	3021347	Calcium.ionized [Moles/volume] in Serum or Plasma
+fp-renin-m			28	No value: fewer than 1000 values or 60 subjects	37019676	Renin [Units/volume] in Plasma --supine
+l-leukosyytit,basofiiliset,mikroskopointi			28	No value: fewer than 1000 values or 60 subjects	3022096	Basophils/Leukocytes in Blood
+s-sjögreninsyndroma,a(ro)-vasta-aineet	u/ml	u/ml	28	No value: fewer than 1000 values or 60 subjects	3023939	Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum
+du-tilavu			27	No value: fewer than 1000 values or 60 subjects	3012565	Volume of 24 hour Urine
+p-gluk-vt/0m	mmol/l	mmol/l	27	No value: fewer than 1000 values or 60 subjects	3013826	Glucose [Moles/volume] in Serum or Plasma
+scl-70-ab			27	No value: fewer than 1000 values or 60 subjects	3025245	SCL-70 extractable nuclear Ab [Units/volume] in Serum by Immunoassay
+fs-korsol	nmol/l	nmol/l	25	No value: fewer than 1000 values or 60 subjects	3036481	Cortisol [Moles/volume] in Serum or Plasma
+li-chpnabg			25	No value: fewer than 1000 values or 60 subjects	3015694	Chlamydophila pneumoniae IgG Ab [Titer] in Cerebral spinal fluid
+bm-tel-qr			24	No value: fewer than 1000 values or 60 subjects	43055187	t(12;21)(p13;q22.3)(ETV6,RUNX1) fusion transcript/control transcript [# Ratio] in Bone marrow by Molecular genetics method
+li-borrabm	au/ml	au/ml	24	No value: fewer than 1000 values or 60 subjects	3014973	Borrelia burgdorferi IgM Ab [Units/volume] in Cerebral spinal fluid
+b-everoli			23	No value: fewer than 1000 values or 60 subjects	3030703	Everolimus [Mass/volume] in Blood
+cb-kalsium,ionisoitunut			23	No value: fewer than 1000 values or 60 subjects	3039602	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Capillary blood
+p-kreatiinikinaasi,mb-alayksikkö,massa			23	No value: fewer than 1000 values or 60 subjects	3005785	Creatine kinase.MB [Mass/volume] in Serum or Plasma
+b-eosinofiilit,absoluuttiset	e9/l	e9/l	22	No value: fewer than 1000 values or 60 subjects	3013115	Eosinophils [#/volume] in Blood
+b12-vitamiini,transkobalamiiniii:eens			22	No value: fewer than 1000 values or 60 subjects	43054903	Holo-transcobalamin II [Moles/volume] in Serum
+cb-kalsium,ionisoitunut,ph7.4-korjattu			22	No value: fewer than 1000 values or 60 subjects	3039602	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Capillary blood
+rf	iu/ml	iu/ml	21	No value: fewer than 1000 values or 60 subjects	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+transf-sat			21	No value: fewer than 1000 values or 60 subjects	3000185	Iron saturation [Mass Fraction] in Serum or Plasma
+li-toxoabg			20	No value: fewer than 1000 values or 60 subjects	3025566	Toxoplasma gondii IgG Ab [Units/volume] in Cerebral spinal fluid
+p-prbnp-vt	ng/l	ng/l	20	No value: fewer than 1000 values or 60 subjects	3029187	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma
+s-infbab			20	No value: fewer than 1000 values or 60 subjects	3002853	Influenza virus B Ab [Titer] in Serum
+b-hb-p	g/l	g/l	19	No value: fewer than 1000 values or 60 subjects	3000963	Hemoglobin [Mass/volume] in Blood
+du-k	mmol/24h	mmol/24h	19	No value: fewer than 1000 values or 60 subjects	3016330	Potassium [Moles/time] in 24 hour Urine
+fibriinind-dimeerit,plasmasta(p-fidd)	mg/l	mg/l	19	No value: fewer than 1000 values or 60 subjects	3051714	Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma
+fibriinind-dimeerit,plasmasta(p-fidd)			19	No value: fewer than 1000 values or 60 subjects	3051714	Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma
+s-psa-suh,s-psa-v/t	%	%	19	No value: fewer than 1000 values or 60 subjects	3001784	Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma
+s-sjögreninsyndroma,b(la)-vasta-aineet	u/ml	u/ml	19	No value: fewer than 1000 values or 60 subjects	3027450	Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum
+b-igh-d			18	No value: fewer than 1000 values or 60 subjects	3017312	HC gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method
+cp-na			18	No value: fewer than 1000 values or 60 subjects	3019550	Sodium [Moles/volume] in Serum or Plasma
+fp-na			18	No value: fewer than 1000 values or 60 subjects	3019550	Sodium [Moles/volume] in Serum or Plasma
+p-gluk(2	mmol/l	mmol/l	18	No value: fewer than 1000 values or 60 subjects	3016701	Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose
+s-hepsid	mmol/l	mmol/l	17	No value: fewer than 1000 values or 60 subjects	42870325	Hepcidin 25 amino acid peptide [Moles/volume] in Serum or Plasma
+sentromeeri(cnpb),vasta-aineet			17	No value: fewer than 1000 values or 60 subjects	3039162	Centromere protein B Ab [Units/volume] in Serum
+fibriinind-dimeerit,pikatesti(3939b-fidd-o)	mg/l	mg/l	16	No value: fewer than 1000 values or 60 subjects	3051714	Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma
+s-stchabe			16	No value: fewer than 1000 values or 60 subjects	3013851	Stachybotrys chartarum IgE Ab [Units/volume] in Serum
+u-uraat	umol/l	umol/l	16	No value: fewer than 1000 values or 60 subjects	3027874	Urate [Moles/volume] in Urine
+-ca12-5	u/ml	u/ml	15	No value: fewer than 1000 values or 60 subjects	3037551	Cancer Ag 125 [Units/volume] in Serum or Plasma
+b-lymf-m			15	No value: fewer than 1000 values or 60 subjects	3002030	Lymphocytes/Leukocytes in Blood
+li-borabmv	au/ml	au/ml	14	No value: fewer than 1000 values or 60 subjects	3014973	Borrelia burgdorferi IgM Ab [Units/volume] in Cerebral spinal fluid
+p-bnp	ng/ml	ng/ml	14	No value: fewer than 1000 values or 60 subjects	3011960	Natriuretic peptide B [Mass/volume] in Serum or Plasma
+u-kreintp			14	No value: fewer than 1000 values or 60 subjects	3009508	Creatinine [Moles/volume] in Urine
+u-levyepi	e6/l	e6/l	14	No value: fewer than 1000 values or 60 subjects	3009220	Epithelial cells.squamous [#/volume] in Urine sediment
+b-inr			13	No value: fewer than 1000 values or 60 subjects	3032080	INR in Blood by Coagulation assay
+li-beeta-amyloidi42proteiini,likvor	ng/l	ng/l	13	No value: fewer than 1000 values or 60 subjects	3042810	Amyloid beta 42 peptide [Mass/volume] in Cerebral spinal fluid
+s-ca	g/l	g/l	13	No value: fewer than 1000 values or 60 subjects	3006906	Calcium [Mass/volume] in Serum or Plasma
+s-rnpo2ab			13	No value: fewer than 1000 values or 60 subjects	42528596	U1 small nuclear ribonucleoprotein A Ab [Presence] in Serum by Line blot
+kolesteroli,highdensitylipoproteiinit,plasmasta			12	No value: fewer than 1000 values or 60 subjects	3023602	Cholesterol in HDL [Moles/volume] in Serum or Plasma
+u-b2miglo			12	No value: fewer than 1000 values or 60 subjects	3018081	Beta-2-Microglobulin [Mass/volume] in Urine
+li-igm	mg/l	mg/l	11	No value: fewer than 1000 values or 60 subjects	3006706	IgM [Mass/volume] in Cerebral spinal fluid
+testosteroni,vapaa,laskettu,seerumista	pmol/l	pmol/l	11	No value: fewer than 1000 values or 60 subjects	36032269	Testosterone Free [Moles/volume] in Serum or Plasma by calculation
+p-tsh/60	mu/l	mu/l	10	No value: fewer than 1000 values or 60 subjects	3009201	Thyrotropin [Units/volume] in Serum or Plasma
+s-schiab			10	No value: fewer than 1000 values or 60 subjects	3032642	Schistosoma sp Ab [Titer] in Serum
+s-teofy	mg/l	mg/l	10	No value: fewer than 1000 values or 60 subjects	3016072	Theophylline [Mass/volume] in Serum or Plasma
+fp-gluk-2			9	No value: fewer than 1000 values or 60 subjects	3016701	Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose
+fs-urea			9	No value: fewer than 1000 values or 60 subjects	3020779	Urea [Moles/volume] in Serum or Plasma
+hb(vo.hoitaja)	g/l	g/l	9	No value: fewer than 1000 values or 60 subjects	3000963	Hemoglobin [Mass/volume] in Blood
+s-psa-suh,s-psa-v/t			9	No value: fewer than 1000 values or 60 subjects	3001784	Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma
+s-rf	iu/l	iu/l	9	No value: fewer than 1000 values or 60 subjects	3021614	Rheumatoid factor [Units/volume] in Serum or Plasma
+s-urea	mmol/l	mmol/l	9	No value: fewer than 1000 values or 60 subjects	3020779	Urea [Moles/volume] in Serum or Plasma
+b-kdiffi,mono			8	No value: fewer than 1000 values or 60 subjects	3019069	Monocytes/Leukocytes in Blood
+b-vthba1c			8	No value: fewer than 1000 values or 60 subjects	3004410	Hemoglobin A1c/Hemoglobin.total in Blood
+cu-tilavu	ml	ml	8	No value: fewer than 1000 values or 60 subjects	3004775	Volume in Urine collected for unspecified duration
+e-rdw,osatutkimus(e-rdw)			8	No value: fewer than 1000 values or 60 subjects	3019897	Erythrocyte [DistWidth] in Red Blood Cells by Automated count
+p-probnp(k			8	No value: fewer than 1000 values or 60 subjects	3029187	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma
+s-t4	nmol/l	nmol/l	8	No value: fewer than 1000 values or 60 subjects	3014620	Thyroxine (T4) [Moles/volume] in Serum or Plasma
+b-hb-vt			7	No value: fewer than 1000 values or 60 subjects	3006184	Hemoglobin [Mass/volume] in Capillary blood
+b12-vitamiini			7	No value: fewer than 1000 values or 60 subjects	3009035	Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma
+igm	g/l	g/l	7	No value: fewer than 1000 values or 60 subjects	3028026	IgM [Mass/volume] in Serum or Plasma
+p-glukoosi,60min-näyterasituksessa	mmol/l	mmol/l	7	No value: fewer than 1000 values or 60 subjects	3015024	Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose
+s-statabg			7	No value: fewer than 1000 values or 60 subjects	3029088	Stachybotrys chartarum IgG Ab [Mass/volume] in Serum
+sy-mononukleaarisetleukosyytit,nivelnesteestä	%	%	7	No value: fewer than 1000 values or 60 subjects	3012215	Mononuclear cells/Leukocytes in Synovial fluid
+sy-polymorfologisetleukosyytit,nivelnesteestä	%	%	7	No value: fewer than 1000 values or 60 subjects	3006571	Granulocytes/Leukocytes in Synovial fluid
+b-leuc			6	No value: fewer than 1000 values or 60 subjects	3010813	Leukocytes [#/volume] in Blood
+s-enaab2			6	No value: fewer than 1000 values or 60 subjects	3015171	Extractable nuclear Ab [Units/volume] in Serum
+u-b2miglo	ug/l	ug/l	6	No value: fewer than 1000 values or 60 subjects	3018081	Beta-2-Microglobulin [Mass/volume] in Urine

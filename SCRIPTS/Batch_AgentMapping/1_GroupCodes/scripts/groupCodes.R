@@ -13,8 +13,8 @@
 # - The groups: each TEST_NAME gets a group_key, what it measures read from its spelling (the national analyte name
 #   when known, else the code without its specimen prefix and `-o`). The distinct keys are clustered (Levenshtein
 #   distance normalised by length, Ward linkage) and the dendrogram is walked from the root, cutting each branch
-#   where it has at most `group_size` names. group_path is the path of child choices (1/2) from the root to the
-#   group; group_id numbers the groups in group_path order.
+#   where it has at most `group_size` names and at most `max_rows` pairs (rows of the LLM table). group_path is the
+#   path of child choices (1/2) from the root to the group; group_id numbers the groups in group_path order.
 # - `n_groups` (optional): keep only that many groups, evenly spaced over the group_ids, to test on part of the pairs.
 #
 
@@ -37,6 +37,7 @@ settings <- yaml::read_yaml(settingsFile)
 codesFile <- file.path(dirname(settingsFile), settings$codes$file)
 nCodes <- if (is.null(settings$codes$n_codes)) NA_integer_ else as.integer(settings$codes$n_codes)
 groupSize <- as.integer(settings$`1_GroupCodes`$group_size)
+maxRows <- if (is.null(settings$`1_GroupCodes`$max_rows)) NA_integer_ else as.integer(settings$`1_GroupCodes`$max_rows)
 nGroups <- if (is.null(settings$`1_GroupCodes`$n_groups)) NA_integer_ else as.integer(settings$`1_GroupCodes`$n_groups)
 linkageMethod <- "ward.D2" # average linkage gives one giant cluster and singletons (chaining)
 
@@ -46,6 +47,7 @@ ParallelLogger::logInfo("  settingsFile = ", settingsFile)
 ParallelLogger::logInfo("  codesFile = ", codesFile)
 ParallelLogger::logInfo("  nCodes = ", if (is.na(nCodes)) "(all)" else nCodes)
 ParallelLogger::logInfo("  groupSize = ", groupSize)
+ParallelLogger::logInfo("  maxRows = ", if (is.na(maxRows)) "(no limit)" else maxRows)
 ParallelLogger::logInfo("  nGroups = ", if (is.na(nGroups)) "(all)" else nGroups)
 ParallelLogger::logInfo("  kantaFile = ", kantaFile)
 ParallelLogger::logInfo("  unitFixFile = ", unitFixFile)
@@ -222,17 +224,22 @@ groupKeyOf <- function(testNames) {
 
 # 5. The groups. The distinct keys are clustered by their Levenshtein distance divided by the length of the longer
 #    key (so one letter apart weighs more in a short key), with Ward linkage, and the dendrogram is walked from the
-#    root, cutting each branch where it holds at most `group_size` TEST_NAMEs (a key counts its TEST_NAMEs). A key
-#    is never split, so a key with more names than `group_size` is a group of its own.
+#    root, cutting each branch where it holds at most `group_size` TEST_NAMEs and at most `max_rows` pairs (a key
+#    counts its TEST_NAMEs and pairs). A key is never split, so a key over either limit is a group of its own.
 names <- sort(unique(selected$TEST_NAME))
 nameKeys <- tibble::tibble(TEST_NAME = names, group_key = groupKeyOf(names))
-keys <- nameKeys |> dplyr::count(group_key, name = "n_names")
+keys <- nameKeys |>
+  dplyr::left_join(dplyr::count(selected, TEST_NAME, name = "n_rows"), by = "TEST_NAME") |>
+  dplyr::summarise(n_names = dplyr::n(), n_rows = sum(n_rows), .by = group_key) |>
+  dplyr::arrange(group_key)
+rowLimit <- if (is.na(maxRows)) Inf else maxRows
+fits <- function(names, rows) names <= groupSize && rows <= rowLimit
 nKeys <- nrow(keys)
 ParallelLogger::logInfo(
   length(names), " TEST_NAMEs have ", nKeys, " group keys (", sum(nameKeys$group_key != analytePart(nameKeys$TEST_NAME)),
   " TEST_NAMEs keyed by a national analyte name)"
 )
-if (sum(keys$n_names) <= groupSize || nKeys == 1) {
+if (fits(sum(keys$n_names), sum(keys$n_rows)) || nKeys == 1) {
   keyGroups <- tibble::tibble(group_key = keys$group_key, group_path = "1")
 } else {
   distances <- utils::adist(keys$group_key)
@@ -240,8 +247,13 @@ if (sum(keys$n_names) <= groupSize || nKeys == 1) {
   hc <- stats::hclust(stats::as.dist(distances), method = linkageMethod)
   # hc$merge[p, ]: the two children of merge p; -j is the key j, q > 0 the merge q (always q < p).
   subtreeSize <- integer(nKeys - 1)
+  subtreeRows <- integer(nKeys - 1)
   childSize <- function(node) if (node < 0) keys$n_names[-node] else subtreeSize[node]
-  for (p in seq_len(nKeys - 1)) subtreeSize[p] <- childSize(hc$merge[p, 1]) + childSize(hc$merge[p, 2])
+  childRows <- function(node) if (node < 0) keys$n_rows[-node] else subtreeRows[node]
+  for (p in seq_len(nKeys - 1)) {
+    subtreeSize[p] <- childSize(hc$merge[p, 1]) + childSize(hc$merge[p, 2])
+    subtreeRows[p] <- childRows(hc$merge[p, 1]) + childRows(hc$merge[p, 2])
+  }
   leavesUnder <- function(node) {
     stack <- node
     leaves <- integer(0)
@@ -257,7 +269,7 @@ if (sum(keys$n_names) <= groupSize || nKeys == 1) {
   while (length(stack) > 0) {
     top <- stack[[length(stack)]]
     stack[[length(stack)]] <- NULL
-    if (top$node < 0 || childSize(top$node) <= groupSize) {
+    if (top$node < 0 || fits(childSize(top$node), childRows(top$node))) {
       groups[[length(groups) + 1]] <- tibble::tibble(
         group_key = keys$group_key[leavesUnder(top$node)], group_path = if (nzchar(top$path)) top$path else "1"
       )
@@ -273,9 +285,15 @@ nameGroups <- nameKeys |> dplyr::inner_join(keyGroups, by = "group_key")
 nameGroups <- nameGroups |>
   dplyr::mutate(group_id = match(group_path, sort(unique(group_path))))
 groupSizes <- table(nameGroups$group_id)
+groupRows <- table(nameGroups$group_id[match(selected$TEST_NAME, nameGroups$TEST_NAME)])
+nOver <- sum(groupSizes > groupSize | groupRows > rowLimit)
+if (nOver > 0) {
+  ParallelLogger::logWarn(nOver, " group(s) over group_size or max_rows: one group_key with more names or rows, never split")
+}
 ParallelLogger::logInfo(
-  "Grouped ", length(names), " TEST_NAMEs into ", length(groupSizes), " groups of at most ", groupSize, " (more only for a key with more names)",
-  " (sizes: min ", min(groupSizes), ", median ", stats::median(groupSizes), ", max ", max(groupSizes), ")"
+  "Grouped ", length(names), " TEST_NAMEs into ", length(groupSizes), " groups of at most ", groupSize, " names and ", rowLimit, " rows",
+  " (names: median ", stats::median(groupSizes), ", max ", max(groupSizes),
+  "; rows: median ", stats::median(groupRows), ", max ", max(groupRows), ")"
 )
 
 result <- selected |>

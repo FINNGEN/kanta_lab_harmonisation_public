@@ -9,7 +9,8 @@ llm:
   workers: {workers}
   timeout_seconds: 900
 1_GroupCodes:
-  group_size: 30
+  group_size: {group_size}
+  max_rows: {max_rows}
   n_groups: {n_groups} # ~ for all the groups
 3_FindConceptId:
   hecate_candidate_limit: 10

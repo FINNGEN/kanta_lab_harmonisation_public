@@ -1,0 +1,394 @@
+{
+  "iteration": "iteration-6",
+  "runs": {
+    "group-size-01": {
+      "set": "groupsize-1",
+      "provider": "google_vertex",
+      "model": "gemini-4-hydrogen",
+      "n_pairs": 600,
+      "exact_rate": 0.74,
+      "same_group_rate": 0.035,
+      "exact_or_same_group_rate": 0.775,
+      "not_found_rate": 0.0183,
+      "expected_in_candidates_rate": 0.9017,
+      "misses": {
+        "n": 156,
+        "retrieval": 59,
+        "choice": 97
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 379,
+          "exact": 0.8364
+        },
+        "low": {
+          "n": 31,
+          "exact": 0.5484
+        },
+        "medium": {
+          "n": 179,
+          "exact": 0.6145
+        },
+        "(none)": {
+          "n": 11,
+          "exact": 0
+        }
+      },
+      "cost_usd": 15.9214,
+      "seconds": 933
+    },
+    "group-size-05": {
+      "set": "groupsize-1",
+      "provider": "google_vertex",
+      "model": "gemini-4-hydrogen",
+      "n_pairs": 600,
+      "exact_rate": 0.7267,
+      "same_group_rate": 0.0367,
+      "exact_or_same_group_rate": 0.7634,
+      "not_found_rate": 0.005,
+      "expected_in_candidates_rate": 0.9217,
+      "misses": {
+        "n": 164,
+        "retrieval": 47,
+        "choice": 117
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 398,
+          "exact": 0.8065
+        },
+        "low": {
+          "n": 31,
+          "exact": 0.5484
+        },
+        "medium": {
+          "n": 168,
+          "exact": 0.5833
+        },
+        "(none)": {
+          "n": 3,
+          "exact": 0
+        }
+      },
+      "cost_usd": 9.455,
+      "seconds": 591
+    },
+    "group-size-10": {
+      "set": "groupsize-1",
+      "provider": "google_vertex",
+      "model": "gemini-4-hydrogen",
+      "n_pairs": 600,
+      "exact_rate": 0.7383,
+      "same_group_rate": 0.04,
+      "exact_or_same_group_rate": 0.7783,
+      "not_found_rate": 0.0083,
+      "expected_in_candidates_rate": 0.9217,
+      "misses": {
+        "n": 157,
+        "retrieval": 47,
+        "choice": 110
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 385,
+          "exact": 0.8338
+        },
+        "low": {
+          "n": 33,
+          "exact": 0.4242
+        },
+        "medium": {
+          "n": 177,
+          "exact": 0.6102
+        },
+        "(none)": {
+          "n": 5,
+          "exact": 0
+        }
+      },
+      "cost_usd": 7.4212,
+      "seconds": 449
+    },
+    "group-size-100": {
+      "set": "groupsize-1",
+      "provider": "google_vertex",
+      "model": "gemini-4-hydrogen",
+      "n_pairs": 600,
+      "exact_rate": 0.75,
+      "same_group_rate": 0.0367,
+      "exact_or_same_group_rate": 0.7867,
+      "not_found_rate": 0.015,
+      "expected_in_candidates_rate": 0.9383,
+      "misses": {
+        "n": 150,
+        "retrieval": 37,
+        "choice": 113
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 401,
+          "exact": 0.8379
+        },
+        "low": {
+          "n": 27,
+          "exact": 0.6296
+        },
+        "medium": {
+          "n": 163,
+          "exact": 0.5951
+        },
+        "(none)": {
+          "n": 9,
+          "exact": 0
+        }
+      },
+      "cost_usd": 3.5811,
+      "seconds": 376
+    },
+    "group-size-20": {
+      "set": "groupsize-1",
+      "provider": "google_vertex",
+      "model": "gemini-4-hydrogen",
+      "n_pairs": 600,
+      "exact_rate": 0.7417,
+      "same_group_rate": 0.035,
+      "exact_or_same_group_rate": 0.7767,
+      "not_found_rate": 0.0117,
+      "expected_in_candidates_rate": 0.9333,
+      "misses": {
+        "n": 155,
+        "retrieval": 40,
+        "choice": 115
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 396,
+          "exact": 0.8258
+        },
+        "low": {
+          "n": 33,
+          "exact": 0.5152
+        },
+        "medium": {
+          "n": 164,
+          "exact": 0.6159
+        },
+        "(none)": {
+          "n": 7,
+          "exact": 0
+        }
+      },
+      "cost_usd": 5.7956,
+      "seconds": 378
+    },
+    "group-size-30": {
+      "set": "groupsize-1",
+      "provider": "google_vertex",
+      "model": "gemini-4-hydrogen",
+      "n_pairs": 600,
+      "exact_rate": 0.74,
+      "same_group_rate": 0.0383,
+      "exact_or_same_group_rate": 0.7783,
+      "not_found_rate": 0.0133,
+      "expected_in_candidates_rate": 0.9267,
+      "misses": {
+        "n": 156,
+        "retrieval": 44,
+        "choice": 112
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 385,
+          "exact": 0.8364
+        },
+        "low": {
+          "n": 29,
+          "exact": 0.4828
+        },
+        "medium": {
+          "n": 178,
+          "exact": 0.6067
+        },
+        "(none)": {
+          "n": 8,
+          "exact": 0
+        }
+      },
+      "cost_usd": 4.8483,
+      "seconds": 664
+    },
+    "group-size-30-repeat": {
+      "set": "groupsize-1",
+      "provider": "google_vertex",
+      "model": "gemini-4-hydrogen",
+      "n_pairs": 600,
+      "exact_rate": 0.7417,
+      "same_group_rate": 0.0383,
+      "exact_or_same_group_rate": 0.78,
+      "not_found_rate": 0.01,
+      "expected_in_candidates_rate": 0.9317,
+      "misses": {
+        "n": 155,
+        "retrieval": 41,
+        "choice": 114
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 404,
+          "exact": 0.8317
+        },
+        "low": {
+          "n": 33,
+          "exact": 0.5152
+        },
+        "medium": {
+          "n": 157,
+          "exact": 0.586
+        },
+        "(none)": {
+          "n": 6,
+          "exact": 0
+        }
+      },
+      "cost_usd": 4.8937,
+      "seconds": 682
+    },
+    "group-size-60": {
+      "set": "groupsize-1",
+      "provider": "google_vertex",
+      "model": "gemini-4-hydrogen",
+      "n_pairs": 600,
+      "exact_rate": 0.7417,
+      "same_group_rate": 0.0383,
+      "exact_or_same_group_rate": 0.78,
+      "not_found_rate": 0.015,
+      "expected_in_candidates_rate": 0.93,
+      "misses": {
+        "n": 155,
+        "retrieval": 42,
+        "choice": 113
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 403,
+          "exact": 0.8238
+        },
+        "low": {
+          "n": 30,
+          "exact": 0.5333
+        },
+        "medium": {
+          "n": 158,
+          "exact": 0.6139
+        },
+        "(none)": {
+          "n": 9,
+          "exact": 0
+        }
+      },
+      "cost_usd": 4.0645,
+      "seconds": 471
+    }
+  },
+  "common_pairs": {
+    "n_pairs": 600,
+    "runs": {
+      "group-size-01": {
+        "exact_rate": 0.74,
+        "same_group_rate": 0.035,
+        "exact_or_same_group_rate": 0.775,
+        "not_found_rate": 0.0183,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.8364,
+          "low": 0.5484,
+          "medium": 0.6145
+        }
+      },
+      "group-size-05": {
+        "exact_rate": 0.7267,
+        "same_group_rate": 0.0367,
+        "exact_or_same_group_rate": 0.7633,
+        "not_found_rate": 0.005,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.8065,
+          "low": 0.5484,
+          "medium": 0.5833
+        }
+      },
+      "group-size-10": {
+        "exact_rate": 0.7383,
+        "same_group_rate": 0.04,
+        "exact_or_same_group_rate": 0.7783,
+        "not_found_rate": 0.0083,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.8338,
+          "low": 0.4242,
+          "medium": 0.6102
+        }
+      },
+      "group-size-100": {
+        "exact_rate": 0.75,
+        "same_group_rate": 0.0367,
+        "exact_or_same_group_rate": 0.7867,
+        "not_found_rate": 0.015,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.8379,
+          "low": 0.6296,
+          "medium": 0.5951
+        }
+      },
+      "group-size-20": {
+        "exact_rate": 0.7417,
+        "same_group_rate": 0.035,
+        "exact_or_same_group_rate": 0.7767,
+        "not_found_rate": 0.0117,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.8258,
+          "low": 0.5152,
+          "medium": 0.6159
+        }
+      },
+      "group-size-30": {
+        "exact_rate": 0.74,
+        "same_group_rate": 0.0383,
+        "exact_or_same_group_rate": 0.7783,
+        "not_found_rate": 0.0133,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.8364,
+          "low": 0.4828,
+          "medium": 0.6067
+        }
+      },
+      "group-size-30-repeat": {
+        "exact_rate": 0.7417,
+        "same_group_rate": 0.0383,
+        "exact_or_same_group_rate": 0.78,
+        "not_found_rate": 0.01,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.8317,
+          "low": 0.5152,
+          "medium": 0.586
+        }
+      },
+      "group-size-60": {
+        "exact_rate": 0.7417,
+        "same_group_rate": 0.0383,
+        "exact_or_same_group_rate": 0.78,
+        "not_found_rate": 0.015,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.8238,
+          "low": 0.5333,
+          "medium": 0.6139
+        }
+      }
+    }
+  }
+}
