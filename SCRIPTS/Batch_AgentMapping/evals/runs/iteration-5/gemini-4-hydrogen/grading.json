@@ -1,0 +1,158 @@
+{
+  "run": "gemini-4-hydrogen",
+  "set": "mapped-1",
+  "provider": "google_vertex",
+  "model": "gemini-4-hydrogen",
+  "n_pairs": 1423,
+  "n_pairs_in_set": 5647,
+  "n_groups": 50,
+  "exact_rate": 0.7547,
+  "same_group_rate": 0.0527,
+  "match": {
+    "exact": {
+      "n": 1074,
+      "rate": 0.7547
+    },
+    "same_group": {
+      "n": 75,
+      "rate": 0.0527
+    },
+    "other_detail": {
+      "n": 63,
+      "rate": 0.0443
+    },
+    "other_specimen": {
+      "n": 9,
+      "rate": 0.0063
+    },
+    "other_property": {
+      "n": 30,
+      "rate": 0.0211
+    },
+    "other_component": {
+      "n": 142,
+      "rate": 0.0998
+    },
+    "out_of_target": {
+      "n": 1,
+      "rate": 0.0007
+    },
+    "not_found": {
+      "n": 29,
+      "rate": 0.0204
+    }
+  },
+  "expected_in_candidates_rate": 0.9417,
+  "misses": {
+    "n": 349,
+    "retrieval": 83,
+    "choice": 266
+  },
+  "by_confidence": {
+    "high": {
+      "n": 963,
+      "exact": 0.8453,
+      "same_group": 0.0322
+    },
+    "low": {
+      "n": 70,
+      "exact": 0.3571,
+      "same_group": 0.1
+    },
+    "medium": {
+      "n": 361,
+      "exact": 0.651,
+      "same_group": 0.1025
+    },
+    "(none)": {
+      "n": 29,
+      "exact": 0,
+      "same_group": 0
+    }
+  },
+  "by_concept_source": {
+    "llm": {
+      "n": 998,
+      "exact": 0.7505,
+      "same_group": 0.0541
+    },
+    "test_name_with_unit": {
+      "n": 396,
+      "exact": 0.8207,
+      "same_group": 0.053
+    },
+    "(none)": {
+      "n": 29,
+      "exact": 0,
+      "same_group": 0
+    }
+  },
+  "by_evidence_level": {
+    "name": {
+      "n": 559,
+      "exact": 0.6995,
+      "same_group": 0.0608
+    },
+    "name+unit": {
+      "n": 183,
+      "exact": 0.8251,
+      "same_group": 0.0383
+    },
+    "name+unit+values": {
+      "n": 576,
+      "exact": 0.7917,
+      "same_group": 0.0521
+    },
+    "name+values": {
+      "n": 105,
+      "exact": 0.7238,
+      "same_group": 0.0381
+    }
+  },
+  "by_harmonisation_values_status": {
+    "AGREE": {
+      "n": 201,
+      "exact": 0.806,
+      "same_group": 0.0547
+    },
+    "DISAGREE": {
+      "n": 2,
+      "exact": 0.5,
+      "same_group": 0
+    },
+    "Error: values with missing units": {
+      "n": 2,
+      "exact": 0.5,
+      "same_group": 0
+    },
+    "No value: fewer than 1000 values or 60 subjects": {
+      "n": 1088,
+      "exact": 0.7472,
+      "same_group": 0.0496
+    },
+    "No value: value ignored, is qualitative or panel": {
+      "n": 5,
+      "exact": 0.2,
+      "same_group": 0.8
+    },
+    "Not compared: only one pair per group": {
+      "n": 99,
+      "exact": 0.7677,
+      "same_group": 0.0303
+    },
+    "WARNING": {
+      "n": 26,
+      "exact": 0.7692,
+      "same_group": 0.1154
+    }
+  },
+  "cost_usd": {
+    "2_GuessLoincName": 3.3338,
+    "3_FindConceptId": 0
+  },
+  "timing": {
+    "1_GroupCodes_seconds": 12,
+    "2_GuessLoincName_seconds": 216,
+    "3_FindConceptId_seconds": 484
+  }
+}

@@ -1,7 +1,7 @@
 #
 # --- Description -------------------------------------------------------------
 #
-# Puts together the graded runs of one iteration: runs/<iteration>/benchmark.json (the headline metrics of each run,
+# Puts together the graded runs of one iteration (every rate is a share of the pairs): runs/<iteration>/benchmark.json (the headline metrics of each run,
 # side by side) and runs/<iteration>/suggestions.md (the reflections the model wrote in steps 2 and 3 of each run,
 # what it found hard or missing).
 #
@@ -33,7 +33,8 @@ sumNumbers <- function(x) sum(unlist(Filter(is.numeric, x)))
 summary <- lapply(gradings, function(g) {
   list(
     set = g$set, provider = g$provider, model = g$model, n_pairs = g$n_pairs,
-    exact_rate = g$exact_rate, exact_rate_by_n = g$exact_rate_by_n,
+    exact_rate = g$exact_rate,
+    same_group_rate = g$match$same_group$rate,
     exact_or_same_group_rate = round(g$match$exact$rate + g$match$same_group$rate, 4),
     not_found_rate = g$match$not_found$rate,
     expected_in_candidates_rate = g$expected_in_candidates_rate,
@@ -54,7 +55,7 @@ onCommon <- lapply(stats::setNames(graded, basename(runDirs)), function(d) {
   d <- d[pairKey(d) %in% common, ]
   list(
     exact_rate = round(mean(d$match == "exact"), 4),
-    exact_rate_by_n = round(sum(d$n[d$match == "exact"]) / sum(d$n), 4),
+    same_group_rate = round(mean(d$match == "same_group"), 4),
     exact_or_same_group_rate = round(mean(d$match %in% c("exact", "same_group")), 4),
     not_found_rate = round(mean(d$match == "not_found"), 4),
     exact_by_confidence = as.list(round(tapply(d$match == "exact", dplyr::coalesce(d$confidence, "(none)"), mean), 4))

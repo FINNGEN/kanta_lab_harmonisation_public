@@ -4,48 +4,42 @@
   "provider": "claude_code",
   "model": "sonnet",
   "n_pairs": 5647,
+  "n_pairs_in_set": 5647,
+  "n_groups": 198,
   "exact_rate": 0.6396,
-  "exact_rate_by_n": 0.7437,
+  "same_group_rate": 0.034,
   "match": {
     "exact": {
       "n": 3612,
-      "rate": 0.6396,
-      "rate_by_n": 0.7437
+      "rate": 0.6396
     },
     "same_group": {
       "n": 192,
-      "rate": 0.034,
-      "rate_by_n": 0.0375
+      "rate": 0.034
     },
     "other_detail": {
       "n": 179,
-      "rate": 0.0317,
-      "rate_by_n": 0.1256
+      "rate": 0.0317
     },
     "other_specimen": {
       "n": 80,
-      "rate": 0.0142,
-      "rate_by_n": 0.003
+      "rate": 0.0142
     },
     "other_property": {
       "n": 193,
-      "rate": 0.0342,
-      "rate_by_n": 0.0189
+      "rate": 0.0342
     },
     "other_component": {
       "n": 526,
-      "rate": 0.0931,
-      "rate_by_n": 0.0453
+      "rate": 0.0931
     },
     "out_of_target": {
       "n": 1,
-      "rate": 0.0002,
-      "rate_by_n": 0
+      "rate": 0.0002
     },
     "not_found": {
       "n": 864,
-      "rate": 0.153,
-      "rate_by_n": 0.026
+      "rate": 0.153
     }
   },
   "expected_in_candidates_rate": 0.9136,
@@ -58,81 +52,82 @@
     "high": {
       "n": 1618,
       "exact": 0.8974,
-      "exact_by_n": 0.844
+      "same_group": 0.0198
     },
     "low": {
       "n": 846,
       "exact": 0.5284,
-      "exact_by_n": 0.6615
+      "same_group": 0.0461
     },
     "medium": {
       "n": 2317,
       "exact": 0.7393,
-      "exact_by_n": 0.5831
+      "same_group": 0.0522
     },
     "(none)": {
       "n": 866,
       "exact": 0,
-      "exact_by_n": 0
+      "same_group": 0
     }
   },
+  "by_concept_source": null,
   "by_evidence_level": {
     "name": {
       "n": 2144,
       "exact": 0.4258,
-      "exact_by_n": 0.5611
+      "same_group": 0.0238
     },
     "name+unit": {
       "n": 653,
       "exact": 0.7825,
-      "exact_by_n": 0.845
+      "same_group": 0.0291
     },
     "name+unit+values": {
       "n": 2358,
       "exact": 0.7731,
-      "exact_by_n": 0.7749
+      "same_group": 0.0416
     },
     "name+values": {
       "n": 492,
       "exact": 0.7419,
-      "exact_by_n": 0.6361
+      "same_group": 0.0488
     }
   },
   "by_harmonisation_values_status": {
     "AGREE": {
       "n": 807,
       "exact": 0.7856,
-      "exact_by_n": 0.7638
+      "same_group": 0.0496
     },
     "DISAGREE": {
       "n": 8,
       "exact": 0.625,
-      "exact_by_n": 0.9022
+      "same_group": 0.125
     },
     "Error: values with missing units": {
       "n": 7,
       "exact": 0.5714,
-      "exact_by_n": 0.6412
+      "same_group": 0.1429
     },
     "No value: fewer than 1000 values or 60 subjects": {
       "n": 4264,
       "exact": 0.5992,
-      "exact_by_n": 0.5798
+      "same_group": 0.0284
     },
     "No value: value ignored, is qualitative or panel": {
       "n": 32,
       "exact": 0.6875,
-      "exact_by_n": 0.5424
+      "same_group": 0.2188
     },
     "Not compared: only one pair per group": {
       "n": 394,
       "exact": 0.7513,
-      "exact_by_n": 0.8121
+      "same_group": 0.0254
     },
     "WARNING": {
       "n": 135,
       "exact": 0.7111,
-      "exact_by_n": 0.9427
+      "same_group": 0.0889
     }
   },
   "cost_usd": {

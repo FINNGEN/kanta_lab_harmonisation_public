@@ -17,7 +17,8 @@
 # of the pair's group (score >= threshold). FALSE: step 2 or Hecate lost it; TRUE: the step 3 choice missed it.
 #
 # Usage: Rscript grade.R <runDir> <targetTable.tsv>
-# Writes <runDir>/grading.tsv (one row per pair), grading.json (the metrics) and review.md (the misses to look at).
+# Writes <runDir>/grading.tsv (one row per pair), grading.json (the metrics, every rate a share of the pairs) and
+# review.md (the misses to look at).
 
 #
 # --- Configuration -------------------------------------------------------------
@@ -84,7 +85,7 @@ graded <- expected |>
   dplyr::left_join(
     result |> dplyr::select(
       TEST_NAME, MEASUREMENT_UNIT, group_id, evidence_level, loinc_name_guess, concept_id, concept_name, in_target,
-      confidence, reason, n_candidates
+      confidence, reason, n_candidates, dplyr::any_of("concept_source")
     ),
     by = c("TEST_NAME", "MEASUREMENT_UNIT"), na_matches = "na"
   ) |>
@@ -111,6 +112,7 @@ graded <- expected |>
   ) |>
   dplyr::select(
     TEST_NAME, MEASUREMENT_UNIT, UNIT, n, harmonisation_values_status, evidence_level, group_id, match, confidence,
+    dplyr::any_of("concept_source"),
     expected_concept_id, expected_concept_name, concept_id, concept_name, expected_in_candidates, n_candidates,
     loinc_name_guess, reason
   )
@@ -124,8 +126,7 @@ matchLevels <- c(
 shareTable <- function(d) {
   lapply(stats::setNames(matchLevels, matchLevels), function(m) {
     list(
-      n = sum(d$match == m), rate = round(mean(d$match == m), 4),
-      rate_by_n = round(sum(d$n[d$match == m], na.rm = TRUE) / sum(d$n, na.rm = TRUE), 4)
+      n = sum(d$match == m), rate = round(mean(d$match == m), 4)
     )
   })
 }
@@ -133,7 +134,7 @@ byColumn <- function(column) {
   groups <- sort(unique(graded[[column]]), na.last = TRUE)
   stats::setNames(lapply(groups, function(g) {
     d <- graded[if (is.na(g)) is.na(graded[[column]]) else graded[[column]] %in% g, ]
-    list(n = nrow(d), exact = round(mean(d$match == "exact"), 4), exact_by_n = round(sum(d$n[d$match == "exact"]) / sum(d$n), 4))
+    list(n = nrow(d), exact = round(mean(d$match == "exact"), 4), same_group = round(mean(d$match == "same_group"), 4))
   }), ifelse(is.na(groups), "(none)", groups))
 }
 logCost <- function(step) {
@@ -150,7 +151,7 @@ metrics <- list(
   n_pairs_in_set = nSet,
   n_groups = dplyr::n_distinct(graded$group_id),
   exact_rate = round(mean(graded$match == "exact"), 4),
-  exact_rate_by_n = round(sum(graded$n[graded$match == "exact"]) / sum(graded$n), 4),
+  same_group_rate = round(mean(graded$match == "same_group"), 4),
   match = shareTable(graded),
   expected_in_candidates_rate = round(mean(graded$expected_in_candidates), 4),
   misses = list(
@@ -159,6 +160,7 @@ metrics <- list(
     choice = sum(misses$expected_in_candidates)
   ),
   by_confidence = byColumn("confidence"),
+  by_concept_source = if ("concept_source" %in% names(graded)) byColumn("concept_source") else NULL,
   by_evidence_level = byColumn("evidence_level"),
   by_harmonisation_values_status = byColumn("harmonisation_values_status"),
   cost_usd = list(
@@ -201,7 +203,7 @@ readr::write_tsv(graded, file.path(runDir, "grading.tsv"), na = "")
 jsonlite::write_json(metrics, file.path(runDir, "grading.json"), auto_unbox = TRUE, pretty = TRUE, null = "null")
 writeLines(review, file.path(runDir, "review.md"))
 ParallelLogger::logInfo(
-  "Exact ", sprintf("%.1f%%", 100 * metrics$exact_rate), " (", sprintf("%.1f%%", 100 * metrics$exact_rate_by_n),
-  " by n); misses ", metrics$misses$n, ": retrieval ", metrics$misses$retrieval, ", choice ", metrics$misses$choice
+  "Exact ", sprintf("%.1f%%", 100 * metrics$exact_rate), ", same_group ", sprintf("%.1f%%", 100 * metrics$same_group_rate),
+  " of the pairs; misses ", metrics$misses$n, ": retrieval ", metrics$misses$retrieval, ", choice ", metrics$misses$choice
 )
 ParallelLogger::logInfo("Wrote grading.tsv, grading.json and review.md to ", runDir)

@@ -6,7 +6,8 @@
 #   of kantaAgregatedTable.tsv; its UNIT is the fixed unit of unitFix.tsv, else MEASUREMENT_UNIT.
 # - The evidence of each pair, from the Kanta summary: n, n_subjects, unit_share (the share of the records of
 #   its TEST_NAME in this MEASUREMENT_UNIT), evidence_level (name+unit+values, name+unit, name+values or name),
-#   value_missing_p, value_deciles, reference_ranges, test_outcome; and from sourceLabelingData: the LongName
+#   value_missing_p, value_deciles, reference_ranges, test_outcome; and from 0_SourceLabelingData: the LongName (or, when
+#   the full code is not in the national list, the analyte_meaning of its analyte part)
 #   of the national lab code list, and the meaning of the prefix and of the suffix of the TEST_NAME. Nothing about
 #   the current mappings is added.
 # - The groups: the distinct TEST_NAMEs are clustered (Levenshtein distance, Ward linkage) and the dendrogram is
@@ -130,6 +131,24 @@ longNames <- labCodes |>
   dplyr::mutate(abbreviation = tolower(gsub(" ", "", Abbreviation, fixed = TRUE))) |>
   dplyr::filter(!is.na(abbreviation), abbreviation != "") |>
   dplyr::summarise(LongName = paste(unique(LongName), collapse = "; "), .by = abbreviation)
+# The analyte part of the national abbreviations (after the specimen prefix: `P -Bil-Kj` -> `bil-kj`) with the
+# analyte part of their LongName (`P -Bilirubiini, konjugoitu` -> `Bilirubiini, konjugoitu`; the prefix of the
+# abbreviation is stripped from the LongName, so a name like `C-reaktiivinen` is kept whole). It decodes a code whose
+# full abbreviation is not in the list (another or no prefix, e.g. `ab-k`, `crp`): analyte_meaning, only for the
+# pairs with no LongName. Taken from the national list only, never from the mappings.
+nationalAnalytes <- labCodes |>
+  dplyr::filter(!is.na(Abbreviation), !is.na(LongName)) |>
+  dplyr::mutate(
+    abbreviation = tolower(gsub(" ", "", Abbreviation, fixed = TRUE)),
+    prefix = ifelse(grepl("-", abbreviation, fixed = TRUE), sub("-.*$", "", abbreviation), ""),
+    analyte = ifelse(prefix != "" | grepl("^-", abbreviation), sub("^[^-]*-", "", abbreviation), abbreviation),
+    analyte_name = trimws(ifelse(
+      prefix != "" & tolower(substr(gsub(" ", "", LongName, fixed = TRUE), 1, nchar(prefix) + 1)) == paste0(prefix, "-"),
+      sub("^[^-]*-", "", LongName), LongName
+    ))
+  ) |>
+  dplyr::filter(analyte != "") |>
+  dplyr::summarise(analyte_meaning = paste(unique(analyte_name), collapse = "; "), .by = analyte)
 prefixMeanings <- prefixes |>
   dplyr::summarise(prefix_meaning = paste(unique(prefix_meaning), collapse = "; "), .by = id)
 suffixMeanings <- suffixes |>
@@ -150,10 +169,16 @@ selected <- selected |>
       prefixMeanings$prefix_meaning[match(prefix2, prefixMeanings$id)],
       prefixMeanings$prefix_meaning[match(prefix1, prefixMeanings$id)]
     ),
-    suffix_meaning = suffixMeaning
-  )
+    suffix_meaning = suffixMeaning,
+    analyte = ifelse(grepl("^[a-z]{1,3}-", TEST_NAME), sub("^[a-z]{1,3}-", "", TEST_NAME), TEST_NAME),
+    analyte_meaning = dplyr::if_else(
+      is.na(LongName), nationalAnalytes$analyte_meaning[match(analyte, nationalAnalytes$analyte)], NA_character_
+    )
+  ) |>
+  dplyr::select(-analyte)
 ParallelLogger::logInfo(
-  sum(!is.na(selected$LongName)), " pairs with a LongName, ", sum(!is.na(selected$prefix_meaning)), " with a prefix, ",
+  sum(!is.na(selected$LongName)), " pairs with a LongName, ", sum(!is.na(selected$analyte_meaning)),
+  " more with an analyte_meaning, ", sum(!is.na(selected$prefix_meaning)), " with a prefix, ",
   sum(!is.na(selected$suffix_meaning)), " with a suffix"
 )
 
@@ -211,8 +236,8 @@ result <- selected |>
   dplyr::mutate(row_id = dplyr::row_number()) |>
   dplyr::select(
     row_id, group_id, TEST_NAME, MEASUREMENT_UNIT, UNIT, n, n_subjects, unit_share, evidence_level,
-    value_missing_p, value_deciles, reference_ranges, test_outcome, LongName, prefix_meaning, suffix_meaning,
-    group_path
+    value_missing_p, value_deciles, reference_ranges, test_outcome, LongName, analyte_meaning, prefix_meaning,
+    suffix_meaning, group_path
   )
 
 # A test on part of the pairs: `n_groups` groups, evenly spaced over the group_ids so they cover the whole

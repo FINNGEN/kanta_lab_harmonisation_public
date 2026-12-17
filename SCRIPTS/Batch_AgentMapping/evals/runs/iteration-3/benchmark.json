@@ -1,0 +1,202 @@
+{
+  "iteration": "iteration-3",
+  "runs": {
+    "gemini-2.5-flash": {
+      "set": "mapped-1",
+      "provider": "google_vertex",
+      "model": "gemini-2.5-flash",
+      "n_pairs": 1423,
+      "exact_rate": 0.6852,
+      "same_group_rate": 0.0408,
+      "exact_or_same_group_rate": 0.726,
+      "not_found_rate": 0.0337,
+      "expected_in_candidates_rate": 0.9037,
+      "misses": {
+        "n": 448,
+        "retrieval": 137,
+        "choice": 311
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 1111,
+          "exact": 0.7426
+        },
+        "low": {
+          "n": 13,
+          "exact": 0.3077
+        },
+        "medium": {
+          "n": 251,
+          "exact": 0.5817
+        },
+        "(none)": {
+          "n": 48,
+          "exact": 0
+        }
+      },
+      "cost_usd": 2.7099,
+      "seconds": 553
+    },
+    "gemini-3-flash-preview": {
+      "set": "mapped-1",
+      "provider": "google_vertex",
+      "model": "gemini-3-flash-preview",
+      "n_pairs": 1423,
+      "exact_rate": 0.721,
+      "same_group_rate": 0.0471,
+      "exact_or_same_group_rate": 0.7681,
+      "not_found_rate": 0.0162,
+      "expected_in_candidates_rate": 0.9136,
+      "misses": {
+        "n": 397,
+        "retrieval": 123,
+        "choice": 274
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 1155,
+          "exact": 0.781
+        },
+        "low": {
+          "n": 12,
+          "exact": 0.25
+        },
+        "medium": {
+          "n": 233,
+          "exact": 0.5193
+        },
+        "(none)": {
+          "n": 23,
+          "exact": 0
+        }
+      },
+      "cost_usd": 3.0293,
+      "seconds": 507
+    },
+    "gemini-4-hydrogen": {
+      "set": "mapped-1",
+      "provider": "google_vertex",
+      "model": "gemini-4-hydrogen",
+      "n_pairs": 1423,
+      "exact_rate": 0.7505,
+      "same_group_rate": 0.0499,
+      "exact_or_same_group_rate": 0.8004,
+      "not_found_rate": 0.0218,
+      "expected_in_candidates_rate": 0.9473,
+      "misses": {
+        "n": 355,
+        "retrieval": 75,
+        "choice": 280
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 915,
+          "exact": 0.835
+        },
+        "low": {
+          "n": 73,
+          "exact": 0.3973
+        },
+        "medium": {
+          "n": 404,
+          "exact": 0.6807
+        },
+        "(none)": {
+          "n": 31,
+          "exact": 0
+        }
+      },
+      "cost_usd": 0,
+      "seconds": 645
+    },
+    "gemini-4-neon": {
+      "set": "mapped-1",
+      "provider": "google_vertex",
+      "model": "gemini-4-neon",
+      "n_pairs": 1423,
+      "exact_rate": 0.7498,
+      "same_group_rate": 0.0548,
+      "exact_or_same_group_rate": 0.8046,
+      "not_found_rate": 0.0105,
+      "expected_in_candidates_rate": 0.9543,
+      "misses": {
+        "n": 356,
+        "retrieval": 65,
+        "choice": 291
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 1032,
+          "exact": 0.8353
+        },
+        "low": {
+          "n": 78,
+          "exact": 0.4359
+        },
+        "medium": {
+          "n": 298,
+          "exact": 0.5738
+        },
+        "(none)": {
+          "n": 15,
+          "exact": 0
+        }
+      },
+      "cost_usd": 25.6672,
+      "seconds": 2071
+    }
+  },
+  "common_pairs": {
+    "n_pairs": 1423,
+    "runs": {
+      "gemini-2.5-flash": {
+        "exact_rate": 0.6852,
+        "same_group_rate": 0.0408,
+        "exact_or_same_group_rate": 0.7259,
+        "not_found_rate": 0.0337,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.7426,
+          "low": 0.3077,
+          "medium": 0.5817
+        }
+      },
+      "gemini-3-flash-preview": {
+        "exact_rate": 0.721,
+        "same_group_rate": 0.0471,
+        "exact_or_same_group_rate": 0.7681,
+        "not_found_rate": 0.0162,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.781,
+          "low": 0.25,
+          "medium": 0.5193
+        }
+      },
+      "gemini-4-hydrogen": {
+        "exact_rate": 0.7505,
+        "same_group_rate": 0.0499,
+        "exact_or_same_group_rate": 0.8004,
+        "not_found_rate": 0.0218,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.835,
+          "low": 0.3973,
+          "medium": 0.6807
+        }
+      },
+      "gemini-4-neon": {
+        "exact_rate": 0.7498,
+        "same_group_rate": 0.0548,
+        "exact_or_same_group_rate": 0.8046,
+        "not_found_rate": 0.0105,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.8353,
+          "low": 0.4359,
+          "medium": 0.5738
+        }
+      }
+    }
+  }
+}

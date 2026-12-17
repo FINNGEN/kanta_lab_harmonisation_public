@@ -13,6 +13,8 @@
 # 4. Validation: an id that was not among the candidates of its group is discarded; the concept name (of
 #    targetTable.tsv for a concept of the target), vocabulary, in_target and target unit come from the
 #    candidates, not from the model.
+# 5. A row with no unit takes the concept of the same TEST_NAME with a unit (concept_source), unless the code reads
+#    as qualitative and the LLM chose for it a concept that needs no unit (qualitative, panel).
 #
 
 #
@@ -59,7 +61,14 @@ mappingType <- ellmer::type_object(
       omop_concept_id = ellmer::type_string("The chosen concept's omop_concept_id, copied digit for digit from the candidate table. Empty if no candidate is right."),
       omop_concept_name = ellmer::type_string("That candidate's omop_concept_name, copied verbatim. Empty if the id is empty."),
       reasoning = ellmer::type_string("Why each part of the chosen name is right: one clause per part, separated by ' ; ', each naming the part and the evidence in the row that carries it. When no concept is chosen, what blocked it."),
-      certainty = ellmer::type_string("high | medium | low: how sure you are that this concept is right for this row. Empty if no concept was chosen.")
+      certainty = ellmer::type_string("high | medium | low: how sure you are that this concept is right for this row. Empty if no concept was chosen."),
+      alternatives = ellmer::type_array(
+        ellmer::type_object(
+          omop_concept_id = ellmer::type_string("An alternative candidate's omop_concept_id, copied from the candidate table; empty for a doubt that names no concept."),
+          reason = ellmer::type_string("Why this concept could be the right one instead, or what the doubt about the choice is.")
+        ),
+        "At most 3 alternatives or doubts, when you are not sure of the choice; empty when you are."
+      )
     ),
     "One entry per row of the input table."
   ),
@@ -68,7 +77,7 @@ mappingType <- ellmer::type_object(
 
 promptColumns <- c(
   "row_id", "TEST_NAME", "MEASUREMENT_UNIT", "UNIT", "n", "n_subjects", "unit_share", "evidence_level",
-  "value_missing_p", "value_deciles", "reference_ranges", "test_outcome", "LongName", "prefix_meaning", "suffix_meaning",
+  "value_missing_p", "value_deciles", "reference_ranges", "test_outcome", "LongName", "analyte_meaning", "prefix_meaning", "suffix_meaning",
   "loinc_name_guess"
 )
 
@@ -185,7 +194,8 @@ answers <- purrr::map_dfr(groupIds, function(gid) {
   purrr::map_dfr(answer$rows, \(r) tibble::tibble(
     row_id = as.integer(r$row_id), group_id = gid,
     concept_id = answerString(r$omop_concept_id), model_concept_name = answerString(r$omop_concept_name),
-    reason = answerString(r$reasoning), confidence = tolower(answerString(r$certainty))
+    reason = answerString(r$reasoning), confidence = tolower(answerString(r$certainty)),
+    alternatives = list(r$alternatives %||% list())
   ))
 })
 answers <- guardAnswers(answers, codes$row_id)
@@ -208,6 +218,28 @@ nNameMismatch <- sum(!is.na(answers$concept_id) & !is.na(answers$model_concept_n
   tolower(answers$model_concept_name) != tolower(answers$concept_name))
 if (nNameMismatch > 0) ParallelLogger::logWarn(nNameMismatch, " answer(s) name a concept other than the id they give")
 
+# The alternatives: at most 3, each "<id> <name>: <reason>" (an id among the candidates of the group, the name from the
+# candidates) or "doubt: <reason>" (no id, or an id that was not a candidate), joined with "; " (a ";" inside a reason
+# becomes ",").
+offeredNames <- offered |> dplyr::distinct(group_id, concept_id, concept_name)
+formatAlternatives <- function(alternatives, gid, chosen) {
+  entries <- vapply(alternatives, function(a) {
+    id <- answerString(a$omop_concept_id)
+    reason <- gsub(";", ",", trimws(answerString(a$reason) %||% ""), fixed = TRUE)
+    name <- offeredNames$concept_name[offeredNames$group_id == gid & offeredNames$concept_id %in% id]
+    if (!is.na(id) && length(name) == 1 && !identical(id, chosen)) paste0(id, " ", name, ": ", reason)
+    else if (nzchar(reason)) paste0("doubt: ", reason)
+    else NA_character_
+  }, character(1))
+  entries <- utils::head(entries[!is.na(entries)], 3)
+  if (length(entries) == 0) NA_character_ else paste(entries, collapse = "; ")
+}
+answers$alternative_mapping <- vapply(seq_len(nrow(answers)), function(i) {
+  formatAlternatives(answers$alternatives[[i]], answers$group_id[i], answers$concept_id[i])
+}, character(1))
+answers$alternatives <- NULL
+ParallelLogger::logInfo(sum(!is.na(answers$alternative_mapping)), " rows have an alternative_mapping (alternatives or doubts)")
+
 nCandidates <- offered |> dplyr::count(group_id, name = "n_candidates")
 result <- codes |>
   dplyr::left_join(nCandidates, by = "group_id") |>
@@ -216,7 +248,54 @@ result <- codes |>
     n_candidates = dplyr::coalesce(n_candidates, 0L),
     target_gap = !is.na(concept_id) & !in_target
   ) |>
-  dplyr::relocate(concept_id, concept_name, vocabulary_id, in_target, target_gap, target_unit, confidence, reason, .after = loinc_name_guess)
+  dplyr::relocate(concept_id, concept_name, vocabulary_id, in_target, target_gap, target_unit, confidence, reason, alternative_mapping, .after = loinc_name_guess)
+# 5. A row with no UNIT takes the concept of the same TEST_NAME with a unit: the code is the same test, and a missing
+#    unit is a gap of the extract, not another measurement, even when most of its values are missing (in the evals,
+#    288 of 291 such rows with more than 80% missing values are quantitative in the reference). Unless the code reads as
+#    qualitative (the -O suffix, an immunoblot "bl" ending, "kval" in the LongName) and the LLM chose for it a concept
+#    that needs no unit (no target unit: a qualitative concept, a panel): then it keeps that answer.
+#    When the TEST_NAME has several units with a concept, the one with the most records wins. concept_source says
+#    where each concept comes from (llm or test_name_with_unit).
+fromUnit <- result |>
+  dplyr::filter(!is.na(UNIT), !is.na(concept_id)) |>
+  dplyr::slice_max(as.numeric(n), n = 1, with_ties = FALSE, by = TEST_NAME) |>
+  dplyr::transmute(
+    TEST_NAME, u_concept_id = concept_id, u_concept_name = concept_name, u_vocabulary_id = vocabulary_id,
+    u_in_target = in_target, u_target_unit = target_unit, u_confidence = confidence,
+    u_reason = paste0("same concept as ", TEST_NAME, "[", UNIT, "], the TEST_NAME with a unit")
+  )
+result <- result |>
+  dplyr::left_join(fromUnit, by = "TEST_NAME") |>
+  dplyr::mutate(
+    readsQualitative = grepl("-o$", TEST_NAME) | grepl("bl$", TEST_NAME) | grepl("^Qualitative", dplyr::coalesce(suffix_meaning, "")) |
+      grepl("kval", dplyr::coalesce(LongName, ""), ignore.case = TRUE),
+    keepLlm = readsQualitative & !is.na(concept_id) & is.na(target_unit),
+    takeUnit = is.na(UNIT) & !is.na(u_concept_id) & !keepLlm,
+    llm_concept_id = concept_id, llm_concept_name = concept_name,
+    concept_source = dplyr::case_when(takeUnit ~ "test_name_with_unit", !is.na(concept_id) ~ "llm", TRUE ~ NA_character_),
+    concept_id = dplyr::if_else(takeUnit, u_concept_id, concept_id),
+    concept_name = dplyr::if_else(takeUnit, u_concept_name, concept_name),
+    vocabulary_id = dplyr::if_else(takeUnit, u_vocabulary_id, vocabulary_id),
+    in_target = dplyr::if_else(takeUnit, u_in_target, in_target),
+    target_unit = dplyr::if_else(takeUnit, u_target_unit, target_unit),
+    confidence = dplyr::if_else(takeUnit, u_confidence, confidence),
+    reason = dplyr::if_else(takeUnit, u_reason, reason),
+    # The LLM's own answer for the row, replaced by the concept of the TEST_NAME with a unit, becomes the first
+    # alternative.
+    alternative_mapping = dplyr::if_else(
+      takeUnit & !is.na(llm_concept_id) & llm_concept_id != u_concept_id,
+      vapply(strsplit(paste0(llm_concept_id, " ", llm_concept_name, ": the answer for this row itself",
+        dplyr::if_else(is.na(alternative_mapping), "", paste0("; ", alternative_mapping))), "; ", fixed = TRUE),
+        function(x) paste(utils::head(x, 3), collapse = "; "), character(1)),
+      alternative_mapping
+    ),
+    target_gap = !is.na(concept_id) & !in_target
+  ) |>
+  dplyr::select(-takeUnit, -keepLlm, -readsQualitative, -llm_concept_id, -llm_concept_name, -dplyr::starts_with("u_")) |>
+  dplyr::relocate(concept_source, .after = concept_id)
+ParallelLogger::logInfo(
+  sum(result$concept_source %in% "test_name_with_unit"), " rows with no unit took the concept of their TEST_NAME with a unit"
+)
 ParallelLogger::logInfo(
   sum(!is.na(result$concept_id)), " of ", nrow(result), " rows got a concept (",
   paste(names(table(result$confidence)), table(result$confidence), collapse = ", "), "); ",

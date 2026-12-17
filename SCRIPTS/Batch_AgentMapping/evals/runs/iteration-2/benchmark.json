@@ -1,0 +1,58 @@
+{
+  "iteration": "iteration-2",
+  "runs": {
+    "gemini-2.5-flash": {
+      "set": "mapped-1",
+      "provider": "google_vertex",
+      "model": "gemini-2.5-flash",
+      "n_pairs": 1423,
+      "exact_rate": 0.6908,
+      "same_group_rate": 0.0478,
+      "exact_or_same_group_rate": 0.7386,
+      "not_found_rate": 0.0379,
+      "expected_in_candidates_rate": 0.9009,
+      "misses": {
+        "n": 440,
+        "retrieval": 141,
+        "choice": 299
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 1156,
+          "exact": 0.7483
+        },
+        "low": {
+          "n": 10,
+          "exact": 0.2
+        },
+        "medium": {
+          "n": 203,
+          "exact": 0.5714
+        },
+        "(none)": {
+          "n": 54,
+          "exact": 0
+        }
+      },
+      "cost_usd": 2.3111,
+      "seconds": 487
+    }
+  },
+  "common_pairs": {
+    "n_pairs": 1423,
+    "runs": {
+      "gemini-2.5-flash": {
+        "exact_rate": 0.6908,
+        "same_group_rate": 0.0478,
+        "exact_or_same_group_rate": 0.7386,
+        "not_found_rate": 0.0379,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.7483,
+          "low": 0.2,
+          "medium": 0.5714
+        }
+      }
+    }
+  }
+}

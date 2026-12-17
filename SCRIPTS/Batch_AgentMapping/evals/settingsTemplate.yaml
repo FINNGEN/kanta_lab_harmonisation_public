@@ -5,6 +5,7 @@ codes:
 llm:
   provider: {provider}
   model: {model}
+  location: {location} # ~ for GOOGLE_CLOUD_LOCATION
   workers: {workers}
   timeout_seconds: 900
 1_GroupCodes:
