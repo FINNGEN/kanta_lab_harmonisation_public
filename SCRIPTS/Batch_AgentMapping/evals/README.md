@@ -7,10 +7,10 @@ the fix-errors skill (`.claude/skills/fix-errors/evals/`).
 
 | File | What |
 |---|---|
-| `evals.json` | the eval sets: base commit, source table, selection |
-| `settingsTemplate.yaml` | the settings of a run; `runEval.sh` fills the set, provider and model |
+| `evals.json` | the eval sets: base commit, source table, selection, and an optional `sample` |
+| `settingsTemplate.yaml` | the settings of a run; `runEval.sh` fills the set, provider, model, workers, `n_groups`, `group_size`, `max_rows` and location |
 | `scripts/makeEvalSet.R` | builds `sets/<set-id>/codesToMap.tsv` from the source table at the base commit (`git show`) |
-| `scripts/runEval.sh` | one run: writes `settings.yaml` (`--workers`, `--n-groups` for a run on part of the groups), runs the 3 steps with `--block-dir`, writes `timing.json`, grades |
+| `scripts/runEval.sh` | one run: writes `settings.yaml` (`--workers`, `--n-groups` for a run on part of the groups, `--group-size`, default 60; `--max-rows`, default 150), runs the 3 steps with `--block-dir`, writes `timing.json`, grades |
 | `scripts/grade.R` | grades one run -> `grading.tsv`, `grading.json`, `review.md` |
 | `scripts/aggregate.R` | the runs of one iteration -> `benchmark.json` (each run, and all the runs on the pairs they have in common: `common_pairs`), `suggestions.md` |
 | `sets/<set-id>/codesToMap.tsv` | the pairs (`TEST_NAME`, `MEASUREMENT_UNIT`; the steps read only these) and the expected answer (`expected_concept_id`, `expected_concept_name`), with `UNIT`, `n` and `harmonisation_values_status` |
@@ -50,13 +50,17 @@ miss without it is lost in retrieval (step 2 guess or Hecate), a miss with it in
 
 `grading.json` has the rate of each match (every rate is a share of the pairs), `exact` and `same_group` apart, the
 misses by retrieval and choice, the exact and same_group rates by `confidence`, `evidence_level`,
-`harmonisation_values_status` and `concept_source`, the cost of steps 2 and 3 (from
-their logs) and the time of each step.
+`harmonisation_values_status`, `concept_source` and `position_in_group` (the first, middle or last third of the
+group's table, or `small group` under 6 rows: whether the answers get worse down a long table), the `group_size`,
+the cost and the tokens (input, output with thinking) of steps 2 and 3 (from their logs) and the time of each step.
 
 ## Sets
 
 - `mapped-1`: every `MAPPED` pair of `DATA/5_EvaluateHarmonisedData/evaluatedHarmonisedKantaAgregatedTable.tsv` at
   `7be172d` (5647 pairs, 3694 `TEST_NAME`s). Taken from the step 5 table, so every pair is in the Kanta summary.
+- `groupsize-1`: a sample of `mapped-1` for the group size experiment: whole analytes (the `TEST_NAME` without its
+  specimen prefix and `-o`) drawn at random (seed 1) until 600 pairs (280 analytes, 382 `TEST_NAME`s), so a pair
+  keeps the codes of its analyte as neighbours.
 
 ## Runs
 
@@ -82,3 +86,9 @@ their logs) and the time of each step.
 - `iteration-5/gemini-4-hydrogen`: iteration 4 with step 3 rerun from its cache (no LLM call). Change: a pair with no
   unit keeps the LLM's qualitative concept instead of the concept of its `TEST_NAME` with a unit only when the code
   reads as qualitative (`-O`, an immunoblot `bl` ending, `kval` in the `LongName`).
+- `iteration-6/group-size-<N>`: the code of commit `3914ae2` (groups by `group_key`), Gemini 4 Hydrogen, all the
+  groups of `groupsize-1` with `--group-size` 1, 5, 10, 20, 30, 60 and 100; `group-size-30-repeat` runs size 30
+  again (its own empty cache) to measure the noise between two identical runs. Size 200 was stopped twice, after
+  38 minutes (`group-size-200-stopped`) and, from scratch, after 20 minutes (`group-size-200`): in step 3 its groups
+  of 186 and 318 rows never came back (not graded). 500 was not run. The conclusions are
+  in `../designChoices.md`.

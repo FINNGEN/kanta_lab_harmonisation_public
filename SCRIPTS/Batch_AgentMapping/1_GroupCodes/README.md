@@ -8,7 +8,8 @@ and to tell apart the same analyte in another specimen).
 ## Inputs
 
 - `DATA/Batch_AgentMapping/settings.yaml` — `codes: file` (the codes file, in the same folder), `codes:
-  n_codes` (take only the first n pairs; empty for all), `1_GroupCodes: group_size` and `n_groups` (empty for all).
+  n_codes` (take only the first n pairs; empty for all), `1_GroupCodes: group_size`, `max_rows` (empty for no limit)
+  and `n_groups` (empty for all).
 - `DATA/Batch_AgentMapping/codesToMap.tsv` — the pairs to map, `TEST_NAME` and `MEASUREMENT_UNIT`, in
   priority order.
 - `DATA/1_Input/1_BuildKantaAgregatedTable/kantaAgregatedTable.tsv` — the Kanta summary of each pair.
@@ -52,12 +53,15 @@ and to tell apart the same analyte in another specimen).
    - otherwise the analyte part of the code: without a specimen prefix of `code_prefixes.tsv` and without `-o`
      (`fp-krea` -> `krea`).
    No LLM and nothing from the mappings.
-4. Groups the distinct keys: when all the `TEST_NAME`s are at most `group_size`, they are one group; otherwise the
+4. Groups the distinct keys: when all the `TEST_NAME`s are at most `group_size` and all the pairs at most
+   `max_rows`, they are one group; otherwise the
    pairwise Levenshtein distances of the keys (`utils::adist`), divided by the length of the longer key (one letter
    apart weighs more in a short key), are clustered (`hclust`, Ward linkage: average linkage gives one giant
    cluster) and the dendrogram is walked from the root, keeping a branch as a group as soon as it holds at most
-   `group_size` `TEST_NAME`s and splitting it otherwise. A key is never split, so a key with more names than
-   `group_size` would be a group of its own. `group_path` is the path of child choices from the root (`1.2.1`:
+   `group_size` `TEST_NAME`s and at most `max_rows` pairs (the rows of the LLM table), and splitting it otherwise.
+   Both limits come from the group size experiment (`../designChoices.md`): step 3 gets no answer for a table of
+   much more than 150 rows. A key is never split, so a key over either limit would be a group of its own (logged
+   as a warning). `group_path` is the path of child choices from the root (`1.2.1`:
    first child, then second, then first); `group_id` numbers the groups in `group_path` order. The pairs of a
    `TEST_NAME` are always in the same group.
 5. With `n_groups`, keeps only that many groups, evenly spaced over the `group_id`s (a test on part of the pairs).
