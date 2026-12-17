@@ -10,9 +10,11 @@
 #   the full code is not in the national list, the analyte_meaning of its analyte part)
 #   of the national lab code list, and the meaning of the prefix and of the suffix of the TEST_NAME. Nothing about
 #   the current mappings is added.
-# - The groups: the distinct TEST_NAMEs are clustered (Levenshtein distance, Ward linkage) and the dendrogram is
-#   walked from the root, cutting each branch where it has at most `group_size` names. group_path is the path of
-#   child choices (1/2) from the root to the group; group_id numbers the groups in group_path order.
+# - The groups: each TEST_NAME gets a group_key, what it measures read from its spelling (the national analyte name
+#   when known, else the code without its specimen prefix and `-o`). The distinct keys are clustered (Levenshtein
+#   distance normalised by length, Ward linkage) and the dendrogram is walked from the root, cutting each branch
+#   where it has at most `group_size` names. group_path is the path of child choices (1/2) from the root to the
+#   group; group_id numbers the groups in group_path order.
 # - `n_groups` (optional): keep only that many groups, evenly spaced over the group_ids, to test on part of the pairs.
 #
 
@@ -182,18 +184,64 @@ ParallelLogger::logInfo(
   sum(!is.na(selected$suffix_meaning)), " with a suffix"
 )
 
-# 4. The groups.
+# 4. The group key of each TEST_NAME: what the code measures, read from its spelling. The national analyte name
+#    when the national list knows the code (the analyte part of its LongName, else of the analyte part of the code),
+#    otherwise the analyte part of the code (without a specimen prefix of code_prefixes.tsv and without `-o`). So
+#    `p-krea`, `u-krea` and `fp-krea` share the key `kreatiniini`, and `b-pvk` gets that of its national name.
+#    The national names are lower-cased with only their letters and digits.
+nationalNameOf <- labCodes |>
+  dplyr::filter(!is.na(Abbreviation), !is.na(LongName)) |>
+  dplyr::mutate(
+    abbreviation = tolower(gsub(" ", "", Abbreviation, fixed = TRUE)),
+    prefix = ifelse(grepl("-", abbreviation, fixed = TRUE), sub("-.*$", "", abbreviation), ""),
+    analyte = ifelse(prefix != "" | grepl("^-", abbreviation), sub("^[^-]*-", "", abbreviation), abbreviation),
+    analyte_name = trimws(ifelse(
+      prefix != "" & tolower(substr(gsub(" ", "", LongName, fixed = TRUE), 1, nchar(prefix) + 1)) == paste0(prefix, "-"),
+      sub("^[^-]*-", "", LongName), LongName
+    ))
+  )
+byAbbreviation <- nationalNameOf |> dplyr::summarise(analyte_name = dplyr::first(analyte_name), .by = abbreviation)
+byAnalyte <- nationalNameOf |>
+  dplyr::filter(analyte != "") |>
+  dplyr::summarise(analyte_name = dplyr::first(analyte_name), .by = analyte)
+specimenPrefixes <- tolower(prefixes$id)
+analytePart <- function(x) {
+  hasPrefix <- grepl("^[a-z]{1,3}-", x) & sub("-.*$", "", x) %in% specimenPrefixes
+  x[hasPrefix] <- sub("^[a-z]{1,3}-", "", x[hasPrefix])
+  sub("-o$", "", sub("^-", "", x))
+}
+groupKeyOf <- function(testNames) {
+  analyte <- analytePart(testNames)
+  national <- dplyr::coalesce(
+    byAbbreviation$analyte_name[match(testNames, byAbbreviation$abbreviation)],
+    byAnalyte$analyte_name[match(analyte, byAnalyte$analyte)]
+  )
+  national <- tolower(gsub("[^[:alnum:]\u00e4\u00f6\u00e5\u00c4\u00d6\u00c5]", "", national))
+  dplyr::if_else(is.na(national) | national == "", analyte, national)
+}
+
+# 5. The groups. The distinct keys are clustered by their Levenshtein distance divided by the length of the longer
+#    key (so one letter apart weighs more in a short key), with Ward linkage, and the dendrogram is walked from the
+#    root, cutting each branch where it holds at most `group_size` TEST_NAMEs (a key counts its TEST_NAMEs). A key
+#    is never split, so a key with more names than `group_size` is a group of its own.
 names <- sort(unique(selected$TEST_NAME))
-nNames <- length(names)
-if (nNames <= groupSize) {
-  nameGroups <- tibble::tibble(TEST_NAME = names, group_path = "1")
+nameKeys <- tibble::tibble(TEST_NAME = names, group_key = groupKeyOf(names))
+keys <- nameKeys |> dplyr::count(group_key, name = "n_names")
+nKeys <- nrow(keys)
+ParallelLogger::logInfo(
+  length(names), " TEST_NAMEs have ", nKeys, " group keys (", sum(nameKeys$group_key != analytePart(nameKeys$TEST_NAME)),
+  " TEST_NAMEs keyed by a national analyte name)"
+)
+if (sum(keys$n_names) <= groupSize || nKeys == 1) {
+  keyGroups <- tibble::tibble(group_key = keys$group_key, group_path = "1")
 } else {
-  distances <- utils::adist(names)
+  distances <- utils::adist(keys$group_key)
+  distances <- distances / pmax(outer(nchar(keys$group_key), nchar(keys$group_key), pmax), 1)
   hc <- stats::hclust(stats::as.dist(distances), method = linkageMethod)
-  # hc$merge[p, ]: the two children of merge p; -j is the name j, q > 0 the merge q (always q < p).
-  subtreeSize <- integer(nNames - 1)
-  childSize <- function(node) if (node < 0) 1L else subtreeSize[node]
-  for (p in seq_len(nNames - 1)) subtreeSize[p] <- childSize(hc$merge[p, 1]) + childSize(hc$merge[p, 2])
+  # hc$merge[p, ]: the two children of merge p; -j is the key j, q > 0 the merge q (always q < p).
+  subtreeSize <- integer(nKeys - 1)
+  childSize <- function(node) if (node < 0) keys$n_names[-node] else subtreeSize[node]
+  for (p in seq_len(nKeys - 1)) subtreeSize[p] <- childSize(hc$merge[p, 1]) + childSize(hc$merge[p, 2])
   leavesUnder <- function(node) {
     stack <- node
     leaves <- integer(0)
@@ -204,15 +252,14 @@ if (nNames <= groupSize) {
     }
     leaves
   }
-  stack <- list(list(node = nNames - 1, path = ""))
+  stack <- list(list(node = nKeys - 1, path = ""))
   groups <- list()
   while (length(stack) > 0) {
     top <- stack[[length(stack)]]
     stack[[length(stack)]] <- NULL
-    size <- if (top$node < 0) 1L else subtreeSize[top$node]
-    if (top$node < 0 || size <= groupSize) {
+    if (top$node < 0 || childSize(top$node) <= groupSize) {
       groups[[length(groups) + 1]] <- tibble::tibble(
-        TEST_NAME = names[leavesUnder(top$node)], group_path = if (nzchar(top$path)) top$path else "1"
+        group_key = keys$group_key[leavesUnder(top$node)], group_path = if (nzchar(top$path)) top$path else "1"
       )
     } else {
       prefix <- if (nzchar(top$path)) paste0(top$path, ".") else ""
@@ -220,13 +267,14 @@ if (nNames <= groupSize) {
       stack[[length(stack) + 1]] <- list(node = hc$merge[top$node, 2], path = paste0(prefix, "2"))
     }
   }
-  nameGroups <- dplyr::bind_rows(groups)
+  keyGroups <- dplyr::bind_rows(groups)
 }
+nameGroups <- nameKeys |> dplyr::inner_join(keyGroups, by = "group_key")
 nameGroups <- nameGroups |>
   dplyr::mutate(group_id = match(group_path, sort(unique(group_path))))
 groupSizes <- table(nameGroups$group_id)
 ParallelLogger::logInfo(
-  "Grouped ", nNames, " TEST_NAMEs into ", length(groupSizes), " groups of at most ", groupSize,
+  "Grouped ", length(names), " TEST_NAMEs into ", length(groupSizes), " groups of at most ", groupSize, " (more only for a key with more names)",
   " (sizes: min ", min(groupSizes), ", median ", stats::median(groupSizes), ", max ", max(groupSizes), ")"
 )
 
@@ -237,7 +285,7 @@ result <- selected |>
   dplyr::select(
     row_id, group_id, TEST_NAME, MEASUREMENT_UNIT, UNIT, n, n_subjects, unit_share, evidence_level,
     value_missing_p, value_deciles, reference_ranges, test_outcome, LongName, analyte_meaning, prefix_meaning,
-    suffix_meaning, group_path
+    suffix_meaning, group_key, group_path
   )
 
 # A test on part of the pairs: `n_groups` groups, evenly spaced over the group_ids so they cover the whole
