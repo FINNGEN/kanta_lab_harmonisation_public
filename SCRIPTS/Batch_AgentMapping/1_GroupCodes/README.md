@@ -1,8 +1,9 @@
 # 1_GroupCodes
 
-Takes the pairs to map, gathers what is known about each one, and groups them by the string distance of their
-`TEST_NAME`, so the next steps send a group of similar codes to the LLM at once (a neighbour helps to read a
-truncated or run-together name).
+Takes the pairs to map, gathers what is known about each one, and groups them by the string distance of what their
+`TEST_NAME` measures (the analyte read from the code and the national code list), so the next steps send a group of
+codes of the same or similar analytes to the LLM at once (a neighbour helps to read a truncated or run-together name,
+and to tell apart the same analyte in another specimen).
 
 ## Inputs
 
@@ -36,6 +37,7 @@ truncated or run-together name).
 | `analyte_meaning` | only when `LongName` is empty: the analyte part of the code (without its specimen prefix, e.g. `ab-k` -> `k`) looked up in the analyte parts of the national abbreviations, with the analyte part of their LongName (`Kalium`); from the national list only, never from the mappings |
 | `prefix_meaning` | the meaning of the 1 or 2 letters before the first `-` (the longer wins) |
 | `suffix_meaning` | the meaning of the longest suffix of `code_suffixes.tsv` that ends the `TEST_NAME` |
+| `group_key` | what the `TEST_NAME` measures, the key it is grouped by (see Action), e.g. `natrium` for `p-na` and `u-na` |
 | `group_path` | the path of the group in the dendrogram (see Action) |
 
 - `DATA/Batch_AgentMapping/1_GroupCodes/log.txt` — the run log.
@@ -44,13 +46,21 @@ truncated or run-together name).
 
 1. Takes the first `n_codes` pairs of the codes file. A pair that is not in the Kanta summary is dropped (logged).
 2. Adds the evidence above. Nothing about the current mappings is added.
-3. Groups the distinct `TEST_NAME`s: when they are at most `group_size`, they are one group; otherwise their
-   pairwise Levenshtein distances (`utils::adist`) are clustered (`hclust`, Ward linkage: average linkage gives
-   one giant cluster) and the dendrogram is walked from the root, keeping a branch as a group as soon as it has
-   at most `group_size` names and splitting it otherwise. `group_path` is the path of child choices from the
-   root (`1.2.1`: first child, then second, then first); `group_id` numbers the groups in `group_path` order.
-   The pairs of a `TEST_NAME` are always in the same group.
-4. With `n_groups`, keeps only that many groups, evenly spaced over the `group_id`s (a test on part of the pairs).
+3. Gives each `TEST_NAME` a `group_key`, what it measures read from its spelling:
+   - the national analyte name when the national list knows the code: the analyte part of the LongName of its
+     abbreviation, else of the analyte part of the code (`ab-k` -> `kalium`); lower case, only letters and digits;
+   - otherwise the analyte part of the code: without a specimen prefix of `code_prefixes.tsv` and without `-o`
+     (`fp-krea` -> `krea`).
+   No LLM and nothing from the mappings.
+4. Groups the distinct keys: when all the `TEST_NAME`s are at most `group_size`, they are one group; otherwise the
+   pairwise Levenshtein distances of the keys (`utils::adist`), divided by the length of the longer key (one letter
+   apart weighs more in a short key), are clustered (`hclust`, Ward linkage: average linkage gives one giant
+   cluster) and the dendrogram is walked from the root, keeping a branch as a group as soon as it holds at most
+   `group_size` `TEST_NAME`s and splitting it otherwise. A key is never split, so a key with more names than
+   `group_size` would be a group of its own. `group_path` is the path of child choices from the root (`1.2.1`:
+   first child, then second, then first); `group_id` numbers the groups in `group_path` order. The pairs of a
+   `TEST_NAME` are always in the same group.
+5. With `n_groups`, keeps only that many groups, evenly spaced over the `group_id`s (a test on part of the pairs).
    The kept groups keep their `group_id` and `row_id`, so their prompts, and their cached answers, are those of
    the full run.
 

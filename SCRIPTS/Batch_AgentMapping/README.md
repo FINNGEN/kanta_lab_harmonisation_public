@@ -12,7 +12,7 @@ Instead of asking an LLM for the concept directly, the space is narrowed in thre
 
 | Step | What it does | Writes |
 |---|---|---|
-| [`1_GroupCodes`](1_GroupCodes/README.md) | gathers the evidence of each pair (Kanta summary, national lab code list) and groups the pairs by the string distance of their `TEST_NAME` | `codesGrouped.tsv` |
+| [`1_GroupCodes`](1_GroupCodes/README.md) | gathers the evidence of each pair (Kanta summary, national lab code list) and groups the pairs by the string distance of what their `TEST_NAME` measures (the analyte part of the code, or its national analyte name) | `codesGrouped.tsv` |
 | [`2_GuessLoincName`](2_GuessLoincName/README.md) | one LLM call per group: guesses the LOINC Long Common Name of each pair, as a search query | `codesWithLoincNames.tsv` |
 | [`3_FindConceptId`](3_FindConceptId/README.md) | searches each guess in Hecate, then one LLM call per group chooses among the real concepts found | `codesWithConceptIds.tsv` |
 
