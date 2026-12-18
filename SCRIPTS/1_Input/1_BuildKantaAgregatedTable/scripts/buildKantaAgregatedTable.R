@@ -13,7 +13,8 @@ summaryValuesSourceFile <- args[3]
 summaryValuesFile <- args[4]
 summaryReferenceFile <- args[5]
 summaryOutcomesFile <- args[6]
-outDir <- args[7]
+summaryPosNegFile <- args[7]
+outDir <- args[8]
 
 ParallelLogger::clearLoggers()
 ParallelLogger::logInfo("Configuration:")
@@ -23,6 +24,7 @@ ParallelLogger::logInfo("  summaryValuesSourceFile = ", summaryValuesSourceFile)
 ParallelLogger::logInfo("  summaryValuesFile = ", summaryValuesFile)
 ParallelLogger::logInfo("  summaryReferenceFile = ", summaryReferenceFile)
 ParallelLogger::logInfo("  summaryOutcomesFile = ", summaryOutcomesFile)
+ParallelLogger::logInfo("  summaryPosNegFile = ", summaryPosNegFile)
 ParallelLogger::logInfo("  outDir = ", outDir)
 
 #
@@ -34,12 +36,14 @@ summaryValuesSource <- readr::read_tsv(summaryValuesSourceFile, show_col_types =
 summaryValues <- readr::read_tsv(summaryValuesFile, show_col_types = FALSE, na = "")
 summaryReference <- readr::read_tsv(summaryReferenceFile, show_col_types = FALSE, na = "")
 summaryOutcomes <- readr::read_tsv(summaryOutcomesFile, col_types = readr::cols(TEST_OUTCOME = readr::col_character()), na = "")
+summaryPosNeg <- readr::read_tsv(summaryPosNegFile, col_types = readr::cols(POS_NEG = readr::col_character()), na = "")
 ParallelLogger::logInfo("Read ", nrow(summaryTest), " rows from ", summaryTestFile)
 ParallelLogger::logInfo("Read ", nrow(summaryUnitSource), " rows from ", summaryUnitSourceFile)
 ParallelLogger::logInfo("Read ", nrow(summaryValuesSource), " rows from ", summaryValuesSourceFile)
 ParallelLogger::logInfo("Read ", nrow(summaryValues), " rows from ", summaryValuesFile)
 ParallelLogger::logInfo("Read ", nrow(summaryReference), " rows from ", summaryReferenceFile)
 ParallelLogger::logInfo("Read ", nrow(summaryOutcomes), " rows from ", summaryOutcomesFile)
+ParallelLogger::logInfo("Read ", nrow(summaryPosNeg), " rows from ", summaryPosNegFile)
 
 #
 # --- Action -------------------------------------------------------------
@@ -129,8 +133,9 @@ valueDeciles <- summaryValues |>
 
 # reference_range_AF, _AM, _MF, _MM: the reference range of each demographic bin (Adult-Female AF,
 # Adult-Male AM, Minor-Female MF, Minor-Male MM), one column per bin, as [low,high] (an unknown bound is
-# left empty), and reference_range_n_AF, ... the number of records the range of the bin comes from. A pair
-# with no range in a bin gets empty columns for it.
+# left empty; each bound is the median of the limits of that side), and reference_range_n_AF, ... the number of
+# records the range of the bin comes from (the larger of its low and high side). A pair with no range in a bin gets
+# empty columns for it.
 binAbbreviation <- c(
   "Adult-Female" = "AF", "Adult-Male" = "AM",
   "Minor-Female" = "MF", "Minor-Male" = "MM"
@@ -140,8 +145,8 @@ referenceRange <- summaryReference |>
   dplyr::transmute(
     TEST_NAME, MEASUREMENT_UNIT,
     bin = binAbbreviation[DEMOGRAPHICS_BIN],
-    range = paste0("[", fmtNum(REFERENCE_RANGE_LOW_MEAN), ",", fmtNum(REFERENCE_RANGE_HIGH_MEAN), "]"),
-    n = sprintf("%.0f", n_records)
+    range = paste0("[", fmtNum(REFERENCE_RANGE_LOW_MEDIAN), ",", fmtNum(REFERENCE_RANGE_HIGH_MEDIAN), "]"),
+    n = sprintf("%.0f", pmax(n_records_low, n_records_high, na.rm = TRUE))
   ) |>
   tidyr::pivot_wider(names_from = bin, values_from = c(range, n), names_glue = "reference_range_{ifelse(.value == 'n', 'n_', '')}{bin}")
 for (column in setdiff(referenceRangeColumns, names(referenceRange))) referenceRange[[column]] <- NA_character_
@@ -156,10 +161,21 @@ testOutcome <- summaryOutcomes |>
   dplyr::group_by(TEST_NAME, MEASUREMENT_UNIT) |>
   dplyr::summarise(test_outcome = paste0(TEST_OUTCOME, "[", n_TEST_OUTCOME, "]", collapse = ";"), .groups = "drop")
 
+# test_pos_neg: the same for POS_NEG (summaryPosNeg.tsv: records whose result text reads as positive, negative, above
+# or below a limit), <label>[n_POS_NEG] joined with ";", in the order POS, NEG, ABOVE, BELOW and then any other label
+# alphabetically. Pairs with none get an empty string.
+posNegOrder <- c("POS", "NEG", "ABOVE", "BELOW")
+posNegOrder <- c(posNegOrder, sort(setdiff(unique(summaryPosNeg$POS_NEG), posNegOrder)))
+testPosNeg <- summaryPosNeg |>
+  dplyr::arrange(TEST_NAME, MEASUREMENT_UNIT, match(POS_NEG, posNegOrder)) |>
+  dplyr::group_by(TEST_NAME, MEASUREMENT_UNIT) |>
+  dplyr::summarise(test_pos_neg = paste0(POS_NEG, "[", n_POS_NEG, "]", collapse = ";"), .groups = "drop")
+
 result <- total |>
   dplyr::left_join(unitSource |> dplyr::select(-unit_na), by = c("TEST_NAME", "MEASUREMENT_UNIT")) |>
   dplyr::left_join(referenceRange, by = c("TEST_NAME", "MEASUREMENT_UNIT")) |>
   dplyr::left_join(testOutcome, by = c("TEST_NAME", "MEASUREMENT_UNIT")) |>
+  dplyr::left_join(testPosNeg, by = c("TEST_NAME", "MEASUREMENT_UNIT")) |>
   dplyr::left_join(valueSource |> dplyr::select(-value_na), by = c("TEST_NAME", "MEASUREMENT_UNIT")) |>
   dplyr::left_join(valueDeciles, by = c("TEST_NAME", "MEASUREMENT_UNIT")) |>
   dplyr::arrange(TEST_NAME, MEASUREMENT_UNIT, decile) |>
@@ -168,6 +184,7 @@ result <- total |>
     unit_source_extracted_injection_na_p,
     dplyr::all_of(referenceRangeColumns),
     test_outcome,
+    test_pos_neg,
     value_missing_p,
     value_source_extracted_qcout_na_p,
     decile, decile_value

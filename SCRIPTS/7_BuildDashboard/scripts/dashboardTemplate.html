@@ -63,7 +63,7 @@ table.summary tr.row-yellow td { background: var(--warn-bg); }
 .toolbar button:disabled { opacity: .45; cursor: default; }
 .toolbar .info { color: var(--muted); }
 .tablewrap { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: auto; max-height: calc(100vh - 190px); }
-table.data { border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 1430px; font-size: 11.5px; }
+table.data { border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 1522px; font-size: 11.5px; }
 table.data th { position: sticky; top: 0; z-index: 2; background: var(--head); text-align: left; vertical-align: bottom; padding: 6px 4px 5px; border-bottom: 1px solid var(--line); }
 table.data th .label { cursor: pointer; user-select: none; display: block; margin-bottom: 4px; white-space: normal; line-height: 1.2; }
 table.data th .arrow { color: var(--accent); }
@@ -152,7 +152,7 @@ table.data .sub { color: var(--muted); }
       <button id="clear">Clear filters</button>
     </div>
     <div class="tablewrap"><table class="data" id="grid"><thead></thead><tbody></tbody></table></div>
-    <p class="note">Click a header to sort. Filters: text matches anywhere (case insensitive), <code>|</code> separates alternatives (<code>-neut|-mono</code>), <code>/.../</code> is a regular expression (<code>/^(-neut|-mono)\[/</code>); numeric columns take <code>&gt;0.5</code>, <code>&lt;=2</code>, <code>=0.3</code> or a range <code>0.2..0.5</code>. The bars are the share of records by source: blue Source, orange Extracted, red QCOut (value) or PrimaryInjection (unit), grey missing; hover a bar for the percentages and the (approximate) number of records. The reference range is one line per demographic bin, e.g. AF[117,155]. Under the harmonised deciles are the deciles of the reference, followed by the number of pairs they come from, e.g. (36). The harmonised reference range is the range converted like the values; the reference range of the group is, for each bin, the median of the low and of the high bounds of the reference pairs that have a range in that bin, followed by how many they are, e.g. AF[3.3,5.6](7). Range match is the share of the records of the pair with a reference range whose harmonised range of each bin is within the margin (range_match_margin of settings.yaml) of the reference range of the same bin (on the high limit, else the low one) (green from the pass share on, red under it), with those records below it; it is only computed with enough records with a range. The reference of a pair is one of the LOINC Groups of its concept (the first with enough MAPPED pairs); In reference = yes marks the pairs that make up the references. The harmonised unit is shown only when it is not the unit of the test.</p>
+    <p class="note">Click a header to sort. Filters: text matches anywhere (case insensitive), <code>|</code> separates alternatives (<code>-neut|-mono</code>), <code>/.../</code> is a regular expression (<code>/^(-neut|-mono)\[/</code>); numeric columns take <code>&gt;0.5</code>, <code>&lt;=2</code>, <code>=0.3</code> or a range <code>0.2..0.5</code>. The bars are the share of records by source: blue Source, orange Extracted, red QCOut (value) or PrimaryInjection (unit), grey missing; hover a bar for the percentages and the (approximate) number of records. Test Outcome and Pos Neg are the share of records by label, one colour per label (outcomes: green N, orange A, brown AA, light / dark blue L / LL, light / dark red H / HH, purple POS, teal NEG, olive IND and I; pos/neg: purple POS, teal NEG, red ABOVE, blue BELOW), grey the records with none; hover for the exact number of records of each label. The reference range is one line per demographic bin, e.g. AF[117,155]. Under the harmonised deciles are the deciles of the reference, followed by the number of pairs they come from, e.g. (36). The harmonised reference range is the range converted like the values; the reference range of the group is, for each bin, the median of the low and of the high bounds of the reference pairs that have a range in that bin, followed by how many they are, e.g. AF[3.3,5.6](7). Range match is the share of the records of the pair with a reference range whose harmonised range of each bin is within the margin (range_match_margin of settings.yaml) of the reference range of the same bin (on the high limit, else the low one) (green from the pass share on, red under it), with those records below it; it is only computed with enough records with a range. The reference of a pair is one of the LOINC Groups of its concept (the first with enough MAPPED pairs); In reference = yes marks the pairs that make up the references. The harmonised unit is shown only when it is not the unit of the test.</p>
   </section>
 </main>
 
@@ -178,6 +178,13 @@ table.data .sub { color: var(--muted); }
   // ---- columns
   var VALUE_NAMES = ["Source", "Extracted", "QCOut", "Missing"];
   var UNIT_NAMES = ["Source", "Extracted", "PrimaryInjection", "Missing"];
+  // The colours of the labels of a counts bar (test_outcome, test_pos_neg); a label not listed is grey-brown.
+  var OUTCOME_COLORS = {
+    N: "#3a9a5b", A: "#e0a030", AA: "#b5651d", L: "#6fa8dc", LL: "#2b5ea8", H: "#e57373", HH: "#b22222",
+    POS: "#8e5bd0", NEG: "#2aa198", IND: "#a39e5a", I: "#a39e5a"
+  };
+  var POS_NEG_COLORS = { POS: "#8e5bd0", NEG: "#2aa198", ABOVE: "#d64545", BELOW: "#2f5fd0" };
+  var OTHER_COLOR = "#8d7b68";
   // grey: the column has a grey background, to tell the groups of columns apart
   // split: a text column shown one part per line, split at this separator
   var COLS = [
@@ -192,6 +199,8 @@ table.data .sub { color: var(--muted); }
     { key: "test", label: "TestCode[Unit]", type: "text", grey: true, w: 118 },
     { key: "n", label: "N records", type: "num", grey: true, w: 62 },
     { key: "unit_source", label: "Unit<br>Source", html: true, type: "bar", names: UNIT_NAMES, grey: true, w: 46 },
+    { key: "outcome", label: "Test<br>Outcome", html: true, type: "counts", colors: OUTCOME_COLORS, grey: true, w: 46 },
+    { key: "pos_neg", label: "Pos<br>Neg", html: true, type: "counts", colors: POS_NEG_COLORS, grey: true, w: 46 },
     { key: "value_source", label: "Value<br>Source", html: true, type: "bar", names: VALUE_NAMES, grey: true, w: 46 },
     { key: "deciles", label: "Decile of measurement value", type: "text", cls: "dec", grey: true, w: 130 },
     { key: "ref_range", label: "Reference range", type: "text", cls: "dec", split: ";", grey: true, w: 100 },
@@ -234,6 +243,24 @@ table.data .sub { color: var(--muted); }
     var p = m[1].split(",").map(Number);
     return p.length === 4 && p.every(function (x) { return isFinite(x); }) ? p : null;
   }
+  // A counts string, "N[94];A[37]", as [{name, n}] (null when empty).
+  function parseCounts(s) {
+    if (s == null || s === "") return null;
+    var out = String(s).split(";").map(function (e) {
+      var m = e.match(/^(.*)\[(\d+)\]$/);
+      return m ? { name: m[1], n: Number(m[2]) } : null;
+    }).filter(Boolean);
+    return out.length ? out : null;
+  }
+  // The segments of a counts bar: each label's share of the pair's records (of their sum when it is larger); the rest
+  // of the bar is the records with no label.
+  function countShares(s, i) {
+    var c = parseCounts(s);
+    if (!c) return null;
+    var total = Math.max(D.n[i] || 0, c.reduce(function (a, x) { return a + x.n; }, 0));
+    return c.map(function (x) { return { name: x.name, n: x.n, p: total ? 100 * x.n / total : 0 }; });
+  }
+  function labelColor(col, name) { return col.colors[name] || OTHER_COLOR; }
   function numMatcher(text, col) {
     var t = text.trim();
     if (!t) return null;
@@ -316,6 +343,11 @@ table.data .sub { color: var(--muted); }
         if (y == null) return -1;
         if (rank) { x = rank(x); y = rank(y); }
         else if (col.type === "bar") { x = (parseBar(x) || [0, 0, 0, 100])[3]; y = (parseBar(y) || [0, 0, 0, 100])[3]; }
+        else if (col.type === "counts") {
+          // by the share of the records with no label, like the bars by their missing share
+          var none = function (s, k) { return 100 - (countShares(s, k) || []).reduce(function (t, z) { return t + z.p; }, 0); };
+          x = none(x, a); y = none(y, b);
+        }
         else if (!numeric) { var c = String(x).localeCompare(String(y)); return c ? c * sortDir : a - b; }
         return x === y ? a - b : (x < y ? -sortDir : sortDir);
       });
@@ -355,6 +387,12 @@ table.data .sub { color: var(--muted); }
         return '<td><div class="bar" data-tip="' + c.key + '" data-i="' + i + '">' + p.map(function (x, k) {
           return '<span style="width:' + x + "%;background:" + BAR_COLORS[k] + '"></span>';
         }).join("") + "</div></td>";
+      case "counts":
+        var cs = countShares(v, i);
+        if (!cs) return "<td></td>";
+        return '<td><div class="bar" data-tip="' + c.key + '" data-i="' + i + '">' + cs.map(function (x) {
+          return '<span style="width:' + x.p + "%;background:" + labelColor(c, x.name) + '"></span>';
+        }).join("") + "</div></td>";
       case "idpos":
         return "<td>" + (v == null ? "" : "<div>" + esc(v) + '</div><div class="sub">' + esc(D[c.keys[1]][i] || "") + "</div>") + "</td>";
       case "conv":
@@ -384,6 +422,19 @@ table.data .sub { color: var(--muted); }
   document.body.appendChild(tip);
   function tipHtml(key, i) {
     var col = COLS.filter(function (c) { return c.key === key; })[0];
+    if (col.type === "counts") {
+      var cs = countShares(D[key][i], i);
+      if (!cs) return "";
+      var nNone = Math.max(0, D.n[i] - cs.reduce(function (t, x) { return t + x.n; }, 0));
+      var rows = cs.map(function (x) {
+        return '<tr><td><i style="background:' + labelColor(col, x.name) + '"></i>' + esc(x.name) +
+          '</td><td class="num">' + Math.round(x.p * 100) / 100 + '%</td><td class="num">' + x.n.toLocaleString("en-US") + "</td></tr>";
+      });
+      rows.push('<tr class="' + (nNone === 0 ? "zero" : "") + '"><td><i style="background:var(--bar-na)"></i>none</td><td class="num">' +
+        (D.n[i] ? Math.round(10000 * nNone / D.n[i]) / 100 : 0) + '%</td><td class="num">' + nNone.toLocaleString("en-US") + "</td></tr>");
+      return "<table><thead><tr><th>" + esc(col.label.replace(/<[^>]*>/g, " ")) + '</th><th class="num">pRecords</th><th class="num">nRecords</th></tr></thead><tbody>' +
+        rows.join("") + "</tbody></table>";
+    }
     var p = parseBar(D[key][i]);
     if (!p) return "";
     var n = D.n[i];
@@ -443,7 +494,7 @@ table.data .sub { color: var(--muted); }
         CFG.statusOrder.map(function (s) { return '<option value="' + s + '">' + s + "</option>"; }).join("") + "</select>" +
         '<select data-key="value_status" title="Harmonised values status"><option value=""></option>' +
         CFG.valueStatusOrder.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("") + "</select>";
-    } else if (c.type === "bar") {
+    } else if (c.type === "bar" || c.type === "counts") {
       input = "";
     } else {
       input = '<input data-key="' + c.key + '" type="text" autocomplete="off">';

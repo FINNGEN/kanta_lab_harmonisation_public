@@ -39,6 +39,7 @@ kantaAgregatedTable <- readr::read_tsv(
     reference_range_n_MF = readr::col_double(),
     reference_range_n_MM = readr::col_double(),
     test_outcome = readr::col_character(),
+    test_pos_neg = readr::col_character(),
     value_missing_p = readr::col_double(),
     value_source_extracted_qcout_na_p = readr::col_character(),
     decile = readr::col_double(),

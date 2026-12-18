@@ -76,7 +76,7 @@ evaluated <- readr::read_tsv(
     n_subjects = readr::col_double(),
     unit_source_extracted_injection_na_p = chr(),
     reference_range_AF = chr(), reference_range_AM = chr(), reference_range_MF = chr(), reference_range_MM = chr(),
-    test_outcome = chr(),
+    test_outcome = chr(), test_pos_neg = chr(),
     value_missing_p = readr::col_double(),
     value_source_extracted_qcout_na_p = chr(),
     decile_value = chr(), decile_value_harmonised = chr(), reference_decile_value_harmonised = chr(),
@@ -315,20 +315,24 @@ refRangeHtml <- inputTable(
   dplyr::mutate(refRanges[bins], dplyr::across(dplyr::everything(), \(x) ifelse(x, "X", ""))),
   refRanges
 )
-# Test outcomes: one row per combination of TEST_OUTCOME, one column per outcome.
-outcomeLists <- lapply(stringr::str_match_all(tidyr::replace_na(evaluated$test_outcome, ""), "([^;\\[]+)\\["), \(m) m[, 2])
-outcomes <- unique(unlist(outcomeLists))
-outcomeOrder <- c("N", "A", "AA", "L", "LL", "H", "HH", "POS", "NEG", "IND", "I")
-outcomes <- c(intersect(outcomeOrder, outcomes), sort(setdiff(outcomes, outcomeOrder)))
-testOutcomes <- tibble::as_tibble(stats::setNames(lapply(outcomes, \(o) vapply(outcomeLists, \(l) o %in% l, logical(1))), outcomes)) |>
-  dplyr::mutate(n = evaluated$n) |>
-  dplyr::summarise(n_rows = dplyr::n(), n_records = sum(n), .by = dplyr::all_of(outcomes)) |>
-  dplyr::arrange(dplyr::desc(n_rows))
-testOutcomeHtml <- inputTable(
-  outcomes,
-  dplyr::mutate(testOutcomes[outcomes], dplyr::across(dplyr::everything(), \(x) ifelse(x, "X", ""))),
-  testOutcomes
-)
+# Test outcomes and pos/neg: one row per combination of the labels of test_outcome (or test_pos_neg), one column per
+# label.
+labelCombinationHtml <- function(strings, labelOrder) {
+  labelLists <- lapply(stringr::str_match_all(tidyr::replace_na(strings, ""), "([^;\\[]+)\\["), \(m) m[, 2])
+  labels <- unique(unlist(labelLists))
+  labels <- c(intersect(labelOrder, labels), sort(setdiff(labels, labelOrder)))
+  combinations <- tibble::as_tibble(stats::setNames(lapply(labels, \(o) vapply(labelLists, \(l) o %in% l, logical(1))), labels)) |>
+    dplyr::mutate(n = evaluated$n) |>
+    dplyr::summarise(n_rows = dplyr::n(), n_records = sum(n), .by = dplyr::all_of(labels)) |>
+    dplyr::arrange(dplyr::desc(n_rows))
+  inputTable(
+    labels,
+    dplyr::mutate(combinations[labels], dplyr::across(dplyr::everything(), \(x) ifelse(x, "X", ""))),
+    combinations
+  )
+}
+testOutcomeHtml <- labelCombinationHtml(evaluated$test_outcome, c("N", "A", "AA", "L", "LL", "H", "HH", "POS", "NEG", "IND", "I"))
+testPosNegHtml <- labelCombinationHtml(evaluated$test_pos_neg, c("POS", "NEG", "ABOVE", "BELOW"))
 inputSections <- paste0(
   "<h2>Name Unit Value combinations</h2><div class=\"card\">", coverageHtml, "</div>",
   "<p class=\"note\">Name / unit / value coverage of the Kanta aggregated table, one row per <code>TEST_NAME</code> + <code>MEASUREMENT_UNIT</code> pair. An <code>X</code> under unit means the pair has a recorded unit; under value, that at least one of its records has a value.</p>",
@@ -339,7 +343,9 @@ inputSections <- paste0(
   "<h2>Reference Ranges</h2><div class=\"card\">", refRangeHtml, "</div>",
   "<p class=\"note\">Combinations of demographic bins with a reference range: AF adult female, AM adult male, MF minor female, MM minor male. An X means the pair has a range for that bin; the row with no X has no reference range.</p>",
   "<h2>Test Outcomes</h2><div class=\"card\">", testOutcomeHtml, "</div>",
-  "<p class=\"note\">Combinations of test outcomes: N normal, A abnormal, L / H low / high, AA / LL / HH very abnormal / low / high, POS / NEG positive / negative. An X means some records of the pair have that outcome; the row with no X has no test outcome.</p>"
+  "<p class=\"note\">Combinations of test outcomes: N normal, A abnormal, L / H low / high, AA / LL / HH very abnormal / low / high, POS / NEG positive / negative. An X means some records of the pair have that outcome; the row with no X has no test outcome.</p>",
+  "<h2>Test Pos/Neg</h2><div class=\"card\">", testPosNegHtml, "</div>",
+  "<p class=\"note\">Combinations of the result texts read as positive / negative (<code>summaryPosNeg.tsv</code>): POS positive, NEG negative, ABOVE / BELOW above / below a limit. An X means some records of the pair have that label; the row with no X has none.</p>"
 )
 
 # Target data tab: the tables of 3_Target/4_BuildTargetTable/targetTable.summary.md and targetTable.validation.md.
@@ -684,6 +690,8 @@ table <- tibble::tibble(
   n = evaluated$n,
   value_source = evaluated$value_source_extracted_qcout_na_p,
   unit_source = evaluated$unit_source_extracted_injection_na_p,
+  outcome = evaluated$test_outcome,
+  pos_neg = evaluated$test_pos_neg,
   deciles = evaluated$decile_value,
   ref_range = binRanges("reference_range_"),
   ks = evaluated$KS,

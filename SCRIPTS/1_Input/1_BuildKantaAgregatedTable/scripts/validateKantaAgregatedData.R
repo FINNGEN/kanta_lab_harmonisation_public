@@ -22,8 +22,9 @@ summaryValuesSourceFile <- args[3]
 summaryValuesFile <- args[4]
 summaryReferenceFile <- args[5]
 summaryOutcomesFile <- args[6]
-settingsFile <- args[7]
-outDir <- args[8]
+summaryPosNegFile <- args[7]
+settingsFile <- args[8]
+outDir <- args[9]
 
 # The pair key of every table.
 pairKey <- c("TEST_NAME", "MEASUREMENT_UNIT")
@@ -42,9 +43,12 @@ minSubjects <- readSetting(settingsFile, "1_Input", "n_subjects_no_value_thresho
 unitSources <- c("Source", "Extracted", "PrimaryInjection")
 valueSources <- c("Source", "Extracted", "QCOut")
 demographicsBins <- c("Adult-Female", "Adult-Male", "Minor-Female", "Minor-Male")
+posNegLabels <- c("POS", "NEG", "ABOVE", "BELOW")
 deciles <- c("0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "0.8", "0.9")
 
-# The columns of each table, in order, and which are numbers.
+# The columns of each table, in order, and which are numbers. `records_subjects`: the pairs of a records column and
+# its subjects column (default n_records, n_subjects); `optional_counts`: counts that may be empty (summaryReference:
+# a side with no limit has no counts).
 tableSpecs <- list(
   summaryTest.tsv = list(
     file = summaryTestFile, key = pairKey,
@@ -69,15 +73,25 @@ tableSpecs <- list(
   summaryReference.tsv = list(
     file = summaryReferenceFile, key = c(pairKey, "DEMOGRAPHICS_BIN"),
     columns = c(
-      "TEST_NAME", "MEASUREMENT_UNIT", "DEMOGRAPHICS_BIN", "REFERENCE_RANGE_LOW_MEAN", "REFERENCE_RANGE_HIGH_MEAN",
-      "n_records", "n_subjects"
+      "TEST_NAME", "MEASUREMENT_UNIT", "DEMOGRAPHICS_BIN", "REFERENCE_RANGE_LOW_MEDIAN", "n_records_low", "n_subjects_low",
+      "REFERENCE_RANGE_HIGH_MEDIAN", "n_records_high", "n_subjects_high"
     ),
-    counts = c("n_records", "n_subjects"), numbers = c("REFERENCE_RANGE_LOW_MEAN", "REFERENCE_RANGE_HIGH_MEAN")
+    counts = c("n_records_low", "n_subjects_low", "n_records_high", "n_subjects_high"),
+    numbers = c("REFERENCE_RANGE_LOW_MEDIAN", "REFERENCE_RANGE_HIGH_MEDIAN"),
+    records_subjects = list(c("n_records_low", "n_subjects_low"), c("n_records_high", "n_subjects_high")),
+    optional_counts = TRUE
   ),
   summaryOutcomes.tsv = list(
     file = summaryOutcomesFile, key = c(pairKey, "TEST_OUTCOME"),
     columns = c("TEST_NAME", "MEASUREMENT_UNIT", "TEST_OUTCOME", "n_TEST_OUTCOME", "n_subjects"),
-    counts = c("n_TEST_OUTCOME", "n_subjects"), numbers = character(0)
+    counts = c("n_TEST_OUTCOME", "n_subjects"), numbers = character(0),
+    records_subjects = list(c("n_TEST_OUTCOME", "n_subjects"))
+  ),
+  summaryPosNeg.tsv = list(
+    file = summaryPosNegFile, key = c(pairKey, "POS_NEG"),
+    columns = c("TEST_NAME", "MEASUREMENT_UNIT", "POS_NEG", "n_POS_NEG", "n_subjects"),
+    counts = c("n_POS_NEG", "n_subjects"), numbers = character(0),
+    records_subjects = list(c("n_POS_NEG", "n_subjects"))
   )
 )
 
@@ -130,22 +144,30 @@ for (name in names(tableSpecs)) {
   if (!identical(names(df), spec$columns)) next
   record(name, "TEST_NAME has a value", is.na(df$TEST_NAME), df, pairKey)
   record(name, paste0(paste(spec$key, collapse = " + "), " are unique"), duplicated(df[spec$key]), df, spec$key)
+  optional <- isTRUE(spec$optional_counts)
   for (col in spec$counts) {
     x <- asNumber(df[[col]])
-    record(name, paste0(col, " is a whole number above 0"), is.na(x) | x <= 0 | x != round(x), df, c(pairKey, col))
+    bad <- is.na(x) | x <= 0 | x != round(x)
+    if (optional) bad <- !is.na(df[[col]]) & bad
+    record(name, paste0(col, " is a whole number above 0", if (optional) " (when given)" else ""), bad, df, c(pairKey, col))
   }
   for (col in spec$numbers) {
     record(name, paste0(col, " is a number"), !is.na(df[[col]]) & is.na(asNumber(df[[col]])), df, c(pairKey, col))
   }
-  record(
-    name, paste0("n_subjects is above ", maxRemovedSubjects, " (small counts are removed)"),
-    asNumber(df$n_subjects) <= maxRemovedSubjects, df, c(pairKey, "n_subjects")
-  )
-  recordsColumn <- intersect(c("n_records", "n_TEST_OUTCOME"), names(df))[1]
-  record(
-    name, paste0(recordsColumn, " is at least n_subjects"),
-    asNumber(df[[recordsColumn]]) < asNumber(df$n_subjects), df, c(pairKey, recordsColumn, "n_subjects")
-  )
+  recordsSubjects <- if (is.null(spec$records_subjects)) list(c("n_records", "n_subjects")) else spec$records_subjects
+  for (rs in recordsSubjects) {
+    subjects <- asNumber(df[[rs[2]]])
+    records <- asNumber(df[[rs[1]]])
+    given <- if (optional) !is.na(df[[rs[2]]]) else rep(TRUE, nrow(df))
+    record(
+      name, paste0(rs[2], " is above ", maxRemovedSubjects, " (small counts are removed)"),
+      given & subjects <= maxRemovedSubjects, df, c(pairKey, rs[2])
+    )
+    record(
+      name, paste0(rs[1], " is at least ", rs[2]),
+      given & records < subjects, df, c(pairKey, rs)
+    )
+  }
   if (name != "summaryTest.tsv") {
     record(
       name, "every TEST_NAME + MEASUREMENT_UNIT is in summaryTest.tsv",
@@ -202,18 +224,42 @@ if (identical(names(values), tableSpecs$summaryValues.tsv$columns)) {
   )
 }
 
-# summaryReference.tsv: the bins, and a low limit that is not above the high one.
+# summaryReference.tsv: the bins, a side's counts given exactly when its limit is, at least one side per row, and a
+# low limit that is not above the high one.
 reference <- tables$summaryReference.tsv
 if (identical(names(reference), tableSpecs$summaryReference.tsv$columns)) {
   record(
     "summaryReference.tsv", paste0("DEMOGRAPHICS_BIN is one of ", paste(demographicsBins, collapse = ", ")),
     !(reference$DEMOGRAPHICS_BIN %in% demographicsBins), reference, c(pairKey, "DEMOGRAPHICS_BIN")
   )
+  for (side in c("low", "high")) {
+    limit <- paste0("REFERENCE_RANGE_", toupper(side), "_MEDIAN")
+    counts <- paste0(c("n_records_", "n_subjects_"), side)
+    record(
+      "summaryReference.tsv", paste0(paste(counts, collapse = " and "), " are given exactly when ", limit, " is"),
+      is.na(reference[[limit]]) != is.na(reference[[counts[1]]]) | is.na(reference[[limit]]) != is.na(reference[[counts[2]]]),
+      reference, c(pairKey, "DEMOGRAPHICS_BIN", limit, counts)
+    )
+  }
   record(
-    "summaryReference.tsv", "REFERENCE_RANGE_LOW_MEAN is not above REFERENCE_RANGE_HIGH_MEAN",
-    dplyr::coalesce(asNumber(reference$REFERENCE_RANGE_LOW_MEAN) > asNumber(reference$REFERENCE_RANGE_HIGH_MEAN), FALSE),
-    reference, c(pairKey, "DEMOGRAPHICS_BIN", "REFERENCE_RANGE_LOW_MEAN", "REFERENCE_RANGE_HIGH_MEAN"),
+    "summaryReference.tsv", "a row has a low or a high limit",
+    is.na(reference$REFERENCE_RANGE_LOW_MEDIAN) & is.na(reference$REFERENCE_RANGE_HIGH_MEDIAN), reference,
+    c(pairKey, "DEMOGRAPHICS_BIN")
+  )
+  record(
+    "summaryReference.tsv", "REFERENCE_RANGE_LOW_MEDIAN is not above REFERENCE_RANGE_HIGH_MEDIAN",
+    dplyr::coalesce(asNumber(reference$REFERENCE_RANGE_LOW_MEDIAN) > asNumber(reference$REFERENCE_RANGE_HIGH_MEDIAN), FALSE),
+    reference, c(pairKey, "DEMOGRAPHICS_BIN", "REFERENCE_RANGE_LOW_MEDIAN", "REFERENCE_RANGE_HIGH_MEDIAN"),
     level = "WARNING"
+  )
+}
+
+# summaryPosNeg.tsv: the labels.
+posNeg <- tables$summaryPosNeg.tsv
+if (identical(names(posNeg), tableSpecs$summaryPosNeg.tsv$columns)) {
+  record(
+    "summaryPosNeg.tsv", paste0("POS_NEG is one of ", paste(posNegLabels, collapse = ", ")),
+    !(posNeg$POS_NEG %in% posNegLabels), posNeg, c(pairKey, "POS_NEG")
   )
 }
 

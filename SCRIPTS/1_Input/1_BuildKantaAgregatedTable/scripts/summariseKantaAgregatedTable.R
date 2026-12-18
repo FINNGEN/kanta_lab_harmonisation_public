@@ -30,6 +30,7 @@ kantaAgregatedTable <- readr::read_tsv(
     reference_range_MF = readr::col_character(),
     reference_range_MM = readr::col_character(),
     test_outcome = readr::col_character(),
+    test_pos_neg = readr::col_character(),
     value_missing_p = readr::col_double(),
     value_source_extracted_qcout_na_p = readr::col_character(),
     decile = readr::col_double(),
@@ -49,7 +50,7 @@ pairs <- kantaAgregatedTable |>
   dplyr::distinct(
     TEST_NAME, MEASUREMENT_UNIT, n, value_missing_p,
     unit_source_extracted_injection_na_p, reference_range_AF, reference_range_AM, reference_range_MF,
-    reference_range_MM, test_outcome,
+    reference_range_MM, test_outcome, test_pos_neg,
     value_source_extracted_qcout_na_p
   )
 
@@ -178,33 +179,35 @@ refRangeTable <- refRange |>
     )
   )
 
-# Test outcomes: one row per combination of TEST_OUTCOME present in a pair's test_outcome, most frequent
-# first, with one column per outcome in the order of the test_outcome strings. The row with no outcome is
-# the pairs with no test outcome.
-outcomeLists <- stringr::str_match_all(tidyr::replace_na(pairs$test_outcome, ""), "([^;\\[]+)\\[")
-outcomeLists <- lapply(outcomeLists, function(m) m[, 2])
-outcomes <- unique(unlist(outcomeLists))
-outcomeOrder <- c("N", "A", "AA", "L", "LL", "H", "HH", "POS", "NEG", "IND", "I")
-outcomes <- c(intersect(outcomeOrder, outcomes), sort(setdiff(outcomes, outcomeOrder)))
-outcomePresence <- tibble::as_tibble(
-  stats::setNames(lapply(outcomes, function(o) vapply(outcomeLists, function(l) o %in% l, logical(1))), outcomes)
-)
-outcomeTable <- dplyr::bind_cols(outcomePresence, n = pairs$n) |>
-  dplyr::group_by(dplyr::across(dplyr::all_of(outcomes))) |>
-  dplyr::summarise(n_rows = dplyr::n(), n_records = sum(n), .groups = "drop") |>
-  dplyr::arrange(dplyr::desc(n_rows)) |>
-  dplyr::transmute(
-    dplyr::across(dplyr::all_of(outcomes), ~ ifelse(.x, "X", "")),
-    `n rows` = fmtInt(n_rows),
-    `% rows` = fmtPct(100 * n_rows / nPairs),
-    `n records` = fmtInt(n_records),
-    `% rec` = fmtPct(100 * n_records / totalRecords)
+# Test outcomes and pos/neg: one row per combination of the labels present in a pair's test_outcome (or
+# test_pos_neg), most frequent first, with one column per label in the order of the strings. The row with no label is
+# the pairs with none.
+labelCombinations <- function(strings, labelOrder) {
+  labelLists <- lapply(stringr::str_match_all(tidyr::replace_na(strings, ""), "([^;\\[]+)\\["), function(m) m[, 2])
+  labels <- unique(unlist(labelLists))
+  labels <- c(intersect(labelOrder, labels), sort(setdiff(labels, labelOrder)))
+  presence <- tibble::as_tibble(
+    stats::setNames(lapply(labels, function(o) vapply(labelLists, function(l) o %in% l, logical(1))), labels)
   )
-outcomeTotal <- stats::setNames(as.list(c("total", rep("", length(outcomes) - 1))), outcomes)
-outcomeTable <- dplyr::bind_rows(
-  outcomeTable,
-  tibble::as_tibble(c(outcomeTotal, list(`n rows` = fmtInt(nPairs), `% rows` = "100%", `n records` = fmtInt(totalRecords), `% rec` = "100%")))
-)
+  combinations <- dplyr::bind_cols(presence, n = pairs$n) |>
+    dplyr::group_by(dplyr::across(dplyr::all_of(labels))) |>
+    dplyr::summarise(n_rows = dplyr::n(), n_records = sum(n), .groups = "drop") |>
+    dplyr::arrange(dplyr::desc(n_rows)) |>
+    dplyr::transmute(
+      dplyr::across(dplyr::all_of(labels), ~ ifelse(.x, "X", "")),
+      `n rows` = fmtInt(n_rows),
+      `% rows` = fmtPct(100 * n_rows / nPairs),
+      `n records` = fmtInt(n_records),
+      `% rec` = fmtPct(100 * n_records / totalRecords)
+    )
+  total <- stats::setNames(as.list(c("total", rep("", length(labels) - 1))), labels)
+  dplyr::bind_rows(
+    combinations,
+    tibble::as_tibble(c(total, list(`n rows` = fmtInt(nPairs), `% rows` = "100%", `n records` = fmtInt(totalRecords), `% rec` = "100%")))
+  )
+}
+outcomeTable <- labelCombinations(pairs$test_outcome, c("N", "A", "AA", "L", "LL", "H", "HH", "POS", "NEG", "IND", "I"))
+posNegTable <- labelCombinations(pairs$test_pos_neg, c("POS", "NEG", "ABOVE", "BELOW"))
 
 md <- c(
   "# Name Unit Value combinations",
@@ -254,7 +257,17 @@ md <- c(
     "An `X` means some records of the pair have that outcome; the row with no `X` has no test outcome."
   ),
   "",
-  mdTable(outcomeTable)
+  mdTable(outcomeTable),
+  "",
+  "# Test Pos/Neg",
+  "",
+  paste0(
+    "Combinations of the result texts read as positive / negative (`test_pos_neg`, from `summaryPosNeg.tsv`): ",
+    "`POS` positive, `NEG` negative, `ABOVE` / `BELOW` above / below a limit. ",
+    "An `X` means some records of the pair have that label; the row with no `X` has none."
+  ),
+  "",
+  mdTable(posNegTable)
 )
 
 #
