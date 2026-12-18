@@ -1,0 +1,58 @@
+{
+  "iteration": "iteration-7",
+  "runs": {
+    "gemini-4-hydrogen": {
+      "set": "groupsize-1",
+      "provider": "google_vertex",
+      "model": "gemini-4-hydrogen",
+      "n_pairs": 600,
+      "exact_rate": 0.7433,
+      "same_group_rate": 0.0383,
+      "exact_or_same_group_rate": 0.7816,
+      "not_found_rate": 0.01,
+      "expected_in_candidates_rate": 0.9283,
+      "misses": {
+        "n": 154,
+        "retrieval": 43,
+        "choice": 111
+      },
+      "exact_by_confidence": {
+        "high": {
+          "n": 434,
+          "exact": 0.8387
+        },
+        "low": {
+          "n": 18,
+          "exact": 0.4444
+        },
+        "medium": {
+          "n": 142,
+          "exact": 0.5211
+        },
+        "(none)": {
+          "n": 6,
+          "exact": 0
+        }
+      },
+      "cost_usd": 3.8987,
+      "seconds": 380
+    }
+  },
+  "common_pairs": {
+    "n_pairs": 600,
+    "runs": {
+      "gemini-4-hydrogen": {
+        "exact_rate": 0.7433,
+        "same_group_rate": 0.0383,
+        "exact_or_same_group_rate": 0.7817,
+        "not_found_rate": 0.01,
+        "exact_by_confidence": {
+          "(none)": 0,
+          "high": 0.8387,
+          "low": 0.4444,
+          "medium": 0.5211
+        }
+      }
+    }
+  }
+}

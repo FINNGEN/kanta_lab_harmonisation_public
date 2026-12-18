@@ -16,3 +16,5 @@ llm:
   hecate_candidate_limit: 10
   hecate_score_threshold: 0.5
   hecate_workers: 4
+  pos_neg_share: 0.8
+  above_below_share: 0.5

@@ -552,7 +552,7 @@ valuesTable <- htmlTable(
 ParallelLogger::logInfo(paste0(valueRows$valueClass, " ", valueRows$pairs, collapse = ", "), " pairs")
 
 # 2b. Status per volume: for each stratum of records (n) a horizontal bar of its pairs by status: dark green
-#     MAPPED and AGREE, light green MAPPED but its values not tested (not compared, qualitative or
+#     MAPPED and AGREE, light green MAPPED but no values to compare (no reference, qualitative or
 #     panel, too few values), yellow MAPPED and WARNING, red an ERROR mapping, DISAGREE or values with
 #     missing units, grey NOT-MAPPED, MISSING or UNDECIDED, and dark grey IGNORE, at the end of the bar. Pairs with 100 records or
 #     fewer are not shown. The bars share one scale, the largest stratum.
@@ -566,7 +566,7 @@ volumeStrata <- tibble::tribble(
 volumeClasses <- tibble::tribble(
   ~class, ~label, ~color, ~text,
   "agree", "Mapped, AGREE", "var(--agree-strong)", "var(--agree-strong-fg)",
-  "untested", "Mapped, values not tested", "var(--agree-bg)", "inherit",
+  "untested", "Mapped, no values", "var(--agree-bg)", "inherit",
   "warn", "Mapped, WARNING", "var(--warn-bg)", "inherit",
   "dis", "ERROR, DISAGREE or values with missing units", "var(--dis-bg)", "inherit",
   "none", "Not mapped, missing or undecided", "var(--none-bg)", "inherit",
@@ -606,9 +606,33 @@ volumeLegend <- paste0(
   paste0("<span><i style=\"background:", volumeClasses$color, "\"></i>", volumeClasses$label, "</span>", collapse = ""),
   "</div>"
 )
+# The same strata by their records (events) as a percentage of all records, on one shared scale (the largest stratum).
+volumeRecords <- lapply(seq_len(nrow(volumeStrata)), function(s) {
+  inStratum <- evaluated$n > volumeStrata$from[s] & evaluated$n <= volumeStrata$to[s]
+  vapply(volumeClasses$class, function(k) sum(evaluated$n[inStratum & pairVolumeClass == k]), numeric(1))
+})
+volumeRecordMax <- max(vapply(volumeRecords, sum, numeric(1)), 1)
+volumeRecordBars <- vapply(seq_len(nrow(volumeStrata)), function(s) {
+  recs <- volumeRecords[[s]]
+  segments <- paste0(vapply(seq_along(recs), function(k) {
+    if (recs[k] == 0) return("")
+    pct <- 100 * recs[k] / totalRecords
+    paste0(
+      "<span style=\"width:", round(100 * recs[k] / volumeRecordMax, 3), "%;background:", volumeClasses$color[k], ";color:", volumeClasses$text[k],
+      "\" title=\"", volumeClasses$label[k], ": ", fmtInt(recs[k]), " records (", sprintf("%.1f", pct), "% of all)\">",
+      if (recs[k] / volumeRecordMax >= 0.04) paste0(sprintf("%.1f", pct), "%") else "", "</span>"
+    )
+  }, character(1)), collapse = "")
+  paste0(
+    "<div class=\"vrow\"><div class=\"vlabel\">", volumeStrata$label[s], "</div><div class=\"vbar\">", segments,
+    "</div><div class=\"vtotal\">", sprintf("%.1f", 100 * sum(recs) / totalRecords), "%</div></div>"
+  )
+}, character(1))
 volumePlot <- paste0(
   "<div class=\"vplot\"><div class=\"vaxis\">Records</div>", paste(volumeBars, collapse = ""),
   "<div class=\"vrow vfoot\"><div class=\"vlabel\"></div><div class=\"vbar vnone\">Number of pairs</div><div class=\"vtotal\">Pairs</div></div>",
+  "<div class=\"vaxis vsecond\">Records</div>", paste(volumeRecordBars, collapse = ""),
+  "<div class=\"vrow vfoot\"><div class=\"vlabel\"></div><div class=\"vbar vnone\">Percentage of all events (records)</div><div class=\"vtotal\">% of all</div></div>",
   volumeLegend, "</div>"
 )
 ParallelLogger::logInfo(

@@ -6,7 +6,8 @@
 #   of kantaAgregatedTable.tsv; its UNIT is the fixed unit of unitFix.tsv, else MEASUREMENT_UNIT.
 # - The evidence of each pair, from the Kanta summary: n, n_subjects, unit_share (the share of the records of
 #   its TEST_NAME in this MEASUREMENT_UNIT), evidence_level (name+unit+values, name+unit, name+values or name),
-#   value_missing_p, value_deciles, reference_ranges, test_outcome; and from 0_SourceLabelingData: the LongName (or, when
+#   value_missing_p, value_deciles, reference_ranges, test_outcome, pos_neg_p (the share of the records whose result
+#   text reads as positive, negative, above or below a limit); and from 0_SourceLabelingData: the LongName (or, when
 #   the full code is not in the national list, the analyte_meaning of its analyte part)
 #   of the national lab code list, and the meaning of the prefix and of the suffix of the TEST_NAME. Nothing about
 #   the current mappings is added.
@@ -98,9 +99,25 @@ pairs <- kanta |>
       if (length(bins) == 0) NA_character_ else paste0(names(bins), bins, collapse = " ")
     },
     test_outcome = dplyr::first(test_outcome),
+    test_pos_neg = dplyr::first(test_pos_neg),
     .by = c(TEST_NAME, MEASUREMENT_UNIT)
   ) |>
   dplyr::mutate(unit_share = sprintf("%.0f%%", 100 * n / sum(n)), .by = TEST_NAME)
+
+# pos_neg_p: the share of the pair's records of each POS_NEG label (test_pos_neg counts over n), in the order POS,
+# NEG, ABOVE, BELOW, e.g. "POS 4%, NEG 92%"; a share under 1% is written "<1%". Empty when the pair has none.
+posNegShares <- function(counts, n) {
+  vapply(seq_along(counts), function(i) {
+    if (is.na(counts[i]) || counts[i] == "") return(NA_character_)
+    m <- stringr::str_match_all(counts[i], "([^;\\[]+)\\[(\\d+)\\]")[[1]]
+    share <- 100 * as.numeric(m[, 3]) / n[i]
+    order <- order(match(m[, 2], c("POS", "NEG", "ABOVE", "BELOW")))
+    paste0(m[order, 2], " ", ifelse(share[order] < 1, "<1", sprintf("%.0f", share[order])), "%", collapse = ", ")
+  }, character(1))
+}
+pairs <- pairs |>
+  dplyr::mutate(pos_neg_p = posNegShares(test_pos_neg, n)) |>
+  dplyr::select(-test_pos_neg)
 
 # 2. The pairs to map, with their evidence. A pair that is not in the Kanta summary is dropped.
 selected <- codes |>
@@ -302,7 +319,7 @@ result <- selected |>
   dplyr::mutate(row_id = dplyr::row_number()) |>
   dplyr::select(
     row_id, group_id, TEST_NAME, MEASUREMENT_UNIT, UNIT, n, n_subjects, unit_share, evidence_level,
-    value_missing_p, value_deciles, reference_ranges, test_outcome, LongName, analyte_meaning, prefix_meaning,
+    value_missing_p, value_deciles, reference_ranges, test_outcome, pos_neg_p, LongName, analyte_meaning, prefix_meaning,
     suffix_meaning, group_key, group_path
   )
 

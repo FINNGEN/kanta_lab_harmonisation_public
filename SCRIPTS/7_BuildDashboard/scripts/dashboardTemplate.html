@@ -91,6 +91,7 @@ table.data .sub { color: var(--muted); }
 .empty { padding: 30px; text-align: center; color: var(--muted); }
 .vplot { padding: 10px 12px; }
 .vaxis { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.vsecond { margin-top: 14px; }
 .vrow { display: flex; align-items: center; gap: 10px; margin: 4px 0; }
 .vlabel { width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
 .vbar { flex: 1; display: flex; height: 22px; min-width: 0; }
@@ -138,7 +139,7 @@ table.data .sub { color: var(--muted); }
 
     <h2>Status per volume</h2>
     <div class="card">__VOLUME_PLOT__</div>
-    <p class="note">The pairs by their number of records (more than 5,000; 1,000 to 5,000; 500 to 1,000; 100 to 500), with their status: dark green MAPPED and AGREE, light green MAPPED but its values not tested (not compared, qualitative or panel, or too few values), yellow MAPPED and WARNING, red an ERROR mapping, DISAGREE or values with missing units, grey NOT-MAPPED, MISSING or UNDECIDED, dark grey IGNORE (at the end of the bar). Pairs with 100 records or fewer are not shown. All the bars share one scale; hover a segment for its number of pairs.</p>
+    <p class="note">The pairs by their number of records (more than 5,000; 1,000 to 5,000; 500 to 1,000; 100 to 500), with their status: dark green MAPPED and AGREE, light green MAPPED with no values to compare (no reference, qualitative or panel, or too few values), yellow MAPPED and WARNING, red an ERROR mapping, DISAGREE or values with missing units, grey NOT-MAPPED, MISSING or UNDECIDED, dark grey IGNORE (at the end of the bar). Pairs with 100 records or fewer are not shown. All the bars share one scale; hover a segment for its number of pairs.</p>
   </section>
 
   <section class="panel" id="panel-table" role="tabpanel" aria-labelledby="tab-table" hidden>

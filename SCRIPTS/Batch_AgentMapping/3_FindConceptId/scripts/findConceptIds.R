@@ -13,7 +13,7 @@
 # 4. Validation: an id that was not among the candidates of its group is discarded; the concept name (of
 #    targetTable.tsv for a concept of the target), vocabulary, in_target and target unit come from the
 #    candidates, not from the model.
-# 5. A row with no unit takes the concept of the same TEST_NAME with a unit (concept_source), unless the code reads
+# 5. A row with no unit takes the concept of the same TEST_NAME with a unit (concept_source), unless the row reads
 #    as qualitative and the LLM chose for it a concept that needs no unit (qualitative, panel).
 #
 
@@ -41,6 +41,8 @@ stepSettings <- settings$`3_FindConceptId`
 candidateLimit <- as.integer(stepSettings$hecate_candidate_limit %||% 10L)
 scoreThreshold <- as.numeric(stepSettings$hecate_score_threshold %||% 0.5)
 hecateWorkers <- as.integer(stepSettings$hecate_workers %||% 4L)
+posNegShare <- as.numeric(stepSettings$pos_neg_share %||% 0.8)
+aboveBelowShare <- as.numeric(stepSettings$above_below_share %||% 0.5)
 systemPromptFile <- file.path(stepScriptsDir, "systemPrompt.md")
 cacheDir <- file.path(outDir, "groupsCache")
 hecateCacheFile <- file.path(outDir, "hecateCandidates.tsv")
@@ -53,6 +55,7 @@ ParallelLogger::logInfo("  targetTableFile = ", targetTableFile)
 ParallelLogger::logInfo("  outDir = ", outDir)
 ParallelLogger::logInfo("  provider = ", llmConfig$provider, ", model = ", llmConfig$model, ", workers = ", llmConfig$workers)
 ParallelLogger::logInfo("  hecate: limit = ", candidateLimit, ", score threshold = ", scoreThreshold, ", workers = ", hecateWorkers)
+ParallelLogger::logInfo("  posNegShare = ", posNegShare, ", aboveBelowShare = ", aboveBelowShare)
 
 mappingType <- ellmer::type_object(
   rows = ellmer::type_array(
@@ -77,7 +80,7 @@ mappingType <- ellmer::type_object(
 
 promptColumns <- c(
   "row_id", "TEST_NAME", "MEASUREMENT_UNIT", "UNIT", "n", "n_subjects", "unit_share", "evidence_level",
-  "value_missing_p", "value_deciles", "reference_ranges", "test_outcome", "LongName", "analyte_meaning", "prefix_meaning", "suffix_meaning",
+  "value_missing_p", "value_deciles", "reference_ranges", "test_outcome", "pos_neg_p", "LongName", "analyte_meaning", "prefix_meaning", "suffix_meaning",
   "loinc_name_guess"
 )
 
@@ -251,9 +254,12 @@ result <- codes |>
   dplyr::relocate(concept_id, concept_name, vocabulary_id, in_target, target_gap, target_unit, confidence, reason, alternative_mapping, .after = loinc_name_guess)
 # 5. A row with no UNIT takes the concept of the same TEST_NAME with a unit: the code is the same test, and a missing
 #    unit is a gap of the extract, not another measurement, even when most of its values are missing (in the evals,
-#    288 of 291 such rows with more than 80% missing values are quantitative in the reference). Unless the code reads as
-#    qualitative (the -O suffix, an immunoblot "bl" ending, "kval" in the LongName) and the LLM chose for it a concept
-#    that needs no unit (no target unit: a qualitative concept, a panel): then it keeps that answer.
+#    288 of 291 such rows with more than 80% missing values are quantitative in the reference). Unless the row reads as
+#    qualitative and the LLM chose for it a concept that needs no unit (no target unit: a qualitative concept, a
+#    panel): then it keeps that answer. A row reads as qualitative when the code does (the -O suffix, an immunoblot
+#    "bl" ending, "kval" in the LongName) or when at least `pos_neg_share` of its records have a result text read as
+#    positive or negative (pos_neg_p POS + NEG); and never when at least `above_below_share` of them are above or
+#    below a limit (ABOVE + BELOW: censored numbers, a quantitative test).
 #    When the TEST_NAME has several units with a concept, the one with the most records wins. concept_source says
 #    where each concept comes from (llm or test_name_with_unit).
 fromUnit <- result |>
@@ -264,11 +270,19 @@ fromUnit <- result |>
     u_in_target = in_target, u_target_unit = target_unit, u_confidence = confidence,
     u_reason = paste0("same concept as ", TEST_NAME, "[", UNIT, "], the TEST_NAME with a unit")
   )
+# The share of a row's records with any of `labels` in pos_neg_p ("POS 4%, NEG 92%"; "<1%" counts as 0.5%).
+shareOf <- function(posNeg, labels) {
+  vapply(dplyr::coalesce(posNeg, ""), function(s) {
+    m <- stringr::str_match_all(s, "([A-Z]+) (<?)([0-9]+)%")[[1]]
+    sum(ifelse(m[, 3] == "<", 0.5, as.numeric(m[, 4]))[m[, 2] %in% labels]) / 100
+  }, numeric(1), USE.NAMES = FALSE)
+}
 result <- result |>
   dplyr::left_join(fromUnit, by = "TEST_NAME") |>
   dplyr::mutate(
-    readsQualitative = grepl("-o$", TEST_NAME) | grepl("bl$", TEST_NAME) | grepl("^Qualitative", dplyr::coalesce(suffix_meaning, "")) |
-      grepl("kval", dplyr::coalesce(LongName, ""), ignore.case = TRUE),
+    readsQualitative = (grepl("-o$", TEST_NAME) | grepl("bl$", TEST_NAME) | grepl("^Qualitative", dplyr::coalesce(suffix_meaning, "")) |
+      grepl("kval", dplyr::coalesce(LongName, ""), ignore.case = TRUE) | shareOf(pos_neg_p, c("POS", "NEG")) >= posNegShare) &
+      shareOf(pos_neg_p, c("ABOVE", "BELOW")) < aboveBelowShare,
     keepLlm = readsQualitative & !is.na(concept_id) & is.na(target_unit),
     takeUnit = is.na(UNIT) & !is.na(u_concept_id) & !keepLlm,
     llm_concept_id = concept_id, llm_concept_name = concept_name,

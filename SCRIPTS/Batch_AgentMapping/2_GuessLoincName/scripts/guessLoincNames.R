@@ -59,7 +59,7 @@ namesType <- ellmer::type_object(
 # The columns shown to the model: everything about the test, and row_id as the key.
 promptColumns <- c(
   "row_id", "TEST_NAME", "MEASUREMENT_UNIT", "UNIT", "n", "n_subjects", "unit_share", "evidence_level",
-  "value_missing_p", "value_deciles", "reference_ranges", "test_outcome", "LongName", "analyte_meaning", "prefix_meaning", "suffix_meaning"
+  "value_missing_p", "value_deciles", "reference_ranges", "test_outcome", "pos_neg_p", "LongName", "analyte_meaning", "prefix_meaning", "suffix_meaning"
 )
 
 #
