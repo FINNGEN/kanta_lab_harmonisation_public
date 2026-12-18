@@ -9,7 +9,7 @@ The choices behind the block, each with the experiment that decided it. The runs
 |---|---|---|
 | [How to measure](#1-how-to-measure) | Re-map the `MAPPED` pairs and grade against their current `concept_id`; report `same_group` apart from `exact` | The reference is imperfect: where two models agree against it, it is often the reference that is wrong |
 | [The model](#2-the-model) | Gemini 4 Hydrogen on Vertex `global` | Best exact rate (75%) at a third of the cost of Neon, the only model as good |
-| [The prompt rules](#3-the-prompt-rules) | Method only when stated; fasting and timing are part of the concept; always choose a concept; qualitative rule with 80% missing values; `TEST_NAME[]` follows `TEST_NAME[unit]` unless it reads as qualitative; `alternative_mapping` | Exact 63% → 75%, no concept 13% → 2% (iterations 1 to 5, with the model change) |
+| [The prompt rules](#3-the-prompt-rules) | Method only when stated; fasting and timing are part of the concept; always choose a concept; qualitative rule with 80% missing values; positive / negative results mean qualitative, results above / below a limit quantitative; `TEST_NAME[]` follows `TEST_NAME[unit]` unless it reads as qualitative; `alternative_mapping` | Exact 63% → 75%, no concept 13% → 2% (iterations 1 to 5, with the model change) |
 | [The grouping](#4-the-grouping) | String distance on what the code measures (`group_key`), no LLM | F1 0.22 → 0.25 at no cost; an LLM pass (F1 0.80) costs too much for a batching step |
 | [The group size](#5-the-group-size) | At most 60 `TEST_NAME`s and 150 pairs per group | Quality is the same from 1 to 100 names per group; cost per pair falls 4 times from 1 to 100; calls of more than about 160 rows never come back |
 
@@ -67,9 +67,18 @@ no concept).
 | 3 (2.5 Flash) | `[Presence]` for qualitative-looking codes with no unit and no values | 68.5% | 3.4% |
 | 4 (Hydrogen) | a qualitative-looking code (`-O`, immunoblot `bl`) is `[Presence]` only when more than 80% of its values are missing; flags alone never decide; `alternative_mapping` (up to 3 alternatives or doubts) | 75.3% | 2.0% |
 | 5 (Hydrogen) | `TEST_NAME[]` keeps the LLM's own concept, instead of that of `TEST_NAME[unit]`, only when the code reads as qualitative | 75.5% | 2.0% |
+| 7 (Hydrogen, `groupsize-1`, size 60) | `pos_neg_p`: the share of records written as positive / negative (80% or more: qualitative) or above / below a limit (50% or more: quantitative), in both prompts and in the rule for `TEST_NAME[]` | 74.3% (74.2% in iteration 6, same set) | 1.3% |
 
 **Rejected:** a table of ratio and fraction forms (overfitting to the evals); a filter on LOINC classes (the misses
 it would fix were the model's, not the rules'); an abbreviation list built from `mapping.tsv` (it would leak the answer into the evals).
+
+**The pos/neg evidence (iteration 7).** Of the mapped pairs with no unit, 76% of those with over 80% of their records
+written `POS` / `NEG` are `[Presence]`, and of all the mapped pairs with over 50% written `ABOVE` / `BELOW` (`<5`,
+`>90`), 443 are quantitative and 9 `[Presence]`. On `groupsize-1` the overall rate does not move (within the noise
+of two identical runs); on the 17 pairs with no unit and over 80% `POS` / `NEG`, exact 7 → 8 and every answer is now
+a `[Presence]` concept. Of the 9 still missed, 6 differ from the reference only in method or specimen, and in 3
+(`fp-rf-o`, `scl-70-ab`, `s-enaab2`, 90-100% `POS` / `NEG`) the reference is `[Units/volume]`: reference doubts for
+fix-errors. Kept: it points the right way, costs nothing, and surfaces those doubts.
 
 **Conclusion.** The rules removed most of the pairs with no concept and fixed the qualitative / quantitative
 choice; the change of model gave the rest. The remaining misses are mostly method-only differences and reference

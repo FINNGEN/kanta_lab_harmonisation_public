@@ -34,6 +34,7 @@ and to tell apart the same analyte in another specimen).
 | `value_deciles` | the 9 deciles of the values, e.g. `[6, 8, 9, 14, 30, 90, 166, 432, 2240]` |
 | `reference_ranges` | the mean reference range per demographic bin, e.g. `AF[3.5,5.1] AM[3.5,5.1]` |
 | `test_outcome` | the counts of the abnormality flags, e.g. `N[94];A[37]` |
+| `pos_neg_p` | the share of the records whose result text reads as positive, negative, above or below a limit (`test_pos_neg` of the Kanta summary over `n`), e.g. `POS 4%, NEG 92%`; `<1%` under 1% |
 | `LongName` | the long name of the national lab code list, joined on the abbreviation in lower case with no spaces (the distinct names of an abbreviation joined with `; `) |
 | `analyte_meaning` | only when `LongName` is empty: the analyte part of the code (without its specimen prefix, e.g. `ab-k` -> `k`) looked up in the analyte parts of the national abbreviations, with the analyte part of their LongName (`Kalium`); from the national list only, never from the mappings |
 | `prefix_meaning` | the meaning of the 1 or 2 letters before the first `-` (the longer wins) |

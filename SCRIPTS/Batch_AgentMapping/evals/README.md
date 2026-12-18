@@ -92,3 +92,7 @@ the cost and the tokens (input, output with thinking) of steps 2 and 3 (from the
   38 minutes (`group-size-200-stopped`) and, from scratch, after 20 minutes (`group-size-200`): in step 3 its groups
   of 186 and 318 rows never came back (not graded). 500 was not run. The conclusions are
   in `../designChoices.md`.
+- `iteration-7/gemini-4-hydrogen`: all the groups of `groupsize-1` at the defaults (60 names, 150 rows), compared
+  with `iteration-6/group-size-60`. Change: `pos_neg_p` (the share of the records written as positive, negative,
+  above or below a limit) in both prompts and in the step 3 rule for pairs with no unit (`pos_neg_share` 0.8,
+  `above_below_share` 0.5).

@@ -7,7 +7,8 @@ for each pair, one of the real concepts found, with the reason and a confidence.
 
 - `DATA/Batch_AgentMapping/settings.yaml` — the `llm` section, and `3_FindConceptId`:
   `hecate_candidate_limit` (concepts asked per guess), `hecate_score_threshold` (the minimum score of a
-  candidate) and `hecate_workers` (searches in parallel).
+  candidate), `hecate_workers` (searches in parallel), `pos_neg_share` and `above_below_share` (the shares of
+  records that make a pair read as qualitative, or as quantitative, in 5).
 - `DATA/Batch_AgentMapping/2_GuessLoincName/codesWithLoincNames.tsv`.
 - `DATA/3_Target/4_BuildTargetTable/targetTable.tsv` — whether a candidate is a concept of the target, its name
   and its target unit.
@@ -57,8 +58,10 @@ for each pair, one of the real concepts found, with the reason and a confidence.
    when the code states it; a method only when the code states it or the values make it clear, otherwise the
    candidate with no method); that the `f` prefix takes a `--fasting` concept and a time point in the code
    (`-0`, `-60`, `-120`, `-Dj`) its challenge concept, when among the candidates; that a row with no unit and no
-   values still gets a concept, `[Presence]` when the code reads as qualitative (`-O`, an immunoblot `bl`, only
-   `N`/`A` flags), otherwise the form Finnish laboratories report the analyte in, with a lower certainty; that
+   values still gets a concept, `[Presence]` when it reads as qualitative (`-O`, an immunoblot `bl`, or 80% of
+   its records written as positive / negative in `pos_neg_p`; half written `ABOVE` / `BELOW` means a quantitative
+   test),
+   otherwise the form Finnish laboratories report the analyte in, with a lower certainty; that
    the `record_count` only breaks ties; that a concept of the target is preferred, and one outside the target is
    chosen only when nothing in the target fits as well; and that the id is left empty only when no candidate has
    the right analyte, with the reason of what blocked it.
@@ -70,9 +73,13 @@ for each pair, one of the real concepts found, with the reason and a confidence.
    unit, the one with the most records when there are several (`concept_source` = `test_name_with_unit`): it is
    the same test, and the missing unit is a gap of the extract. The answer of the LLM for it is replaced, also when most of its
    values are missing (in the evals, 288 of 291 such pairs with more than 80% missing values are quantitative in the
-   reference). Unless the code reads as qualitative (the `-O` suffix, an immunoblot `bl` ending, `kval` in the
-   `LongName`) and the LLM chose a concept that needs no unit (no target unit: a qualitative concept or a panel),
-   which the pair then keeps.
+   reference). Unless the pair reads as qualitative and the LLM chose a concept that needs no unit (no target
+   unit: a qualitative concept or a panel), which the pair then keeps. A pair reads as qualitative when its code
+   does (the `-O` suffix, an immunoblot `bl` ending, `kval` in the `LongName`) or when at least `pos_neg_share` of
+   its records were written as positive or negative (`POS` + `NEG` in `pos_neg_p`), and never when at least
+   `above_below_share` were written above or below a limit (`ABOVE` + `BELOW`: censored numbers). In the mapped
+   pairs with no unit, 76% of those with over 80% `POS` + `NEG` are `[Presence]`, against 60% between 50% and 80%;
+   of all the mapped pairs with over 50% `ABOVE` + `BELOW`, 443 are quantitative and 9 `[Presence]`.
 
 ## How to run
 
