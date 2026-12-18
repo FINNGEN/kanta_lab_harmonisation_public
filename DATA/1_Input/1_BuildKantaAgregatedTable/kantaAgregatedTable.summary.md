@@ -29,8 +29,8 @@ Where the value of the records came from (`value_source_extracted_qcout_na_p`); 
 | source | n rows | % rows | n records | % rec |
 | --- | --- | --- | --- | --- |
 | Source | 10,503 | 36.5% | 200,316,027 | 71.3% |
-| Extracted | 3,570 | 12.4% | 32,328,058 | 11.5% |
-| QCOut | 56 | 0.2% | 32,237 | 0.0% |
+| Extracted | 3,570 | 12.4% | 32,327,868 | 11.5% |
+| QCOut | 56 | 0.2% | 32,387 | 0.0% |
 |  | 19,953 | 69.3% | 48,278,783 | 17.2% |
 | total | 28,775 | 100% | 280,959,631 | 100% |
 
@@ -40,9 +40,9 @@ Combinations of demographic bins with a reference range (`reference_range_AF`, `
 
 | AF | AM | MF | MM | n rows | % rows | n records | % rec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  | 24,332 | 84.6% | 35,219,133 | 12.5% |
-| X | X |  |  | 2,515 | 8.7% | 21,179,402 | 7.5% |
-| X |  |  |  | 725 | 2.5% | 651,917 | 0.2% |
+|  |  |  |  | 24,332 | 84.6% | 35,220,349 | 12.5% |
+| X | X |  |  | 2,516 | 8.7% | 21,167,293 | 7.5% |
+| X |  |  |  | 724 | 2.5% | 662,810 | 0.2% |
 | X | X | X | X | 671 | 2.3% | 214,811,164 | 76.5% |
 |  | X |  |  | 250 | 0.9% | 2,080,742 | 0.7% |
 | X | X | X |  | 192 | 0.7% | 3,208,085 | 1.1% |
@@ -110,3 +110,27 @@ Combinations of test outcomes (`test_outcome`, from `summaryOutcomes.tsv`), e.g.
 | X | X |  | X |  |  |  |  |  | X |  | 1 | 0.0% | 1,411,145 | 0.5% |
 | X | X | X |  |  |  |  | X | X |  |  | 1 | 0.0% | 900,997 | 0.3% |
 | total |  |  |  |  |  |  |  |  |  |  | 28,775 | 100% | 280,959,631 | 100% |
+
+# Test Pos/Neg
+
+Combinations of the result texts read as positive / negative (`test_pos_neg`, from `summaryPosNeg.tsv`): `POS` positive, `NEG` negative, `ABOVE` / `BELOW` above / below a limit. An `X` means some records of the pair have that label; the row with no `X` has none.
+
+| POS | NEG | ABOVE | BELOW | n rows | % rows | n records | % rec |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  | 22,991 | 79.9% | 251,536,385 | 89.5% |
+|  | X |  |  | 2,193 | 7.6% | 1,863,264 | 0.7% |
+|  |  |  | X | 1,713 | 6.0% | 1,362,316 | 0.5% |
+| X | X |  |  | 1,020 | 3.5% | 11,070,136 | 3.9% |
+|  |  | X | X | 333 | 1.2% | 2,730,138 | 1.0% |
+|  |  | X |  | 136 | 0.5% | 516,672 | 0.2% |
+|  | X |  | X | 119 | 0.4% | 178,679 | 0.1% |
+| X |  |  |  | 93 | 0.3% | 3,041,371 | 1.1% |
+| X | X |  | X | 56 | 0.2% | 1,387,605 | 0.5% |
+|  | X | X | X | 53 | 0.2% | 2,725,103 | 1.0% |
+| X | X | X | X | 53 | 0.2% | 3,428,963 | 1.2% |
+| X | X | X |  | 7 | 0.0% | 1,034,007 | 0.4% |
+|  | X | X |  | 4 | 0.0% | 82,807 | 0.0% |
+| X |  |  | X | 2 | 0.0% | 2,054 | 0.0% |
+| X |  | X |  | 1 | 0.0% | 88 | 0.0% |
+| X |  | X | X | 1 | 0.0% | 43 | 0.0% |
+| total |  |  |  | 28,775 | 100% | 280,959,631 | 100% |

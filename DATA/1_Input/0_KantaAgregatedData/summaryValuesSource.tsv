@@ -12923,8 +12923,8 @@ u-alb	mg/l	Source	273590	89508
 u-alb-lb	mg/l	Source	70	51
 u-alb-mi	mg/l	Extracted	472	239
 u-alb-mi	mg/l	Source	7016	2685
-u-alb-o	estimate	Extracted	61374	23930
-u-alb-o	estimate	QCOut	322	255
+u-alb-o	estimate	Extracted	61307	23898
+u-alb-o	estimate	QCOut	389	294
 u-alb-o	estimate	Source	119197	42190
 u-alb-o	form	Source	289	182
 u-alb-stix		Extracted	53	48
@@ -12983,8 +12983,8 @@ u-bact,mittaustulos		Extracted	24	23
 u-bakt	e6/l	Source	12886	3692
 u-bakt	estimate	Source	47	38
 u-bakt	u/field	Source	11	10
-u-bakt		Extracted	106	59
-u-bakt		QCOut	72	43
+u-bakt		Extracted	59	38
+u-bakt		QCOut	119	57
 u-bakt		Source	817	454
 u-bakt.	u/field	Source	554	314
 u-baktalv		Source	13	9
@@ -13095,19 +13095,19 @@ u-gluk	form	Source	17	16
 u-gluk	g/l	Source	16	12
 u-gluk	mmol/l	Source	46	30
 u-gluk		Extracted	575	446
-u-gluk-0		Extracted	73	49
-u-gluk-0		QCOut	714	260
+u-gluk-0		Extracted	65	46
+u-gluk-0		QCOut	722	261
 u-gluk-0		Source	4169	995
 u-gluk-de		Source	152	150
-u-gluk-o	estimate	Extracted	69019	26608
-u-gluk-o	estimate	QCOut	998	566
+u-gluk-o	estimate	Extracted	68995	26604
+u-gluk-o	estimate	QCOut	1022	575
 u-gluk-o	estimate	Source	134975	43919
 u-gluk-o	form	Source	842	483
 u-gluk-o.		Source	10	10
 u-gluk-pi		Extracted	17	15
 u-glukoosi(kval)	estimate	Source	23839	11828
-u-glukoosi(kval)		Extracted	5856	3158
-u-glukoosi(kval)		QCOut	8	6
+u-glukoosi(kval)		Extracted	5849	3152
+u-glukoosi(kval)		QCOut	15	12
 u-glukoosi,(kval)	estimate	Source	90	70
 u-glukoosi,(kval)		Extracted	14	11
 u-glukstix		Extracted	114	94
@@ -13505,8 +13505,8 @@ u-prot-0		Extracted	9	9
 u-prot-0		Source	42	39
 u-prot-de		Source	155	152
 u-prot-o	form	Source	936	575
-u-prot-o		Extracted	23091	10678
-u-prot-o		QCOut	1290	569
+u-prot-o		Extracted	23078	10676
+u-prot-o		QCOut	1303	577
 u-prot-o		Source	9654	2662
 u-prot-o.		Source	10	10
 u-prot-ov		Extracted	16	14
