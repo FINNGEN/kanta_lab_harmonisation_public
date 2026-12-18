@@ -403,8 +403,8 @@ The statuses of a `TEST_NAME [UNIT]` that is not `MAPPED` say what work is left 
   - Source: in `evaluatedHarmonisedKantaAgregatedTable.tsv`, `range_match`, the share of the pair's
     records with a range whose `reference_range_harmonised_<bin>` is within `range_match_margin` of the
     reference range of the same bin (`reference_range_group_<bin>`), on the high limit, else on the low one
-    (see `5_EvaluateHarmonisedData`). The ranges are means of the lab limits upstream, so a low limit is
-    often pulled toward 0 by labs reporting none.
+    (see `5_EvaluateHarmonisedData`). The ranges are medians of the lab limits of each side upstream
+    (a side only when enough records have a limit on it).
   - Solution 1: the ranges are off by a factor (e.g. 100, 1000), usually with a values mismatch too: the
     `UNIT` is wrong (`unitFix.tsv`) or the `CONVERSION` is wrong (`unitHarmonisation.tsv`).
   - Solution 2: the test is another one (e.g. another specimen, a therapeutic range): fix the mapping in

@@ -17,10 +17,13 @@ From `DATA/1_Input/0_KantaAgregatedData/` (produced outside this repo by
 - `summaryValues.tsv` — `decile_MEASUREMENT_VALUE` per pair and `decile`
   (0.1 to 0.9).
 
-- `summaryReference.tsv` — `REFERENCE_RANGE_LOW_MEAN` and
-  `REFERENCE_RANGE_HIGH_MEAN` per pair and `DEMOGRAPHICS_BIN`.
-
-`summaryOutcomes.tsv` — `n_TEST_OUTCOME` per pair and `TEST_OUTCOME`.
+- `summaryReference.tsv` — `REFERENCE_RANGE_LOW_MEDIAN` and `REFERENCE_RANGE_HIGH_MEDIAN` per pair and
+  `DEMOGRAPHICS_BIN` (the median of the limits of each side), each side with its `n_records_<side>` and
+  `n_subjects_<side>`; a side with no limit is empty.
+- `summaryOutcomes.tsv` — `n_TEST_OUTCOME` per pair and `TEST_OUTCOME`.
+- `summaryPosNeg.tsv` — `n_POS_NEG` per pair and `POS_NEG` (`POS`, `NEG`, `ABOVE`, `BELOW`: records whose
+  result text reads as positive, negative, above or below a limit).
+- `upstreamSettings.yaml` — the settings upstream built the summaries with (not read by the step).
 
 `DATA/settings.yaml` (section `1_Input`) — `n_records_no_value_threshold` and `n_subjects_no_value_threshold`, the numbers of values and of subjects from which a pair must have its deciles.
 
@@ -38,10 +41,13 @@ In `DATA/1_Input/1_BuildKantaAgregatedTable/`:
     are abbreviated: `Adult-Female` AF, `Adult-Male` AM, `Minor-Female` MF, `Minor-Male` MM. An unknown
     bound is left empty (`[,21]`); the column is empty when the pair has no reference range in the bin.
   - `reference_range_n_AF`, `reference_range_n_AM`, `reference_range_n_MF`, `reference_range_n_MM` — the
-    number of records the range of the bin comes from (`n_records` of `summaryReference.tsv`).
+    number of records the range of the bin comes from (the larger of `n_records_low` and `n_records_high` of
+    `summaryReference.tsv`).
   - `test_outcome` — the number of records of each test outcome, `<outcome>[n]`, joined with `;` in the
     order `N`, `A`, `AA`, `L`, `LL`, `H`, `HH`, `POS`, `NEG`, `IND`, `I` and then any other outcome
     alphabetically (e.g. `N[94];A[37]`); empty when the pair has no test outcome.
+  - `test_pos_neg` — the same for `summaryPosNeg.tsv`: `<label>[n]` in the order `POS`, `NEG`, `ABOVE`,
+    `BELOW` (e.g. `NEG[120];POS[8]`); empty when the pair has none.
   - `value_missing_p` — percent of the pair's records with no value.
   - `value_source_extracted_qcout_na_p` — `[source%,extracted%,qcout%,na%]`.
   - `decile` — 0.1 to 0.9; empty for pairs with no deciles.
@@ -63,6 +69,7 @@ In `DATA/1_Input/1_BuildKantaAgregatedTable/`:
     `MM`) with a range (a non-empty `reference_range_<bin>`); the row with no bin has no range.
   - `# Test Outcomes` — one row per combination of the outcomes present in `test_outcome`, one column
     per outcome; the row with no outcome has no test outcome.
+  - `# Test Pos/Neg` — the same for `test_pos_neg`.
 
   In the source tables a pair counts as a row of a source when some of its
   records come from it, so `% rows` does not add up to 100%; `n records` is
@@ -78,11 +85,12 @@ any test is an ERROR.
 
 | Table | Tests |
 |---|---|
-| all six | The columns are the expected ones, in order; `TEST_NAME` has a value; the key (`TEST_NAME` + `MEASUREMENT_UNIT`, plus `unit_source`, `value_source`, `decile`, `DEMOGRAPHICS_BIN` or `TEST_OUTCOME`) is unique; the counts (`n_records`, `n_subjects`, `n_TEST_OUTCOME`) are whole numbers above 0; `n_subjects` is above 5 (small counts are removed upstream); `n_records` (or `n_TEST_OUTCOME`) is at least `n_subjects`; every pair is in `summaryTest.tsv` |
+| all seven | The columns are the expected ones, in order; `TEST_NAME` has a value; the key (`TEST_NAME` + `MEASUREMENT_UNIT`, plus `unit_source`, `value_source`, `decile`, `DEMOGRAPHICS_BIN`, `TEST_OUTCOME` or `POS_NEG`) is unique; the counts (`n_records`, `n_subjects`, `n_TEST_OUTCOME`, `n_POS_NEG`, and in `summaryReference.tsv` those of each side, when given) are whole numbers above 0; `n_subjects` is above 5 (small counts are removed upstream); `n_records` (or `n_TEST_OUTCOME`, `n_POS_NEG`) is at least `n_subjects`; every pair is in `summaryTest.tsv` |
 | `summaryUnitSource.tsv` | `unit_source` is `Source`, `Extracted` or `PrimaryInjection`; the `n_records` of a pair add up to no more than its `n_records` in `summaryTest.tsv` (rows with few subjects are removed, so they can add up to less) |
 | `summaryValuesSource.tsv` | `value_source` is `Source`, `Extracted` or `QCOut`; the same sum test |
 | `summaryValues.tsv` | `decile_MEASUREMENT_VALUE` is a number; `decile` is 0.1 to 0.9; every pair has the 9 deciles; the deciles of a pair do not decrease; every pair with at least `n_records_no_value_threshold` values (the records of `summaryValuesSource.tsv`) and `n_subjects_no_value_threshold` subjects (`summaryTest.tsv`) has its deciles |
-| `summaryReference.tsv` | `REFERENCE_RANGE_LOW_MEAN` and `REFERENCE_RANGE_HIGH_MEAN` are numbers; `DEMOGRAPHICS_BIN` is `Adult-Female`, `Adult-Male`, `Minor-Female` or `Minor-Male`; WARNING if the low limit is above the high one |
+| `summaryReference.tsv` | `REFERENCE_RANGE_LOW_MEDIAN` and `REFERENCE_RANGE_HIGH_MEDIAN` are numbers; `DEMOGRAPHICS_BIN` is `Adult-Female`, `Adult-Male`, `Minor-Female` or `Minor-Male`; the counts of a side are given exactly when its limit is; a row has a low or a high limit; WARNING if the low limit is above the high one |
+| `summaryPosNeg.tsv` | `POS_NEG` is `POS`, `NEG`, `ABOVE` or `BELOW` |
 
 `scripts/buildKantaAgregatedTable.R`:
 
@@ -96,8 +104,8 @@ any test is an ERROR.
 4. Percentages are `100 * records / n`, rounded to 2 decimals without trailing
    zeros.
 5. Widens `summaryReference.tsv` to one `reference_range_<bin>` column per demographic bin
-   (bounds rounded like the percentages), and `summaryOutcomes.tsv` to one `test_outcome` string per
-   pair.
+   (bounds rounded like the percentages), and `summaryOutcomes.tsv` and `summaryPosNeg.tsv` to one
+   `test_outcome` and one `test_pos_neg` string per pair.
 6. Left-joins the long `summaryValues.tsv` deciles. Pairs with no deciles keep
    one row with empty `decile` and `decile_value`.
 

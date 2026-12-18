@@ -31,7 +31,7 @@ In `DATA/7_BuildDashboard/`:
 - `dashboard.html` — ignored by git, run the step to get it. One file with no external libraries or fonts: the data is inside
   the page, so it opens offline in a browser. Four tabs, in this order (Mapping Summary is the one shown when the page opens):
   - **Input Data**: the tables of `kantaAgregatedTable.summary.md` (Name Unit Value combinations,
-    Units, Values, Reference Ranges, Test Outcomes), computed from the same pairs of the evaluated table.
+    Units, Values, Reference Ranges, Test Outcomes, Test Pos/Neg), computed from the same pairs of the evaluated table.
   - **Target Data**: the tables of `targetTable.summary.md` and `targetTable.validation.md` (Concepts, Groups, Validations and the Groups with
     more than one `harmonised_unit`), computed from `targetTable.tsv`.
   - **Mapping Summary**:
@@ -82,8 +82,10 @@ In `DATA/7_BuildDashboard/`:
       empty for a qualitative concept or a panel) and the quantity (`has_property`).
     - Grey: `Unit change` (`MEASUREMENT_UNIT->UNIT`, only when the two differ and the pair is mapped),
       `TestCode[Unit]` (`TEST_NAME[UNIT]`, the unit after the fix; `TEST_NAME[MEASUREMENT_UNIT]` for a
-      `MISSING` pair, which has no `UNIT`), `N records`, bars with the share of records by unit source and
-      by value source (hover a bar for a small table with `pRecords` and the approximate `nRecords`), the
+      `MISSING` pair, which has no `UNIT`), `N records`, bars with the share of records by unit source, by
+      test outcome (`test_outcome`), by pos/neg (`test_pos_neg`) and by value source (hover a bar for a small
+      table with `pRecords` and `nRecords`: approximate for the sources, exact for the outcome and pos/neg; in
+      the outcome and pos/neg bars each label has its own colour and grey is the records with none), the
       deciles of the measurement value and the reference range (`reference_range_<bin>`, one demographic
       bin per line, e.g. `AF[117,155]`).
     - The value unit harmonisation (the conversion factor, and below it the harmonised unit only when
