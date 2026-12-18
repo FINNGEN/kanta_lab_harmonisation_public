@@ -16,3 +16,5 @@ llm: # The backend and model of steps 2 and 3
   hecate_candidate_limit: 10 # Candidates asked to Hecate per guessed name
   hecate_score_threshold: 0.5 # Keep a candidate at least this similar to a guess
   hecate_workers: 4 # Hecate lookups in parallel
+  pos_neg_share: 0.8 # A pair with no unit reads as qualitative from this share of POS + NEG records (pos_neg_p)
+  above_below_share: 0.5 # ...and as quantitative from this share of ABOVE + BELOW records (censored numbers)
